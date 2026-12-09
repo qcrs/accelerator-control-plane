@@ -1,0 +1,32 @@
+{
+  "result": "PASS",
+  "flow": [
+    "home",
+    "Enter platform demo",
+    "A holds real session",
+    "B Pending/Unschedulable",
+    "local logs",
+    "remote instructions",
+    "A release",
+    "B completes",
+    "fresh idle"
+  ],
+  "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-platform-20261209T074859-b676",
+  "launcher": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/console-1209074859639247",
+  "pageSwitchLatencyMs": [
+    {
+      "page": "LOCAL LOGS",
+      "ms": 4.6
+    },
+    {
+      "page": "REMOTE STARTUP",
+      "ms": 4.4
+    },
+    {
+      "page": "PLATFORM",
+      "ms": 7.1
+    }
+  ],
+  "scope": "UI latency only; no accelerator performance comparison; same-host independent PTYs",
+  "collectedAt": "2026-12-09T07:49:35.796233+00:00"
+}

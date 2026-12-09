@@ -1,0 +1,19 @@
+{
+  "scope": "CLI read path only; not accelerator performance",
+  "measurements": [
+    {
+      "phase": "cold",
+      "kubectlProcesses": 4,
+      "snapshotMs": 1047.1,
+      "resources": 2,
+      "error": null
+    },
+    {
+      "phase": "warm",
+      "kubectlProcesses": 2,
+      "snapshotMs": 741.8,
+      "resources": 2,
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+ARG BASE_IMAGE=ubuntu:22.04
+FROM ${BASE_IMAGE}
+# Offline ARM64 Python/stdlib from the recorded host package versions.
+COPY python/ /opt/python/
+COPY lib/ /usr/local/lib/
+RUN ldconfig
+ENV PYTHONHOME=/opt/python PATH=/opt/python/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin PYTHONUNBUFFERED=1

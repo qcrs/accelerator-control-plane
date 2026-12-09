@@ -1,0 +1,14 @@
+{
+  "result": "PASS",
+  "image": "accelerator-demo-cli:simple-20261209",
+  "backend": "mlu",
+  "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-platform-20261209T075302-e550",
+  "launcher": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/console-1209075301556133",
+  "quitWhileBPending": true,
+  "containerRetained": true,
+  "backgroundDemoCompleted": true,
+  "privileged": false,
+  "devices": false,
+  "dockerSocket": false,
+  "collectedAt": "2026-12-09T07:53:38.224838+00:00"
+}

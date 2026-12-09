@@ -1,0 +1,57 @@
+test_cleanup_error (demo.test_demo.EvidenceTests) ... ok
+test_complete_evidence (demo.test_demo.EvidenceTests) ... ok
+test_endpoint_stale (demo.test_demo.EvidenceTests) ... ok
+test_exit_zero_without_numbers (demo.test_demo.EvidenceTests) ... ok
+test_fake_pass_log (demo.test_demo.EvidenceTests) ... ok
+test_launch_not_completion (demo.test_demo.EvidenceTests) ... ok
+test_lease_unreleased (demo.test_demo.EvidenceTests) ... ok
+test_mismatch (demo.test_demo.EvidenceTests) ... ok
+test_missing_artifact (demo.test_demo.EvidenceTests) ... ok
+test_native_probe_is_not_remote_shim (demo.test_demo.EvidenceTests) ... ok
+test_no_kernel_is_not_pass (demo.test_demo.EvidenceTests) ... ok
+test_old_observation_uses_acceptance_time (demo.test_demo.EvidenceTests) ... ok
+test_session_not_zero (demo.test_demo.EvidenceTests) ... ok
+test_smaller_profile_rejected (demo.test_demo.EvidenceTests) ... ok
+test_two_host_label_requires_physical_identity (demo.test_demo.EvidenceTests) ... ok
+test_unknown_is_not_zero (demo.test_demo.EvidenceTests) ... ok
+test_wrong_uid (demo.test_demo.EvidenceTests) ... ok
+test_both_requires_two_addresses (demo.test_demo.ModeAndLogTests) ... ok
+test_container_waiting (demo.test_demo.ModeAndLogTests) ... ok
+test_default_managed_and_flags_after_command (demo.test_demo.ModeAndLogTests) ... ok
+test_log_eof (demo.test_demo.ModeAndLogTests) ... ok
+test_log_permission_denied (demo.test_demo.ModeAndLogTests) ... ok
+test_managed_override_rejected (demo.test_demo.ModeAndLogTests) ... ok
+test_path_escape (demo.test_demo.ModeAndLogTests) ... ok
+test_pod_not_created (demo.test_demo.ModeAndLogTests) ... ok
+test_pod_replaced (demo.test_demo.ModeAndLogTests) ... ok
+test_malformed_event_is_unknown (demo.test_demo.NativeEventTests) ... ok
+test_missing_log_is_unknown (demo.test_demo.NativeEventTests) ... ok
+test_partial_lines_and_no_double_count (demo.test_demo.NativeEventTests) ... ok
+test_backend_identity (demo.test_demo.StateTests) ... ok
+test_direct_does_not_use_kubernetes (demo.test_demo.StateTests) ... ok
+test_direct_has_no_ledger (demo.test_demo.StateTests) ... ok
+test_disconnection_retains_snapshot (demo.test_demo.StateTests) ... ok
+test_languages (demo.test_demo.StateTests) ... ok
+test_narrow_rich_render (demo.test_demo.StateTests) ... ok
+test_nonfinite_is_mismatch (demo.test_demo.StateTests) ... ok
+test_omitted_control_plane_zero_is_not_missing_session (demo.test_demo.StateTests) ... ok
+test_stale_keeps_unknown (demo.test_demo.StateTests) ... ok
+test_unified_direct_inventory_has_no_schedulable_total (demo.test_demo.StateTests) ... ok
+test_unified_inventory_counts_both_endpoints (demo.test_demo.StateTests) ... ok
+test_unified_inventory_missing_observation_stays_unknown (demo.test_demo.StateTests) ... ok
+test_unknown_is_not_idle (demo.test_demo.StateTests) ... ok
+test_exit_zero_without_runner_summary_is_not_verified (demo.test_terminal.TerminalTests) ... ok
+test_multiple_nodes_are_mapped_from_actual_pods (demo.test_terminal.TerminalTests) ... ok
+test_narrow_stale_render_is_not_free (demo.test_terminal.TerminalTests) ... ok
+test_network_read_does_not_block_navigation (demo.test_terminal.TerminalTests) ... ok
+test_no_task_means_no_historical_worker_logs (demo.test_terminal.TerminalTests) ... ok
+test_only_structured_progress_is_used (demo.test_terminal.TerminalTests) ... ok
+test_platform_steps_require_observed_events (demo.test_terminal.TerminalTests) ... ok
+test_read_only_monitor_cannot_submit (demo.test_terminal.TerminalTests) ... ok
+test_three_pages_and_one_enter_to_start (demo.test_terminal.TerminalTests) ... ok
+test_warm_snapshot_uses_two_kubectl_processes (demo.test_terminal.TerminalTests) ... ok
+
+----------------------------------------------------------------------
+Ran 52 tests in 0.556s
+
+OK

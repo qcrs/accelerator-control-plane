@@ -1,0 +1,16 @@
+{
+  "result": "PASS",
+  "backend": "corex",
+  "experiment": "api",
+  "profile": "smoke",
+  "mode": "managed",
+  "runId": "demo-1209075623-corex-15437b",
+  "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209075623-corex-15437b",
+  "actions": [
+    "down once to API",
+    "Enter start",
+    "2 local logs",
+    "Q exit"
+  ],
+  "noWizard": true
+}

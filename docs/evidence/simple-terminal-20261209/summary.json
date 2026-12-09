@@ -1,0 +1,142 @@
+{
+  "result": "PASS",
+  "pages": [
+    "home",
+    "local logs",
+    "remote instructions"
+  ],
+  "defaults": {
+    "mode": "managed",
+    "api": "smoke",
+    "transformer": "medium",
+    "image": "large",
+    "kmeans": "medium"
+  },
+  "platformDemo": "real P04, 8-second confirmed session hold for presentation",
+  "flows": {
+    "platform-flow.json": {
+      "result": "PASS",
+      "flow": [
+        "home",
+        "Enter platform demo",
+        "A holds real session",
+        "B Pending/Unschedulable",
+        "local logs",
+        "remote instructions",
+        "A release",
+        "B completes",
+        "fresh idle"
+      ],
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-platform-20261209T074859-b676",
+      "launcher": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/console-1209074859639247",
+      "pageSwitchLatencyMs": [
+        {
+          "page": "LOCAL LOGS",
+          "ms": 4.6
+        },
+        {
+          "page": "REMOTE STARTUP",
+          "ms": 4.4
+        },
+        {
+          "page": "PLATFORM",
+          "ms": 7.1
+        }
+      ],
+      "scope": "UI latency only; no accelerator performance comparison; same-host independent PTYs",
+      "collectedAt": "2026-12-09T07:49:35.796233+00:00"
+    },
+    "docker-platform.json": {
+      "result": "PASS",
+      "image": "accelerator-demo-cli:simple-20261209",
+      "backend": "mlu",
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-platform-20261209T075302-e550",
+      "launcher": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/console-1209075301556133",
+      "quitWhileBPending": true,
+      "containerRetained": true,
+      "backgroundDemoCompleted": true,
+      "privileged": false,
+      "devices": false,
+      "dockerSocket": false,
+      "collectedAt": "2026-12-09T07:53:38.224838+00:00"
+    },
+    "application-flow.json": {
+      "result": "PASS",
+      "backend": "corex",
+      "experiment": "api",
+      "profile": "smoke",
+      "mode": "managed",
+      "runId": "demo-1209075623-corex-15437b",
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209075623-corex-15437b",
+      "actions": [
+        "down once to API",
+        "Enter start",
+        "2 local logs",
+        "Q exit"
+      ],
+      "noWizard": true
+    }
+  },
+  "hostAndContainerSoftwareTests": 52,
+  "softwareLogs": [
+    "software-tests-complete.log",
+    "container-tests-final.log"
+  ],
+  "readCost": {
+    "scope": "CLI read path only; not accelerator performance",
+    "measurements": [
+      {
+        "phase": "cold",
+        "kubectlProcesses": 4,
+        "snapshotMs": 1047.1,
+        "resources": 2,
+        "error": null
+      },
+      {
+        "phase": "warm",
+        "kubectlProcesses": 2,
+        "snapshotMs": 741.8,
+        "resources": 2,
+        "error": null
+      }
+    ]
+  },
+  "queryWorker": "one in-process daemon read thread; network does not block keys; topology cache 30s; redraw only on input or changed data",
+  "finalImage": "accelerator-demo-cli:simple-20261209-r2",
+  "resourcesAfter": [
+    {
+      "name": "corex-remote-server",
+      "health": "Healthy",
+      "backend": "corex",
+      "capacity": 1,
+      "deviceIDs": "gpu-0",
+      "model": "MR-V100",
+      "deviceSource": "Endpoint spec / declared",
+      "sessions": 0,
+      "reserved": 0,
+      "available": 1,
+      "observedAt": "2026-12-09T07:57:49Z",
+      "reason": "RuntimeObserved",
+      "address": "corex-remote-server-0.corex-remote-server.accelerator-system.svc.cluster.local:50051",
+      "source": "platform"
+    },
+    {
+      "name": "mlu-remote-server",
+      "health": "Healthy",
+      "backend": "mlu",
+      "capacity": 1,
+      "deviceIDs": "mlu-0",
+      "model": "MLU370-S4",
+      "deviceSource": "Endpoint spec / declared",
+      "sessions": 0,
+      "reserved": 0,
+      "available": 1,
+      "observedAt": "2026-12-09T07:57:50Z",
+      "reason": "RuntimeObserved",
+      "address": "mlu-remote-server.accelerator-system.svc:50051",
+      "source": "platform"
+    }
+  ],
+  "dependenciesAdded": [],
+  "scope": "same-host real devices; two independent PTYs; no physical multi-node validation claim"
+}

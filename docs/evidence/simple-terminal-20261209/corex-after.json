@@ -1,0 +1,15 @@
+{
+  "requestedAt": 1796803072.3063114,
+  "collectedAt": 1796803072.315863,
+  "url": "http://127.0.0.1:61052",
+  "source": "direct",
+  "data": {
+    "schemaVersion": 1,
+    "driver": "corex-remote",
+    "healthy": true,
+    "capacity": 1,
+    "activeSessions": 0,
+    "cleanupErrors": 0
+  },
+  "attempts": []
+}

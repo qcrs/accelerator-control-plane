@@ -1,0 +1,15 @@
+{
+  "requestedAt": 1796803072.4593334,
+  "collectedAt": 1796803072.4630377,
+  "url": "http://127.0.0.1:62052",
+  "source": "direct",
+  "data": {
+    "schemaVersion": 1,
+    "driver": "mlu-remote",
+    "healthy": true,
+    "capacity": 1,
+    "activeSessions": 0,
+    "cleanupErrors": 0
+  },
+  "attempts": []
+}

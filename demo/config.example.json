@@ -1,0 +1,24 @@
+{
+  "namespace": "accelerator-demo",
+  "systemNamespace": "accelerator-system",
+  "build": "bin/demo/build",
+  "results": "results",
+  "topology": "Same-host isolated TCP",
+  "cliImage": "accelerator-demo-cli:simple-20261209-r2",
+  "backends": {
+    "corex": {
+      "endpointName": "corex-remote-server",
+      "serverResource": "statefulset/corex-remote-server",
+      "image": "corex-demo-workloads:demo-v2-20261209c",
+      "clientImage": "corex-remote-client:arm64-observed-v1",
+      "serverImage": "corex-remote-server:arm64-demo-v2-20261209"
+    },
+    "mlu": {
+      "endpointName": "mlu-remote-server",
+      "serverResource": "deployment/mlu-remote-server",
+      "image": "mlu-demo-workloads:demo-v2-20261209b",
+      "clientImage": "mlu-remote-client:arm64-observed-v1",
+      "serverImage": "mlu-remote-server:arm64-demo-v2-20261209"
+    }
+  }
+}

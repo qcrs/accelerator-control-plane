@@ -1,0 +1,10 @@
+FROM accelerator-demo-python:v2
+COPY site-packages/ /opt/python/lib/python3.10/site-packages/
+ENV PYTHONPATH=/opt/python/lib/python3.10/site-packages
+COPY kubectl /usr/local/bin/kubectl
+COPY demo/ /opt/accelerator/demo/
+COPY examples/compute-suite/ /opt/accelerator/examples/compute-suite/
+COPY references/ /opt/accelerator/bin/demo/references/
+WORKDIR /opt/accelerator
+USER 65532:65532
+ENTRYPOINT ["/opt/python/bin/python3", "-m", "demo.cli"]

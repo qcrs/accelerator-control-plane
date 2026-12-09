@@ -1,0 +1,1698 @@
+{
+  "result": "PASS",
+  "scope": "Same-host isolated TCP; multiple terminal windows; each backend uses its real device",
+  "matrix": {
+    "result": "PASS",
+    "complete": true,
+    "rows": [
+      {
+        "backend": "corex",
+        "mode": "native",
+        "experiment": "api",
+        "profile": "smoke",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/api-clock-validation-20261209T053355/corex-native-api-smoke",
+        "evidenceReuse": "new E1 revalidation after live-clock prerequisite correction"
+      },
+      {
+        "backend": "corex",
+        "mode": "native",
+        "experiment": "transformer",
+        "profile": "smoke",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/corex-native-transformer-smoke",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "corex",
+        "mode": "native",
+        "experiment": "transformer",
+        "profile": "medium",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/corex-native-transformer-medium",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "corex",
+        "mode": "native",
+        "experiment": "transformer",
+        "profile": "large",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/corex-native-transformer-large",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "corex",
+        "mode": "native",
+        "experiment": "image",
+        "profile": "smoke",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/corex-native-image-smoke",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "corex",
+        "mode": "native",
+        "experiment": "image",
+        "profile": "medium",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/corex-native-image-medium",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "corex",
+        "mode": "native",
+        "experiment": "image",
+        "profile": "large",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/corex-native-image-large",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "corex",
+        "mode": "native",
+        "experiment": "kmeans",
+        "profile": "smoke",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/corex-native-kmeans-smoke",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "corex",
+        "mode": "native",
+        "experiment": "kmeans",
+        "profile": "medium",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/corex-native-kmeans-medium",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "corex",
+        "mode": "native",
+        "experiment": "kmeans",
+        "profile": "large",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/corex-native-kmeans-large",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "corex",
+        "mode": "standalone",
+        "experiment": "api",
+        "profile": "smoke",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053355-corex-fdcc30",
+        "evidenceReuse": "new E1 revalidation after live-clock prerequisite correction"
+      },
+      {
+        "backend": "corex",
+        "mode": "standalone",
+        "experiment": "transformer",
+        "profile": "smoke",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052016-corex-0ead68",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "corex",
+        "mode": "standalone",
+        "experiment": "transformer",
+        "profile": "medium",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052024-corex-933d05",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "corex",
+        "mode": "standalone",
+        "experiment": "transformer",
+        "profile": "large",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052035-corex-cd90ce",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "corex",
+        "mode": "standalone",
+        "experiment": "image",
+        "profile": "smoke",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052115-corex-b42b6a",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "corex",
+        "mode": "standalone",
+        "experiment": "image",
+        "profile": "medium",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052120-corex-92a040",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "corex",
+        "mode": "standalone",
+        "experiment": "image",
+        "profile": "large",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052126-corex-706e20",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "corex",
+        "mode": "standalone",
+        "experiment": "kmeans",
+        "profile": "smoke",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052133-corex-e5eeee",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "corex",
+        "mode": "standalone",
+        "experiment": "kmeans",
+        "profile": "medium",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052137-corex-5ef184",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "corex",
+        "mode": "standalone",
+        "experiment": "kmeans",
+        "profile": "large",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052145-corex-fd9a82",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "corex",
+        "mode": "managed",
+        "experiment": "api",
+        "profile": "smoke",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053416-corex-619eb0",
+        "evidenceReuse": "new E1 revalidation after live-clock prerequisite correction"
+      },
+      {
+        "backend": "corex",
+        "mode": "managed",
+        "experiment": "transformer",
+        "profile": "smoke",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052311-corex-e5e2fc",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "corex",
+        "mode": "managed",
+        "experiment": "transformer",
+        "profile": "medium",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052330-corex-54f1c7",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "corex",
+        "mode": "managed",
+        "experiment": "transformer",
+        "profile": "large",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052350-corex-de6fae",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "corex",
+        "mode": "managed",
+        "experiment": "image",
+        "profile": "smoke",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052431-corex-443ffd",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "corex",
+        "mode": "managed",
+        "experiment": "image",
+        "profile": "medium",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052447-corex-c436ad",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "corex",
+        "mode": "managed",
+        "experiment": "image",
+        "profile": "large",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052504-corex-f53cee",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "corex",
+        "mode": "managed",
+        "experiment": "kmeans",
+        "profile": "smoke",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052521-corex-f9ab8b",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "corex",
+        "mode": "managed",
+        "experiment": "kmeans",
+        "profile": "medium",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052537-corex-73ef03",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "corex",
+        "mode": "managed",
+        "experiment": "kmeans",
+        "profile": "large",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052555-corex-5e4a01",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "mlu",
+        "mode": "native",
+        "experiment": "api",
+        "profile": "smoke",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/mlu-native-api-smoke",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "mlu",
+        "mode": "native",
+        "experiment": "transformer",
+        "profile": "smoke",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/mlu-native-transformer-smoke",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "mlu",
+        "mode": "native",
+        "experiment": "transformer",
+        "profile": "medium",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/mlu-native-transformer-medium",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "mlu",
+        "mode": "native",
+        "experiment": "transformer",
+        "profile": "large",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/mlu-native-transformer-large",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "mlu",
+        "mode": "native",
+        "experiment": "image",
+        "profile": "smoke",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/mlu-native-image-smoke",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "mlu",
+        "mode": "native",
+        "experiment": "image",
+        "profile": "medium",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/mlu-native-image-medium",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "mlu",
+        "mode": "native",
+        "experiment": "image",
+        "profile": "large",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/mlu-native-image-large",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "mlu",
+        "mode": "native",
+        "experiment": "kmeans",
+        "profile": "smoke",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/mlu-native-kmeans-smoke",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "mlu",
+        "mode": "native",
+        "experiment": "kmeans",
+        "profile": "medium",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/mlu-native-kmeans-medium",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "mlu",
+        "mode": "native",
+        "experiment": "kmeans",
+        "profile": "large",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/mlu-native-kmeans-large",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "mlu",
+        "mode": "standalone",
+        "experiment": "api",
+        "profile": "smoke",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052814-mlu-d1c7c8",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "mlu",
+        "mode": "standalone",
+        "experiment": "transformer",
+        "profile": "smoke",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052829-mlu-bf47f7",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "mlu",
+        "mode": "standalone",
+        "experiment": "transformer",
+        "profile": "medium",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052834-mlu-4a8100",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "mlu",
+        "mode": "standalone",
+        "experiment": "transformer",
+        "profile": "large",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052844-mlu-af4a04",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "mlu",
+        "mode": "standalone",
+        "experiment": "image",
+        "profile": "smoke",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053006-mlu-036134",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "mlu",
+        "mode": "standalone",
+        "experiment": "image",
+        "profile": "medium",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053011-mlu-7555dc",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "mlu",
+        "mode": "standalone",
+        "experiment": "image",
+        "profile": "large",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053018-mlu-b6ef19",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "mlu",
+        "mode": "standalone",
+        "experiment": "kmeans",
+        "profile": "smoke",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053028-mlu-6a17ae",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "mlu",
+        "mode": "standalone",
+        "experiment": "kmeans",
+        "profile": "medium",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053033-mlu-09327f",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "mlu",
+        "mode": "standalone",
+        "experiment": "kmeans",
+        "profile": "large",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053038-mlu-4b314a",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "mlu",
+        "mode": "managed",
+        "experiment": "api",
+        "profile": "smoke",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053053-mlu-c04fb8",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "mlu",
+        "mode": "managed",
+        "experiment": "transformer",
+        "profile": "smoke",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053119-mlu-f9db2a",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "mlu",
+        "mode": "managed",
+        "experiment": "transformer",
+        "profile": "medium",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053134-mlu-52e59c",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "mlu",
+        "mode": "managed",
+        "experiment": "transformer",
+        "profile": "large",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053154-mlu-75f7d1",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "mlu",
+        "mode": "managed",
+        "experiment": "image",
+        "profile": "smoke",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053325-mlu-96ba8f",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "mlu",
+        "mode": "managed",
+        "experiment": "image",
+        "profile": "medium",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053342-mlu-107b2b",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "mlu",
+        "mode": "managed",
+        "experiment": "image",
+        "profile": "large",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053358-mlu-61f971",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "mlu",
+        "mode": "managed",
+        "experiment": "kmeans",
+        "profile": "smoke",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053420-mlu-5ed0e7",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "mlu",
+        "mode": "managed",
+        "experiment": "kmeans",
+        "profile": "medium",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053434-mlu-6a68f5",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      },
+      {
+        "backend": "mlu",
+        "mode": "managed",
+        "experiment": "kmeans",
+        "profile": "large",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053450-mlu-561446",
+        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+      }
+    ],
+    "expectedRows": 60,
+    "scope": "Same-host isolated TCP",
+    "rawFullMatrix": "results/acceptance-matrix-20261209T051945-3246",
+    "rawMatrixResult": "FAIL",
+    "revalidatedFamily": "CoreX E1 Native/Standalone/Managed; actual clock property remains recorded, positive validation replaces fixed MHz assumption",
+    "replacementEvidence": "results/api-clock-validation-20261209T053355",
+    "unchangedComputations": "57 rows reused with exact saved binary/input/reference and real execution evidence; original failed matrix untouched"
+  },
+  "scheduling": {
+    "result": "PASS",
+    "complete": true,
+    "rows": [
+      {
+        "scenario": "P01/P02",
+        "result": "PASS",
+        "scope": "fresh endpoints, no local advertised capacity; all created Auto tasks require actual Remote selection"
+      },
+      {
+        "scenario": "P03",
+        "result": "PASS"
+      },
+      {
+        "scenario": "P04",
+        "backend": "corex",
+        "result": "PASS"
+      },
+      {
+        "scenario": "P04",
+        "backend": "mlu",
+        "result": "PASS"
+      },
+      {
+        "scenario": "P05",
+        "backend": "corex",
+        "result": "PASS"
+      },
+      {
+        "scenario": "P05",
+        "backend": "mlu",
+        "result": "PASS"
+      },
+      {
+        "scenario": "P06",
+        "result": "PASS"
+      }
+    ],
+    "scope": "Same-host isolated TCP"
+  },
+  "independentDocker": {
+    "result": "PASS",
+    "complete": true,
+    "rows": [
+      {
+        "backend": "corex",
+        "result": "PASS",
+        "scope": "Same-host isolated TCP; independent Docker server; no compute/control-plane dependency",
+        "serverContainerId": "482255603bea5b10be83a42edc6f9a884793b4bb7c879927ec63022a9ce3c356",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209051623-corex-b7c973",
+        "serverStopExitCode": 143
+      },
+      {
+        "backend": "mlu",
+        "result": "PASS",
+        "scope": "Same-host isolated TCP; independent Docker server; no compute/control-plane dependency",
+        "serverContainerId": "083a87dfa754e90c77e116f97e65a70b436bc9557d7dbcc65339cdcb9fdb7903",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209051636-mlu-5d90d6",
+        "serverStopExitCode": 0
+      }
+    ]
+  },
+  "numerical": [
+    {
+      "backend": "corex",
+      "mode": "native",
+      "experiment": "transformer",
+      "profile": "smoke",
+      "checkedElements": 104448,
+      "maxAbsError": 2.682209014892578e-06,
+      "kernelLaunches": 126,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/corex-native-transformer-smoke"
+    },
+    {
+      "backend": "corex",
+      "mode": "native",
+      "experiment": "transformer",
+      "profile": "medium",
+      "checkedElements": 1392640,
+      "maxAbsError": 2.4475157260894775e-05,
+      "kernelLaunches": 924,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/corex-native-transformer-medium"
+    },
+    {
+      "backend": "corex",
+      "mode": "native",
+      "experiment": "transformer",
+      "profile": "large",
+      "checkedElements": 10616832,
+      "maxAbsError": 6.842613220214844e-05,
+      "kernelLaunches": 7224,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/corex-native-transformer-large"
+    },
+    {
+      "backend": "corex",
+      "mode": "native",
+      "experiment": "image",
+      "profile": "smoke",
+      "checkedElements": 24580,
+      "maxAbsError": 0,
+      "kernelLaunches": 6,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/corex-native-image-smoke"
+    },
+    {
+      "backend": "corex",
+      "mode": "native",
+      "experiment": "image",
+      "profile": "medium",
+      "checkedElements": 1573120,
+      "maxAbsError": 0,
+      "kernelLaunches": 6,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/corex-native-image-medium"
+    },
+    {
+      "backend": "corex",
+      "mode": "native",
+      "experiment": "image",
+      "profile": "large",
+      "checkedElements": 6292480,
+      "maxAbsError": 0,
+      "kernelLaunches": 6,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/corex-native-image-large"
+    },
+    {
+      "backend": "corex",
+      "mode": "native",
+      "experiment": "kmeans",
+      "profile": "smoke",
+      "checkedElements": 20080,
+      "maxAbsError": 5.7220458984375e-06,
+      "kernelLaunches": 14,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/corex-native-kmeans-smoke"
+    },
+    {
+      "backend": "corex",
+      "mode": "native",
+      "experiment": "kmeans",
+      "profile": "medium",
+      "checkedElements": 2000288,
+      "maxAbsError": 8.0108642578125e-05,
+      "kernelLaunches": 11,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/corex-native-kmeans-medium"
+    },
+    {
+      "backend": "corex",
+      "mode": "native",
+      "experiment": "kmeans",
+      "profile": "large",
+      "checkedElements": 10001088,
+      "maxAbsError": 0.003570556640625,
+      "kernelLaunches": 11,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/corex-native-kmeans-large"
+    },
+    {
+      "backend": "corex",
+      "mode": "standalone",
+      "experiment": "transformer",
+      "profile": "smoke",
+      "checkedElements": 104448,
+      "maxAbsError": 2.682209014892578e-06,
+      "kernelLaunches": 126,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052016-corex-0ead68"
+    },
+    {
+      "backend": "corex",
+      "mode": "standalone",
+      "experiment": "transformer",
+      "profile": "medium",
+      "checkedElements": 1392640,
+      "maxAbsError": 2.4475157260894775e-05,
+      "kernelLaunches": 924,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052024-corex-933d05"
+    },
+    {
+      "backend": "corex",
+      "mode": "standalone",
+      "experiment": "transformer",
+      "profile": "large",
+      "checkedElements": 10616832,
+      "maxAbsError": 6.842613220214844e-05,
+      "kernelLaunches": 7224,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052035-corex-cd90ce"
+    },
+    {
+      "backend": "corex",
+      "mode": "standalone",
+      "experiment": "image",
+      "profile": "smoke",
+      "checkedElements": 24580,
+      "maxAbsError": 0,
+      "kernelLaunches": 6,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052115-corex-b42b6a"
+    },
+    {
+      "backend": "corex",
+      "mode": "standalone",
+      "experiment": "image",
+      "profile": "medium",
+      "checkedElements": 1573120,
+      "maxAbsError": 0,
+      "kernelLaunches": 6,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052120-corex-92a040"
+    },
+    {
+      "backend": "corex",
+      "mode": "standalone",
+      "experiment": "image",
+      "profile": "large",
+      "checkedElements": 6292480,
+      "maxAbsError": 0,
+      "kernelLaunches": 6,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052126-corex-706e20"
+    },
+    {
+      "backend": "corex",
+      "mode": "standalone",
+      "experiment": "kmeans",
+      "profile": "smoke",
+      "checkedElements": 20080,
+      "maxAbsError": 5.7220458984375e-06,
+      "kernelLaunches": 14,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052133-corex-e5eeee"
+    },
+    {
+      "backend": "corex",
+      "mode": "standalone",
+      "experiment": "kmeans",
+      "profile": "medium",
+      "checkedElements": 2000288,
+      "maxAbsError": 8.0108642578125e-05,
+      "kernelLaunches": 11,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052137-corex-5ef184"
+    },
+    {
+      "backend": "corex",
+      "mode": "standalone",
+      "experiment": "kmeans",
+      "profile": "large",
+      "checkedElements": 10001088,
+      "maxAbsError": 0.003570556640625,
+      "kernelLaunches": 11,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052145-corex-fd9a82"
+    },
+    {
+      "backend": "corex",
+      "mode": "managed",
+      "experiment": "transformer",
+      "profile": "smoke",
+      "checkedElements": 104448,
+      "maxAbsError": 2.682209014892578e-06,
+      "kernelLaunches": 126,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052311-corex-e5e2fc"
+    },
+    {
+      "backend": "corex",
+      "mode": "managed",
+      "experiment": "transformer",
+      "profile": "medium",
+      "checkedElements": 1392640,
+      "maxAbsError": 2.4475157260894775e-05,
+      "kernelLaunches": 924,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052330-corex-54f1c7"
+    },
+    {
+      "backend": "corex",
+      "mode": "managed",
+      "experiment": "transformer",
+      "profile": "large",
+      "checkedElements": 10616832,
+      "maxAbsError": 6.842613220214844e-05,
+      "kernelLaunches": 7224,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052350-corex-de6fae"
+    },
+    {
+      "backend": "corex",
+      "mode": "managed",
+      "experiment": "image",
+      "profile": "smoke",
+      "checkedElements": 24580,
+      "maxAbsError": 0,
+      "kernelLaunches": 6,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052431-corex-443ffd"
+    },
+    {
+      "backend": "corex",
+      "mode": "managed",
+      "experiment": "image",
+      "profile": "medium",
+      "checkedElements": 1573120,
+      "maxAbsError": 0,
+      "kernelLaunches": 6,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052447-corex-c436ad"
+    },
+    {
+      "backend": "corex",
+      "mode": "managed",
+      "experiment": "image",
+      "profile": "large",
+      "checkedElements": 6292480,
+      "maxAbsError": 0,
+      "kernelLaunches": 6,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052504-corex-f53cee"
+    },
+    {
+      "backend": "corex",
+      "mode": "managed",
+      "experiment": "kmeans",
+      "profile": "smoke",
+      "checkedElements": 20080,
+      "maxAbsError": 5.7220458984375e-06,
+      "kernelLaunches": 14,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052521-corex-f9ab8b"
+    },
+    {
+      "backend": "corex",
+      "mode": "managed",
+      "experiment": "kmeans",
+      "profile": "medium",
+      "checkedElements": 2000288,
+      "maxAbsError": 8.0108642578125e-05,
+      "kernelLaunches": 11,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052537-corex-73ef03"
+    },
+    {
+      "backend": "corex",
+      "mode": "managed",
+      "experiment": "kmeans",
+      "profile": "large",
+      "checkedElements": 10001088,
+      "maxAbsError": 0.003570556640625,
+      "kernelLaunches": 11,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052555-corex-5e4a01"
+    },
+    {
+      "backend": "mlu",
+      "mode": "native",
+      "experiment": "transformer",
+      "profile": "smoke",
+      "checkedElements": 104448,
+      "maxAbsError": 1.574493944644928e-05,
+      "kernelLaunches": 126,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/mlu-native-transformer-smoke"
+    },
+    {
+      "backend": "mlu",
+      "mode": "native",
+      "experiment": "transformer",
+      "profile": "medium",
+      "checkedElements": 1392640,
+      "maxAbsError": 4.808604717254639e-05,
+      "kernelLaunches": 924,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/mlu-native-transformer-medium"
+    },
+    {
+      "backend": "mlu",
+      "mode": "native",
+      "experiment": "transformer",
+      "profile": "large",
+      "checkedElements": 10616832,
+      "maxAbsError": 0.00013628602027893066,
+      "kernelLaunches": 7224,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/mlu-native-transformer-large"
+    },
+    {
+      "backend": "mlu",
+      "mode": "native",
+      "experiment": "image",
+      "profile": "smoke",
+      "checkedElements": 24580,
+      "maxAbsError": 0,
+      "kernelLaunches": 6,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/mlu-native-image-smoke"
+    },
+    {
+      "backend": "mlu",
+      "mode": "native",
+      "experiment": "image",
+      "profile": "medium",
+      "checkedElements": 1573120,
+      "maxAbsError": 0,
+      "kernelLaunches": 6,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/mlu-native-image-medium"
+    },
+    {
+      "backend": "mlu",
+      "mode": "native",
+      "experiment": "image",
+      "profile": "large",
+      "checkedElements": 6292480,
+      "maxAbsError": 0,
+      "kernelLaunches": 6,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/mlu-native-image-large"
+    },
+    {
+      "backend": "mlu",
+      "mode": "native",
+      "experiment": "kmeans",
+      "profile": "smoke",
+      "checkedElements": 20080,
+      "maxAbsError": 5.7220458984375e-06,
+      "kernelLaunches": 14,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/mlu-native-kmeans-smoke"
+    },
+    {
+      "backend": "mlu",
+      "mode": "native",
+      "experiment": "kmeans",
+      "profile": "medium",
+      "checkedElements": 2000288,
+      "maxAbsError": 8.0108642578125e-05,
+      "kernelLaunches": 11,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/mlu-native-kmeans-medium"
+    },
+    {
+      "backend": "mlu",
+      "mode": "native",
+      "experiment": "kmeans",
+      "profile": "large",
+      "checkedElements": 10001088,
+      "maxAbsError": 0.003570556640625,
+      "kernelLaunches": 11,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/mlu-native-kmeans-large"
+    },
+    {
+      "backend": "mlu",
+      "mode": "standalone",
+      "experiment": "transformer",
+      "profile": "smoke",
+      "checkedElements": 104448,
+      "maxAbsError": 1.574493944644928e-05,
+      "kernelLaunches": 126,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052829-mlu-bf47f7"
+    },
+    {
+      "backend": "mlu",
+      "mode": "standalone",
+      "experiment": "transformer",
+      "profile": "medium",
+      "checkedElements": 1392640,
+      "maxAbsError": 4.808604717254639e-05,
+      "kernelLaunches": 924,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052834-mlu-4a8100"
+    },
+    {
+      "backend": "mlu",
+      "mode": "standalone",
+      "experiment": "transformer",
+      "profile": "large",
+      "checkedElements": 10616832,
+      "maxAbsError": 0.00013628602027893066,
+      "kernelLaunches": 7224,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052844-mlu-af4a04"
+    },
+    {
+      "backend": "mlu",
+      "mode": "standalone",
+      "experiment": "image",
+      "profile": "smoke",
+      "checkedElements": 24580,
+      "maxAbsError": 0,
+      "kernelLaunches": 6,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053006-mlu-036134"
+    },
+    {
+      "backend": "mlu",
+      "mode": "standalone",
+      "experiment": "image",
+      "profile": "medium",
+      "checkedElements": 1573120,
+      "maxAbsError": 0,
+      "kernelLaunches": 6,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053011-mlu-7555dc"
+    },
+    {
+      "backend": "mlu",
+      "mode": "standalone",
+      "experiment": "image",
+      "profile": "large",
+      "checkedElements": 6292480,
+      "maxAbsError": 0,
+      "kernelLaunches": 6,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053018-mlu-b6ef19"
+    },
+    {
+      "backend": "mlu",
+      "mode": "standalone",
+      "experiment": "kmeans",
+      "profile": "smoke",
+      "checkedElements": 20080,
+      "maxAbsError": 5.7220458984375e-06,
+      "kernelLaunches": 14,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053028-mlu-6a17ae"
+    },
+    {
+      "backend": "mlu",
+      "mode": "standalone",
+      "experiment": "kmeans",
+      "profile": "medium",
+      "checkedElements": 2000288,
+      "maxAbsError": 8.0108642578125e-05,
+      "kernelLaunches": 11,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053033-mlu-09327f"
+    },
+    {
+      "backend": "mlu",
+      "mode": "standalone",
+      "experiment": "kmeans",
+      "profile": "large",
+      "checkedElements": 10001088,
+      "maxAbsError": 0.003570556640625,
+      "kernelLaunches": 11,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053038-mlu-4b314a"
+    },
+    {
+      "backend": "mlu",
+      "mode": "managed",
+      "experiment": "transformer",
+      "profile": "smoke",
+      "checkedElements": 104448,
+      "maxAbsError": 1.574493944644928e-05,
+      "kernelLaunches": 126,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053119-mlu-f9db2a"
+    },
+    {
+      "backend": "mlu",
+      "mode": "managed",
+      "experiment": "transformer",
+      "profile": "medium",
+      "checkedElements": 1392640,
+      "maxAbsError": 4.808604717254639e-05,
+      "kernelLaunches": 924,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053134-mlu-52e59c"
+    },
+    {
+      "backend": "mlu",
+      "mode": "managed",
+      "experiment": "transformer",
+      "profile": "large",
+      "checkedElements": 10616832,
+      "maxAbsError": 0.00013628602027893066,
+      "kernelLaunches": 7224,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053154-mlu-75f7d1"
+    },
+    {
+      "backend": "mlu",
+      "mode": "managed",
+      "experiment": "image",
+      "profile": "smoke",
+      "checkedElements": 24580,
+      "maxAbsError": 0,
+      "kernelLaunches": 6,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053325-mlu-96ba8f"
+    },
+    {
+      "backend": "mlu",
+      "mode": "managed",
+      "experiment": "image",
+      "profile": "medium",
+      "checkedElements": 1573120,
+      "maxAbsError": 0,
+      "kernelLaunches": 6,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053342-mlu-107b2b"
+    },
+    {
+      "backend": "mlu",
+      "mode": "managed",
+      "experiment": "image",
+      "profile": "large",
+      "checkedElements": 6292480,
+      "maxAbsError": 0,
+      "kernelLaunches": 6,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053358-mlu-61f971"
+    },
+    {
+      "backend": "mlu",
+      "mode": "managed",
+      "experiment": "kmeans",
+      "profile": "smoke",
+      "checkedElements": 20080,
+      "maxAbsError": 5.7220458984375e-06,
+      "kernelLaunches": 14,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053420-mlu-5ed0e7"
+    },
+    {
+      "backend": "mlu",
+      "mode": "managed",
+      "experiment": "kmeans",
+      "profile": "medium",
+      "checkedElements": 2000288,
+      "maxAbsError": 8.0108642578125e-05,
+      "kernelLaunches": 11,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053434-mlu-6a68f5"
+    },
+    {
+      "backend": "mlu",
+      "mode": "managed",
+      "experiment": "kmeans",
+      "profile": "large",
+      "checkedElements": 10001088,
+      "maxAbsError": 0.003570556640625,
+      "kernelLaunches": 11,
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053450-mlu-561446"
+    }
+  ],
+  "api": [
+    {
+      "backend": "corex",
+      "mode": "native",
+      "cases": 7,
+      "uniqueAPIs": 62
+    },
+    {
+      "backend": "corex",
+      "mode": "standalone",
+      "cases": 7,
+      "uniqueAPIs": 63
+    },
+    {
+      "backend": "corex",
+      "mode": "managed",
+      "cases": 7,
+      "uniqueAPIs": 63
+    },
+    {
+      "backend": "mlu",
+      "mode": "native",
+      "cases": 6,
+      "uniqueAPIs": 75
+    },
+    {
+      "backend": "mlu",
+      "mode": "standalone",
+      "cases": 6,
+      "uniqueAPIs": 75
+    },
+    {
+      "backend": "mlu",
+      "mode": "managed",
+      "cases": 6,
+      "uniqueAPIs": 75
+    }
+  ],
+  "evidenceSets": {
+    "matrix": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-final-20261209",
+    "scheduling": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-scheduling-20261209T050206-e71c",
+    "independentDocker": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-standalone-20261209T051548-0f51",
+    "legacyOperators": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/operator-regression-20261209T053912"
+  },
+  "optional": {
+    "physicalTwoHost": {
+      "result": "BLOCKED",
+      "reason": "no second physical host; no cross-physical-host claim"
+    },
+    "P07": {
+      "result": "SKIP",
+      "reason": "no matching local Device Plugin resource advertised"
+    },
+    "P08": {
+      "result": "SKIP",
+      "reason": "optional disruptive recovery excluded from default demonstration"
+    }
+  },
+  "softwareEvidence": "docs/evidence/demo-v2-20261209/",
+  "failureEvidence": "initial runs and failed matrix retained separately; not counted as final passes",
+  "legacyOperators": {
+    "result": "PASS",
+    "complete": true,
+    "rows": [
+      {
+        "backend": "corex",
+        "mode": "native",
+        "profile": "smoke",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/operator-regression-20261209T053912/corex-native-smoke"
+      },
+      {
+        "backend": "corex",
+        "mode": "native",
+        "profile": "medium",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/operator-regression-20261209T053912/corex-native-medium"
+      },
+      {
+        "backend": "corex",
+        "mode": "native",
+        "profile": "large",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/operator-regression-20261209T053912/corex-native-large"
+      },
+      {
+        "backend": "corex",
+        "mode": "standalone",
+        "profile": "smoke",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053913-corex-b8e488"
+      },
+      {
+        "backend": "corex",
+        "mode": "standalone",
+        "profile": "medium",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053919-corex-070d7a"
+      },
+      {
+        "backend": "corex",
+        "mode": "standalone",
+        "profile": "large",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053923-corex-e1a503"
+      },
+      {
+        "backend": "mlu",
+        "mode": "native",
+        "profile": "smoke",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/operator-regression-20261209T053912/mlu-native-smoke"
+      },
+      {
+        "backend": "mlu",
+        "mode": "native",
+        "profile": "medium",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/operator-regression-20261209T053912/mlu-native-medium"
+      },
+      {
+        "backend": "mlu",
+        "mode": "native",
+        "profile": "large",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/operator-regression-20261209T053912/mlu-native-large"
+      },
+      {
+        "backend": "mlu",
+        "mode": "standalone",
+        "profile": "smoke",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053936-mlu-ca4412"
+      },
+      {
+        "backend": "mlu",
+        "mode": "standalone",
+        "profile": "medium",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053940-mlu-edab30"
+      },
+      {
+        "backend": "mlu",
+        "mode": "standalone",
+        "profile": "large",
+        "result": "PASS",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053946-mlu-6fca26"
+      }
+    ]
+  },
+  "finalState": {
+    "result": "PASS",
+    "collectedAt": "2026-12-09T06:01:21.075184+00:00",
+    "scope": "Same-host isolated TCP; live final collection",
+    "resources": [
+      {
+        "name": "corex-remote-server",
+        "health": "Healthy",
+        "backend": "corex",
+        "capacity": 1,
+        "deviceIDs": "gpu-0",
+        "model": "MR-V100",
+        "deviceSource": "Endpoint spec / declared",
+        "sessions": 0,
+        "reserved": 0,
+        "available": 1,
+        "observedAt": "2026-12-09T06:01:15Z",
+        "reason": "RuntimeObserved",
+        "address": "corex-remote-server-0.corex-remote-server.accelerator-system.svc.cluster.local:50051",
+        "source": "platform"
+      },
+      {
+        "name": "mlu-remote-server",
+        "health": "Healthy",
+        "backend": "mlu",
+        "capacity": 1,
+        "deviceIDs": "mlu-0",
+        "model": "MLU370-S4",
+        "deviceSource": "Endpoint spec / declared",
+        "sessions": 0,
+        "reserved": 0,
+        "available": 1,
+        "observedAt": "2026-12-09T06:01:09Z",
+        "reason": "RuntimeObserved",
+        "address": "mlu-remote-server.accelerator-system.svc:50051",
+        "source": "platform"
+      }
+    ],
+    "unifiedRemoteTotal": {
+      "source": "platform",
+      "capacity": 2,
+      "available": 2,
+      "reserved": 0,
+      "sessions": 0
+    },
+    "activeDemoLeases": [],
+    "controllerReadyReplicas": 2,
+    "history": "Failed experiments retained; only active resource leaks are forbidden"
+  },
+  "software": {
+    "scope": "Software tests and additional CLI-container execution; excluded from 60-row numerical matrix counts",
+    "checks": [
+      {
+        "command": "make verify",
+        "result": "PASS",
+        "evidence": "verify-final.log"
+      },
+      {
+        "command": "go test -race ./...",
+        "result": "PASS",
+        "evidence": "race-final.log"
+      },
+      {
+        "command": "KUBEBUILDER_ASSETS=<recorded assets> make envtest",
+        "result": "PASS",
+        "evidence": "envtest.log"
+      },
+      {
+        "command": "python3 -m unittest discover -s examples/remote-real-smoke -p 'test_*.py'",
+        "result": "PASS",
+        "tests": 28,
+        "evidence": "existing-python-tests.log"
+      },
+      {
+        "command": "python -m unittest demo.test_demo -v (host)",
+        "result": "PASS",
+        "tests": 42,
+        "evidence": "cli-tests-unified-inventory.log"
+      },
+      {
+        "command": "python -m unittest demo.test_demo -v (final CLI container)",
+        "result": "PASS",
+        "tests": 42,
+        "evidence": "cli-delivery-tests.log",
+        "image": "accelerator-demo-cli:demo-v2-20261209h"
+      },
+      {
+        "command": "restricted CLI interactive: use corex; run api; use mlu; run api",
+        "result": "PASS",
+        "runs": [
+          "demo-1209055918-corex-d6c585",
+          "demo-1209055948-mlu-9b8ae9"
+        ],
+        "evidence": "cli-unified-interactive-managed.log"
+      },
+      {
+        "command": "restricted read-only CLI monitor; RBAC denies workload creation",
+        "result": "PASS",
+        "evidence": "cli-restricted-monitor.log"
+      },
+      {
+        "command": "offline pinned Python bootstrap",
+        "result": "PASS",
+        "evidence": "offline-bootstrap.log"
+      },
+      {
+        "command": "python -m compileall -q demo; git diff --check (all three repos)",
+        "result": "PASS",
+        "evidence": "final-source-checks.json"
+      },
+      {
+        "command": "host preflight with Docker image identities, cluster discovery and claims",
+        "result": "PASS",
+        "evidence": "preflight-delivery.log"
+      },
+      {
+        "command": "final nonprivileged CLI preflight using read-only monitor credentials",
+        "result": "PASS",
+        "evidence": "cli-final-readonly-preflight.log"
+      },
+      {
+        "command": "final versus interactive-validated CLI module hashes",
+        "result": "PASS",
+        "evidence": "cli-final-image-reuse.json"
+      },
+      {
+        "command": "real Docker export manifest and config digest correspondence",
+        "result": "PASS",
+        "images": 15,
+        "evidence": "image-digest-correction.json"
+      },
+      {
+        "command": "final restricted CLI unified inventory and execution module identity",
+        "result": "PASS",
+        "evidence": "cli-delivery-inventory.log",
+        "identity": "cli-delivery-image-reuse.json",
+        "image": "accelerator-demo-cli:demo-v2-20261209h"
+      }
+    ]
+  },
+  "terminalUI": {
+    "result": "PASS",
+    "scope": "same host, independent terminal PTYs; no physical multi-host claim",
+    "flows": [
+      {
+        "result": "PASS",
+        "clientExitCode": 0,
+        "observerExitCode": 0,
+        "runId": "demo-1209064543-corex-eca60e",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209064543-corex-eca60e",
+        "flow": [
+          "home",
+          "new computation",
+          "Managed CoreX API",
+          "verified outcome",
+          "raw worker logs",
+          "actual node/remote access",
+          "commands",
+          "quit"
+        ],
+        "physicalScope": "same host; two independent PTYs; no tmux",
+        "collectedAt": "2026-12-09T06:46:17.789848+00:00"
+      },
+      {
+        "result": "PASS",
+        "image": "accelerator-demo-cli:terminal-20261209",
+        "container": "72d0a04aab64",
+        "runId": "demo-1209065514-corex-19f34f",
+        "exitUIWhileRunnerActive": true,
+        "runnerCompletedAfterUIExit": true,
+        "privileged": false,
+        "devices": false,
+        "dockerSocket": false,
+        "workerEvidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209065514-corex-19f34f",
+        "collectedAt": "2026-12-09T06:55:47.019146+00:00"
+      },
+      {
+        "result": "PASS",
+        "clientExitCode": 0,
+        "observerExitCode": 0,
+        "runId": "demo-1209065800-mlu-44f43e",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209065800-mlu-44f43e",
+        "flow": [
+          "home",
+          "new computation",
+          "Managed MLU K-Means Medium",
+          "verified outcome",
+          "raw worker logs",
+          "actual node/remote access",
+          "commands",
+          "quit"
+        ],
+        "physicalScope": "same host; two independent PTYs; no tmux",
+        "collectedAt": "2026-12-09T06:58:21.121507+00:00"
+      }
+    ],
+    "softwareTests": 49,
+    "softwareEvidence": "software-tests-complete.log",
+    "containerTestsEvidence": "container-tests-final.log",
+    "dependenciesAdded": [],
+    "finalImage": "accelerator-demo-cli:terminal-20261209-r2",
+    "resourcesAfter": [
+      {
+        "name": "corex-remote-server",
+        "health": "Healthy",
+        "backend": "corex",
+        "capacity": 1,
+        "deviceIDs": "gpu-0",
+        "model": "MR-V100",
+        "deviceSource": "Endpoint spec / declared",
+        "sessions": 0,
+        "reserved": 0,
+        "available": 1,
+        "observedAt": "2026-12-09T07:02:12Z",
+        "reason": "RuntimeObserved",
+        "address": "corex-remote-server-0.corex-remote-server.accelerator-system.svc.cluster.local:50051",
+        "source": "platform"
+      },
+      {
+        "name": "mlu-remote-server",
+        "health": "Healthy",
+        "backend": "mlu",
+        "capacity": 1,
+        "deviceIDs": "mlu-0",
+        "model": "MLU370-S4",
+        "deviceSource": "Endpoint spec / declared",
+        "sessions": 0,
+        "reserved": 0,
+        "available": 1,
+        "observedAt": "2026-12-09T07:02:11Z",
+        "reason": "RuntimeObserved",
+        "address": "mlu-remote-server.accelerator-system.svc:50051",
+        "source": "platform"
+      }
+    ],
+    "totalsAfter": {
+      "source": "platform",
+      "capacity": 2,
+      "available": 2,
+      "reserved": 0,
+      "sessions": 0
+    },
+    "multiNodeValidation": "software-only Pod/Service/Node mapping; no second physical node available",
+    "computeReuse": "existing full P0 matrix, application binaries, references and runtime unchanged; UI-specific CoreX API and MLU K-Means medium executed again"
+  },
+  "simpleTerminal": {
+    "result": "PASS",
+    "pages": [
+      "home",
+      "local logs",
+      "remote instructions"
+    ],
+    "defaults": {
+      "mode": "managed",
+      "api": "smoke",
+      "transformer": "medium",
+      "image": "large",
+      "kmeans": "medium"
+    },
+    "platformDemo": "real P04, 8-second confirmed session hold for presentation",
+    "flows": {
+      "platform-flow.json": {
+        "result": "PASS",
+        "flow": [
+          "home",
+          "Enter platform demo",
+          "A holds real session",
+          "B Pending/Unschedulable",
+          "local logs",
+          "remote instructions",
+          "A release",
+          "B completes",
+          "fresh idle"
+        ],
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-platform-20261209T074859-b676",
+        "launcher": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/console-1209074859639247",
+        "pageSwitchLatencyMs": [
+          {
+            "page": "LOCAL LOGS",
+            "ms": 4.6
+          },
+          {
+            "page": "REMOTE STARTUP",
+            "ms": 4.4
+          },
+          {
+            "page": "PLATFORM",
+            "ms": 7.1
+          }
+        ],
+        "scope": "UI latency only; no accelerator performance comparison; same-host independent PTYs",
+        "collectedAt": "2026-12-09T07:49:35.796233+00:00"
+      },
+      "docker-platform.json": {
+        "result": "PASS",
+        "image": "accelerator-demo-cli:simple-20261209",
+        "backend": "mlu",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-platform-20261209T075302-e550",
+        "launcher": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/console-1209075301556133",
+        "quitWhileBPending": true,
+        "containerRetained": true,
+        "backgroundDemoCompleted": true,
+        "privileged": false,
+        "devices": false,
+        "dockerSocket": false,
+        "collectedAt": "2026-12-09T07:53:38.224838+00:00"
+      },
+      "application-flow.json": {
+        "result": "PASS",
+        "backend": "corex",
+        "experiment": "api",
+        "profile": "smoke",
+        "mode": "managed",
+        "runId": "demo-1209075623-corex-15437b",
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209075623-corex-15437b",
+        "actions": [
+          "down once to API",
+          "Enter start",
+          "2 local logs",
+          "Q exit"
+        ],
+        "noWizard": true
+      }
+    },
+    "hostAndContainerSoftwareTests": 52,
+    "softwareLogs": [
+      "software-tests-complete.log",
+      "container-tests-final.log"
+    ],
+    "readCost": {
+      "scope": "CLI read path only; not accelerator performance",
+      "measurements": [
+        {
+          "phase": "cold",
+          "kubectlProcesses": 4,
+          "snapshotMs": 1047.1,
+          "resources": 2,
+          "error": null
+        },
+        {
+          "phase": "warm",
+          "kubectlProcesses": 2,
+          "snapshotMs": 741.8,
+          "resources": 2,
+          "error": null
+        }
+      ]
+    },
+    "queryWorker": "one in-process daemon read thread; network does not block keys; topology cache 30s; redraw only on input or changed data",
+    "finalImage": "accelerator-demo-cli:simple-20261209-r2",
+    "resourcesAfter": [
+      {
+        "name": "corex-remote-server",
+        "health": "Healthy",
+        "backend": "corex",
+        "capacity": 1,
+        "deviceIDs": "gpu-0",
+        "model": "MR-V100",
+        "deviceSource": "Endpoint spec / declared",
+        "sessions": 0,
+        "reserved": 0,
+        "available": 1,
+        "observedAt": "2026-12-09T07:57:49Z",
+        "reason": "RuntimeObserved",
+        "address": "corex-remote-server-0.corex-remote-server.accelerator-system.svc.cluster.local:50051",
+        "source": "platform"
+      },
+      {
+        "name": "mlu-remote-server",
+        "health": "Healthy",
+        "backend": "mlu",
+        "capacity": 1,
+        "deviceIDs": "mlu-0",
+        "model": "MLU370-S4",
+        "deviceSource": "Endpoint spec / declared",
+        "sessions": 0,
+        "reserved": 0,
+        "available": 1,
+        "observedAt": "2026-12-09T07:57:50Z",
+        "reason": "RuntimeObserved",
+        "address": "mlu-remote-server.accelerator-system.svc:50051",
+        "source": "platform"
+      }
+    ],
+    "dependenciesAdded": [],
+    "scope": "same-host real devices; two independent PTYs; no physical multi-node validation claim"
+  }
+}

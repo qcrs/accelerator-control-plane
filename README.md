@@ -1,10 +1,17 @@
 # Accelerator Control Plane
 
+Open the [terminal console](TERMINAL_GUIDE.md) with `./demo.sh`: choose an experiment, follow real progress, open logs, and inspect remote nodes. `./demo-docker.sh` provides the same interface in the packaged CLI image.
+
 This project implements startup-time local or remote accelerator selection and
 bounded fallback before an application Pod first becomes Ready.
 Applications submit an `AcceleratorWorkload`; the controller selects capacity,
 creates a durable `AcceleratorLease`, injects the selected runtime, and creates
 one concrete Pod.
+
+The real-device, bilingual, multi-terminal demonstration is documented in
+[README.zh-CN.md](README.zh-CN.md), [DEMO_RUNBOOK.md](DEMO_RUNBOOK.md), and
+[DEMO_VALIDATION_REPORT.md](DEMO_VALIDATION_REPORT.md). Its single entrypoint is
+`./demo.sh`; the existing controller remains the only control plane.
 
 ## Implemented
 

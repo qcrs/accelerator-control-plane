@@ -1,0 +1,15 @@
+{
+  "result": "PASS",
+  "images": 20,
+  "sha256ExitCode": 0,
+  "manifestConfigMappingVerified": true,
+  "k3sImageBindingsVerified": 44,
+  "archiveMembers": {
+    "sources.tar.gz": 11714,
+    "evidence-and-native-tools.tar.gz": 7432
+  },
+  "privateCredentialsIncluded": false,
+  "offlineExtractedRun": "demo-1209075623-corex-15437b",
+  "offlineResult": "PASS",
+  "finalImage": "accelerator-demo-cli:simple-20261209-r2"
+}

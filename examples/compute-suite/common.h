@@ -9,6 +9,15 @@
 #include <stdexcept>
 #include <string>
 #include <vector>
+#include <time.h>
+
+static void observation_hold(){
+    const char *value=std::getenv("DEMO_OBSERVATION_HOLD_SECONDS");
+    if(value){int seconds=std::atoi(value);if(seconds>0){
+        std::printf("[INFO] Kernel 已同步 / Kernel synchronized; 会话观察持有 / Session observation hold: %ds (not continuous device computation)\n",seconds);std::fflush(stdout);
+        struct timespec duration={seconds,0};nanosleep(&duration,NULL);
+    }}
+}
 
 #if defined(DEMO_MLU)
 #include <bang.h>
@@ -69,6 +78,7 @@ struct Runtime {
     }
     void finish(){
         sync();
+        observation_hold();
         while(!allocations.empty()){
 #if defined(DEMO_MLU)
             API(cnrtFree(allocations.back()));
@@ -106,10 +116,10 @@ struct Checks {
         for(size_t i=0;i<ref.size();++i){
             double e=std::fabs((double)ref[i]-got[i]);
             if(!std::isfinite(ref[i])||!std::isfinite(got[i]))e=std::numeric_limits<double>::infinity();
-            error=std::max(error,e);
+            if(e>error)error=e;
             bad+=e>atol+rtol*std::fabs((double)ref[i]);
         }
-        elements+=ref.size();mismatch+=bad;maximum=std::max(maximum,error);
+        elements+=ref.size();mismatch+=bad;if(error>maximum)maximum=error;
         csv<<name<<','<<ref.size()<<','<<error<<','<<bad<<'\n';csv.flush();
         std::printf("STAGE=%s ELEMENTS=%zu MAX_ABS_ERROR=%.9g MISMATCH=%zu\n",name.c_str(),ref.size(),error,bad);
         std::fflush(stdout);

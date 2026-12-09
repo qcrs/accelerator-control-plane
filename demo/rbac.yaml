@@ -1,0 +1,118 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: demo-monitor
+  namespace: accelerator-demo
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: demo-operator
+  namespace: accelerator-demo
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: accelerator-demo-reader
+rules:
+  - apiGroups: [accelerator.qcrs.io]
+    resources: [acceleratorproviders, acceleratorpools, acceleratorendpoints]
+    verbs: [get, list, watch]
+  - apiGroups: [""]
+    resources: [nodes, namespaces]
+    verbs: [get, list, watch]
+  - apiGroups: [storage.k8s.io]
+    resources: [storageclasses]
+    verbs: [get, list]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: accelerator-demo-reader
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: accelerator-demo-reader
+subjects:
+  - {kind: ServiceAccount, name: demo-monitor, namespace: accelerator-demo}
+  - {kind: ServiceAccount, name: demo-operator, namespace: accelerator-demo}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: demo-reader
+  namespace: accelerator-demo
+rules:
+  - apiGroups: [accelerator.qcrs.io]
+    resources: [acceleratorworkloads, acceleratorleases]
+    verbs: [get, list, watch]
+  - apiGroups: [""]
+    resources: [pods, events, persistentvolumeclaims]
+    verbs: [get, list, watch]
+  - apiGroups: [""]
+    resources: [pods/log]
+    verbs: [get]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: demo-reader
+  namespace: accelerator-demo
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: demo-reader}
+subjects:
+  - {kind: ServiceAccount, name: demo-monitor, namespace: accelerator-demo}
+  - {kind: ServiceAccount, name: demo-operator, namespace: accelerator-demo}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: demo-operator
+  namespace: accelerator-demo
+rules:
+  - apiGroups: [accelerator.qcrs.io]
+    resources: [acceleratorworkloads]
+    verbs: [create, delete]
+  - apiGroups: [""]
+    resources: [pods, persistentvolumeclaims]
+    verbs: [create, delete]
+  - apiGroups: [""]
+    resources: [pods/exec]
+    verbs: [create]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: demo-operator
+  namespace: accelerator-demo
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: demo-operator}
+subjects:
+  - {kind: ServiceAccount, name: demo-operator, namespace: accelerator-demo}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: demo-system-reader
+  namespace: accelerator-system
+rules:
+  - apiGroups: [""]
+    resources: [pods, services]
+    verbs: [get, list, watch]
+  - apiGroups: [""]
+    resources: [pods/log]
+    verbs: [get]
+  - apiGroups: [apps]
+    resources: [deployments, statefulsets]
+    verbs: [get, list, watch]
+  - apiGroups: [coordination.k8s.io]
+    resources: [leases]
+    verbs: [get, list, watch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: demo-system-reader
+  namespace: accelerator-system
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: demo-system-reader}
+subjects:
+  - {kind: ServiceAccount, name: demo-monitor, namespace: accelerator-demo}
+  - {kind: ServiceAccount, name: demo-operator, namespace: accelerator-demo}
