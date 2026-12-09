@@ -6,6 +6,18 @@
 
 ## 启动与三个窗口
 
+直接使用普通终端：
+
+```bash
+./start-demo.sh             # 窗口 A：直接打开 Client，默认 Managed
+./start-demo.sh observer    # 窗口 B：另开普通终端运行，观察持卡端
+./start-demo.sh             # 窗口 C：需要第二个 Client 时再开普通终端运行
+```
+
+方向键选设备和任务，Enter 提交，Q 退出。Standalone 使用 `./start-demo.sh standalone`。脚本自动定位仓库、读取本机配置并为 Docker Client 选择受限凭据，不创建控制面或 Runtime Server。
+
+以下命令用于查看现有部署和详细入口：
+
 ```bash
 ./demo.sh --config bin/demo/config.v3.json start --mode managed
 ./demo.sh --config bin/demo/config.v3.json servers

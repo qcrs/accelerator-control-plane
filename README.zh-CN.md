@@ -8,7 +8,7 @@
 
 完整现场步骤见 [DEMO_RUNBOOK.md](DEMO_RUNBOOK.md)。本轮结果及范围以 [DEMO_VALIDATION_REPORT.md](DEMO_VALIDATION_REPORT.md) 和 `DEMO_VALIDATION_SUMMARY.json` 为准；失败尝试也保留在 `results/`，不计入最终通过数。
 
-**新版界面入口：直接运行 `./demo.sh`。** 主页只选卡和任务后 Enter 启动；`2` 查看本机日志，`3` 查看远端启动说明。默认就能运行平台占用/等待/释放演示。Docker 使用 `./demo-docker.sh`。完整按键和多节点步骤见 [TERMINAL_GUIDE.md](TERMINAL_GUIDE.md)。
+**直接启动：`./start-demo.sh`。** 当前普通终端打开 Client；另开普通终端运行 `./start-demo.sh observer` 查看持卡端。方向键选卡和任务，Enter 提交，`1–5` 切页，Q 退出。脚本接好已有配置和 Docker Client 的受限凭据，底层复用 `demo.sh` / `demo-docker.sh`。完整按键见 [TERMINAL_GUIDE.md](TERMINAL_GUIDE.md)。
 
 ## 已配置主机直接使用
 

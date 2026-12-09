@@ -1,6 +1,10 @@
 # V3 终端操作
 
-从仓库根目录运行 `./demo.sh` 打开 Client；持卡宿主机运行 `./demo.sh observe all --source direct`。两者是同一个 TerminalApp，角色与 Managed/Standalone 执行方式独立。
+直接从仓库根目录运行 `./start-demo.sh`，在当前普通终端打开 Client；它自动选择已有配置和受限凭据，使用隔离的 CLI 容器。方向键选设备和任务，Enter 提交，Q 退出。
+
+另开一个普通终端运行 `./start-demo.sh observer`，查看持卡端真实设备、Runtime 会话和日志。需要第二个 Client 时，在第三个终端再次运行 `./start-demo.sh`。不依赖终端复用器，也不会自动提交计算任务。
+
+`./start-demo.sh standalone` 打开宿主机 Standalone Client。`DEMO_CONFIG` 可指定配置，`DEMO_KUBECONFIG` 可指定 Client 的受限 kubeconfig；默认使用本轮已配置文件。底层仍复用 `demo.sh` / `demo-docker.sh`，Client 与 Observer 是同一个 TerminalApp，角色与执行方式独立。
 
 Client 的页面是 Home、Jobs、Logs、Resources、Results（1–5）；Observer 是 Home、Logs、Resources（1–3）。H 帮助、Q 退出；↑↓ 选择、←→ 后端、M 模式、P 档位、Enter 提交。默认 Demo 使用实测规模，API 正常执行 Smoke。
 
