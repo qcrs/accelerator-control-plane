@@ -1,0 +1,4136 @@
+{
+  "at": 1796816765.7041533,
+  "scope": "user explicitly requested all current demo runs cleared; active workloads in accelerator-demo-v3 only; exported artifacts preserved",
+  "rows": [
+    {
+      "name": "demo-1209113336-corex-bcef17",
+      "uid": "f5513294-8a9d-485b-ac1c-51b6f590b5ee",
+      "requestedAt": 1796816762.1237366,
+      "state": "Deletion requested; controller cleanup pending",
+      "response": {
+        "apiVersion": "accelerator.qcrs.io/v1alpha1",
+        "kind": "AcceleratorWorkload",
+        "metadata": {
+          "creationTimestamp": "2026-12-09T11:33:36Z",
+          "deletionGracePeriodSeconds": 0,
+          "deletionTimestamp": "2026-12-09T11:46:02Z",
+          "finalizers": [
+            "accelerator.qcrs.io/workload-protection"
+          ],
+          "generation": 3,
+          "labels": {
+            "accelerator.qcrs.io/demo-run": "demo-1209113336-corex-bcef17"
+          },
+          "managedFields": [
+            {
+              "apiVersion": "accelerator.qcrs.io/v1alpha1",
+              "fieldsType": "FieldsV1",
+              "fieldsV1": {
+                "f:metadata": {
+                  "f:labels": {
+                    ".": {},
+                    "f:accelerator.qcrs.io/demo-run": {}
+                  }
+                },
+                "f:spec": {
+                  ".": {},
+                  "f:accelerator": {
+                    ".": {},
+                    "f:containerName": {},
+                    "f:count": {},
+                    "f:deviceType": {},
+                    "f:vendor": {}
+                  },
+                  "f:placement": {
+                    ".": {},
+                    "f:mode": {},
+                    "f:order": {
+                      ".": {},
+                      "v:\"Local\"": {},
+                      "v:\"Remote\"": {}
+                    }
+                  },
+                  "f:podTemplate": {
+                    ".": {},
+                    "f:metadata": {
+                      ".": {},
+                      "f:labels": {
+                        ".": {},
+                        "f:accelerator.qcrs.io/demo-run": {}
+                      }
+                    },
+                    "f:spec": {
+                      ".": {},
+                      "f:activeDeadlineSeconds": {},
+                      "f:automountServiceAccountToken": {},
+                      "f:containers": {
+                        ".": {},
+                        "k:{\"name\":\"worker\"}": {
+                          ".": {},
+                          "f:command": {},
+                          "f:env": {
+                            ".": {},
+                            "k:{\"name\":\"DEMO_RUN_ID\"}": {
+                              ".": {},
+                              "f:name": {},
+                              "f:value": {}
+                            }
+                          },
+                          "f:image": {},
+                          "f:imagePullPolicy": {},
+                          "f:name": {},
+                          "f:resources": {
+                            ".": {},
+                            "f:limits": {
+                              ".": {},
+                              "f:memory": {}
+                            },
+                            "f:requests": {
+                              ".": {},
+                              "f:cpu": {},
+                              "f:memory": {}
+                            }
+                          },
+                          "f:securityContext": {
+                            ".": {},
+                            "f:allowPrivilegeEscalation": {},
+                            "f:capabilities": {
+                              ".": {},
+                              "f:drop": {}
+                            },
+                            "f:runAsNonRoot": {},
+                            "f:runAsUser": {}
+                          },
+                          "f:volumeMounts": {
+                            ".": {},
+                            "k:{\"mountPath\":\"/results\"}": {
+                              ".": {},
+                              "f:mountPath": {},
+                              "f:name": {}
+                            }
+                          }
+                        }
+                      },
+                      "f:restartPolicy": {},
+                      "f:securityContext": {
+                        ".": {},
+                        "f:fsGroup": {}
+                      },
+                      "f:volumes": {
+                        ".": {},
+                        "k:{\"name\":\"results\"}": {
+                          ".": {},
+                          "f:name": {},
+                          "f:persistentVolumeClaim": {
+                            ".": {},
+                            "f:claimName": {}
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "manager": "kubectl-create",
+              "operation": "Update",
+              "time": "2026-12-09T11:33:36Z"
+            },
+            {
+              "apiVersion": "accelerator.qcrs.io/v1alpha1",
+              "fieldsType": "FieldsV1",
+              "fieldsV1": {
+                "f:metadata": {
+                  "f:finalizers": {
+                    ".": {},
+                    "v:\"accelerator.qcrs.io/workload-protection\"": {}
+                  }
+                },
+                "f:spec": {
+                  "f:accelerator": {
+                    "f:memory": {}
+                  },
+                  "f:placement": {
+                    "f:reservationTTL": {}
+                  }
+                }
+              },
+              "manager": "manager",
+              "operation": "Update",
+              "time": "2026-12-09T11:33:36Z"
+            },
+            {
+              "apiVersion": "accelerator.qcrs.io/v1alpha1",
+              "fieldsType": "FieldsV1",
+              "fieldsV1": {
+                "f:status": {
+                  ".": {},
+                  "f:allocationAttempt": {},
+                  "f:allocationRef": {},
+                  "f:conditions": {
+                    ".": {},
+                    "k:{\"type\":\"Accepted\"}": {
+                      ".": {},
+                      "f:lastTransitionTime": {},
+                      "f:message": {},
+                      "f:observedGeneration": {},
+                      "f:reason": {},
+                      "f:status": {},
+                      "f:type": {}
+                    },
+                    "k:{\"type\":\"Degraded\"}": {
+                      ".": {},
+                      "f:lastTransitionTime": {},
+                      "f:message": {},
+                      "f:observedGeneration": {},
+                      "f:reason": {},
+                      "f:status": {},
+                      "f:type": {}
+                    },
+                    "k:{\"type\":\"PodReady\"}": {
+                      ".": {},
+                      "f:lastTransitionTime": {},
+                      "f:message": {},
+                      "f:observedGeneration": {},
+                      "f:reason": {},
+                      "f:status": {},
+                      "f:type": {}
+                    },
+                    "k:{\"type\":\"Reserved\"}": {
+                      ".": {},
+                      "f:lastTransitionTime": {},
+                      "f:message": {},
+                      "f:observedGeneration": {},
+                      "f:reason": {},
+                      "f:status": {},
+                      "f:type": {}
+                    },
+                    "k:{\"type\":\"RuntimeReady\"}": {
+                      ".": {},
+                      "f:lastTransitionTime": {},
+                      "f:message": {},
+                      "f:observedGeneration": {},
+                      "f:reason": {},
+                      "f:status": {},
+                      "f:type": {}
+                    },
+                    "k:{\"type\":\"Selected\"}": {
+                      ".": {},
+                      "f:lastTransitionTime": {},
+                      "f:message": {},
+                      "f:observedGeneration": {},
+                      "f:reason": {},
+                      "f:status": {},
+                      "f:type": {}
+                    }
+                  },
+                  "f:decision": {
+                    ".": {},
+                    "f:decidedAt": {},
+                    "f:mode": {},
+                    "f:policy": {},
+                    "f:poolRef": {
+                      ".": {},
+                      "f:name": {}
+                    },
+                    "f:providerRef": {
+                      ".": {},
+                      "f:name": {}
+                    },
+                    "f:reason": {},
+                    "f:targets": {}
+                  },
+                  "f:fallback": {
+                    ".": {},
+                    "f:readyObserved": {}
+                  },
+                  "f:observedGeneration": {},
+                  "f:phase": {},
+                  "f:podRef": {},
+                  "f:selectedMode": {}
+                }
+              },
+              "manager": "manager",
+              "operation": "Update",
+              "subresource": "status",
+              "time": "2026-12-09T11:45:14Z"
+            }
+          ],
+          "name": "demo-1209113336-corex-bcef17",
+          "namespace": "accelerator-demo-v3",
+          "resourceVersion": "2081224",
+          "uid": "f5513294-8a9d-485b-ac1c-51b6f590b5ee"
+        },
+        "spec": {
+          "accelerator": {
+            "containerName": "worker",
+            "count": 1,
+            "deviceType": "GPU",
+            "memory": "0",
+            "vendor": "iluvatar"
+          },
+          "placement": {
+            "mode": "Auto",
+            "order": [
+              "Local",
+              "Remote"
+            ],
+            "reservationTTL": "30m0s"
+          },
+          "podTemplate": {
+            "metadata": {
+              "labels": {
+                "accelerator.qcrs.io/demo-run": "demo-1209113336-corex-bcef17"
+              }
+            },
+            "spec": {
+              "activeDeadlineSeconds": 3600,
+              "automountServiceAccountToken": false,
+              "containers": [
+                {
+                  "command": [
+                    "/opt/python/bin/python3",
+                    "/opt/demo/container_entry.py",
+                    "image",
+                    "corex",
+                    "demo",
+                    "/results"
+                  ],
+                  "env": [
+                    {
+                      "name": "DEMO_RUN_ID",
+                      "value": "demo-1209113336-corex-bcef17"
+                    }
+                  ],
+                  "image": "corex-demo-workloads:demo-v3-20261209-final",
+                  "imagePullPolicy": "Never",
+                  "name": "worker",
+                  "resources": {
+                    "limits": {
+                      "memory": "4Gi"
+                    },
+                    "requests": {
+                      "cpu": "100m",
+                      "memory": "128Mi"
+                    }
+                  },
+                  "securityContext": {
+                    "allowPrivilegeEscalation": false,
+                    "capabilities": {
+                      "drop": [
+                        "ALL"
+                      ]
+                    },
+                    "runAsNonRoot": true,
+                    "runAsUser": 65532
+                  },
+                  "volumeMounts": [
+                    {
+                      "mountPath": "/results",
+                      "name": "results"
+                    }
+                  ]
+                }
+              ],
+              "restartPolicy": "Never",
+              "securityContext": {
+                "fsGroup": 65532
+              },
+              "volumes": [
+                {
+                  "name": "results",
+                  "persistentVolumeClaim": {
+                    "claimName": "demo-1209113336-corex-bcef17"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "status": {
+          "allocationAttempt": 1,
+          "allocationRef": "demo-1209113336-corex-bcef17-f5513294-lease-1",
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-12-09T11:33:36Z",
+              "message": "workload specification is valid",
+              "observedGeneration": 2,
+              "reason": "Valid",
+              "status": "True",
+              "type": "Accepted"
+            },
+            {
+              "lastTransitionTime": "2026-12-09T11:45:07Z",
+              "message": "selected 1 remote device(s) from endpoint corex-remote-server in pool corex-remote",
+              "observedGeneration": 2,
+              "reason": "Selected",
+              "status": "True",
+              "type": "Selected"
+            },
+            {
+              "lastTransitionTime": "2026-12-09T11:45:07Z",
+              "message": "accelerator capacity is reserved",
+              "observedGeneration": 2,
+              "reason": "Reserved",
+              "status": "True",
+              "type": "Reserved"
+            },
+            {
+              "lastTransitionTime": "2026-12-09T11:45:08Z",
+              "message": "runtime configuration was injected and the workload Pod was created",
+              "observedGeneration": 2,
+              "reason": "Materialized",
+              "status": "True",
+              "type": "RuntimeReady"
+            },
+            {
+              "lastTransitionTime": "2026-12-09T11:45:14Z",
+              "message": "pod is running and ready",
+              "observedGeneration": 2,
+              "reason": "Ready",
+              "status": "True",
+              "type": "PodReady"
+            },
+            {
+              "lastTransitionTime": "2026-12-09T11:45:08Z",
+              "message": "all selected remote endpoints remain configured and ready",
+              "observedGeneration": 2,
+              "reason": "EndpointsHealthy",
+              "status": "False",
+              "type": "Degraded"
+            }
+          ],
+          "decision": {
+            "decidedAt": "2026-12-09T11:45:07Z",
+            "mode": "Remote",
+            "policy": "local-first-fit/v1",
+            "poolRef": {
+              "name": "corex-remote"
+            },
+            "providerRef": {
+              "name": "corex-remote"
+            },
+            "reason": "selected 1 remote device(s) from endpoint corex-remote-server in pool corex-remote",
+            "targets": [
+              {
+                "deviceIDs": [
+                  "gpu-0"
+                ],
+                "endpointName": "corex-remote-server",
+                "exclusive": true
+              }
+            ]
+          },
+          "fallback": {
+            "readyObserved": true
+          },
+          "observedGeneration": 2,
+          "phase": "Running",
+          "podRef": {
+            "apiVersion": "v1",
+            "kind": "Pod",
+            "name": "demo-1209113336-corex-bcef17-f5513294",
+            "namespace": "accelerator-demo-v3",
+            "uid": "05f3d437-e571-4db7-93fe-4ff50242d6d6"
+          },
+          "selectedMode": "Remote"
+        }
+      }
+    },
+    {
+      "name": "demo-1209113337-corex-d119dd",
+      "uid": "e26dae43-ce6b-4514-9d95-7b3c3a03a795",
+      "requestedAt": 1796816762.4166193,
+      "state": "Deletion requested; controller cleanup pending",
+      "response": {
+        "apiVersion": "accelerator.qcrs.io/v1alpha1",
+        "kind": "AcceleratorWorkload",
+        "metadata": {
+          "creationTimestamp": "2026-12-09T11:33:38Z",
+          "deletionGracePeriodSeconds": 0,
+          "deletionTimestamp": "2026-12-09T11:46:02Z",
+          "finalizers": [
+            "accelerator.qcrs.io/workload-protection"
+          ],
+          "generation": 3,
+          "labels": {
+            "accelerator.qcrs.io/demo-run": "demo-1209113337-corex-d119dd"
+          },
+          "managedFields": [
+            {
+              "apiVersion": "accelerator.qcrs.io/v1alpha1",
+              "fieldsType": "FieldsV1",
+              "fieldsV1": {
+                "f:metadata": {
+                  "f:labels": {
+                    ".": {},
+                    "f:accelerator.qcrs.io/demo-run": {}
+                  }
+                },
+                "f:spec": {
+                  ".": {},
+                  "f:accelerator": {
+                    ".": {},
+                    "f:containerName": {},
+                    "f:count": {},
+                    "f:deviceType": {},
+                    "f:vendor": {}
+                  },
+                  "f:placement": {
+                    ".": {},
+                    "f:mode": {},
+                    "f:order": {
+                      ".": {},
+                      "v:\"Local\"": {},
+                      "v:\"Remote\"": {}
+                    }
+                  },
+                  "f:podTemplate": {
+                    ".": {},
+                    "f:metadata": {
+                      ".": {},
+                      "f:labels": {
+                        ".": {},
+                        "f:accelerator.qcrs.io/demo-run": {}
+                      }
+                    },
+                    "f:spec": {
+                      ".": {},
+                      "f:activeDeadlineSeconds": {},
+                      "f:automountServiceAccountToken": {},
+                      "f:containers": {
+                        ".": {},
+                        "k:{\"name\":\"worker\"}": {
+                          ".": {},
+                          "f:command": {},
+                          "f:env": {
+                            ".": {},
+                            "k:{\"name\":\"DEMO_RUN_ID\"}": {
+                              ".": {},
+                              "f:name": {},
+                              "f:value": {}
+                            }
+                          },
+                          "f:image": {},
+                          "f:imagePullPolicy": {},
+                          "f:name": {},
+                          "f:resources": {
+                            ".": {},
+                            "f:limits": {
+                              ".": {},
+                              "f:memory": {}
+                            },
+                            "f:requests": {
+                              ".": {},
+                              "f:cpu": {},
+                              "f:memory": {}
+                            }
+                          },
+                          "f:securityContext": {
+                            ".": {},
+                            "f:allowPrivilegeEscalation": {},
+                            "f:capabilities": {
+                              ".": {},
+                              "f:drop": {}
+                            },
+                            "f:runAsNonRoot": {},
+                            "f:runAsUser": {}
+                          },
+                          "f:volumeMounts": {
+                            ".": {},
+                            "k:{\"mountPath\":\"/results\"}": {
+                              ".": {},
+                              "f:mountPath": {},
+                              "f:name": {}
+                            }
+                          }
+                        }
+                      },
+                      "f:restartPolicy": {},
+                      "f:securityContext": {
+                        ".": {},
+                        "f:fsGroup": {}
+                      },
+                      "f:volumes": {
+                        ".": {},
+                        "k:{\"name\":\"results\"}": {
+                          ".": {},
+                          "f:name": {},
+                          "f:persistentVolumeClaim": {
+                            ".": {},
+                            "f:claimName": {}
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "manager": "kubectl-create",
+              "operation": "Update",
+              "time": "2026-12-09T11:33:38Z"
+            },
+            {
+              "apiVersion": "accelerator.qcrs.io/v1alpha1",
+              "fieldsType": "FieldsV1",
+              "fieldsV1": {
+                "f:metadata": {
+                  "f:finalizers": {
+                    ".": {},
+                    "v:\"accelerator.qcrs.io/workload-protection\"": {}
+                  }
+                },
+                "f:spec": {
+                  "f:accelerator": {
+                    "f:memory": {}
+                  },
+                  "f:placement": {
+                    "f:reservationTTL": {}
+                  }
+                }
+              },
+              "manager": "manager",
+              "operation": "Update",
+              "time": "2026-12-09T11:33:38Z"
+            },
+            {
+              "apiVersion": "accelerator.qcrs.io/v1alpha1",
+              "fieldsType": "FieldsV1",
+              "fieldsV1": {
+                "f:status": {
+                  ".": {},
+                  "f:conditions": {
+                    ".": {},
+                    "k:{\"type\":\"Accepted\"}": {
+                      ".": {},
+                      "f:lastTransitionTime": {},
+                      "f:message": {},
+                      "f:observedGeneration": {},
+                      "f:reason": {},
+                      "f:status": {},
+                      "f:type": {}
+                    },
+                    "k:{\"type\":\"Selected\"}": {
+                      ".": {},
+                      "f:lastTransitionTime": {},
+                      "f:message": {},
+                      "f:observedGeneration": {},
+                      "f:reason": {},
+                      "f:status": {},
+                      "f:type": {}
+                    }
+                  },
+                  "f:observedGeneration": {},
+                  "f:phase": {}
+                }
+              },
+              "manager": "manager",
+              "operation": "Update",
+              "subresource": "status",
+              "time": "2026-12-09T11:33:38Z"
+            }
+          ],
+          "name": "demo-1209113337-corex-d119dd",
+          "namespace": "accelerator-demo-v3",
+          "resourceVersion": "2081228",
+          "uid": "e26dae43-ce6b-4514-9d95-7b3c3a03a795"
+        },
+        "spec": {
+          "accelerator": {
+            "containerName": "worker",
+            "count": 1,
+            "deviceType": "GPU",
+            "memory": "0",
+            "vendor": "iluvatar"
+          },
+          "placement": {
+            "mode": "Auto",
+            "order": [
+              "Local",
+              "Remote"
+            ],
+            "reservationTTL": "30m0s"
+          },
+          "podTemplate": {
+            "metadata": {
+              "labels": {
+                "accelerator.qcrs.io/demo-run": "demo-1209113337-corex-d119dd"
+              }
+            },
+            "spec": {
+              "activeDeadlineSeconds": 3600,
+              "automountServiceAccountToken": false,
+              "containers": [
+                {
+                  "command": [
+                    "/opt/python/bin/python3",
+                    "/opt/demo/container_entry.py",
+                    "image",
+                    "corex",
+                    "demo",
+                    "/results"
+                  ],
+                  "env": [
+                    {
+                      "name": "DEMO_RUN_ID",
+                      "value": "demo-1209113337-corex-d119dd"
+                    }
+                  ],
+                  "image": "corex-demo-workloads:demo-v3-20261209-final",
+                  "imagePullPolicy": "Never",
+                  "name": "worker",
+                  "resources": {
+                    "limits": {
+                      "memory": "4Gi"
+                    },
+                    "requests": {
+                      "cpu": "100m",
+                      "memory": "128Mi"
+                    }
+                  },
+                  "securityContext": {
+                    "allowPrivilegeEscalation": false,
+                    "capabilities": {
+                      "drop": [
+                        "ALL"
+                      ]
+                    },
+                    "runAsNonRoot": true,
+                    "runAsUser": 65532
+                  },
+                  "volumeMounts": [
+                    {
+                      "mountPath": "/results",
+                      "name": "results"
+                    }
+                  ]
+                }
+              ],
+              "restartPolicy": "Never",
+              "securityContext": {
+                "fsGroup": 65532
+              },
+              "volumes": [
+                {
+                  "name": "results",
+                  "persistentVolumeClaim": {
+                    "claimName": "demo-1209113337-corex-d119dd"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-12-09T11:33:38Z",
+              "message": "workload specification is valid",
+              "observedGeneration": 2,
+              "reason": "Valid",
+              "status": "True",
+              "type": "Accepted"
+            },
+            {
+              "lastTransitionTime": "2026-12-09T11:33:38Z",
+              "message": "select accelerator: no candidate can satisfy 1 GPU device(s); 1 candidate(s) failed compatibility or health checks",
+              "observedGeneration": 2,
+              "reason": "Unschedulable",
+              "status": "False",
+              "type": "Selected"
+            }
+          ],
+          "observedGeneration": 2,
+          "phase": "Pending"
+        }
+      }
+    },
+    {
+      "name": "demo-1209113338-corex-0c1a39",
+      "uid": "d7a75e98-b614-42aa-91ed-ee0aa64c2a69",
+      "requestedAt": 1796816762.7214613,
+      "state": "Deletion requested; controller cleanup pending",
+      "response": {
+        "apiVersion": "accelerator.qcrs.io/v1alpha1",
+        "kind": "AcceleratorWorkload",
+        "metadata": {
+          "creationTimestamp": "2026-12-09T11:33:38Z",
+          "deletionGracePeriodSeconds": 0,
+          "deletionTimestamp": "2026-12-09T11:46:02Z",
+          "finalizers": [
+            "accelerator.qcrs.io/workload-protection"
+          ],
+          "generation": 3,
+          "labels": {
+            "accelerator.qcrs.io/demo-run": "demo-1209113338-corex-0c1a39"
+          },
+          "managedFields": [
+            {
+              "apiVersion": "accelerator.qcrs.io/v1alpha1",
+              "fieldsType": "FieldsV1",
+              "fieldsV1": {
+                "f:metadata": {
+                  "f:labels": {
+                    ".": {},
+                    "f:accelerator.qcrs.io/demo-run": {}
+                  }
+                },
+                "f:spec": {
+                  ".": {},
+                  "f:accelerator": {
+                    ".": {},
+                    "f:containerName": {},
+                    "f:count": {},
+                    "f:deviceType": {},
+                    "f:vendor": {}
+                  },
+                  "f:placement": {
+                    ".": {},
+                    "f:mode": {},
+                    "f:order": {
+                      ".": {},
+                      "v:\"Local\"": {},
+                      "v:\"Remote\"": {}
+                    }
+                  },
+                  "f:podTemplate": {
+                    ".": {},
+                    "f:metadata": {
+                      ".": {},
+                      "f:labels": {
+                        ".": {},
+                        "f:accelerator.qcrs.io/demo-run": {}
+                      }
+                    },
+                    "f:spec": {
+                      ".": {},
+                      "f:activeDeadlineSeconds": {},
+                      "f:automountServiceAccountToken": {},
+                      "f:containers": {
+                        ".": {},
+                        "k:{\"name\":\"worker\"}": {
+                          ".": {},
+                          "f:command": {},
+                          "f:env": {
+                            ".": {},
+                            "k:{\"name\":\"DEMO_RUN_ID\"}": {
+                              ".": {},
+                              "f:name": {},
+                              "f:value": {}
+                            }
+                          },
+                          "f:image": {},
+                          "f:imagePullPolicy": {},
+                          "f:name": {},
+                          "f:resources": {
+                            ".": {},
+                            "f:limits": {
+                              ".": {},
+                              "f:memory": {}
+                            },
+                            "f:requests": {
+                              ".": {},
+                              "f:cpu": {},
+                              "f:memory": {}
+                            }
+                          },
+                          "f:securityContext": {
+                            ".": {},
+                            "f:allowPrivilegeEscalation": {},
+                            "f:capabilities": {
+                              ".": {},
+                              "f:drop": {}
+                            },
+                            "f:runAsNonRoot": {},
+                            "f:runAsUser": {}
+                          },
+                          "f:volumeMounts": {
+                            ".": {},
+                            "k:{\"mountPath\":\"/results\"}": {
+                              ".": {},
+                              "f:mountPath": {},
+                              "f:name": {}
+                            }
+                          }
+                        }
+                      },
+                      "f:restartPolicy": {},
+                      "f:securityContext": {
+                        ".": {},
+                        "f:fsGroup": {}
+                      },
+                      "f:volumes": {
+                        ".": {},
+                        "k:{\"name\":\"results\"}": {
+                          ".": {},
+                          "f:name": {},
+                          "f:persistentVolumeClaim": {
+                            ".": {},
+                            "f:claimName": {}
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "manager": "kubectl-create",
+              "operation": "Update",
+              "time": "2026-12-09T11:33:38Z"
+            },
+            {
+              "apiVersion": "accelerator.qcrs.io/v1alpha1",
+              "fieldsType": "FieldsV1",
+              "fieldsV1": {
+                "f:metadata": {
+                  "f:finalizers": {
+                    ".": {},
+                    "v:\"accelerator.qcrs.io/workload-protection\"": {}
+                  }
+                },
+                "f:spec": {
+                  "f:accelerator": {
+                    "f:memory": {}
+                  },
+                  "f:placement": {
+                    "f:reservationTTL": {}
+                  }
+                }
+              },
+              "manager": "manager",
+              "operation": "Update",
+              "time": "2026-12-09T11:33:38Z"
+            },
+            {
+              "apiVersion": "accelerator.qcrs.io/v1alpha1",
+              "fieldsType": "FieldsV1",
+              "fieldsV1": {
+                "f:status": {
+                  ".": {},
+                  "f:conditions": {
+                    ".": {},
+                    "k:{\"type\":\"Accepted\"}": {
+                      ".": {},
+                      "f:lastTransitionTime": {},
+                      "f:message": {},
+                      "f:observedGeneration": {},
+                      "f:reason": {},
+                      "f:status": {},
+                      "f:type": {}
+                    },
+                    "k:{\"type\":\"Selected\"}": {
+                      ".": {},
+                      "f:lastTransitionTime": {},
+                      "f:message": {},
+                      "f:observedGeneration": {},
+                      "f:reason": {},
+                      "f:status": {},
+                      "f:type": {}
+                    }
+                  },
+                  "f:observedGeneration": {},
+                  "f:phase": {}
+                }
+              },
+              "manager": "manager",
+              "operation": "Update",
+              "subresource": "status",
+              "time": "2026-12-09T11:33:38Z"
+            }
+          ],
+          "name": "demo-1209113338-corex-0c1a39",
+          "namespace": "accelerator-demo-v3",
+          "resourceVersion": "2081231",
+          "uid": "d7a75e98-b614-42aa-91ed-ee0aa64c2a69"
+        },
+        "spec": {
+          "accelerator": {
+            "containerName": "worker",
+            "count": 1,
+            "deviceType": "GPU",
+            "memory": "0",
+            "vendor": "iluvatar"
+          },
+          "placement": {
+            "mode": "Auto",
+            "order": [
+              "Local",
+              "Remote"
+            ],
+            "reservationTTL": "30m0s"
+          },
+          "podTemplate": {
+            "metadata": {
+              "labels": {
+                "accelerator.qcrs.io/demo-run": "demo-1209113338-corex-0c1a39"
+              }
+            },
+            "spec": {
+              "activeDeadlineSeconds": 3600,
+              "automountServiceAccountToken": false,
+              "containers": [
+                {
+                  "command": [
+                    "/opt/python/bin/python3",
+                    "/opt/demo/container_entry.py",
+                    "image",
+                    "corex",
+                    "demo",
+                    "/results"
+                  ],
+                  "env": [
+                    {
+                      "name": "DEMO_RUN_ID",
+                      "value": "demo-1209113338-corex-0c1a39"
+                    }
+                  ],
+                  "image": "corex-demo-workloads:demo-v3-20261209-final",
+                  "imagePullPolicy": "Never",
+                  "name": "worker",
+                  "resources": {
+                    "limits": {
+                      "memory": "4Gi"
+                    },
+                    "requests": {
+                      "cpu": "100m",
+                      "memory": "128Mi"
+                    }
+                  },
+                  "securityContext": {
+                    "allowPrivilegeEscalation": false,
+                    "capabilities": {
+                      "drop": [
+                        "ALL"
+                      ]
+                    },
+                    "runAsNonRoot": true,
+                    "runAsUser": 65532
+                  },
+                  "volumeMounts": [
+                    {
+                      "mountPath": "/results",
+                      "name": "results"
+                    }
+                  ]
+                }
+              ],
+              "restartPolicy": "Never",
+              "securityContext": {
+                "fsGroup": 65532
+              },
+              "volumes": [
+                {
+                  "name": "results",
+                  "persistentVolumeClaim": {
+                    "claimName": "demo-1209113338-corex-0c1a39"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-12-09T11:33:38Z",
+              "message": "workload specification is valid",
+              "observedGeneration": 2,
+              "reason": "Valid",
+              "status": "True",
+              "type": "Accepted"
+            },
+            {
+              "lastTransitionTime": "2026-12-09T11:33:38Z",
+              "message": "select accelerator: no candidate can satisfy 1 GPU device(s); 1 candidate(s) failed compatibility or health checks",
+              "observedGeneration": 2,
+              "reason": "Unschedulable",
+              "status": "False",
+              "type": "Selected"
+            }
+          ],
+          "observedGeneration": 2,
+          "phase": "Pending"
+        }
+      }
+    },
+    {
+      "name": "demo-1209113338-corex-1b568c",
+      "uid": "dfb46cda-dfe8-4f77-83a1-3724fe87ca5f",
+      "requestedAt": 1796816763.0219347,
+      "state": "Deletion requested; controller cleanup pending",
+      "response": {
+        "apiVersion": "accelerator.qcrs.io/v1alpha1",
+        "kind": "AcceleratorWorkload",
+        "metadata": {
+          "creationTimestamp": "2026-12-09T11:33:39Z",
+          "deletionGracePeriodSeconds": 0,
+          "deletionTimestamp": "2026-12-09T11:46:03Z",
+          "finalizers": [
+            "accelerator.qcrs.io/workload-protection"
+          ],
+          "generation": 3,
+          "labels": {
+            "accelerator.qcrs.io/demo-run": "demo-1209113338-corex-1b568c"
+          },
+          "managedFields": [
+            {
+              "apiVersion": "accelerator.qcrs.io/v1alpha1",
+              "fieldsType": "FieldsV1",
+              "fieldsV1": {
+                "f:metadata": {
+                  "f:labels": {
+                    ".": {},
+                    "f:accelerator.qcrs.io/demo-run": {}
+                  }
+                },
+                "f:spec": {
+                  ".": {},
+                  "f:accelerator": {
+                    ".": {},
+                    "f:containerName": {},
+                    "f:count": {},
+                    "f:deviceType": {},
+                    "f:vendor": {}
+                  },
+                  "f:placement": {
+                    ".": {},
+                    "f:mode": {},
+                    "f:order": {
+                      ".": {},
+                      "v:\"Local\"": {},
+                      "v:\"Remote\"": {}
+                    }
+                  },
+                  "f:podTemplate": {
+                    ".": {},
+                    "f:metadata": {
+                      ".": {},
+                      "f:labels": {
+                        ".": {},
+                        "f:accelerator.qcrs.io/demo-run": {}
+                      }
+                    },
+                    "f:spec": {
+                      ".": {},
+                      "f:activeDeadlineSeconds": {},
+                      "f:automountServiceAccountToken": {},
+                      "f:containers": {
+                        ".": {},
+                        "k:{\"name\":\"worker\"}": {
+                          ".": {},
+                          "f:command": {},
+                          "f:env": {
+                            ".": {},
+                            "k:{\"name\":\"DEMO_RUN_ID\"}": {
+                              ".": {},
+                              "f:name": {},
+                              "f:value": {}
+                            }
+                          },
+                          "f:image": {},
+                          "f:imagePullPolicy": {},
+                          "f:name": {},
+                          "f:resources": {
+                            ".": {},
+                            "f:limits": {
+                              ".": {},
+                              "f:memory": {}
+                            },
+                            "f:requests": {
+                              ".": {},
+                              "f:cpu": {},
+                              "f:memory": {}
+                            }
+                          },
+                          "f:securityContext": {
+                            ".": {},
+                            "f:allowPrivilegeEscalation": {},
+                            "f:capabilities": {
+                              ".": {},
+                              "f:drop": {}
+                            },
+                            "f:runAsNonRoot": {},
+                            "f:runAsUser": {}
+                          },
+                          "f:volumeMounts": {
+                            ".": {},
+                            "k:{\"mountPath\":\"/results\"}": {
+                              ".": {},
+                              "f:mountPath": {},
+                              "f:name": {}
+                            }
+                          }
+                        }
+                      },
+                      "f:restartPolicy": {},
+                      "f:securityContext": {
+                        ".": {},
+                        "f:fsGroup": {}
+                      },
+                      "f:volumes": {
+                        ".": {},
+                        "k:{\"name\":\"results\"}": {
+                          ".": {},
+                          "f:name": {},
+                          "f:persistentVolumeClaim": {
+                            ".": {},
+                            "f:claimName": {}
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "manager": "kubectl-create",
+              "operation": "Update",
+              "time": "2026-12-09T11:33:39Z"
+            },
+            {
+              "apiVersion": "accelerator.qcrs.io/v1alpha1",
+              "fieldsType": "FieldsV1",
+              "fieldsV1": {
+                "f:metadata": {
+                  "f:finalizers": {
+                    ".": {},
+                    "v:\"accelerator.qcrs.io/workload-protection\"": {}
+                  }
+                },
+                "f:spec": {
+                  "f:accelerator": {
+                    "f:memory": {}
+                  },
+                  "f:placement": {
+                    "f:reservationTTL": {}
+                  }
+                }
+              },
+              "manager": "manager",
+              "operation": "Update",
+              "time": "2026-12-09T11:33:39Z"
+            },
+            {
+              "apiVersion": "accelerator.qcrs.io/v1alpha1",
+              "fieldsType": "FieldsV1",
+              "fieldsV1": {
+                "f:status": {
+                  ".": {},
+                  "f:conditions": {
+                    ".": {},
+                    "k:{\"type\":\"Accepted\"}": {
+                      ".": {},
+                      "f:lastTransitionTime": {},
+                      "f:message": {},
+                      "f:observedGeneration": {},
+                      "f:reason": {},
+                      "f:status": {},
+                      "f:type": {}
+                    },
+                    "k:{\"type\":\"Selected\"}": {
+                      ".": {},
+                      "f:lastTransitionTime": {},
+                      "f:message": {},
+                      "f:observedGeneration": {},
+                      "f:reason": {},
+                      "f:status": {},
+                      "f:type": {}
+                    }
+                  },
+                  "f:observedGeneration": {},
+                  "f:phase": {}
+                }
+              },
+              "manager": "manager",
+              "operation": "Update",
+              "subresource": "status",
+              "time": "2026-12-09T11:33:39Z"
+            }
+          ],
+          "name": "demo-1209113338-corex-1b568c",
+          "namespace": "accelerator-demo-v3",
+          "resourceVersion": "2081233",
+          "uid": "dfb46cda-dfe8-4f77-83a1-3724fe87ca5f"
+        },
+        "spec": {
+          "accelerator": {
+            "containerName": "worker",
+            "count": 1,
+            "deviceType": "GPU",
+            "memory": "0",
+            "vendor": "iluvatar"
+          },
+          "placement": {
+            "mode": "Auto",
+            "order": [
+              "Local",
+              "Remote"
+            ],
+            "reservationTTL": "30m0s"
+          },
+          "podTemplate": {
+            "metadata": {
+              "labels": {
+                "accelerator.qcrs.io/demo-run": "demo-1209113338-corex-1b568c"
+              }
+            },
+            "spec": {
+              "activeDeadlineSeconds": 3600,
+              "automountServiceAccountToken": false,
+              "containers": [
+                {
+                  "command": [
+                    "/opt/python/bin/python3",
+                    "/opt/demo/container_entry.py",
+                    "image",
+                    "corex",
+                    "demo",
+                    "/results"
+                  ],
+                  "env": [
+                    {
+                      "name": "DEMO_RUN_ID",
+                      "value": "demo-1209113338-corex-1b568c"
+                    }
+                  ],
+                  "image": "corex-demo-workloads:demo-v3-20261209-final",
+                  "imagePullPolicy": "Never",
+                  "name": "worker",
+                  "resources": {
+                    "limits": {
+                      "memory": "4Gi"
+                    },
+                    "requests": {
+                      "cpu": "100m",
+                      "memory": "128Mi"
+                    }
+                  },
+                  "securityContext": {
+                    "allowPrivilegeEscalation": false,
+                    "capabilities": {
+                      "drop": [
+                        "ALL"
+                      ]
+                    },
+                    "runAsNonRoot": true,
+                    "runAsUser": 65532
+                  },
+                  "volumeMounts": [
+                    {
+                      "mountPath": "/results",
+                      "name": "results"
+                    }
+                  ]
+                }
+              ],
+              "restartPolicy": "Never",
+              "securityContext": {
+                "fsGroup": 65532
+              },
+              "volumes": [
+                {
+                  "name": "results",
+                  "persistentVolumeClaim": {
+                    "claimName": "demo-1209113338-corex-1b568c"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-12-09T11:33:39Z",
+              "message": "workload specification is valid",
+              "observedGeneration": 2,
+              "reason": "Valid",
+              "status": "True",
+              "type": "Accepted"
+            },
+            {
+              "lastTransitionTime": "2026-12-09T11:33:39Z",
+              "message": "select accelerator: no candidate can satisfy 1 GPU device(s); 1 candidate(s) failed compatibility or health checks",
+              "observedGeneration": 2,
+              "reason": "Unschedulable",
+              "status": "False",
+              "type": "Selected"
+            }
+          ],
+          "observedGeneration": 2,
+          "phase": "Pending"
+        }
+      }
+    },
+    {
+      "name": "demo-1209113339-corex-18dd2d",
+      "uid": "09ed5e92-8003-4b94-9af8-18fdcfc55287",
+      "requestedAt": 1796816763.3181555,
+      "state": "Deletion requested; controller cleanup pending",
+      "response": {
+        "apiVersion": "accelerator.qcrs.io/v1alpha1",
+        "kind": "AcceleratorWorkload",
+        "metadata": {
+          "creationTimestamp": "2026-12-09T11:33:40Z",
+          "deletionGracePeriodSeconds": 0,
+          "deletionTimestamp": "2026-12-09T11:46:03Z",
+          "finalizers": [
+            "accelerator.qcrs.io/workload-protection"
+          ],
+          "generation": 3,
+          "labels": {
+            "accelerator.qcrs.io/demo-run": "demo-1209113339-corex-18dd2d"
+          },
+          "managedFields": [
+            {
+              "apiVersion": "accelerator.qcrs.io/v1alpha1",
+              "fieldsType": "FieldsV1",
+              "fieldsV1": {
+                "f:metadata": {
+                  "f:labels": {
+                    ".": {},
+                    "f:accelerator.qcrs.io/demo-run": {}
+                  }
+                },
+                "f:spec": {
+                  ".": {},
+                  "f:accelerator": {
+                    ".": {},
+                    "f:containerName": {},
+                    "f:count": {},
+                    "f:deviceType": {},
+                    "f:vendor": {}
+                  },
+                  "f:placement": {
+                    ".": {},
+                    "f:mode": {},
+                    "f:order": {
+                      ".": {},
+                      "v:\"Local\"": {},
+                      "v:\"Remote\"": {}
+                    }
+                  },
+                  "f:podTemplate": {
+                    ".": {},
+                    "f:metadata": {
+                      ".": {},
+                      "f:labels": {
+                        ".": {},
+                        "f:accelerator.qcrs.io/demo-run": {}
+                      }
+                    },
+                    "f:spec": {
+                      ".": {},
+                      "f:activeDeadlineSeconds": {},
+                      "f:automountServiceAccountToken": {},
+                      "f:containers": {
+                        ".": {},
+                        "k:{\"name\":\"worker\"}": {
+                          ".": {},
+                          "f:command": {},
+                          "f:env": {
+                            ".": {},
+                            "k:{\"name\":\"DEMO_RUN_ID\"}": {
+                              ".": {},
+                              "f:name": {},
+                              "f:value": {}
+                            }
+                          },
+                          "f:image": {},
+                          "f:imagePullPolicy": {},
+                          "f:name": {},
+                          "f:resources": {
+                            ".": {},
+                            "f:limits": {
+                              ".": {},
+                              "f:memory": {}
+                            },
+                            "f:requests": {
+                              ".": {},
+                              "f:cpu": {},
+                              "f:memory": {}
+                            }
+                          },
+                          "f:securityContext": {
+                            ".": {},
+                            "f:allowPrivilegeEscalation": {},
+                            "f:capabilities": {
+                              ".": {},
+                              "f:drop": {}
+                            },
+                            "f:runAsNonRoot": {},
+                            "f:runAsUser": {}
+                          },
+                          "f:volumeMounts": {
+                            ".": {},
+                            "k:{\"mountPath\":\"/results\"}": {
+                              ".": {},
+                              "f:mountPath": {},
+                              "f:name": {}
+                            }
+                          }
+                        }
+                      },
+                      "f:restartPolicy": {},
+                      "f:securityContext": {
+                        ".": {},
+                        "f:fsGroup": {}
+                      },
+                      "f:volumes": {
+                        ".": {},
+                        "k:{\"name\":\"results\"}": {
+                          ".": {},
+                          "f:name": {},
+                          "f:persistentVolumeClaim": {
+                            ".": {},
+                            "f:claimName": {}
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "manager": "kubectl-create",
+              "operation": "Update",
+              "time": "2026-12-09T11:33:40Z"
+            },
+            {
+              "apiVersion": "accelerator.qcrs.io/v1alpha1",
+              "fieldsType": "FieldsV1",
+              "fieldsV1": {
+                "f:metadata": {
+                  "f:finalizers": {
+                    ".": {},
+                    "v:\"accelerator.qcrs.io/workload-protection\"": {}
+                  }
+                },
+                "f:spec": {
+                  "f:accelerator": {
+                    "f:memory": {}
+                  },
+                  "f:placement": {
+                    "f:reservationTTL": {}
+                  }
+                }
+              },
+              "manager": "manager",
+              "operation": "Update",
+              "time": "2026-12-09T11:33:40Z"
+            },
+            {
+              "apiVersion": "accelerator.qcrs.io/v1alpha1",
+              "fieldsType": "FieldsV1",
+              "fieldsV1": {
+                "f:status": {
+                  ".": {},
+                  "f:conditions": {
+                    ".": {},
+                    "k:{\"type\":\"Accepted\"}": {
+                      ".": {},
+                      "f:lastTransitionTime": {},
+                      "f:message": {},
+                      "f:observedGeneration": {},
+                      "f:reason": {},
+                      "f:status": {},
+                      "f:type": {}
+                    },
+                    "k:{\"type\":\"Selected\"}": {
+                      ".": {},
+                      "f:lastTransitionTime": {},
+                      "f:message": {},
+                      "f:observedGeneration": {},
+                      "f:reason": {},
+                      "f:status": {},
+                      "f:type": {}
+                    }
+                  },
+                  "f:observedGeneration": {},
+                  "f:phase": {}
+                }
+              },
+              "manager": "manager",
+              "operation": "Update",
+              "subresource": "status",
+              "time": "2026-12-09T11:33:40Z"
+            }
+          ],
+          "name": "demo-1209113339-corex-18dd2d",
+          "namespace": "accelerator-demo-v3",
+          "resourceVersion": "2081235",
+          "uid": "09ed5e92-8003-4b94-9af8-18fdcfc55287"
+        },
+        "spec": {
+          "accelerator": {
+            "containerName": "worker",
+            "count": 1,
+            "deviceType": "GPU",
+            "memory": "0",
+            "vendor": "iluvatar"
+          },
+          "placement": {
+            "mode": "Auto",
+            "order": [
+              "Local",
+              "Remote"
+            ],
+            "reservationTTL": "30m0s"
+          },
+          "podTemplate": {
+            "metadata": {
+              "labels": {
+                "accelerator.qcrs.io/demo-run": "demo-1209113339-corex-18dd2d"
+              }
+            },
+            "spec": {
+              "activeDeadlineSeconds": 3600,
+              "automountServiceAccountToken": false,
+              "containers": [
+                {
+                  "command": [
+                    "/opt/python/bin/python3",
+                    "/opt/demo/container_entry.py",
+                    "image",
+                    "corex",
+                    "demo",
+                    "/results"
+                  ],
+                  "env": [
+                    {
+                      "name": "DEMO_RUN_ID",
+                      "value": "demo-1209113339-corex-18dd2d"
+                    }
+                  ],
+                  "image": "corex-demo-workloads:demo-v3-20261209-final",
+                  "imagePullPolicy": "Never",
+                  "name": "worker",
+                  "resources": {
+                    "limits": {
+                      "memory": "4Gi"
+                    },
+                    "requests": {
+                      "cpu": "100m",
+                      "memory": "128Mi"
+                    }
+                  },
+                  "securityContext": {
+                    "allowPrivilegeEscalation": false,
+                    "capabilities": {
+                      "drop": [
+                        "ALL"
+                      ]
+                    },
+                    "runAsNonRoot": true,
+                    "runAsUser": 65532
+                  },
+                  "volumeMounts": [
+                    {
+                      "mountPath": "/results",
+                      "name": "results"
+                    }
+                  ]
+                }
+              ],
+              "restartPolicy": "Never",
+              "securityContext": {
+                "fsGroup": 65532
+              },
+              "volumes": [
+                {
+                  "name": "results",
+                  "persistentVolumeClaim": {
+                    "claimName": "demo-1209113339-corex-18dd2d"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-12-09T11:33:40Z",
+              "message": "workload specification is valid",
+              "observedGeneration": 2,
+              "reason": "Valid",
+              "status": "True",
+              "type": "Accepted"
+            },
+            {
+              "lastTransitionTime": "2026-12-09T11:33:40Z",
+              "message": "select accelerator: no candidate can satisfy 1 GPU device(s); 1 candidate(s) failed compatibility or health checks",
+              "observedGeneration": 2,
+              "reason": "Unschedulable",
+              "status": "False",
+              "type": "Selected"
+            }
+          ],
+          "observedGeneration": 2,
+          "phase": "Pending"
+        }
+      }
+    },
+    {
+      "name": "demo-1209113339-corex-3012cb",
+      "uid": "889e7629-139b-4b84-9211-6cd00fd32057",
+      "requestedAt": 1796816763.6164691,
+      "state": "Deletion requested; controller cleanup pending",
+      "response": {
+        "apiVersion": "accelerator.qcrs.io/v1alpha1",
+        "kind": "AcceleratorWorkload",
+        "metadata": {
+          "creationTimestamp": "2026-12-09T11:33:40Z",
+          "deletionGracePeriodSeconds": 0,
+          "deletionTimestamp": "2026-12-09T11:46:03Z",
+          "finalizers": [
+            "accelerator.qcrs.io/workload-protection"
+          ],
+          "generation": 3,
+          "labels": {
+            "accelerator.qcrs.io/demo-run": "demo-1209113339-corex-3012cb"
+          },
+          "managedFields": [
+            {
+              "apiVersion": "accelerator.qcrs.io/v1alpha1",
+              "fieldsType": "FieldsV1",
+              "fieldsV1": {
+                "f:metadata": {
+                  "f:labels": {
+                    ".": {},
+                    "f:accelerator.qcrs.io/demo-run": {}
+                  }
+                },
+                "f:spec": {
+                  ".": {},
+                  "f:accelerator": {
+                    ".": {},
+                    "f:containerName": {},
+                    "f:count": {},
+                    "f:deviceType": {},
+                    "f:vendor": {}
+                  },
+                  "f:placement": {
+                    ".": {},
+                    "f:mode": {},
+                    "f:order": {
+                      ".": {},
+                      "v:\"Local\"": {},
+                      "v:\"Remote\"": {}
+                    }
+                  },
+                  "f:podTemplate": {
+                    ".": {},
+                    "f:metadata": {
+                      ".": {},
+                      "f:labels": {
+                        ".": {},
+                        "f:accelerator.qcrs.io/demo-run": {}
+                      }
+                    },
+                    "f:spec": {
+                      ".": {},
+                      "f:activeDeadlineSeconds": {},
+                      "f:automountServiceAccountToken": {},
+                      "f:containers": {
+                        ".": {},
+                        "k:{\"name\":\"worker\"}": {
+                          ".": {},
+                          "f:command": {},
+                          "f:env": {
+                            ".": {},
+                            "k:{\"name\":\"DEMO_RUN_ID\"}": {
+                              ".": {},
+                              "f:name": {},
+                              "f:value": {}
+                            }
+                          },
+                          "f:image": {},
+                          "f:imagePullPolicy": {},
+                          "f:name": {},
+                          "f:resources": {
+                            ".": {},
+                            "f:limits": {
+                              ".": {},
+                              "f:memory": {}
+                            },
+                            "f:requests": {
+                              ".": {},
+                              "f:cpu": {},
+                              "f:memory": {}
+                            }
+                          },
+                          "f:securityContext": {
+                            ".": {},
+                            "f:allowPrivilegeEscalation": {},
+                            "f:capabilities": {
+                              ".": {},
+                              "f:drop": {}
+                            },
+                            "f:runAsNonRoot": {},
+                            "f:runAsUser": {}
+                          },
+                          "f:volumeMounts": {
+                            ".": {},
+                            "k:{\"mountPath\":\"/results\"}": {
+                              ".": {},
+                              "f:mountPath": {},
+                              "f:name": {}
+                            }
+                          }
+                        }
+                      },
+                      "f:restartPolicy": {},
+                      "f:securityContext": {
+                        ".": {},
+                        "f:fsGroup": {}
+                      },
+                      "f:volumes": {
+                        ".": {},
+                        "k:{\"name\":\"results\"}": {
+                          ".": {},
+                          "f:name": {},
+                          "f:persistentVolumeClaim": {
+                            ".": {},
+                            "f:claimName": {}
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "manager": "kubectl-create",
+              "operation": "Update",
+              "time": "2026-12-09T11:33:40Z"
+            },
+            {
+              "apiVersion": "accelerator.qcrs.io/v1alpha1",
+              "fieldsType": "FieldsV1",
+              "fieldsV1": {
+                "f:metadata": {
+                  "f:finalizers": {
+                    ".": {},
+                    "v:\"accelerator.qcrs.io/workload-protection\"": {}
+                  }
+                },
+                "f:spec": {
+                  "f:accelerator": {
+                    "f:memory": {}
+                  },
+                  "f:placement": {
+                    "f:reservationTTL": {}
+                  }
+                }
+              },
+              "manager": "manager",
+              "operation": "Update",
+              "time": "2026-12-09T11:33:40Z"
+            },
+            {
+              "apiVersion": "accelerator.qcrs.io/v1alpha1",
+              "fieldsType": "FieldsV1",
+              "fieldsV1": {
+                "f:status": {
+                  ".": {},
+                  "f:conditions": {
+                    ".": {},
+                    "k:{\"type\":\"Accepted\"}": {
+                      ".": {},
+                      "f:lastTransitionTime": {},
+                      "f:message": {},
+                      "f:observedGeneration": {},
+                      "f:reason": {},
+                      "f:status": {},
+                      "f:type": {}
+                    },
+                    "k:{\"type\":\"Selected\"}": {
+                      ".": {},
+                      "f:lastTransitionTime": {},
+                      "f:message": {},
+                      "f:observedGeneration": {},
+                      "f:reason": {},
+                      "f:status": {},
+                      "f:type": {}
+                    }
+                  },
+                  "f:observedGeneration": {},
+                  "f:phase": {}
+                }
+              },
+              "manager": "manager",
+              "operation": "Update",
+              "subresource": "status",
+              "time": "2026-12-09T11:33:40Z"
+            }
+          ],
+          "name": "demo-1209113339-corex-3012cb",
+          "namespace": "accelerator-demo-v3",
+          "resourceVersion": "2081237",
+          "uid": "889e7629-139b-4b84-9211-6cd00fd32057"
+        },
+        "spec": {
+          "accelerator": {
+            "containerName": "worker",
+            "count": 1,
+            "deviceType": "GPU",
+            "memory": "0",
+            "vendor": "iluvatar"
+          },
+          "placement": {
+            "mode": "Auto",
+            "order": [
+              "Local",
+              "Remote"
+            ],
+            "reservationTTL": "30m0s"
+          },
+          "podTemplate": {
+            "metadata": {
+              "labels": {
+                "accelerator.qcrs.io/demo-run": "demo-1209113339-corex-3012cb"
+              }
+            },
+            "spec": {
+              "activeDeadlineSeconds": 3600,
+              "automountServiceAccountToken": false,
+              "containers": [
+                {
+                  "command": [
+                    "/opt/python/bin/python3",
+                    "/opt/demo/container_entry.py",
+                    "image",
+                    "corex",
+                    "demo",
+                    "/results"
+                  ],
+                  "env": [
+                    {
+                      "name": "DEMO_RUN_ID",
+                      "value": "demo-1209113339-corex-3012cb"
+                    }
+                  ],
+                  "image": "corex-demo-workloads:demo-v3-20261209-final",
+                  "imagePullPolicy": "Never",
+                  "name": "worker",
+                  "resources": {
+                    "limits": {
+                      "memory": "4Gi"
+                    },
+                    "requests": {
+                      "cpu": "100m",
+                      "memory": "128Mi"
+                    }
+                  },
+                  "securityContext": {
+                    "allowPrivilegeEscalation": false,
+                    "capabilities": {
+                      "drop": [
+                        "ALL"
+                      ]
+                    },
+                    "runAsNonRoot": true,
+                    "runAsUser": 65532
+                  },
+                  "volumeMounts": [
+                    {
+                      "mountPath": "/results",
+                      "name": "results"
+                    }
+                  ]
+                }
+              ],
+              "restartPolicy": "Never",
+              "securityContext": {
+                "fsGroup": 65532
+              },
+              "volumes": [
+                {
+                  "name": "results",
+                  "persistentVolumeClaim": {
+                    "claimName": "demo-1209113339-corex-3012cb"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-12-09T11:33:40Z",
+              "message": "workload specification is valid",
+              "observedGeneration": 2,
+              "reason": "Valid",
+              "status": "True",
+              "type": "Accepted"
+            },
+            {
+              "lastTransitionTime": "2026-12-09T11:33:40Z",
+              "message": "select accelerator: no candidate can satisfy 1 GPU device(s); 1 candidate(s) failed compatibility or health checks",
+              "observedGeneration": 2,
+              "reason": "Unschedulable",
+              "status": "False",
+              "type": "Selected"
+            }
+          ],
+          "observedGeneration": 2,
+          "phase": "Pending"
+        }
+      }
+    },
+    {
+      "name": "demo-1209113339-corex-54da14",
+      "uid": "478d9f3a-1cd0-4c6b-9eeb-e1ea7e47e91f",
+      "requestedAt": 1796816763.9146373,
+      "state": "Deletion requested; controller cleanup pending",
+      "response": {
+        "apiVersion": "accelerator.qcrs.io/v1alpha1",
+        "kind": "AcceleratorWorkload",
+        "metadata": {
+          "creationTimestamp": "2026-12-09T11:33:39Z",
+          "deletionGracePeriodSeconds": 0,
+          "deletionTimestamp": "2026-12-09T11:46:03Z",
+          "finalizers": [
+            "accelerator.qcrs.io/workload-protection"
+          ],
+          "generation": 3,
+          "labels": {
+            "accelerator.qcrs.io/demo-run": "demo-1209113339-corex-54da14"
+          },
+          "managedFields": [
+            {
+              "apiVersion": "accelerator.qcrs.io/v1alpha1",
+              "fieldsType": "FieldsV1",
+              "fieldsV1": {
+                "f:metadata": {
+                  "f:labels": {
+                    ".": {},
+                    "f:accelerator.qcrs.io/demo-run": {}
+                  }
+                },
+                "f:spec": {
+                  ".": {},
+                  "f:accelerator": {
+                    ".": {},
+                    "f:containerName": {},
+                    "f:count": {},
+                    "f:deviceType": {},
+                    "f:vendor": {}
+                  },
+                  "f:placement": {
+                    ".": {},
+                    "f:mode": {},
+                    "f:order": {
+                      ".": {},
+                      "v:\"Local\"": {},
+                      "v:\"Remote\"": {}
+                    }
+                  },
+                  "f:podTemplate": {
+                    ".": {},
+                    "f:metadata": {
+                      ".": {},
+                      "f:labels": {
+                        ".": {},
+                        "f:accelerator.qcrs.io/demo-run": {}
+                      }
+                    },
+                    "f:spec": {
+                      ".": {},
+                      "f:activeDeadlineSeconds": {},
+                      "f:automountServiceAccountToken": {},
+                      "f:containers": {
+                        ".": {},
+                        "k:{\"name\":\"worker\"}": {
+                          ".": {},
+                          "f:command": {},
+                          "f:env": {
+                            ".": {},
+                            "k:{\"name\":\"DEMO_RUN_ID\"}": {
+                              ".": {},
+                              "f:name": {},
+                              "f:value": {}
+                            }
+                          },
+                          "f:image": {},
+                          "f:imagePullPolicy": {},
+                          "f:name": {},
+                          "f:resources": {
+                            ".": {},
+                            "f:limits": {
+                              ".": {},
+                              "f:memory": {}
+                            },
+                            "f:requests": {
+                              ".": {},
+                              "f:cpu": {},
+                              "f:memory": {}
+                            }
+                          },
+                          "f:securityContext": {
+                            ".": {},
+                            "f:allowPrivilegeEscalation": {},
+                            "f:capabilities": {
+                              ".": {},
+                              "f:drop": {}
+                            },
+                            "f:runAsNonRoot": {},
+                            "f:runAsUser": {}
+                          },
+                          "f:volumeMounts": {
+                            ".": {},
+                            "k:{\"mountPath\":\"/results\"}": {
+                              ".": {},
+                              "f:mountPath": {},
+                              "f:name": {}
+                            }
+                          }
+                        }
+                      },
+                      "f:restartPolicy": {},
+                      "f:securityContext": {
+                        ".": {},
+                        "f:fsGroup": {}
+                      },
+                      "f:volumes": {
+                        ".": {},
+                        "k:{\"name\":\"results\"}": {
+                          ".": {},
+                          "f:name": {},
+                          "f:persistentVolumeClaim": {
+                            ".": {},
+                            "f:claimName": {}
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "manager": "kubectl-create",
+              "operation": "Update",
+              "time": "2026-12-09T11:33:39Z"
+            },
+            {
+              "apiVersion": "accelerator.qcrs.io/v1alpha1",
+              "fieldsType": "FieldsV1",
+              "fieldsV1": {
+                "f:metadata": {
+                  "f:finalizers": {
+                    ".": {},
+                    "v:\"accelerator.qcrs.io/workload-protection\"": {}
+                  }
+                },
+                "f:spec": {
+                  "f:accelerator": {
+                    "f:memory": {}
+                  },
+                  "f:placement": {
+                    "f:reservationTTL": {}
+                  }
+                }
+              },
+              "manager": "manager",
+              "operation": "Update",
+              "time": "2026-12-09T11:33:39Z"
+            },
+            {
+              "apiVersion": "accelerator.qcrs.io/v1alpha1",
+              "fieldsType": "FieldsV1",
+              "fieldsV1": {
+                "f:status": {
+                  ".": {},
+                  "f:conditions": {
+                    ".": {},
+                    "k:{\"type\":\"Accepted\"}": {
+                      ".": {},
+                      "f:lastTransitionTime": {},
+                      "f:message": {},
+                      "f:observedGeneration": {},
+                      "f:reason": {},
+                      "f:status": {},
+                      "f:type": {}
+                    },
+                    "k:{\"type\":\"Selected\"}": {
+                      ".": {},
+                      "f:lastTransitionTime": {},
+                      "f:message": {},
+                      "f:observedGeneration": {},
+                      "f:reason": {},
+                      "f:status": {},
+                      "f:type": {}
+                    }
+                  },
+                  "f:observedGeneration": {},
+                  "f:phase": {}
+                }
+              },
+              "manager": "manager",
+              "operation": "Update",
+              "subresource": "status",
+              "time": "2026-12-09T11:33:39Z"
+            }
+          ],
+          "name": "demo-1209113339-corex-54da14",
+          "namespace": "accelerator-demo-v3",
+          "resourceVersion": "2081240",
+          "uid": "478d9f3a-1cd0-4c6b-9eeb-e1ea7e47e91f"
+        },
+        "spec": {
+          "accelerator": {
+            "containerName": "worker",
+            "count": 1,
+            "deviceType": "GPU",
+            "memory": "0",
+            "vendor": "iluvatar"
+          },
+          "placement": {
+            "mode": "Auto",
+            "order": [
+              "Local",
+              "Remote"
+            ],
+            "reservationTTL": "30m0s"
+          },
+          "podTemplate": {
+            "metadata": {
+              "labels": {
+                "accelerator.qcrs.io/demo-run": "demo-1209113339-corex-54da14"
+              }
+            },
+            "spec": {
+              "activeDeadlineSeconds": 3600,
+              "automountServiceAccountToken": false,
+              "containers": [
+                {
+                  "command": [
+                    "/opt/python/bin/python3",
+                    "/opt/demo/container_entry.py",
+                    "image",
+                    "corex",
+                    "demo",
+                    "/results"
+                  ],
+                  "env": [
+                    {
+                      "name": "DEMO_RUN_ID",
+                      "value": "demo-1209113339-corex-54da14"
+                    }
+                  ],
+                  "image": "corex-demo-workloads:demo-v3-20261209-final",
+                  "imagePullPolicy": "Never",
+                  "name": "worker",
+                  "resources": {
+                    "limits": {
+                      "memory": "4Gi"
+                    },
+                    "requests": {
+                      "cpu": "100m",
+                      "memory": "128Mi"
+                    }
+                  },
+                  "securityContext": {
+                    "allowPrivilegeEscalation": false,
+                    "capabilities": {
+                      "drop": [
+                        "ALL"
+                      ]
+                    },
+                    "runAsNonRoot": true,
+                    "runAsUser": 65532
+                  },
+                  "volumeMounts": [
+                    {
+                      "mountPath": "/results",
+                      "name": "results"
+                    }
+                  ]
+                }
+              ],
+              "restartPolicy": "Never",
+              "securityContext": {
+                "fsGroup": 65532
+              },
+              "volumes": [
+                {
+                  "name": "results",
+                  "persistentVolumeClaim": {
+                    "claimName": "demo-1209113339-corex-54da14"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-12-09T11:33:39Z",
+              "message": "workload specification is valid",
+              "observedGeneration": 2,
+              "reason": "Valid",
+              "status": "True",
+              "type": "Accepted"
+            },
+            {
+              "lastTransitionTime": "2026-12-09T11:33:39Z",
+              "message": "select accelerator: no candidate can satisfy 1 GPU device(s); 1 candidate(s) failed compatibility or health checks",
+              "observedGeneration": 2,
+              "reason": "Unschedulable",
+              "status": "False",
+              "type": "Selected"
+            }
+          ],
+          "observedGeneration": 2,
+          "phase": "Pending"
+        }
+      }
+    },
+    {
+      "name": "demo-1209113339-corex-d0be5e",
+      "uid": "185dbad4-d3fd-4d09-853e-60d943c32632",
+      "requestedAt": 1796816764.209082,
+      "state": "Deletion requested; controller cleanup pending",
+      "response": {
+        "apiVersion": "accelerator.qcrs.io/v1alpha1",
+        "kind": "AcceleratorWorkload",
+        "metadata": {
+          "creationTimestamp": "2026-12-09T11:33:40Z",
+          "deletionGracePeriodSeconds": 0,
+          "deletionTimestamp": "2026-12-09T11:46:04Z",
+          "finalizers": [
+            "accelerator.qcrs.io/workload-protection"
+          ],
+          "generation": 3,
+          "labels": {
+            "accelerator.qcrs.io/demo-run": "demo-1209113339-corex-d0be5e"
+          },
+          "managedFields": [
+            {
+              "apiVersion": "accelerator.qcrs.io/v1alpha1",
+              "fieldsType": "FieldsV1",
+              "fieldsV1": {
+                "f:metadata": {
+                  "f:labels": {
+                    ".": {},
+                    "f:accelerator.qcrs.io/demo-run": {}
+                  }
+                },
+                "f:spec": {
+                  ".": {},
+                  "f:accelerator": {
+                    ".": {},
+                    "f:containerName": {},
+                    "f:count": {},
+                    "f:deviceType": {},
+                    "f:vendor": {}
+                  },
+                  "f:placement": {
+                    ".": {},
+                    "f:mode": {},
+                    "f:order": {
+                      ".": {},
+                      "v:\"Local\"": {},
+                      "v:\"Remote\"": {}
+                    }
+                  },
+                  "f:podTemplate": {
+                    ".": {},
+                    "f:metadata": {
+                      ".": {},
+                      "f:labels": {
+                        ".": {},
+                        "f:accelerator.qcrs.io/demo-run": {}
+                      }
+                    },
+                    "f:spec": {
+                      ".": {},
+                      "f:activeDeadlineSeconds": {},
+                      "f:automountServiceAccountToken": {},
+                      "f:containers": {
+                        ".": {},
+                        "k:{\"name\":\"worker\"}": {
+                          ".": {},
+                          "f:command": {},
+                          "f:env": {
+                            ".": {},
+                            "k:{\"name\":\"DEMO_RUN_ID\"}": {
+                              ".": {},
+                              "f:name": {},
+                              "f:value": {}
+                            }
+                          },
+                          "f:image": {},
+                          "f:imagePullPolicy": {},
+                          "f:name": {},
+                          "f:resources": {
+                            ".": {},
+                            "f:limits": {
+                              ".": {},
+                              "f:memory": {}
+                            },
+                            "f:requests": {
+                              ".": {},
+                              "f:cpu": {},
+                              "f:memory": {}
+                            }
+                          },
+                          "f:securityContext": {
+                            ".": {},
+                            "f:allowPrivilegeEscalation": {},
+                            "f:capabilities": {
+                              ".": {},
+                              "f:drop": {}
+                            },
+                            "f:runAsNonRoot": {},
+                            "f:runAsUser": {}
+                          },
+                          "f:volumeMounts": {
+                            ".": {},
+                            "k:{\"mountPath\":\"/results\"}": {
+                              ".": {},
+                              "f:mountPath": {},
+                              "f:name": {}
+                            }
+                          }
+                        }
+                      },
+                      "f:restartPolicy": {},
+                      "f:securityContext": {
+                        ".": {},
+                        "f:fsGroup": {}
+                      },
+                      "f:volumes": {
+                        ".": {},
+                        "k:{\"name\":\"results\"}": {
+                          ".": {},
+                          "f:name": {},
+                          "f:persistentVolumeClaim": {
+                            ".": {},
+                            "f:claimName": {}
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "manager": "kubectl-create",
+              "operation": "Update",
+              "time": "2026-12-09T11:33:40Z"
+            },
+            {
+              "apiVersion": "accelerator.qcrs.io/v1alpha1",
+              "fieldsType": "FieldsV1",
+              "fieldsV1": {
+                "f:metadata": {
+                  "f:finalizers": {
+                    ".": {},
+                    "v:\"accelerator.qcrs.io/workload-protection\"": {}
+                  }
+                },
+                "f:spec": {
+                  "f:accelerator": {
+                    "f:memory": {}
+                  },
+                  "f:placement": {
+                    "f:reservationTTL": {}
+                  }
+                }
+              },
+              "manager": "manager",
+              "operation": "Update",
+              "time": "2026-12-09T11:33:40Z"
+            },
+            {
+              "apiVersion": "accelerator.qcrs.io/v1alpha1",
+              "fieldsType": "FieldsV1",
+              "fieldsV1": {
+                "f:status": {
+                  ".": {},
+                  "f:conditions": {
+                    ".": {},
+                    "k:{\"type\":\"Accepted\"}": {
+                      ".": {},
+                      "f:lastTransitionTime": {},
+                      "f:message": {},
+                      "f:observedGeneration": {},
+                      "f:reason": {},
+                      "f:status": {},
+                      "f:type": {}
+                    },
+                    "k:{\"type\":\"Selected\"}": {
+                      ".": {},
+                      "f:lastTransitionTime": {},
+                      "f:message": {},
+                      "f:observedGeneration": {},
+                      "f:reason": {},
+                      "f:status": {},
+                      "f:type": {}
+                    }
+                  },
+                  "f:observedGeneration": {},
+                  "f:phase": {}
+                }
+              },
+              "manager": "manager",
+              "operation": "Update",
+              "subresource": "status",
+              "time": "2026-12-09T11:33:40Z"
+            }
+          ],
+          "name": "demo-1209113339-corex-d0be5e",
+          "namespace": "accelerator-demo-v3",
+          "resourceVersion": "2081242",
+          "uid": "185dbad4-d3fd-4d09-853e-60d943c32632"
+        },
+        "spec": {
+          "accelerator": {
+            "containerName": "worker",
+            "count": 1,
+            "deviceType": "GPU",
+            "memory": "0",
+            "vendor": "iluvatar"
+          },
+          "placement": {
+            "mode": "Auto",
+            "order": [
+              "Local",
+              "Remote"
+            ],
+            "reservationTTL": "30m0s"
+          },
+          "podTemplate": {
+            "metadata": {
+              "labels": {
+                "accelerator.qcrs.io/demo-run": "demo-1209113339-corex-d0be5e"
+              }
+            },
+            "spec": {
+              "activeDeadlineSeconds": 3600,
+              "automountServiceAccountToken": false,
+              "containers": [
+                {
+                  "command": [
+                    "/opt/python/bin/python3",
+                    "/opt/demo/container_entry.py",
+                    "image",
+                    "corex",
+                    "demo",
+                    "/results"
+                  ],
+                  "env": [
+                    {
+                      "name": "DEMO_RUN_ID",
+                      "value": "demo-1209113339-corex-d0be5e"
+                    }
+                  ],
+                  "image": "corex-demo-workloads:demo-v3-20261209-final",
+                  "imagePullPolicy": "Never",
+                  "name": "worker",
+                  "resources": {
+                    "limits": {
+                      "memory": "4Gi"
+                    },
+                    "requests": {
+                      "cpu": "100m",
+                      "memory": "128Mi"
+                    }
+                  },
+                  "securityContext": {
+                    "allowPrivilegeEscalation": false,
+                    "capabilities": {
+                      "drop": [
+                        "ALL"
+                      ]
+                    },
+                    "runAsNonRoot": true,
+                    "runAsUser": 65532
+                  },
+                  "volumeMounts": [
+                    {
+                      "mountPath": "/results",
+                      "name": "results"
+                    }
+                  ]
+                }
+              ],
+              "restartPolicy": "Never",
+              "securityContext": {
+                "fsGroup": 65532
+              },
+              "volumes": [
+                {
+                  "name": "results",
+                  "persistentVolumeClaim": {
+                    "claimName": "demo-1209113339-corex-d0be5e"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-12-09T11:33:40Z",
+              "message": "workload specification is valid",
+              "observedGeneration": 2,
+              "reason": "Valid",
+              "status": "True",
+              "type": "Accepted"
+            },
+            {
+              "lastTransitionTime": "2026-12-09T11:33:40Z",
+              "message": "select accelerator: no candidate can satisfy 1 GPU device(s); 1 candidate(s) failed compatibility or health checks",
+              "observedGeneration": 2,
+              "reason": "Unschedulable",
+              "status": "False",
+              "type": "Selected"
+            }
+          ],
+          "observedGeneration": 2,
+          "phase": "Pending"
+        }
+      }
+    },
+    {
+      "name": "demo-1209113340-corex-3dcd6a",
+      "uid": "d87ba330-97bf-4c31-a5aa-6d258a8fe5c3",
+      "requestedAt": 1796816764.5053265,
+      "state": "Deletion requested; controller cleanup pending",
+      "response": {
+        "apiVersion": "accelerator.qcrs.io/v1alpha1",
+        "kind": "AcceleratorWorkload",
+        "metadata": {
+          "creationTimestamp": "2026-12-09T11:33:41Z",
+          "deletionGracePeriodSeconds": 0,
+          "deletionTimestamp": "2026-12-09T11:46:04Z",
+          "finalizers": [
+            "accelerator.qcrs.io/workload-protection"
+          ],
+          "generation": 3,
+          "labels": {
+            "accelerator.qcrs.io/demo-run": "demo-1209113340-corex-3dcd6a"
+          },
+          "managedFields": [
+            {
+              "apiVersion": "accelerator.qcrs.io/v1alpha1",
+              "fieldsType": "FieldsV1",
+              "fieldsV1": {
+                "f:metadata": {
+                  "f:labels": {
+                    ".": {},
+                    "f:accelerator.qcrs.io/demo-run": {}
+                  }
+                },
+                "f:spec": {
+                  ".": {},
+                  "f:accelerator": {
+                    ".": {},
+                    "f:containerName": {},
+                    "f:count": {},
+                    "f:deviceType": {},
+                    "f:vendor": {}
+                  },
+                  "f:placement": {
+                    ".": {},
+                    "f:mode": {},
+                    "f:order": {
+                      ".": {},
+                      "v:\"Local\"": {},
+                      "v:\"Remote\"": {}
+                    }
+                  },
+                  "f:podTemplate": {
+                    ".": {},
+                    "f:metadata": {
+                      ".": {},
+                      "f:labels": {
+                        ".": {},
+                        "f:accelerator.qcrs.io/demo-run": {}
+                      }
+                    },
+                    "f:spec": {
+                      ".": {},
+                      "f:activeDeadlineSeconds": {},
+                      "f:automountServiceAccountToken": {},
+                      "f:containers": {
+                        ".": {},
+                        "k:{\"name\":\"worker\"}": {
+                          ".": {},
+                          "f:command": {},
+                          "f:env": {
+                            ".": {},
+                            "k:{\"name\":\"DEMO_RUN_ID\"}": {
+                              ".": {},
+                              "f:name": {},
+                              "f:value": {}
+                            }
+                          },
+                          "f:image": {},
+                          "f:imagePullPolicy": {},
+                          "f:name": {},
+                          "f:resources": {
+                            ".": {},
+                            "f:limits": {
+                              ".": {},
+                              "f:memory": {}
+                            },
+                            "f:requests": {
+                              ".": {},
+                              "f:cpu": {},
+                              "f:memory": {}
+                            }
+                          },
+                          "f:securityContext": {
+                            ".": {},
+                            "f:allowPrivilegeEscalation": {},
+                            "f:capabilities": {
+                              ".": {},
+                              "f:drop": {}
+                            },
+                            "f:runAsNonRoot": {},
+                            "f:runAsUser": {}
+                          },
+                          "f:volumeMounts": {
+                            ".": {},
+                            "k:{\"mountPath\":\"/results\"}": {
+                              ".": {},
+                              "f:mountPath": {},
+                              "f:name": {}
+                            }
+                          }
+                        }
+                      },
+                      "f:restartPolicy": {},
+                      "f:securityContext": {
+                        ".": {},
+                        "f:fsGroup": {}
+                      },
+                      "f:volumes": {
+                        ".": {},
+                        "k:{\"name\":\"results\"}": {
+                          ".": {},
+                          "f:name": {},
+                          "f:persistentVolumeClaim": {
+                            ".": {},
+                            "f:claimName": {}
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "manager": "kubectl-create",
+              "operation": "Update",
+              "time": "2026-12-09T11:33:41Z"
+            },
+            {
+              "apiVersion": "accelerator.qcrs.io/v1alpha1",
+              "fieldsType": "FieldsV1",
+              "fieldsV1": {
+                "f:metadata": {
+                  "f:finalizers": {
+                    ".": {},
+                    "v:\"accelerator.qcrs.io/workload-protection\"": {}
+                  }
+                },
+                "f:spec": {
+                  "f:accelerator": {
+                    "f:memory": {}
+                  },
+                  "f:placement": {
+                    "f:reservationTTL": {}
+                  }
+                }
+              },
+              "manager": "manager",
+              "operation": "Update",
+              "time": "2026-12-09T11:33:41Z"
+            },
+            {
+              "apiVersion": "accelerator.qcrs.io/v1alpha1",
+              "fieldsType": "FieldsV1",
+              "fieldsV1": {
+                "f:status": {
+                  ".": {},
+                  "f:conditions": {
+                    ".": {},
+                    "k:{\"type\":\"Accepted\"}": {
+                      ".": {},
+                      "f:lastTransitionTime": {},
+                      "f:message": {},
+                      "f:observedGeneration": {},
+                      "f:reason": {},
+                      "f:status": {},
+                      "f:type": {}
+                    },
+                    "k:{\"type\":\"Selected\"}": {
+                      ".": {},
+                      "f:lastTransitionTime": {},
+                      "f:message": {},
+                      "f:observedGeneration": {},
+                      "f:reason": {},
+                      "f:status": {},
+                      "f:type": {}
+                    }
+                  },
+                  "f:observedGeneration": {},
+                  "f:phase": {}
+                }
+              },
+              "manager": "manager",
+              "operation": "Update",
+              "subresource": "status",
+              "time": "2026-12-09T11:33:41Z"
+            }
+          ],
+          "name": "demo-1209113340-corex-3dcd6a",
+          "namespace": "accelerator-demo-v3",
+          "resourceVersion": "2081244",
+          "uid": "d87ba330-97bf-4c31-a5aa-6d258a8fe5c3"
+        },
+        "spec": {
+          "accelerator": {
+            "containerName": "worker",
+            "count": 1,
+            "deviceType": "GPU",
+            "memory": "0",
+            "vendor": "iluvatar"
+          },
+          "placement": {
+            "mode": "Auto",
+            "order": [
+              "Local",
+              "Remote"
+            ],
+            "reservationTTL": "30m0s"
+          },
+          "podTemplate": {
+            "metadata": {
+              "labels": {
+                "accelerator.qcrs.io/demo-run": "demo-1209113340-corex-3dcd6a"
+              }
+            },
+            "spec": {
+              "activeDeadlineSeconds": 3600,
+              "automountServiceAccountToken": false,
+              "containers": [
+                {
+                  "command": [
+                    "/opt/python/bin/python3",
+                    "/opt/demo/container_entry.py",
+                    "image",
+                    "corex",
+                    "demo",
+                    "/results"
+                  ],
+                  "env": [
+                    {
+                      "name": "DEMO_RUN_ID",
+                      "value": "demo-1209113340-corex-3dcd6a"
+                    }
+                  ],
+                  "image": "corex-demo-workloads:demo-v3-20261209-final",
+                  "imagePullPolicy": "Never",
+                  "name": "worker",
+                  "resources": {
+                    "limits": {
+                      "memory": "4Gi"
+                    },
+                    "requests": {
+                      "cpu": "100m",
+                      "memory": "128Mi"
+                    }
+                  },
+                  "securityContext": {
+                    "allowPrivilegeEscalation": false,
+                    "capabilities": {
+                      "drop": [
+                        "ALL"
+                      ]
+                    },
+                    "runAsNonRoot": true,
+                    "runAsUser": 65532
+                  },
+                  "volumeMounts": [
+                    {
+                      "mountPath": "/results",
+                      "name": "results"
+                    }
+                  ]
+                }
+              ],
+              "restartPolicy": "Never",
+              "securityContext": {
+                "fsGroup": 65532
+              },
+              "volumes": [
+                {
+                  "name": "results",
+                  "persistentVolumeClaim": {
+                    "claimName": "demo-1209113340-corex-3dcd6a"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-12-09T11:33:41Z",
+              "message": "workload specification is valid",
+              "observedGeneration": 2,
+              "reason": "Valid",
+              "status": "True",
+              "type": "Accepted"
+            },
+            {
+              "lastTransitionTime": "2026-12-09T11:33:41Z",
+              "message": "select accelerator: no candidate can satisfy 1 GPU device(s); 1 candidate(s) failed compatibility or health checks",
+              "observedGeneration": 2,
+              "reason": "Unschedulable",
+              "status": "False",
+              "type": "Selected"
+            }
+          ],
+          "observedGeneration": 2,
+          "phase": "Pending"
+        }
+      }
+    },
+    {
+      "name": "demo-1209113340-corex-680dbe",
+      "uid": "d1a05a66-e570-46f2-b955-92f837fe3593",
+      "requestedAt": 1796816764.8043466,
+      "state": "Deletion requested; controller cleanup pending",
+      "response": {
+        "apiVersion": "accelerator.qcrs.io/v1alpha1",
+        "kind": "AcceleratorWorkload",
+        "metadata": {
+          "creationTimestamp": "2026-12-09T11:33:41Z",
+          "deletionGracePeriodSeconds": 0,
+          "deletionTimestamp": "2026-12-09T11:46:04Z",
+          "finalizers": [
+            "accelerator.qcrs.io/workload-protection"
+          ],
+          "generation": 3,
+          "labels": {
+            "accelerator.qcrs.io/demo-run": "demo-1209113340-corex-680dbe"
+          },
+          "managedFields": [
+            {
+              "apiVersion": "accelerator.qcrs.io/v1alpha1",
+              "fieldsType": "FieldsV1",
+              "fieldsV1": {
+                "f:metadata": {
+                  "f:labels": {
+                    ".": {},
+                    "f:accelerator.qcrs.io/demo-run": {}
+                  }
+                },
+                "f:spec": {
+                  ".": {},
+                  "f:accelerator": {
+                    ".": {},
+                    "f:containerName": {},
+                    "f:count": {},
+                    "f:deviceType": {},
+                    "f:vendor": {}
+                  },
+                  "f:placement": {
+                    ".": {},
+                    "f:mode": {},
+                    "f:order": {
+                      ".": {},
+                      "v:\"Local\"": {},
+                      "v:\"Remote\"": {}
+                    }
+                  },
+                  "f:podTemplate": {
+                    ".": {},
+                    "f:metadata": {
+                      ".": {},
+                      "f:labels": {
+                        ".": {},
+                        "f:accelerator.qcrs.io/demo-run": {}
+                      }
+                    },
+                    "f:spec": {
+                      ".": {},
+                      "f:activeDeadlineSeconds": {},
+                      "f:automountServiceAccountToken": {},
+                      "f:containers": {
+                        ".": {},
+                        "k:{\"name\":\"worker\"}": {
+                          ".": {},
+                          "f:command": {},
+                          "f:env": {
+                            ".": {},
+                            "k:{\"name\":\"DEMO_RUN_ID\"}": {
+                              ".": {},
+                              "f:name": {},
+                              "f:value": {}
+                            }
+                          },
+                          "f:image": {},
+                          "f:imagePullPolicy": {},
+                          "f:name": {},
+                          "f:resources": {
+                            ".": {},
+                            "f:limits": {
+                              ".": {},
+                              "f:memory": {}
+                            },
+                            "f:requests": {
+                              ".": {},
+                              "f:cpu": {},
+                              "f:memory": {}
+                            }
+                          },
+                          "f:securityContext": {
+                            ".": {},
+                            "f:allowPrivilegeEscalation": {},
+                            "f:capabilities": {
+                              ".": {},
+                              "f:drop": {}
+                            },
+                            "f:runAsNonRoot": {},
+                            "f:runAsUser": {}
+                          },
+                          "f:volumeMounts": {
+                            ".": {},
+                            "k:{\"mountPath\":\"/results\"}": {
+                              ".": {},
+                              "f:mountPath": {},
+                              "f:name": {}
+                            }
+                          }
+                        }
+                      },
+                      "f:restartPolicy": {},
+                      "f:securityContext": {
+                        ".": {},
+                        "f:fsGroup": {}
+                      },
+                      "f:volumes": {
+                        ".": {},
+                        "k:{\"name\":\"results\"}": {
+                          ".": {},
+                          "f:name": {},
+                          "f:persistentVolumeClaim": {
+                            ".": {},
+                            "f:claimName": {}
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "manager": "kubectl-create",
+              "operation": "Update",
+              "time": "2026-12-09T11:33:41Z"
+            },
+            {
+              "apiVersion": "accelerator.qcrs.io/v1alpha1",
+              "fieldsType": "FieldsV1",
+              "fieldsV1": {
+                "f:metadata": {
+                  "f:finalizers": {
+                    ".": {},
+                    "v:\"accelerator.qcrs.io/workload-protection\"": {}
+                  }
+                },
+                "f:spec": {
+                  "f:accelerator": {
+                    "f:memory": {}
+                  },
+                  "f:placement": {
+                    "f:reservationTTL": {}
+                  }
+                }
+              },
+              "manager": "manager",
+              "operation": "Update",
+              "time": "2026-12-09T11:33:41Z"
+            },
+            {
+              "apiVersion": "accelerator.qcrs.io/v1alpha1",
+              "fieldsType": "FieldsV1",
+              "fieldsV1": {
+                "f:status": {
+                  ".": {},
+                  "f:conditions": {
+                    ".": {},
+                    "k:{\"type\":\"Accepted\"}": {
+                      ".": {},
+                      "f:lastTransitionTime": {},
+                      "f:message": {},
+                      "f:observedGeneration": {},
+                      "f:reason": {},
+                      "f:status": {},
+                      "f:type": {}
+                    },
+                    "k:{\"type\":\"Selected\"}": {
+                      ".": {},
+                      "f:lastTransitionTime": {},
+                      "f:message": {},
+                      "f:observedGeneration": {},
+                      "f:reason": {},
+                      "f:status": {},
+                      "f:type": {}
+                    }
+                  },
+                  "f:observedGeneration": {},
+                  "f:phase": {}
+                }
+              },
+              "manager": "manager",
+              "operation": "Update",
+              "subresource": "status",
+              "time": "2026-12-09T11:33:41Z"
+            }
+          ],
+          "name": "demo-1209113340-corex-680dbe",
+          "namespace": "accelerator-demo-v3",
+          "resourceVersion": "2081247",
+          "uid": "d1a05a66-e570-46f2-b955-92f837fe3593"
+        },
+        "spec": {
+          "accelerator": {
+            "containerName": "worker",
+            "count": 1,
+            "deviceType": "GPU",
+            "memory": "0",
+            "vendor": "iluvatar"
+          },
+          "placement": {
+            "mode": "Auto",
+            "order": [
+              "Local",
+              "Remote"
+            ],
+            "reservationTTL": "30m0s"
+          },
+          "podTemplate": {
+            "metadata": {
+              "labels": {
+                "accelerator.qcrs.io/demo-run": "demo-1209113340-corex-680dbe"
+              }
+            },
+            "spec": {
+              "activeDeadlineSeconds": 3600,
+              "automountServiceAccountToken": false,
+              "containers": [
+                {
+                  "command": [
+                    "/opt/python/bin/python3",
+                    "/opt/demo/container_entry.py",
+                    "image",
+                    "corex",
+                    "demo",
+                    "/results"
+                  ],
+                  "env": [
+                    {
+                      "name": "DEMO_RUN_ID",
+                      "value": "demo-1209113340-corex-680dbe"
+                    }
+                  ],
+                  "image": "corex-demo-workloads:demo-v3-20261209-final",
+                  "imagePullPolicy": "Never",
+                  "name": "worker",
+                  "resources": {
+                    "limits": {
+                      "memory": "4Gi"
+                    },
+                    "requests": {
+                      "cpu": "100m",
+                      "memory": "128Mi"
+                    }
+                  },
+                  "securityContext": {
+                    "allowPrivilegeEscalation": false,
+                    "capabilities": {
+                      "drop": [
+                        "ALL"
+                      ]
+                    },
+                    "runAsNonRoot": true,
+                    "runAsUser": 65532
+                  },
+                  "volumeMounts": [
+                    {
+                      "mountPath": "/results",
+                      "name": "results"
+                    }
+                  ]
+                }
+              ],
+              "restartPolicy": "Never",
+              "securityContext": {
+                "fsGroup": 65532
+              },
+              "volumes": [
+                {
+                  "name": "results",
+                  "persistentVolumeClaim": {
+                    "claimName": "demo-1209113340-corex-680dbe"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-12-09T11:33:41Z",
+              "message": "workload specification is valid",
+              "observedGeneration": 2,
+              "reason": "Valid",
+              "status": "True",
+              "type": "Accepted"
+            },
+            {
+              "lastTransitionTime": "2026-12-09T11:33:41Z",
+              "message": "select accelerator: no candidate can satisfy 1 GPU device(s); 1 candidate(s) failed compatibility or health checks",
+              "observedGeneration": 2,
+              "reason": "Unschedulable",
+              "status": "False",
+              "type": "Selected"
+            }
+          ],
+          "observedGeneration": 2,
+          "phase": "Pending"
+        }
+      }
+    },
+    {
+      "name": "demo-1209113340-corex-fefbd9",
+      "uid": "5494733c-7774-4cff-9611-20f5d84bfa59",
+      "requestedAt": 1796816765.098543,
+      "state": "Deletion requested; controller cleanup pending",
+      "response": {
+        "apiVersion": "accelerator.qcrs.io/v1alpha1",
+        "kind": "AcceleratorWorkload",
+        "metadata": {
+          "creationTimestamp": "2026-12-09T11:33:41Z",
+          "deletionGracePeriodSeconds": 0,
+          "deletionTimestamp": "2026-12-09T11:46:05Z",
+          "finalizers": [
+            "accelerator.qcrs.io/workload-protection"
+          ],
+          "generation": 3,
+          "labels": {
+            "accelerator.qcrs.io/demo-run": "demo-1209113340-corex-fefbd9"
+          },
+          "managedFields": [
+            {
+              "apiVersion": "accelerator.qcrs.io/v1alpha1",
+              "fieldsType": "FieldsV1",
+              "fieldsV1": {
+                "f:metadata": {
+                  "f:labels": {
+                    ".": {},
+                    "f:accelerator.qcrs.io/demo-run": {}
+                  }
+                },
+                "f:spec": {
+                  ".": {},
+                  "f:accelerator": {
+                    ".": {},
+                    "f:containerName": {},
+                    "f:count": {},
+                    "f:deviceType": {},
+                    "f:vendor": {}
+                  },
+                  "f:placement": {
+                    ".": {},
+                    "f:mode": {},
+                    "f:order": {
+                      ".": {},
+                      "v:\"Local\"": {},
+                      "v:\"Remote\"": {}
+                    }
+                  },
+                  "f:podTemplate": {
+                    ".": {},
+                    "f:metadata": {
+                      ".": {},
+                      "f:labels": {
+                        ".": {},
+                        "f:accelerator.qcrs.io/demo-run": {}
+                      }
+                    },
+                    "f:spec": {
+                      ".": {},
+                      "f:activeDeadlineSeconds": {},
+                      "f:automountServiceAccountToken": {},
+                      "f:containers": {
+                        ".": {},
+                        "k:{\"name\":\"worker\"}": {
+                          ".": {},
+                          "f:command": {},
+                          "f:env": {
+                            ".": {},
+                            "k:{\"name\":\"DEMO_RUN_ID\"}": {
+                              ".": {},
+                              "f:name": {},
+                              "f:value": {}
+                            }
+                          },
+                          "f:image": {},
+                          "f:imagePullPolicy": {},
+                          "f:name": {},
+                          "f:resources": {
+                            ".": {},
+                            "f:limits": {
+                              ".": {},
+                              "f:memory": {}
+                            },
+                            "f:requests": {
+                              ".": {},
+                              "f:cpu": {},
+                              "f:memory": {}
+                            }
+                          },
+                          "f:securityContext": {
+                            ".": {},
+                            "f:allowPrivilegeEscalation": {},
+                            "f:capabilities": {
+                              ".": {},
+                              "f:drop": {}
+                            },
+                            "f:runAsNonRoot": {},
+                            "f:runAsUser": {}
+                          },
+                          "f:volumeMounts": {
+                            ".": {},
+                            "k:{\"mountPath\":\"/results\"}": {
+                              ".": {},
+                              "f:mountPath": {},
+                              "f:name": {}
+                            }
+                          }
+                        }
+                      },
+                      "f:restartPolicy": {},
+                      "f:securityContext": {
+                        ".": {},
+                        "f:fsGroup": {}
+                      },
+                      "f:volumes": {
+                        ".": {},
+                        "k:{\"name\":\"results\"}": {
+                          ".": {},
+                          "f:name": {},
+                          "f:persistentVolumeClaim": {
+                            ".": {},
+                            "f:claimName": {}
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "manager": "kubectl-create",
+              "operation": "Update",
+              "time": "2026-12-09T11:33:41Z"
+            },
+            {
+              "apiVersion": "accelerator.qcrs.io/v1alpha1",
+              "fieldsType": "FieldsV1",
+              "fieldsV1": {
+                "f:metadata": {
+                  "f:finalizers": {
+                    ".": {},
+                    "v:\"accelerator.qcrs.io/workload-protection\"": {}
+                  }
+                },
+                "f:spec": {
+                  "f:accelerator": {
+                    "f:memory": {}
+                  },
+                  "f:placement": {
+                    "f:reservationTTL": {}
+                  }
+                }
+              },
+              "manager": "manager",
+              "operation": "Update",
+              "time": "2026-12-09T11:33:41Z"
+            },
+            {
+              "apiVersion": "accelerator.qcrs.io/v1alpha1",
+              "fieldsType": "FieldsV1",
+              "fieldsV1": {
+                "f:status": {
+                  ".": {},
+                  "f:conditions": {
+                    ".": {},
+                    "k:{\"type\":\"Accepted\"}": {
+                      ".": {},
+                      "f:lastTransitionTime": {},
+                      "f:message": {},
+                      "f:observedGeneration": {},
+                      "f:reason": {},
+                      "f:status": {},
+                      "f:type": {}
+                    },
+                    "k:{\"type\":\"Selected\"}": {
+                      ".": {},
+                      "f:lastTransitionTime": {},
+                      "f:message": {},
+                      "f:observedGeneration": {},
+                      "f:reason": {},
+                      "f:status": {},
+                      "f:type": {}
+                    }
+                  },
+                  "f:observedGeneration": {},
+                  "f:phase": {}
+                }
+              },
+              "manager": "manager",
+              "operation": "Update",
+              "subresource": "status",
+              "time": "2026-12-09T11:33:41Z"
+            }
+          ],
+          "name": "demo-1209113340-corex-fefbd9",
+          "namespace": "accelerator-demo-v3",
+          "resourceVersion": "2081249",
+          "uid": "5494733c-7774-4cff-9611-20f5d84bfa59"
+        },
+        "spec": {
+          "accelerator": {
+            "containerName": "worker",
+            "count": 1,
+            "deviceType": "GPU",
+            "memory": "0",
+            "vendor": "iluvatar"
+          },
+          "placement": {
+            "mode": "Auto",
+            "order": [
+              "Local",
+              "Remote"
+            ],
+            "reservationTTL": "30m0s"
+          },
+          "podTemplate": {
+            "metadata": {
+              "labels": {
+                "accelerator.qcrs.io/demo-run": "demo-1209113340-corex-fefbd9"
+              }
+            },
+            "spec": {
+              "activeDeadlineSeconds": 3600,
+              "automountServiceAccountToken": false,
+              "containers": [
+                {
+                  "command": [
+                    "/opt/python/bin/python3",
+                    "/opt/demo/container_entry.py",
+                    "image",
+                    "corex",
+                    "demo",
+                    "/results"
+                  ],
+                  "env": [
+                    {
+                      "name": "DEMO_RUN_ID",
+                      "value": "demo-1209113340-corex-fefbd9"
+                    }
+                  ],
+                  "image": "corex-demo-workloads:demo-v3-20261209-final",
+                  "imagePullPolicy": "Never",
+                  "name": "worker",
+                  "resources": {
+                    "limits": {
+                      "memory": "4Gi"
+                    },
+                    "requests": {
+                      "cpu": "100m",
+                      "memory": "128Mi"
+                    }
+                  },
+                  "securityContext": {
+                    "allowPrivilegeEscalation": false,
+                    "capabilities": {
+                      "drop": [
+                        "ALL"
+                      ]
+                    },
+                    "runAsNonRoot": true,
+                    "runAsUser": 65532
+                  },
+                  "volumeMounts": [
+                    {
+                      "mountPath": "/results",
+                      "name": "results"
+                    }
+                  ]
+                }
+              ],
+              "restartPolicy": "Never",
+              "securityContext": {
+                "fsGroup": 65532
+              },
+              "volumes": [
+                {
+                  "name": "results",
+                  "persistentVolumeClaim": {
+                    "claimName": "demo-1209113340-corex-fefbd9"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-12-09T11:33:41Z",
+              "message": "workload specification is valid",
+              "observedGeneration": 2,
+              "reason": "Valid",
+              "status": "True",
+              "type": "Accepted"
+            },
+            {
+              "lastTransitionTime": "2026-12-09T11:33:41Z",
+              "message": "select accelerator: no candidate can satisfy 1 GPU device(s); 1 candidate(s) failed compatibility or health checks",
+              "observedGeneration": 2,
+              "reason": "Unschedulable",
+              "status": "False",
+              "type": "Selected"
+            }
+          ],
+          "observedGeneration": 2,
+          "phase": "Pending"
+        }
+      }
+    },
+    {
+      "name": "demo-1209113341-corex-07c8b2",
+      "uid": "6caf46d4-7e6c-4b61-86dd-969410bfa3e5",
+      "requestedAt": 1796816765.3991427,
+      "state": "Deletion requested; controller cleanup pending",
+      "response": {
+        "apiVersion": "accelerator.qcrs.io/v1alpha1",
+        "kind": "AcceleratorWorkload",
+        "metadata": {
+          "creationTimestamp": "2026-12-09T11:33:42Z",
+          "deletionGracePeriodSeconds": 0,
+          "deletionTimestamp": "2026-12-09T11:46:05Z",
+          "finalizers": [
+            "accelerator.qcrs.io/workload-protection"
+          ],
+          "generation": 3,
+          "labels": {
+            "accelerator.qcrs.io/demo-run": "demo-1209113341-corex-07c8b2"
+          },
+          "managedFields": [
+            {
+              "apiVersion": "accelerator.qcrs.io/v1alpha1",
+              "fieldsType": "FieldsV1",
+              "fieldsV1": {
+                "f:metadata": {
+                  "f:labels": {
+                    ".": {},
+                    "f:accelerator.qcrs.io/demo-run": {}
+                  }
+                },
+                "f:spec": {
+                  ".": {},
+                  "f:accelerator": {
+                    ".": {},
+                    "f:containerName": {},
+                    "f:count": {},
+                    "f:deviceType": {},
+                    "f:vendor": {}
+                  },
+                  "f:placement": {
+                    ".": {},
+                    "f:mode": {},
+                    "f:order": {
+                      ".": {},
+                      "v:\"Local\"": {},
+                      "v:\"Remote\"": {}
+                    }
+                  },
+                  "f:podTemplate": {
+                    ".": {},
+                    "f:metadata": {
+                      ".": {},
+                      "f:labels": {
+                        ".": {},
+                        "f:accelerator.qcrs.io/demo-run": {}
+                      }
+                    },
+                    "f:spec": {
+                      ".": {},
+                      "f:activeDeadlineSeconds": {},
+                      "f:automountServiceAccountToken": {},
+                      "f:containers": {
+                        ".": {},
+                        "k:{\"name\":\"worker\"}": {
+                          ".": {},
+                          "f:command": {},
+                          "f:env": {
+                            ".": {},
+                            "k:{\"name\":\"DEMO_RUN_ID\"}": {
+                              ".": {},
+                              "f:name": {},
+                              "f:value": {}
+                            }
+                          },
+                          "f:image": {},
+                          "f:imagePullPolicy": {},
+                          "f:name": {},
+                          "f:resources": {
+                            ".": {},
+                            "f:limits": {
+                              ".": {},
+                              "f:memory": {}
+                            },
+                            "f:requests": {
+                              ".": {},
+                              "f:cpu": {},
+                              "f:memory": {}
+                            }
+                          },
+                          "f:securityContext": {
+                            ".": {},
+                            "f:allowPrivilegeEscalation": {},
+                            "f:capabilities": {
+                              ".": {},
+                              "f:drop": {}
+                            },
+                            "f:runAsNonRoot": {},
+                            "f:runAsUser": {}
+                          },
+                          "f:volumeMounts": {
+                            ".": {},
+                            "k:{\"mountPath\":\"/results\"}": {
+                              ".": {},
+                              "f:mountPath": {},
+                              "f:name": {}
+                            }
+                          }
+                        }
+                      },
+                      "f:restartPolicy": {},
+                      "f:securityContext": {
+                        ".": {},
+                        "f:fsGroup": {}
+                      },
+                      "f:volumes": {
+                        ".": {},
+                        "k:{\"name\":\"results\"}": {
+                          ".": {},
+                          "f:name": {},
+                          "f:persistentVolumeClaim": {
+                            ".": {},
+                            "f:claimName": {}
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "manager": "kubectl-create",
+              "operation": "Update",
+              "time": "2026-12-09T11:33:42Z"
+            },
+            {
+              "apiVersion": "accelerator.qcrs.io/v1alpha1",
+              "fieldsType": "FieldsV1",
+              "fieldsV1": {
+                "f:metadata": {
+                  "f:finalizers": {
+                    ".": {},
+                    "v:\"accelerator.qcrs.io/workload-protection\"": {}
+                  }
+                },
+                "f:spec": {
+                  "f:accelerator": {
+                    "f:memory": {}
+                  },
+                  "f:placement": {
+                    "f:reservationTTL": {}
+                  }
+                }
+              },
+              "manager": "manager",
+              "operation": "Update",
+              "time": "2026-12-09T11:33:42Z"
+            },
+            {
+              "apiVersion": "accelerator.qcrs.io/v1alpha1",
+              "fieldsType": "FieldsV1",
+              "fieldsV1": {
+                "f:status": {
+                  ".": {},
+                  "f:conditions": {
+                    ".": {},
+                    "k:{\"type\":\"Accepted\"}": {
+                      ".": {},
+                      "f:lastTransitionTime": {},
+                      "f:message": {},
+                      "f:observedGeneration": {},
+                      "f:reason": {},
+                      "f:status": {},
+                      "f:type": {}
+                    },
+                    "k:{\"type\":\"Selected\"}": {
+                      ".": {},
+                      "f:lastTransitionTime": {},
+                      "f:message": {},
+                      "f:observedGeneration": {},
+                      "f:reason": {},
+                      "f:status": {},
+                      "f:type": {}
+                    }
+                  },
+                  "f:observedGeneration": {},
+                  "f:phase": {}
+                }
+              },
+              "manager": "manager",
+              "operation": "Update",
+              "subresource": "status",
+              "time": "2026-12-09T11:33:42Z"
+            }
+          ],
+          "name": "demo-1209113341-corex-07c8b2",
+          "namespace": "accelerator-demo-v3",
+          "resourceVersion": "2081251",
+          "uid": "6caf46d4-7e6c-4b61-86dd-969410bfa3e5"
+        },
+        "spec": {
+          "accelerator": {
+            "containerName": "worker",
+            "count": 1,
+            "deviceType": "GPU",
+            "memory": "0",
+            "vendor": "iluvatar"
+          },
+          "placement": {
+            "mode": "Auto",
+            "order": [
+              "Local",
+              "Remote"
+            ],
+            "reservationTTL": "30m0s"
+          },
+          "podTemplate": {
+            "metadata": {
+              "labels": {
+                "accelerator.qcrs.io/demo-run": "demo-1209113341-corex-07c8b2"
+              }
+            },
+            "spec": {
+              "activeDeadlineSeconds": 3600,
+              "automountServiceAccountToken": false,
+              "containers": [
+                {
+                  "command": [
+                    "/opt/python/bin/python3",
+                    "/opt/demo/container_entry.py",
+                    "image",
+                    "corex",
+                    "demo",
+                    "/results"
+                  ],
+                  "env": [
+                    {
+                      "name": "DEMO_RUN_ID",
+                      "value": "demo-1209113341-corex-07c8b2"
+                    }
+                  ],
+                  "image": "corex-demo-workloads:demo-v3-20261209-final",
+                  "imagePullPolicy": "Never",
+                  "name": "worker",
+                  "resources": {
+                    "limits": {
+                      "memory": "4Gi"
+                    },
+                    "requests": {
+                      "cpu": "100m",
+                      "memory": "128Mi"
+                    }
+                  },
+                  "securityContext": {
+                    "allowPrivilegeEscalation": false,
+                    "capabilities": {
+                      "drop": [
+                        "ALL"
+                      ]
+                    },
+                    "runAsNonRoot": true,
+                    "runAsUser": 65532
+                  },
+                  "volumeMounts": [
+                    {
+                      "mountPath": "/results",
+                      "name": "results"
+                    }
+                  ]
+                }
+              ],
+              "restartPolicy": "Never",
+              "securityContext": {
+                "fsGroup": 65532
+              },
+              "volumes": [
+                {
+                  "name": "results",
+                  "persistentVolumeClaim": {
+                    "claimName": "demo-1209113341-corex-07c8b2"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-12-09T11:33:42Z",
+              "message": "workload specification is valid",
+              "observedGeneration": 2,
+              "reason": "Valid",
+              "status": "True",
+              "type": "Accepted"
+            },
+            {
+              "lastTransitionTime": "2026-12-09T11:33:42Z",
+              "message": "select accelerator: no candidate can satisfy 1 GPU device(s); 1 candidate(s) failed compatibility or health checks",
+              "observedGeneration": 2,
+              "reason": "Unschedulable",
+              "status": "False",
+              "type": "Selected"
+            }
+          ],
+          "observedGeneration": 2,
+          "phase": "Pending"
+        }
+      }
+    },
+    {
+      "name": "demo-1209113341-corex-7da139",
+      "uid": "42c8a8bb-ba3a-40f9-a28f-c968fd2972bc",
+      "requestedAt": 1796816765.7017052,
+      "state": "Deletion requested; controller cleanup pending",
+      "response": {
+        "apiVersion": "accelerator.qcrs.io/v1alpha1",
+        "kind": "AcceleratorWorkload",
+        "metadata": {
+          "creationTimestamp": "2026-12-09T11:33:42Z",
+          "deletionGracePeriodSeconds": 0,
+          "deletionTimestamp": "2026-12-09T11:46:05Z",
+          "finalizers": [
+            "accelerator.qcrs.io/workload-protection"
+          ],
+          "generation": 3,
+          "labels": {
+            "accelerator.qcrs.io/demo-run": "demo-1209113341-corex-7da139"
+          },
+          "managedFields": [
+            {
+              "apiVersion": "accelerator.qcrs.io/v1alpha1",
+              "fieldsType": "FieldsV1",
+              "fieldsV1": {
+                "f:metadata": {
+                  "f:labels": {
+                    ".": {},
+                    "f:accelerator.qcrs.io/demo-run": {}
+                  }
+                },
+                "f:spec": {
+                  ".": {},
+                  "f:accelerator": {
+                    ".": {},
+                    "f:containerName": {},
+                    "f:count": {},
+                    "f:deviceType": {},
+                    "f:vendor": {}
+                  },
+                  "f:placement": {
+                    ".": {},
+                    "f:mode": {},
+                    "f:order": {
+                      ".": {},
+                      "v:\"Local\"": {},
+                      "v:\"Remote\"": {}
+                    }
+                  },
+                  "f:podTemplate": {
+                    ".": {},
+                    "f:metadata": {
+                      ".": {},
+                      "f:labels": {
+                        ".": {},
+                        "f:accelerator.qcrs.io/demo-run": {}
+                      }
+                    },
+                    "f:spec": {
+                      ".": {},
+                      "f:activeDeadlineSeconds": {},
+                      "f:automountServiceAccountToken": {},
+                      "f:containers": {
+                        ".": {},
+                        "k:{\"name\":\"worker\"}": {
+                          ".": {},
+                          "f:command": {},
+                          "f:env": {
+                            ".": {},
+                            "k:{\"name\":\"DEMO_RUN_ID\"}": {
+                              ".": {},
+                              "f:name": {},
+                              "f:value": {}
+                            }
+                          },
+                          "f:image": {},
+                          "f:imagePullPolicy": {},
+                          "f:name": {},
+                          "f:resources": {
+                            ".": {},
+                            "f:limits": {
+                              ".": {},
+                              "f:memory": {}
+                            },
+                            "f:requests": {
+                              ".": {},
+                              "f:cpu": {},
+                              "f:memory": {}
+                            }
+                          },
+                          "f:securityContext": {
+                            ".": {},
+                            "f:allowPrivilegeEscalation": {},
+                            "f:capabilities": {
+                              ".": {},
+                              "f:drop": {}
+                            },
+                            "f:runAsNonRoot": {},
+                            "f:runAsUser": {}
+                          },
+                          "f:volumeMounts": {
+                            ".": {},
+                            "k:{\"mountPath\":\"/results\"}": {
+                              ".": {},
+                              "f:mountPath": {},
+                              "f:name": {}
+                            }
+                          }
+                        }
+                      },
+                      "f:restartPolicy": {},
+                      "f:securityContext": {
+                        ".": {},
+                        "f:fsGroup": {}
+                      },
+                      "f:volumes": {
+                        ".": {},
+                        "k:{\"name\":\"results\"}": {
+                          ".": {},
+                          "f:name": {},
+                          "f:persistentVolumeClaim": {
+                            ".": {},
+                            "f:claimName": {}
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "manager": "kubectl-create",
+              "operation": "Update",
+              "time": "2026-12-09T11:33:42Z"
+            },
+            {
+              "apiVersion": "accelerator.qcrs.io/v1alpha1",
+              "fieldsType": "FieldsV1",
+              "fieldsV1": {
+                "f:metadata": {
+                  "f:finalizers": {
+                    ".": {},
+                    "v:\"accelerator.qcrs.io/workload-protection\"": {}
+                  }
+                },
+                "f:spec": {
+                  "f:accelerator": {
+                    "f:memory": {}
+                  },
+                  "f:placement": {
+                    "f:reservationTTL": {}
+                  }
+                }
+              },
+              "manager": "manager",
+              "operation": "Update",
+              "time": "2026-12-09T11:33:42Z"
+            },
+            {
+              "apiVersion": "accelerator.qcrs.io/v1alpha1",
+              "fieldsType": "FieldsV1",
+              "fieldsV1": {
+                "f:status": {
+                  ".": {},
+                  "f:conditions": {
+                    ".": {},
+                    "k:{\"type\":\"Accepted\"}": {
+                      ".": {},
+                      "f:lastTransitionTime": {},
+                      "f:message": {},
+                      "f:observedGeneration": {},
+                      "f:reason": {},
+                      "f:status": {},
+                      "f:type": {}
+                    },
+                    "k:{\"type\":\"Selected\"}": {
+                      ".": {},
+                      "f:lastTransitionTime": {},
+                      "f:message": {},
+                      "f:observedGeneration": {},
+                      "f:reason": {},
+                      "f:status": {},
+                      "f:type": {}
+                    }
+                  },
+                  "f:observedGeneration": {},
+                  "f:phase": {}
+                }
+              },
+              "manager": "manager",
+              "operation": "Update",
+              "subresource": "status",
+              "time": "2026-12-09T11:33:42Z"
+            }
+          ],
+          "name": "demo-1209113341-corex-7da139",
+          "namespace": "accelerator-demo-v3",
+          "resourceVersion": "2081254",
+          "uid": "42c8a8bb-ba3a-40f9-a28f-c968fd2972bc"
+        },
+        "spec": {
+          "accelerator": {
+            "containerName": "worker",
+            "count": 1,
+            "deviceType": "GPU",
+            "memory": "0",
+            "vendor": "iluvatar"
+          },
+          "placement": {
+            "mode": "Auto",
+            "order": [
+              "Local",
+              "Remote"
+            ],
+            "reservationTTL": "30m0s"
+          },
+          "podTemplate": {
+            "metadata": {
+              "labels": {
+                "accelerator.qcrs.io/demo-run": "demo-1209113341-corex-7da139"
+              }
+            },
+            "spec": {
+              "activeDeadlineSeconds": 3600,
+              "automountServiceAccountToken": false,
+              "containers": [
+                {
+                  "command": [
+                    "/opt/python/bin/python3",
+                    "/opt/demo/container_entry.py",
+                    "image",
+                    "corex",
+                    "demo",
+                    "/results"
+                  ],
+                  "env": [
+                    {
+                      "name": "DEMO_RUN_ID",
+                      "value": "demo-1209113341-corex-7da139"
+                    }
+                  ],
+                  "image": "corex-demo-workloads:demo-v3-20261209-final",
+                  "imagePullPolicy": "Never",
+                  "name": "worker",
+                  "resources": {
+                    "limits": {
+                      "memory": "4Gi"
+                    },
+                    "requests": {
+                      "cpu": "100m",
+                      "memory": "128Mi"
+                    }
+                  },
+                  "securityContext": {
+                    "allowPrivilegeEscalation": false,
+                    "capabilities": {
+                      "drop": [
+                        "ALL"
+                      ]
+                    },
+                    "runAsNonRoot": true,
+                    "runAsUser": 65532
+                  },
+                  "volumeMounts": [
+                    {
+                      "mountPath": "/results",
+                      "name": "results"
+                    }
+                  ]
+                }
+              ],
+              "restartPolicy": "Never",
+              "securityContext": {
+                "fsGroup": 65532
+              },
+              "volumes": [
+                {
+                  "name": "results",
+                  "persistentVolumeClaim": {
+                    "claimName": "demo-1209113341-corex-7da139"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-12-09T11:33:42Z",
+              "message": "workload specification is valid",
+              "observedGeneration": 2,
+              "reason": "Valid",
+              "status": "True",
+              "type": "Accepted"
+            },
+            {
+              "lastTransitionTime": "2026-12-09T11:33:42Z",
+              "message": "select accelerator: no candidate can satisfy 1 GPU device(s); 1 candidate(s) failed compatibility or health checks",
+              "observedGeneration": 2,
+              "reason": "Unschedulable",
+              "status": "False",
+              "type": "Selected"
+            }
+          ],
+          "observedGeneration": 2,
+          "phase": "Pending"
+        }
+      }
+    }
+  ]
+}

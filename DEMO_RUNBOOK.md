@@ -9,12 +9,11 @@
 直接使用普通终端：
 
 ```bash
-./start-demo.sh             # 窗口 A：直接打开 Client，默认 Managed
-./start-demo.sh observer    # 窗口 B：另开普通终端运行，观察持卡端
-./start-demo.sh             # 窗口 C：需要第二个 Client 时再开普通终端运行
+./start-demo.sh             # 客户端：统一工作台
+./start-demo.sh             # 服务端：另一个普通终端打开相同工作台
 ```
 
-方向键选设备和任务，Enter 提交，Q 退出。Standalone 使用 `./start-demo.sh standalone`。脚本自动定位仓库、读取本机配置并为 Docker Client 选择受限凭据，不创建控制面或 Runtime Server。
+方向键选择应用和设备，Enter 先查看运行说明，Y 明确确认后才提交，Esc 返回，Q 退出。两端查看同一控制面的运行记录；本次同机模拟也共享导出结果目录。主页无任务侧栏，详细日志只在 3 详细日志中展开。Standalone 使用 `./start-demo.sh standalone`。脚本不创建控制面或 Runtime Server。
 
 以下命令用于查看现有部署和详细入口：
 
@@ -28,9 +27,9 @@
 
 | 窗口 | 本轮实际命令 | 用途 |
 |---|---|---|
-| A：Client | `KUBECONFIG=bin/demo/credentials-v3/demo-operator.json DEMO_CONFIG=bin/demo/config.v3.json ./demo-docker.sh interactive --mode managed` | 无卡、无 SDK、无 Docker Socket 的普通 CLI 容器；提交和查看任务 |
-| B：Observer | `./demo.sh --config bin/demo/config.v3.json observe all --source direct` | 持卡宿主机真实 HTTP、ixsmi/cnmon、只读 Runtime 日志 |
-| C：第二 Client | `KUBECONFIG=bin/demo/credentials-v3/demo-operator.json DEMO_CONFIG=bin/demo/config.v3.json ./demo-docker.sh interactive --mode managed` | 同一 CLI 的另一个独立窗口，查看已有任务、提交竞争任务 |
+| A：客户端 | `./start-demo.sh` | 选择、确认提交并查看运行与结果；CLI 无设备、SDK 或 Docker Socket |
+| B：服务端 | `./start-demo.sh` | 同一个工作台，查看相同运行与结果及服务端执行摘要 |
+| 可选：原生诊断 | `./demo.sh --config bin/demo/config.v3.json observe all --source direct` | 需要深入排障时使用本机 ixsmi/cnmon、HTTP 和只读原生日志 |
 
 Host Client 可使用 `./demo.sh --config bin/demo/config.v3.json interactive`。Standalone 从 Host Client 启动；CLI 容器没有 Docker Socket，其提示会引导使用宿主机入口。Platform Observer 使用 `demo-monitor.json` 只读凭据：
 
@@ -53,11 +52,11 @@ Direct 不需要 kubeconfig，也不调用 Kubernetes CLI。Runtime 日志文件
 
 ## 页面与任务
 
-Client：`1 Home`、`2 Jobs`、`3 Logs`、`4 Resources`、`5 Results`；Observer：`1 Home`、`2 Logs`、`3 Resources`。`H` 帮助，`Q` 退出观察。上下选择任务，左右选择后端，`M` 切换执行模式，`P` 切换 Smoke/Medium/Large/Demo，Enter 提交。API 正常执行 Smoke，不人为延长。
+统一工作台：`1 工作台`、`2 运行记录`、`3 详细日志`、`4 设备`、`5 结果`。H 帮助，Q 退出。上下选择应用，左右选择设备，M 执行模式，P Smoke/Medium/Large/Demo；Enter 查看运行说明，Y 确认提交。API 正常执行 Smoke，不人为延长。
 
 首页流程来自 Workload UID、Conditions、Decision、Pod UID、Lease 和应用事件。未观测到的阶段显示 Not observed；Kernel submitted 与 Sync completed 分开。Session 活跃、Pod Running、执行成功、数值通过和资源释放是不同状态。当前结果保留到显式切换任务，改变待提交任务不会清空上一次结果。
 
-Jobs 上下选择任何本 namespace 已有任务，Enter 回首页，`C` 只取消所选 UID，`R` 恢复采集已完成 Managed 任务的产物。退出 TUI 不删除 Workload；宿主机后台收集继续。Docker 内后台收集尚未完成时 wrapper 会保留会话容器并打印真实 reopen/stop 命令。
+运行记录页上下选择本 namespace 已有运行，Enter 查看，C 显示所选 UID 的取消说明，Y 确认取消，R 恢复采集已完成 Managed 任务的产物。退出 TUI 不删除 Workload；宿主机后台收集继续。Docker 内后台收集尚未完成时 wrapper 会保留会话容器并打印真实 reopen/stop 命令。
 
 Logs：`S` 切换 Application/Runtime/Controller/Scheduler Events/Launcher；上下滚动，`F` 暂停/恢复跟随，`/` 输入关键词，`+/-` 修改 tail，`E` 导出原始日志。应用日志按 Pod UID 读取；事件按 Workload/Pod UID 过滤；Runtime 没有 run-ID handshake，明确标为 aggregate source window，不归给某个任务。Pending 没有 Pod 时展示实际 Unschedulable 原因。
 

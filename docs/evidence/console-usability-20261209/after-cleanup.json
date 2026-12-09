@@ -1,0 +1,109 @@
+{
+  "result": "PASS",
+  "at": 1796817306.1296992,
+  "activeWorkloads": 0,
+  "backends": {
+    "corex": {
+      "status": {
+        "activeSessions": 0,
+        "available": 1,
+        "capacity": {
+          "available": 1,
+          "total": 1
+        },
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-11-16T08:31:40Z",
+            "message": "endpoint exposes 1 statically validated device(s)",
+            "observedGeneration": 12,
+            "reason": "ConfigurationValid",
+            "status": "True",
+            "type": "Configured"
+          },
+          {
+            "lastTransitionTime": "2026-12-09T10:43:15Z",
+            "message": "runtime responded with device enumeration and live session/cleanup accounting; this is not a kernel correctness test",
+            "observedGeneration": 12,
+            "reason": "RuntimeObserved",
+            "status": "True",
+            "type": "Ready"
+          },
+          {
+            "lastTransitionTime": "2026-12-09T11:45:23Z",
+            "message": "runtime sessions and the ledger are observationally compatible; aggregate counts cannot prove session ownership",
+            "observedGeneration": 12,
+            "reason": "SessionsAccounted",
+            "status": "True",
+            "type": "SessionsConsistent"
+          }
+        ],
+        "confidence": "Observed",
+        "health": "Healthy",
+        "message": "runtime responded with device enumeration and live session/cleanup accounting; this is not a kernel correctness test",
+        "observationSource": "remote-probe",
+        "observedAt": "2026-12-09T11:55:03Z",
+        "observedGeneration": 12,
+        "reason": "RuntimeObserved"
+      },
+      "http": {
+        "schemaVersion": 1,
+        "driver": "corex-remote",
+        "healthy": true,
+        "capacity": 1,
+        "activeSessions": 0,
+        "cleanupErrors": 0
+      }
+    },
+    "mlu": {
+      "status": {
+        "activeSessions": 0,
+        "available": 1,
+        "capacity": {
+          "available": 1,
+          "total": 1
+        },
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-11-16T03:58:55Z",
+            "message": "endpoint exposes 1 statically validated device(s)",
+            "observedGeneration": 2,
+            "reason": "ConfigurationValid",
+            "status": "True",
+            "type": "Configured"
+          },
+          {
+            "lastTransitionTime": "2026-12-09T10:44:00Z",
+            "message": "runtime responded with device enumeration and live session/cleanup accounting; this is not a kernel correctness test",
+            "observedGeneration": 2,
+            "reason": "RuntimeObserved",
+            "status": "True",
+            "type": "Ready"
+          },
+          {
+            "lastTransitionTime": "2026-12-09T10:44:00Z",
+            "message": "runtime sessions and the ledger are observationally compatible; aggregate counts cannot prove session ownership",
+            "observedGeneration": 2,
+            "reason": "SessionsAccounted",
+            "status": "True",
+            "type": "SessionsConsistent"
+          }
+        ],
+        "confidence": "Observed",
+        "health": "Healthy",
+        "message": "runtime responded with device enumeration and live session/cleanup accounting; this is not a kernel correctness test",
+        "observationSource": "remote-probe",
+        "observedAt": "2026-12-09T11:55:04Z",
+        "observedGeneration": 2,
+        "reason": "RuntimeObserved"
+      },
+      "http": {
+        "schemaVersion": 1,
+        "driver": "mlu-remote",
+        "healthy": true,
+        "capacity": 1,
+        "activeSessions": 0,
+        "cleanupErrors": 0
+      }
+    }
+  }
+}

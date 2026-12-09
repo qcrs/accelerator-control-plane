@@ -221,7 +221,8 @@ class ConsoleTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             app.system.config['results']=tmp;folder=Path(tmp)/'a/platform';folder.mkdir(parents=True)
             write(folder/'submitted.json',{'metadata':{'name':'a','uid':'created-uid'}})
-            app.key('c');self.assertEqual(app.cancel_request,{'name':'a','uid':'created-uid'})
+            app.key('c');self.assertIsNone(app.cancel_request);self.assertEqual(app.confirmation['uid'],'created-uid')
+            app.key('y');self.assertEqual(app.cancel_request,{'name':'a','uid':'created-uid'})
 
 
 class ReportTests(unittest.TestCase):

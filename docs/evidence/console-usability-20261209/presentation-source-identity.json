@@ -1,0 +1,26 @@
+{
+  "result": "PASS",
+  "at": 1796818832.2063963,
+  "runId": "demo-1209120324-mlu-8f15dd",
+  "image": "accelerator-demo-cli:demo-v3-unified-20261209",
+  "imageIdentity": {
+    "dockerImageID": "sha256:7a35fdf7471b491e43f5642e015136f7ab4d91620d29fb3223b23db17cd7f8fb",
+    "descriptor": {
+      "digest": "sha256:7a35fdf7471b491e43f5642e015136f7ab4d91620d29fb3223b23db17cd7f8fb",
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "size": 2311
+    },
+    "repoDigests": [
+      "accelerator-demo-cli@sha256:7a35fdf7471b491e43f5642e015136f7ab4d91620d29fb3223b23db17cd7f8fb"
+    ],
+    "architecture": "arm64",
+    "manifestDigest": "sha256:7a35fdf7471b491e43f5642e015136f7ab4d91620d29fb3223b23db17cd7f8fb"
+  },
+  "hashes": {
+    "demo/terminal.py": "2a959dd320da385698ab372e3c1291c2863bd74880d50138440ccb31a597f56b",
+    "demo/test_terminal.py": "f0ae97bce17a7746c9ae015e9f294adc132ee9cb628f715784e02412e9838a91",
+    "demo/test_v3.py": "2867d637b62dfbdbe837c677c4408ba236d8e387d46bc6d2f90a3a4401a8d84b"
+  },
+  "activeWorkloads": 0,
+  "scope": "final presentation replays the same real verified result, including persisted sync; both ordinary PTY interaction and actual submission are recorded separately"
+}

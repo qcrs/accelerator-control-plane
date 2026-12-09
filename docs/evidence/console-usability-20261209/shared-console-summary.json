@@ -1,0 +1,19 @@
+{
+  "result": "PASS",
+  "runId": "demo-1209120324-mlu-8f15dd",
+  "uid": "5441be34-9895-45fb-bf7e-2888f3676010",
+  "at": 1796817854.5801039,
+  "output": "server310p:/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209120324-mlu-8f15dd",
+  "assertions": [
+    "same default workbench in client/server entry",
+    "application arrow keys work",
+    "eight Enter presses create no workload",
+    "scale/batches visible before confirmation",
+    "only Y submits",
+    "one actual MLU Transformer Demo workload",
+    "both ordinary PTYs follow identical UID",
+    "home has no raw Runtime logs",
+    "independent numerical PASS and own release",
+    "both workbenches display actual result"
+  ]
+}

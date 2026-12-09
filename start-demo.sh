@@ -7,26 +7,32 @@ export DEMO_CONFIG=${DEMO_CONFIG:-bin/demo/config.local.json}
 
 role=${1:-client}
 if (( $# )); then shift; fi
+prepare_terminal() {
+    if [[ ! -t 0 || ! -t 1 ]]; then
+      printf '请在普通交互终端运行 ./start-demo.sh；SSH 连接请分配终端（ssh -t）。\n' >&2
+      exit 1
+    fi
+    export TERM=${TERM:-xterm-256color}
+    if [[ "$TERM" == dumb ]]; then export TERM=xterm-256color; fi
+}
 case "$role" in
-  client)
+  client|server|observer)
+    prepare_terminal
     export KUBECONFIG=${DEMO_KUBECONFIG:-bin/demo/credentials-v3/demo-operator.json}
-    printf '打开客户端：方向键选设备和任务，Enter 提交，Q 退出。\n'
-    exec ./demo-docker.sh interactive --mode managed "$@"
-    ;;
-  observer)
-    printf '打开持卡端观察：真实设备、Runtime 会话和日志；Q 退出。\n'
-    exec ./demo.sh --config "$DEMO_CONFIG" observe all --source direct "$@"
+    printf '打开统一工作台：选择应用 → Enter 查看运行说明 → Y 确认提交。两端使用同一入口。\n'
+    exec ./demo-docker.sh --lang zh interactive --mode managed "$@"
     ;;
   standalone)
-    printf '打开 Standalone 客户端：直接连接已配置的 Runtime；Q 退出。\n'
-    exec ./demo.sh --config "$DEMO_CONFIG" interactive --mode standalone "$@"
+    prepare_terminal
+    printf '打开 Standalone 工作台：Enter 查看运行说明，Y 确认；Q 退出。\n'
+    exec ./demo.sh --config "$DEMO_CONFIG" --lang zh interactive --mode standalone "$@"
     ;;
   -h|--help|help)
     printf '%s\n' \
-      './start-demo.sh              当前终端打开 Client（默认 Managed）' \
-      './start-demo.sh observer     另一个普通终端打开持卡端 Observer' \
-      './start-demo.sh standalone   当前终端打开 Standalone Client' \
-      '方向键选择，Enter 提交，1–5 切页，Q 退出。'
+      './start-demo.sh              客户端和服务端都打开相同工作台' \
+      './start-demo.sh standalone   直接 TCP 执行模式（宿主机入口）' \
+      '方向键选择应用和设备，Enter 查看说明，Y 确认运行，Q 退出。' \
+      '原 client / server / observer 参数均兼容为同一个工作台。'
     ;;
   *)
     printf '未知入口：%s；运行 ./start-demo.sh --help 查看用法。\n' "$role" >&2

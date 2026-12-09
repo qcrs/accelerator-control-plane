@@ -1,4 +1,4 @@
-> 当前演示为 V3：同一 CLI 的 Client 五页和 Observer 三页；支持 Demo 真计算批次、普通并发任务、YAML 提交、UID 取消/恢复及日志/产物导出。入口为 `./demo.sh` / `./demo-docker.sh`，两端命令与实际端口见 [DEMO_RUNBOOK.md](DEMO_RUNBOOK.md)，最新实测状态见 [DEMO_VALIDATION_REPORT.md](DEMO_VALIDATION_REPORT.md)。本轮为 Same-host isolated TCP，多窗口模拟两端。
+> 当前入口是统一工作台：客户端和服务端都运行 `./start-demo.sh`，查看同一平台的运行、结果和设备执行摘要。Enter 查看运行说明，Y 明确确认后才提交，详细日志按需展开。两端配置见 [DEMO_RUNBOOK.md](DEMO_RUNBOOK.md)。本轮为 Same-host isolated TCP，多窗口模拟两端；V3 完整计算验收见 [DEMO_VALIDATION_REPORT.md](DEMO_VALIDATION_REPORT.md)。
 
 # 单机多窗口真实演示 / Same-host multi-window demonstration
 
@@ -8,7 +8,7 @@
 
 完整现场步骤见 [DEMO_RUNBOOK.md](DEMO_RUNBOOK.md)。本轮结果及范围以 [DEMO_VALIDATION_REPORT.md](DEMO_VALIDATION_REPORT.md) 和 `DEMO_VALIDATION_SUMMARY.json` 为准；失败尝试也保留在 `results/`，不计入最终通过数。
 
-**直接启动：`./start-demo.sh`。** 当前普通终端打开 Client；另开普通终端运行 `./start-demo.sh observer` 查看持卡端。方向键选卡和任务，Enter 提交，`1–5` 切页，Q 退出。脚本接好已有配置和 Docker Client 的受限凭据，底层复用 `demo.sh` / `demo-docker.sh`。完整按键见 [TERMINAL_GUIDE.md](TERMINAL_GUIDE.md)。
+**直接启动：`./start-demo.sh`。** 两端使用相同入口和界面。方向键选择应用与设备，Enter 查看规模和排队说明，Y 确认提交，1–5 切页，Q 退出。脚本接好已有配置和受限凭据，底层复用 `demo.sh` / `demo-docker.sh`。完整按键见 [TERMINAL_GUIDE.md](TERMINAL_GUIDE.md)。
 
 ## 已配置主机直接使用
 

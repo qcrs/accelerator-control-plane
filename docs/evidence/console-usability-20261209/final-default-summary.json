@@ -1,0 +1,33 @@
+{
+  "result": "PASS",
+  "at": 1796818493.7328622,
+  "sameResult": "demo-1209120324-mlu-8f15dd",
+  "activeWorkloads": 0,
+  "codeHashes": {
+    "demo/terminal.py": "463653793c81511082a49b180c934b75310b3606ef3b243a3e56cad9e2883c78",
+    "demo/test_terminal.py": "4638ea6d1851f7d2e6e314cfd8f268104641f11116bcf4b8ad35b42a767708e8",
+    "demo/test_v3.py": "2867d637b62dfbdbe837c677c4408ba236d8e387d46bc6d2f90a3a4401a8d84b"
+  },
+  "image": "accelerator-demo-cli:demo-v3-unified-20261209",
+  "imageIdentity": {
+    "dockerImageID": "sha256:4f265df52816c23ac2140beb8e230a63f1ccf22bd65c1483968f7298aae4c98e",
+    "descriptor": {
+      "digest": "sha256:4f265df52816c23ac2140beb8e230a63f1ccf22bd65c1483968f7298aae4c98e",
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "size": 2311
+    },
+    "repoDigests": [
+      "accelerator-demo-cli@sha256:4f265df52816c23ac2140beb8e230a63f1ccf22bd65c1483968f7298aae4c98e"
+    ],
+    "architecture": "arm64",
+    "manifestDigest": "sha256:4f265df52816c23ac2140beb8e230a63f1ccf22bd65c1483968f7298aae4c98e"
+  },
+  "checks": [
+    "both default script entries open same workbench",
+    "run records select a visible actual run",
+    "both display same real numerical PASS",
+    "default flow collapsed",
+    "no new workload on viewing results",
+    "host and CLI image source identical"
+  ]
+}

@@ -4,7 +4,7 @@
   "build": "bin/demo/build",
   "results": "results",
   "topology": "Same-host isolated TCP",
-  "cliImage": "accelerator-demo-cli:demo-v3-20261209-final",
+  "cliImage": "accelerator-demo-cli:demo-v3-unified-20261209",
   "backends": {
     "corex": {
       "endpointName": "corex-remote-server",

@@ -9,7 +9,7 @@ from unittest.mock import Mock,patch
 from rich.console import Console
 from .cli import parser
 from .system import server_inventory
-from .terminal import TerminalApp,Reader,stage_event
+from .terminal import TerminalApp,Reader,Keyboard,stage_event
 from .ui import snapshot
 
 class TerminalTests(unittest.TestCase):
@@ -18,10 +18,13 @@ class TerminalTests(unittest.TestCase):
         system.config={'backends':{'corex':{},'mlu':{}},'systemNamespace':'system','results':'/tmp/unused-terminal-test'}
         return TerminalApp(system,args,role,Console(file=io.StringIO(),width=width,height=24))
 
-    def test_five_pages_and_one_enter_to_start(self):
+    def test_five_pages_and_explicit_confirmation_to_start(self):
         app=self.app();app.key('right');self.assertEqual(app.backends[app.device],'mlu')
         app.key('down');self.assertEqual(app.task,1)
-        with patch.object(app,'submit') as submit:app.key('enter');submit.assert_called_once()
+        with patch.object(app,'submit') as submit:
+            app.key('enter');submit.assert_not_called()
+            for _ in range(8):app.key('enter')
+            submit.assert_not_called();app.key('y');submit.assert_called_once()
         self.assertEqual(app.page,'home');app.key('2');self.assertEqual(app.page,'jobs')
         app.key('3');self.assertEqual(app.page,'logs');app.key('4');self.assertEqual(app.page,'resources')
         app.key('5');self.assertEqual(app.page,'results');app.key('escape');self.assertEqual(app.page,'home')
@@ -60,7 +63,63 @@ class TerminalTests(unittest.TestCase):
     def test_pipeline_requires_observed_events(self):
         app=self.app()
         with app.console.capture() as stream:app.console.print(app.pipeline_panel())
-        self.assertIn('Not observed',stream.get());self.assertNotIn('Sync observed',stream.get())
+        self.assertIn('Awaiting submission',stream.get());self.assertNotIn('Sync observed',stream.get())
+
+    def test_keyboard_accepts_application_arrows_and_one_crlf_enter(self):
+        keyboard=Keyboard();keyboard.fd=0
+        for sequence,key in [('\x1bOA','up'),('\x1bOB','down'),('\x1bOC','right'),('\x1bOD','left'),('\r\n','enter')]:
+            keyboard.pending=sequence;self.assertEqual(keyboard.read(0),key);self.assertEqual(keyboard.pending,'')
+
+    def test_home_has_no_task_sidebar_or_raw_runtime_json(self):
+        app=self.app(width=132)
+        with patch.object(app,'task_panel',side_effect=AssertionError('old sidebar used')):
+            with app.console.capture() as stream:app.console.print(app.render())
+        self.assertIn('No run submitted',stream.get());self.assertNotIn('DEMO_SERVER_EVENT',stream.get())
+
+    def test_flow_details_are_explicitly_expanded(self):
+        app=self.app();self.assertFalse(app.flow_details)
+        app.key('d');self.assertTrue(app.flow_details)
+        app.key('d');self.assertFalse(app.flow_details)
+
+    def test_run_records_select_a_visible_existing_run(self):
+        app=self.app();app.workloads=[{'metadata':{'name':'newest'}},{'metadata':{'name':'older'}}]
+        app.key('2');self.assertEqual(app.selected_id,'newest')
+        app.key('enter');self.assertEqual(app.page,'home');self.assertEqual(app.selected_id,'newest')
+
+    def test_compact_flow_reads_own_persisted_sync_event(self):
+        app=self.app();app.args.lang='en';app.selected_id='finished'
+        with tempfile.TemporaryDirectory() as directory:
+            app.system.config['results']=directory;folder=Path(directory)/'finished';folder.mkdir()
+            (folder/'stdout.log').write_text('DEMO_EVENT {"stage":"compute_sync_completed"}\n')
+            self.assertIn('✓ Sync',app.flow_summary().plain)
+
+    def test_completed_run_does_not_keep_submitted_notice(self):
+        app=self.app();app.args.lang='zh';app.selected_id='done';app.summaries={'done':{'result':'PASS','verification':'PASS'}};app.notice='Submitted; press 2 for all jobs'
+        with app.console.capture() as stream:app.console.print(app.render())
+        self.assertIn('执行和数值校验已通过',stream.get());self.assertNotIn('press 2 for all jobs',stream.get())
+
+    def test_confirmation_can_be_cancelled_and_does_not_change_selection(self):
+        app=self.app();app.key('enter');device=app.device
+        with patch.object(app,'submit') as submit:
+            app.key('right');self.assertEqual(app.device,device)
+            app.key('escape');app.key('y');submit.assert_not_called()
+
+    def test_confirmation_shows_real_demo_scale_and_busy_queue(self):
+        app=self.app();app.resources=[dict(backend='corex',model='MR-V100',sessions=1,reserved=1)]
+        app.key('enter')
+        with app.console.capture() as stream:app.console.print(app.confirmation_panel())
+        self.assertIn('5,000,000',stream.get());self.assertIn('256',stream.get());self.assertIn('48',stream.get())
+        self.assertIn('Device busy',stream.get())
+
+    def test_isolated_scheduling_cannot_be_confirmed_while_busy(self):
+        app=self.app();app.task=4;app.resources=[dict(backend='corex',sessions=1,reserved=1)]
+        with patch.object(app,'submit') as submit:app.key('enter');app.key('y');submit.assert_not_called()
+
+    def test_custom_file_requires_confirmation_after_typing(self):
+        app=self.app();app.task=5;app.key('enter')
+        for c in '/inputs/job.json':app.key(c)
+        app.key('enter');app.key('enter');self.assertIsNone(app.custom_request)
+        app.key('y');self.assertEqual(app.custom_request,'/inputs/job.json')
 
     def test_old_matrix_summary_is_not_a_job(self):
         from .verification import write
