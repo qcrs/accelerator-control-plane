@@ -13,17 +13,17 @@
     "manifestDigest": "sha256:61557888080c34565a6b85383ea31789e306aa693cb74fbb18c06605204e488c"
   },
   "accelerator-demo-cli:demo-v3-20261209-final": {
-    "dockerImageID": "sha256:b3f7b14c418ec4bd11491b961b9fecd99ca6f158e028be0fc570f7ff2e105c64",
+    "dockerImageID": "sha256:ffa509c20f2fc9fb897986cdb632de9500bba30c860cb020b64ab59daad612d2",
     "descriptor": {
-      "digest": "sha256:b3f7b14c418ec4bd11491b961b9fecd99ca6f158e028be0fc570f7ff2e105c64",
+      "digest": "sha256:ffa509c20f2fc9fb897986cdb632de9500bba30c860cb020b64ab59daad612d2",
       "mediaType": "application/vnd.oci.image.manifest.v1+json",
       "size": 2311
     },
     "repoDigests": [
-      "accelerator-demo-cli@sha256:b3f7b14c418ec4bd11491b961b9fecd99ca6f158e028be0fc570f7ff2e105c64"
+      "accelerator-demo-cli@sha256:ffa509c20f2fc9fb897986cdb632de9500bba30c860cb020b64ab59daad612d2"
     ],
     "architecture": "arm64",
-    "manifestDigest": "sha256:b3f7b14c418ec4bd11491b961b9fecd99ca6f158e028be0fc570f7ff2e105c64"
+    "manifestDigest": "sha256:ffa509c20f2fc9fb897986cdb632de9500bba30c860cb020b64ab59daad612d2"
   },
   "corex-custom-compute:demo-v3-20261209": {
     "dockerImageID": "sha256:bac7d86987928225bdbdfc4d1692f306b3047884701ea357811f07c3e388365f",

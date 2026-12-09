@@ -14,6 +14,7 @@
     "demo/report.py": "4f43ad818c5102e65557e333a422a41333d49ca2d695c3022a5d78a06ae027b3",
     "demo/package.py": "d2d1a02eab6de51b1136df83116555bbf26af5933c19ca5081667a2dc558fa14",
     "demo/lifecycle.py": "c430a0ff4991e533734debb30aa445ad2210563894b7c05058042d7abea6e030",
-    "demo/test_terminal.py": "64e473452013db054dca5b69942e03c963a0099f150bcf9cfaca34d0b846a77f"
+    "demo/test_terminal.py": "64e473452013db054dca5b69942e03c963a0099f150bcf9cfaca34d0b846a77f",
+    "demo/build_images.py": "ec75a45937d2999ba8fbfb28d875e75adbb02f281db2ca21b437435b3277dac5"
   }
 }

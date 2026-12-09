@@ -27,7 +27,7 @@ def exported_image_info(archive,images):
     with tarfile.open(archive) as source:
         for entry in json.load(source.extractfile('manifest.json')):
             digest='sha256:'+hashlib.sha256(source.extractfile(entry['Config']).read()).hexdigest()
-            for tag in entry.get('RepoTags',[]):
+            for tag in entry.get('RepoTags') or []:
                 if tag in images:images[tag]['configDigest']=digest
     return images
 

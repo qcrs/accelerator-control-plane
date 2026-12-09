@@ -16,7 +16,7 @@
     "demo/report.py": "4f43ad818c5102e65557e333a422a41333d49ca2d695c3022a5d78a06ae027b3",
     "demo/verification.py": "97013423ed1828d31f9da8f4cc989989cc502985d829ae7a78b816c0f2454b9c",
     "demo/kmeans.mlu": "838a4109079eacbb56639bd90e552528e1693378c7ec74915b36f9eb58bb39c2",
-    "demo/build_images.py": "54eb896c4518e5c675d080d50462c485acad9edbe7963d7ed313a96aa3cfe0c7",
+    "demo/build_images.py": "ec75a45937d2999ba8fbfb28d875e75adbb02f281db2ca21b437435b3277dac5",
     "demo/hold.cu": "42f335bd11133e7ef87e088cda4155e2c4d485f546d44f5dc7bfd010a0d1bbb5",
     "demo/api.py": "2a257c7bed21415747a6d4cee8813d61c7c482ee315ab5c91b47072a1be9aa8b",
     "demo/test_demo.py": "942f54dc1c4ebfea3052b79c26970ff5013302c2c10db8cb80cec810b55c43e8",
