@@ -12,6 +12,7 @@ import sys
 
 from .system import ROOT, System, command, direct_row, endpoint_row, host_inspect, observe, platform_inspect
 from .verification import load, verify_run, write
+from .profiles import SIZES
 
 
 def globals_(p, defaults=False):
@@ -41,7 +42,12 @@ def parser():
     s=sub("interactive");s.add_argument('--mode',choices=['managed','standalone'],default='managed')
     s=sub('client');s.add_argument('--mode',choices=['managed','standalone'],default='managed')
     sub('servers')
-    s=sub("run");s.add_argument("experiment",choices=["api","transformer","image","kmeans"]);s.add_argument("--backend",choices=["corex","mlu","both"],required=True);s.add_argument("--mode",choices=["managed","standalone"],default="managed");s.add_argument("--size",choices=["smoke","medium","large"],default="smoke");s.add_argument("--endpoint");s.add_argument("--observer-url")
+    s=sub("run");s.add_argument("experiment",choices=["api","transformer","image","kmeans"]);s.add_argument("--backend",choices=["corex","mlu","both"],required=True);s.add_argument("--mode",choices=["managed","standalone"],default="managed");s.add_argument("--size",choices=SIZES,default="smoke");s.add_argument("--endpoint");s.add_argument("--observer-url");s.add_argument('--verification',choices=['isolated','job'],default='isolated')
+    s=sub('submit');s.add_argument('file',type=Path)
+    sub('jobs')
+    s=sub('template');s.add_argument('--backend',choices=['corex','mlu'],required=True);s.add_argument('--image',required=True);s.add_argument('--name',default='custom-compute');s.add_argument('--file',type=Path)
+    s=sub('cancel');s.add_argument('name');s.add_argument('--uid')
+    s=sub('resume');s.add_argument('run_id')
     s=sub("logs");s.add_argument("kind",choices=["workload","runtime","controller","file"]);s.add_argument("name",nargs="?");s.add_argument('--source',choices=['platform','direct'],default='platform');s.add_argument("--tail",type=int,default=100);s.add_argument("--follow",action="store_true");s.add_argument("--since");s.add_argument("--grep");s.add_argument("--level");s.add_argument("--raw",action="store_true");s.add_argument("--export",type=Path)
     s=sub("events");s.add_argument("name",nargs="?")
     s=sub("describe");s.add_argument("kind",choices=["workload","endpoint","pod","lease"]);s.add_argument("name")
@@ -49,7 +55,7 @@ def parser():
         s=sub(name);s.add_argument("run_id");s.add_argument("--export",type=Path)
     s=sub("build");s.add_argument("--export",action="store_true");s.add_argument("--import-k3s",action="store_true")
     s=sub("windows");s.add_argument("--session")
-    s=sub("test");s.add_argument("scenario",choices=["scheduling","occupation","standalone","local","recovery","matrix","platform"]);s.add_argument("--backend",choices=["corex","mlu","both"],default="both");s.add_argument("--allow-disruption",action="store_true")
+    s=sub("test");s.add_argument("scenario",choices=["scheduling","scheduling-demo","occupation","standalone","local","recovery","matrix","platform"]);s.add_argument("--backend",choices=["corex","mlu","both"],default="both");s.add_argument("--allow-disruption",action="store_true")
     s=sub("stop");s.add_argument("--cleanup-run");s.add_argument("--confirm",action="store_true");s.add_argument('--server',choices=['corex','mlu'])
     return p
 
@@ -84,12 +90,23 @@ def logs(system,args):
         if args.kind=="workload":
             w=system.get("acceleratorworkload",args.name,ns)
             ref=w.get("status",{}).get("podRef")
-            if not ref:raise ValueError("任务 Pod 尚未创建 / Pod not created")
+            if not ref:
+                from .jobs import reason
+                print('[WAIT] Pending; Pod not created: '+reason(w),flush=True)
+                if not args.follow:return
+                import time
+                while not ref:
+                    time.sleep(1)
+                    current=system.get('acceleratorworkload',args.name,ns)
+                    if current['metadata']['uid']!=w['metadata']['uid']:raise ValueError('Workload replaced; UID mismatch')
+                    if current.get('status',{}).get('phase')=='Failed':raise RuntimeError(reason(current))
+                    ref=current.get('status',{}).get('podRef')
             pod=system.get("pod",ref["name"],ns)
             if pod["metadata"]["uid"]!=ref["uid"]:raise ValueError("Pod 已替换 / Pod replaced; UID mismatch")
-            states=[v.get('state',{}) for v in pod.get('status',{}).get('containerStatuses',[]) if v['name']=='worker']
+            container_name=w.get('spec',{}).get('accelerator',{}).get('containerName','worker')
+            states=[v.get('state',{}) for v in pod.get('status',{}).get('containerStatuses',[]) if v['name']==container_name]
             if not states or 'waiting' in states[0]:raise ValueError("容器等待 / Container waiting: "+json.dumps(states))
-            target=ref["name"];container=["-c","worker"]
+            target=ref["name"];container=["-c",container_name]
         elif args.kind=="runtime":target=system.config["backends"][args.name]["serverResource"];ns=system.config["systemNamespace"];container=[]
         else:target="deployment/accelerator-manager";ns=system.config["systemNamespace"];container=["--all-pods=true"]
         argv += ["logs",target,"-n",ns,*container,"--timestamps","--tail="+str(args.tail)]
@@ -118,6 +135,27 @@ def main(argv=None):
     if args.command is None:args.command='interactive';args.mode='managed'
     if args.no_color:os.environ["NO_COLOR"]="1"
     system=System(args.config,args.context,args.namespace)
+    if args.command in {'submit','jobs','template','cancel'}:
+        from . import jobs
+        if args.command=='submit':emit(args,jobs.submit(system,args.file))
+        elif args.command=='jobs':emit(args,jobs.list_jobs(system))
+        elif args.command=='cancel':emit(args,jobs.cancel(system,args.name,args.uid))
+        else:
+            spec=jobs.template(system,args.backend,args.image,args.name)
+            if args.file:write(args.file,spec)
+            else:emit(args,spec)
+        return 0
+    if args.command=='resume':
+        root=Path(system.config['results']);folder=(root/args.run_id).resolve()
+        if not folder.is_relative_to(root.resolve()) or folder==root.resolve():raise ValueError('invalid run ID')
+        if (folder/'custom-workload.json').exists():
+            from .jobs import collect_custom
+            emit(args,collect_custom(system,folder));return 0
+        request=load(folder/'request.json')
+        if request['mode']!='managed':raise ValueError('resume collects existing Managed jobs only')
+        args.experiment=request['experiment'];args.size=request['profile'];args.mode='managed';args.verification='job';args.resume=args.run_id;args.out=str(root);args.endpoint=None;args.observer_url=None
+        from .runner import Execution
+        Execution(system,args,request['backend']).run();return 0
     if args.command=="run":
         if args.mode=="managed" and args.endpoint:raise ValueError("Managed 由控制面选择地址 / Managed rejects --endpoint override")
         if args.backend=="both" and (args.endpoint or args.observer_url):raise ValueError("--backend both requires separate backend addresses in config")
@@ -127,7 +165,16 @@ def main(argv=None):
             execution=None
             try:execution=Execution(system,args,backend);execution.run()
             except Exception as e:
-                if execution:write(execution.folder/"failure.json",{"result":"FAIL","error":str(e)})
+                if execution:
+                    cancelled=str(e).startswith('Cancelled:')
+                    failure={"result":"Cancelled" if cancelled else "FAIL",'execution':'Cancelled' if cancelled else 'Failed',"error":str(e),'runId':execution.id,'verification':'Not performed' if cancelled else 'Not passed','release':'Inspect cancellation evidence' if cancelled else 'Unknown','output':system.result_location(execution.folder),'recovery':'./demo.sh resume '+execution.id if args.mode=='managed' and not cancelled else 'Inspect retained logs'}
+                    if not cancelled and (execution.folder/'platform/workload.json').is_file():
+                        failure['execution']=load(execution.folder/'platform/workload.json').get('status',{}).get('phase','Unknown')
+                        if (execution.folder/'platform/pod.json').is_file():
+                            from .jobs import worker_exit
+                            failure['exitCode']=worker_exit(load(execution.folder/'platform/pod.json'))
+                        if (execution.folder/'platform/lease.json').is_file():failure['release']=load(execution.folder/'platform/lease.json').get('status',{}).get('phase','Unknown')
+                    write(execution.folder/"failure.json",failure);write(execution.folder/'summary.json',failure)
                 print(f"[FAIL] {backend}: {e}",file=sys.stderr,flush=True);failures.append(str(e))
         return 1 if failures else 0
     if args.command=="inspect":
@@ -213,10 +260,14 @@ def main(argv=None):
         if not folder.is_relative_to(root) or folder==root:raise ValueError('run ID escapes results directory')
         if args.command=='verify':emit(args,verify_run(folder))
         else:
-            emit(args,{'runId':args.run_id,'files':[str(p.relative_to(folder)) for p in folder.rglob('*') if p.is_file()]})
+            if not folder.is_dir():raise FileNotFoundError('No local results: '+args.run_id+'; use jobs / describe workload to inspect platform state')
+            summary=load(folder/'summary.json') if (folder/'summary.json').is_file() else {'result':'Pending','export':'Pending export; ./demo.sh resume '+args.run_id}
+            emit(args,{'runId':args.run_id,'output':system.result_location(folder),'summary':summary,'files':[str(p.relative_to(folder)) for p in folder.rglob('*') if p.is_file()]})
         if args.export:shutil.copytree(folder,args.export/args.run_id,dirs_exist_ok=False)
     elif args.command=="windows":
-        print('在普通终端分别打开 / Open in separate ordinary terminals:\n\n  客户端 / Client\n  ./demo.sh\n\n  持卡节点 / Accelerator node\n  ./demo.sh observe corex --observer-url http://127.0.0.1:<published-observation-port>\n\n无需终端复用器；节点和实际端口请查看 ./demo.sh servers / Use ./demo.sh servers for real nodes and ports.')
+        cfg=shlex.quote(str(Path(args.config).resolve()))
+        print('客户端 / Client:\n  ./demo.sh --config '+cfg+' interactive --mode managed\n持卡主机 / Accelerator host (same configured CLI checkout):\n  ./demo.sh --config '+cfg+' observe all --source direct\nTopology: '+system.config.get('topology','Unknown'))
+        for b,c in system.config['backends'].items():print(b+': TCP '+c.get('computeEndpoint','Not configured')+' | HTTP '+c.get('observationURL','Not configured')+' | Log '+c.get('serverLogFile','Not configured'))
     elif args.command=='servers':
         from .system import server_inventory
         emit(args,server_inventory(system))
@@ -227,9 +278,15 @@ def main(argv=None):
         from .lifecycle import preflight,start
         result=preflight(system,args.mode) if args.command=='preflight' else start(system,args)
         emit(args,result)
+        if args.command=='start':
+            print('\n异构加速器管理平台 / Accelerator Control Plane\nClient: '+os.uname().nodename+' | Mode: '+args.mode+' | Controller: '+('Ready' if result.get('controller',{}).get('status',{}).get('readyReplicas',0)>0 else 'N/A' if args.mode=='standalone' else 'Not ready')+'\nTopology: '+system.config.get('topology','Unknown'),flush=True)
+            for backend,cfg in system.config['backends'].items():
+                endpoint=result.get('backends',{}).get(backend,{}).get('endpoint',{})
+                print(backend+' | Service TCP: '+endpoint.get('spec',{}).get('address','N/A')+' | Client TCP: '+cfg.get('computeEndpoint','Not configured')+' | Observation HTTP: '+cfg.get('observationURL','Not configured'),flush=True)
+            print('远端观测 / Observer on accelerator host:\n  ./demo.sh --config '+shlex.quote(str(Path(args.config).resolve()))+' observe all --source direct',flush=True)
         if result.get('state')=='NOT READY':return 1
     elif args.command=="build":
-        command(['bash',ROOT/'demo/build.sh',*(['--export'] if args.export else []),*(['--import-k3s'] if args.import_k3s else [])],timeout=3600)
+        command(['bash',ROOT/'demo/build.sh','--config',str(args.config),*(['--export'] if args.export else []),*(['--import-k3s'] if args.import_k3s else [])],timeout=3600)
     elif args.command=="test":
         from .scenarios import run
         return run(system,args)

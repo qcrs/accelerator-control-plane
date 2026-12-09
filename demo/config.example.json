@@ -4,21 +4,26 @@
   "build": "bin/demo/build",
   "results": "results",
   "topology": "Same-host isolated TCP",
-  "cliImage": "accelerator-demo-cli:simple-20261209-r2",
+  "cliImage": "accelerator-demo-cli:demo-v3-20261209-final",
   "backends": {
     "corex": {
       "endpointName": "corex-remote-server",
       "serverResource": "statefulset/corex-remote-server",
-      "image": "corex-demo-workloads:demo-v2-20261209c",
+      "image": "corex-demo-workloads:demo-v3-20261209-final",
       "clientImage": "corex-remote-client:arm64-observed-v1",
-      "serverImage": "corex-remote-server:arm64-demo-v2-20261209"
+      "serverImage": "corex-remote-server:arm64-demo-v2-20261209",
+      "customImage": "corex-custom-compute:demo-v3-20261209"
     },
     "mlu": {
       "endpointName": "mlu-remote-server",
       "serverResource": "deployment/mlu-remote-server",
-      "image": "mlu-demo-workloads:demo-v2-20261209b",
+      "serverEnv": {
+        "MLU_REMOTE_SESSION_DEVICE_BYTES": "2147483648"
+      },
+      "image": "mlu-demo-workloads:demo-v3-20261209-final",
       "clientImage": "mlu-remote-client:arm64-observed-v1",
-      "serverImage": "mlu-remote-server:arm64-demo-v2-20261209"
+      "serverImage": "mlu-remote-server:arm64-demo-v2-20261209",
+      "customImage": "mlu-custom-compute:demo-v3-20261209"
     }
   }
 }

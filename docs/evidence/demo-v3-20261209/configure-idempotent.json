@@ -1,0 +1,8 @@
+{
+  "result": "PASS",
+  "existingLogReaderPids": {
+    "corex": 1706592,
+    "mlu": 1706593
+  },
+  "scope": "actual configure preserves reachable loopback forwards and live read-only subscriptions; K3s kubectl rewrites cmdline so actual stdout file is checked"
+}

@@ -1,8 +1,9 @@
-"""Software fixtures for the three-page console, identity and responsiveness."""
+"""Software fixtures for the shared console, identity and responsiveness."""
 import io
 import threading
 import time
 import unittest
+import tempfile
 from pathlib import Path
 from unittest.mock import Mock,patch
 from rich.console import Console
@@ -17,12 +18,13 @@ class TerminalTests(unittest.TestCase):
         system.config={'backends':{'corex':{},'mlu':{}},'systemNamespace':'system','results':'/tmp/unused-terminal-test'}
         return TerminalApp(system,args,role,Console(file=io.StringIO(),width=width,height=24))
 
-    def test_three_pages_and_one_enter_to_start(self):
+    def test_five_pages_and_one_enter_to_start(self):
         app=self.app();app.key('right');self.assertEqual(app.backends[app.device],'mlu')
         app.key('down');self.assertEqual(app.task,1)
         with patch.object(app,'submit') as submit:app.key('enter');submit.assert_called_once()
-        self.assertEqual(app.page,'home');app.key('2');self.assertEqual(app.page,'logs')
-        app.key('3');self.assertEqual(app.page,'remote');app.key('escape');self.assertEqual(app.page,'home')
+        self.assertEqual(app.page,'home');app.key('2');self.assertEqual(app.page,'jobs')
+        app.key('3');self.assertEqual(app.page,'logs');app.key('4');self.assertEqual(app.page,'resources')
+        app.key('5');self.assertEqual(app.page,'results');app.key('escape');self.assertEqual(app.page,'home')
 
     def test_read_only_monitor_cannot_submit(self):
         app=self.app('monitor')
@@ -33,7 +35,7 @@ class TerminalTests(unittest.TestCase):
         def slow(_):entered.set();release.wait(2);return []
         reader=Reader(slow);reader.request(None);self.assertTrue(entered.wait(1))
         app=self.app();start=time.monotonic();app.key('2');app.key('3');app.key('q')
-        self.assertLess(time.monotonic()-start,.1);self.assertEqual(app.page,'remote')
+        self.assertLess(time.monotonic()-start,.1);self.assertEqual(app.page,'logs')
         release.set();reader.close();reader.thread.join(timeout=1)
 
     def test_narrow_stale_render_is_not_free(self):
@@ -55,10 +57,22 @@ class TerminalTests(unittest.TestCase):
         app=self.app();app.workloads=[{'metadata':{'name':'another-users-job'}}]
         source,lines=app.local_logs();self.assertEqual(lines,[]);self.assertNotIn('another-users-job',source)
 
-    def test_platform_steps_require_observed_events(self):
-        app=self.app();app.children=[{'app':'platform','backend':'corex','passed':False,'exitCode':None,'lines':['DEMO_PLATFORM {"stage":"occupied"}']}]
-        with app.console.capture() as stream:app.console.print(app.activity())
-        self.assertIn('● A 占用',stream.get());self.assertIn('○ B 等待',stream.get())
+    def test_pipeline_requires_observed_events(self):
+        app=self.app()
+        with app.console.capture() as stream:app.console.print(app.pipeline_panel())
+        self.assertIn('Not observed',stream.get());self.assertNotIn('Sync observed',stream.get())
+
+    def test_old_matrix_summary_is_not_a_job(self):
+        from .verification import write
+        app=self.app()
+        with tempfile.TemporaryDirectory() as directory:
+            app.system.config['results']=directory
+            for name in ('old-matrix','actual-job'):(Path(directory)/name).mkdir()
+            write(Path(directory)/'old-matrix/summary.json',[{'result':'PASS'}])
+            write(Path(directory)/'actual-job/summary.json',{'result':'PASS'})
+            app.poll_local();app.page='results'
+            with app.console.capture() as stream:app.console.print(app.render())
+            self.assertNotIn('old-matrix',app.summaries);self.assertIn('actual-job',stream.get())
 
     def test_warm_snapshot_uses_two_kubectl_processes(self):
         app=self.app();app.args.topology_cache=(time.monotonic(),{'pods':[],'services':[],'nodes':[]})

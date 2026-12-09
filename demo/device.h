@@ -15,15 +15,18 @@ struct Device {
     Device(){API(cudaStreamCreateWithFlags(&queue,cudaStreamNonBlocking));}
 #endif
     template<class T> void upload(T *dst,const T *src,size_t n){
-        const size_t chunk=262144;
+        const size_t chunk=2097152; // 8 MiB; both existing protocols allow 64 MiB.
         for(size_t i=0;i<n;i+=chunk){size_t count=std::min(chunk,n-i);
 #if defined(DEMO_MLU)
             API(cnrtMemcpy(dst+i,const_cast<T*>(src+i),count*sizeof(T),cnrtMemcpyHostToDev));
 #else
             API(cudaMemcpyAsync(dst+i,src+i,count*sizeof(T),cudaMemcpyHostToDevice,queue));
-            API(cudaStreamSynchronize(queue));
 #endif
         }
+#if !defined(DEMO_MLU)
+        // Source storage remains alive until all uploads on this stream finish.
+        API(cudaStreamSynchronize(queue));
+#endif
     }
     template<class T> T *buffer(size_t n,const T *src=NULL){
         void *p=NULL;
@@ -42,7 +45,7 @@ struct Device {
 #endif
     }
     template<class T> std::vector<T> read(const T *p,size_t n){
-        sync();std::vector<T> out(n);const size_t chunk=262144;
+        sync();std::vector<T> out(n);const size_t chunk=2097152;
         for(size_t i=0;i<n;i+=chunk){size_t count=std::min(chunk,n-i);
 #if defined(DEMO_MLU)
             API(cnrtMemcpy(out.data()+i,const_cast<T*>(p+i),count*sizeof(T),cnrtMemcpyDevToHost));
@@ -80,16 +83,17 @@ static std::vector<float> data_values(size_t n,unsigned seed,float scale=1){
 }
 static void event(const char *experiment,const char *stage,int completed,int total){
     const char *id=std::getenv("DEMO_RUN_ID");
-    std::printf("DEMO_EVENT {\"schemaVersion\":1,\"runId\":\"%s\",\"backend\":\"%s\",\"experiment\":\"%s\",\"stage\":\"%s\",\"completed\":%d,\"total\":%d}\n",id?id:"native",backend_name(),experiment,stage,completed,total);std::fflush(stdout);
+    double now=std::chrono::duration<double>(std::chrono::system_clock::now().time_since_epoch()).count();
+    std::printf("DEMO_EVENT {\"schemaVersion\":1,\"runId\":\"%s\",\"backend\":\"%s\",\"experiment\":\"%s\",\"stage\":\"%s\",\"completed\":%d,\"total\":%d,\"timestamp\":%.6f}\n",id?id:"native",backend_name(),experiment,stage,completed,total,now);std::fflush(stdout);
 }
 static std::vector<float> read_floats(const std::string &path,size_t n){
     std::ifstream f(path.c_str(),std::ios::binary);std::vector<float> v(n);
     f.read((char*)v.data(),n*sizeof(float));if(!f||f.peek()!=EOF)throw std::runtime_error("reference shape: "+path);return v;
 }
 struct Options {
-    std::string profile="smoke",out,reference;unsigned seed=42;int hold=0;
+    std::string profile="smoke",out,reference;unsigned seed=42;int hold=0,clusters=0;
     Options(int argc,char **argv){for(int i=1;i<argc;++i){std::string k=argv[i];if(++i==argc)throw std::runtime_error("missing option value");
         if(k=="--profile")profile=argv[i];else if(k=="--out")out=argv[i];else if(k=="--reference")reference=argv[i];
-        else if(k=="--seed")seed=positive(argv[i],1000000);else if(k=="--hold")hold=positive(argv[i],3600);else throw std::runtime_error("unknown option: "+k);
+        else if(k=="--seed")seed=positive(argv[i],1000000);else if(k=="--clusters")clusters=positive(argv[i],256);else if(k=="--hold")hold=positive(argv[i],3600);else throw std::runtime_error("unknown option: "+k);
         }if(out.empty())throw std::runtime_error("--out required");if(profile!="smoke"&&profile!="medium"&&profile!="large")throw std::runtime_error("unknown profile");}
 };

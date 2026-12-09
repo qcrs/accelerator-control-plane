@@ -25,4 +25,5 @@ for app in transformer kmeans; do
     fi
   done
 done
+"$python_cmd" -m demo.prepare_profiles
 "$python_cmd" -m demo.build_images --out bin/demo/delivery "$@"

@@ -1,174 +1,161 @@
-# 演示操作手册 / Demo runbook
+# V3 双端演示操作手册
 
-## 拓扑和准备边界
+本轮环境为 ARM64 主机 `server310p`，同一台机器上的独立无卡 Client Docker/Pod，通过 TCP 使用 CoreX MR-V100 与 MLU370-S4。多个终端模拟客户端和持卡端；拓扑明确为 **Same-host isolated TCP**。控制面沿用现有 K3s Controller，未部署第二套 Controller/Agent。真实跨物理主机与 Device Plugin LocalOnly 不在本轮已验证范围。
 
-当前展示入口为 [全屏终端工作台](TERMINAL_GUIDE.md)：`./demo.sh` 打开客户端，持卡节点运行 `./demo.sh observe ...`。主页直接选卡与任务，平台占用/等待/释放同时可见；第 2 页本机日志，第 3 页远端入口；以下验收主线仍可使用普通命令执行。
+以下命令从仓库根目录执行，配置和数据使用相对目录。`bin/demo/config.v3.json` 是本轮配置；`bin/demo/config.local.json` 在交付时指向同一套配置。换机器时重新 `configure`，不要重放记录中的 PID、Node UID 或原主机路径。镜像版本与实际结果以 `DEMO_VALIDATION_SUMMARY.json` 和交付清单为准。
 
-本轮实际拓扑是单台 ARM64 主机 `server310p`，CoreX 和 MLU 各使用其真实设备。多个终端窗口模拟角色；无卡业务 Docker/Pod 与持卡 Runtime 是不同进程、不同容器，通过真实 TCP Remote Runtime 计算。禁止把这些窗口称为多台物理服务器。
-
-正式演示不下载、不编译。先检查生成的镜像清单、离线归档 SHA256、源码/二进制、输入和 CPU reference 哈希。实际版本/数值以验收报告和 run manifest 为准。既有 Controller 保持原部署和 leader election；两个 replicas 仍是同一个控制面。
+## 启动与三个窗口
 
 ```bash
-cd accelerator-control-plane
-./demo.sh preflight --plain
-./demo.sh start
-./demo.sh
+./demo.sh --config bin/demo/config.v3.json start --mode managed
+./demo.sh --config bin/demo/config.v3.json servers
+./demo.sh --config bin/demo/config.v3.json windows
 ```
 
-用两个普通终端分别打开客户端与观察端即可；下表列出可选角色。`windows` 仅打印普通终端启动指引。原先 tmux 记录作为历史验收证据保留。
+`start` 连接已有服务，打印实际主机、模式、Controller 状态、计算和观察入口。`configure` 会复用已连通的配置入口，显式配置新端口时才创建 loopback 转发。独立 Docker Server 的启动仍要求设备空闲和明确的端口，不应在同一物理卡上叠加独占 Server。
 
-| 终端 | 在哪里运行 | 命令 | 真实来源 |
+| 窗口 | 本轮实际命令 | 用途 |
+|---|---|---|
+| A：Client | `KUBECONFIG=bin/demo/credentials-v3/demo-operator.json DEMO_CONFIG=bin/demo/config.v3.json ./demo-docker.sh interactive --mode managed` | 无卡、无 SDK、无 Docker Socket 的普通 CLI 容器；提交和查看任务 |
+| B：Observer | `./demo.sh --config bin/demo/config.v3.json observe all --source direct` | 持卡宿主机真实 HTTP、ixsmi/cnmon、只读 Runtime 日志 |
+| C：第二 Client | `KUBECONFIG=bin/demo/credentials-v3/demo-operator.json DEMO_CONFIG=bin/demo/config.v3.json ./demo-docker.sh interactive --mode managed` | 同一 CLI 的另一个独立窗口，查看已有任务、提交竞争任务 |
+
+Host Client 可使用 `./demo.sh --config bin/demo/config.v3.json interactive`。Standalone 从 Host Client 启动；CLI 容器没有 Docker Socket，其提示会引导使用宿主机入口。Platform Observer 使用 `demo-monitor.json` 只读凭据：
+
+```bash
+KUBECONFIG=bin/demo/credentials-v3/demo-monitor.json DEMO_CONFIG=bin/demo/config.v3.json ./demo-docker.sh observe all --source platform
+```
+
+Direct 不需要 kubeconfig，也不调用 Kubernetes CLI。Runtime 日志文件由已授权的宿主机 `kubectl logs --follow` 导出，Observer 只读取该文件；它不在后台回退为 Platform。CLI 容器看不到厂商工具时显示 Unknown，持卡宿主机 Observer 提供实际物理设备活动。
+
+## 地址、来源与容器隔离
+
+| 后端 | Client Standalone TCP | Direct HTTP | K3s 中的计算服务 |
 |---|---|---|---|
-| A | 客户端宿主机，本轮与 server 同机 | `./demo.sh interactive` | CLI 提交、真实应用日志、数值验证、Workload/Lease/Pod |
-| B-CoreX | 实际持卡宿主机 | `./demo.sh observe corex --source direct` | Observation、宿主机 ixsmi、已授权只读 Runtime 日志文件 |
-| B-MLU | 实际持卡宿主机 | `./demo.sh observe mlu --source direct` | Observation、cnmon、同一日志机制 |
-| C | 控制端 | `./demo.sh monitor` | Kubernetes 真实 Endpoint、Pod、Lease、Workload、Events |
+| CoreX | `127.0.0.1:61051` | `http://127.0.0.1:61052/v1/observation` | `corex-remote-server.accelerator-system.svc:50051`；Endpoint 的实际地址为准 |
+| MLU | `127.0.0.1:62051` | `http://127.0.0.1:62052/v1/observation` | `mlu-remote-server.accelerator-system.svc:50051` |
 
-Direct 模式本身不访问 Kubernetes。共用 K3s server 的日志由宿主机 `kubectl logs --follow` 只读采集后交给同一 CLI，不创建远端 Agent；独立 Docker server 使用对应 Docker logs。原生工具/日志不可访问时标 Unknown，不能补造状态。
+计算端口是 TCP，观察端口是 HTTP；Service 内部观察端口为 `50052`。这些 loopback 发布入口仅供本机，不能当作另一台主机可访问的地址。资源页同时列出注册 Service、实际 Client TCP 和 Observation URL。Pod IP、Service DNS、宿主机发布端口的作用域分开显示。
 
-本机已配置的入口如下，均绑定 loopback，不代表另一物理主机。集群内实际地址由 Endpoint 和 Lease 读取，保留 CoreX StatefulSet DNS 与 MLU Service。
+本轮 namespace 为 `accelerator-demo-v3`；共享 Runtime 位于 `accelerator-system`。MLU Demo 的已测设备分配约 1.3 GiB，使用已有 `MLU_REMOTE_SESSION_DEVICE_BYTES=2147483648`（2 GiB）会话限额，总设备限额仍为原 8 GiB。原 1 GiB 拒绝记录保留；部署只在空闲时以现有 Recreate 策略更新。补丁为 `demo/mlu-demo-budget.patch.json`；独立 Docker launcher 从配置 `serverEnv` 读取相同值。新任务使用自己的 PVC、Pod、Lease 和 run ID。Client 不挂载设备/SDK；Managed 由 Controller 注入实际目标，拒绝 `--endpoint` 覆盖。Standalone 显式读取配置地址，不创建平台 Workload/Lease/Claim，并在启动前检查 Runtime 空闲；此检查不是平台原子预留。
 
-| 后端 | Standalone 客户端 TCP 入口 | Direct Observation | 实际转发 |
-|---|---|---|---|
-| CoreX | `127.0.0.1:61051` | `http://127.0.0.1:61052/v1/observation` | CoreX Service `50051/50052` |
-| MLU | `127.0.0.1:62051` | `http://127.0.0.1:62052/v1/observation` | MLU Service `50051/50052` |
+## 页面与任务
 
-独立 Docker 维护验收另用 CoreX `63051/63052`、MLU `64051/64052`，结束后恢复上述 K3s 转发。配置文件路径是 `bin/demo/config.local.json`；日志源路径和本轮转发进程 ID 由脚本写入，换主机后应重新生成。
+Client：`1 Home`、`2 Jobs`、`3 Logs`、`4 Resources`、`5 Results`；Observer：`1 Home`、`2 Logs`、`3 Resources`。`H` 帮助，`Q` 退出观察。上下选择任务，左右选择后端，`M` 切换执行模式，`P` 切换 Smoke/Medium/Large/Demo，Enter 提交。API 正常执行 Smoke，不人为延长。
 
-## 1. 独立检测 / Independent inspection
+首页流程来自 Workload UID、Conditions、Decision、Pod UID、Lease 和应用事件。未观测到的阶段显示 Not observed；Kernel submitted 与 Sync completed 分开。Session 活跃、Pod Running、执行成功、数值通过和资源释放是不同状态。当前结果保留到显式切换任务，改变待提交任务不会清空上一次结果。
 
-终端 A：
+Jobs 上下选择任何本 namespace 已有任务，Enter 回首页，`C` 只取消所选 UID，`R` 恢复采集已完成 Managed 任务的产物。退出 TUI 不删除 Workload；宿主机后台收集继续。Docker 内后台收集尚未完成时 wrapper 会保留会话容器并打印真实 reopen/stop 命令。
 
-```bash
-./demo.sh inspect local
-./demo.sh inspect remote --backend corex --source platform
-./demo.sh inspect remote --backend mlu --source direct
-./demo.sh inspect platform
-./demo.sh devices --plain
-```
+Logs：`S` 切换 Application/Runtime/Controller/Scheduler Events/Launcher；上下滚动，`F` 暂停/恢复跟随，`/` 输入关键词，`+/-` 修改 tail，`E` 导出原始日志。应用日志按 Pod UID 读取；事件按 Workload/Pod UID 过滤；Runtime 没有 run-ID handshake，明确标为 aggregate source window，不归给某个任务。Pending 没有 Pod 时展示实际 Unschedulable 原因。
 
-统一设备列表的第一行是当前视图的总容量、总可用、预留与会话数；下面每行是一个 Endpoint。当前 CoreX 与 MLU 各一个注册设备，空闲时各可用 1、合计可用 2；开更多窗口不会增加容量。型号/设备 ID 是注册声明，实际厂商工具另显示原生事实。`interactive` 可输入 `use corex`、`use mlu` 或 `use both`，再运行 `run api` 或 `run kmeans --size medium`，Managed 依旧通过统一控制面分配。
+Observer 同时显示两后端，左右切换设备。历史日志尾部计数与本观察窗口增量分开；轮转重开窗口，launch accepted 与 sync completed 分列。Direct 的 Reserved/Available 始终 N/A。
 
-解释三个不同事实：宿主机安装了设备；普通客户端容器没有设备/SDK、真正 Native probe 失败；Kubernetes Node 没有匹配 Device Plugin 可分配资源，Auto 因而选择 Remote。不能用被 shim 拦截的远程设备枚举作本地 Native 正例。
+## Demo 规模与两种执行方式
 
-终端 B：保持 Observer 打开。Native launch accepted 与 sync completed 分开显示；事件计数范围从对应日志源开始，不宣称服务器历史总量。Direct 的 Reserved/Available 为 N/A，不从 Session=0 推导平台可分配。
+规模统一放在 `demo/profiles.json`，运行前打印完整 plan。参考文件预先生成，现场不编译、不下载。所有批次保存在独立子目录并逐批验证；默认无 observation hold。
 
-## 2. Standalone 原生对照与真实远程计算
+| 任务 | CoreX Demo | MLU Demo |
+|---|---|---|
+| Transformer | 2 轮 Large：S=1024 H=1024 Heads=16 FFN=4096 L=4 Decode=128 | 8 轮 Medium：S=512 H=512 Heads=8 FFN=2048 L=2 Decode=32 |
+| K-Means | 48 批，每批 5,000,000×32、K=256、最多 50 次；8 组确定性数据循环 6 轮 | 3 批，每批相同规模，3 个不同种子 |
+| Image | 48 张不同的 2048² 合成缺陷图 | 24 张不同的 1024² 合成缺陷图 |
 
-Native 基线已在完整矩阵预验收。现场 `inspect local` 可重新看到清除远程绑定后的 Native 正例；业务容器每次重新执行 Native 负例并保存真实失败原因。
-
-终端 A 执行：
+Transformer 每轮重建进程、状态和 Cache，明确重复相同固定输入。K-Means 正常提前收敛，不强制跑满；重复数据轮次依然完整计算、保存与校验，不把第一轮 PASS 套用到后续。图像变化位置、形状、尺寸和噪声；标签来自合成 fixture，只用于合成数据评估。图片数量不超过 48，不下载模型或宣称真实工业识别。
 
 ```bash
-./demo.sh run api --backend both --mode standalone
-./demo.sh run transformer --backend corex --mode standalone --size medium
-./demo.sh run kmeans --backend mlu --mode standalone --size medium
+# 严格独占验收：现有默认语义保留，要求初始空闲、完整服务器证据和最终恢复。
+./demo.sh --config bin/demo/config.v3.json run transformer --backend corex --mode managed --size demo
+./demo.sh --config bin/demo/config.v3.json run kmeans --backend corex --mode standalone --size demo
+./demo.sh --config bin/demo/config.v3.json run image --backend mlu --mode managed --size demo
+
+# 普通任务：允许 Managed 在端点繁忙时提交，独立校验自己的数值与回收。
+./demo.sh --config bin/demo/config.v3.json run kmeans --backend corex --size demo --verification job
+./demo.sh --config bin/demo/config.v3.json run transformer --backend corex --size demo --verification job
 ```
 
-记录打印的 run ID。`logs file results/<id>/stdout.log --follow` 查看真实 Prefill/Decode/聚类阶段。终端 B 观察 Session 从 0 到实际活动值、module/launch/sync 和最终归零；两个后端独立执行，不是一个跨卡算法。短任务明确的两秒 Session Hold 发生在 Kernel 同步之后，不宣称是持续计算。
+普通任务不等待整个 Endpoint 归零；上一任务 Lease Released 后，下一任务可能已经占用。普通任务 PASS 的 scope 与 isolated acceptance 分开记录。Standalone 共用相同业务镜像、输入和 CPU reference；差别仅为显式 TCP 与受管注入。
 
-Standalone 不创建 Workload/Lease/Claim。若复用 K3s 中的 server，只是复用部署，计算请求不经过控制面调度。配置中的 loopback 转发是本机可信入口，不是跨物理主机地址。
+计算可观察时间由应用 compute_started、真实同步点、服务端 launch/sync 和 Observation 共同记录，排除启动、排队、上传及事后 CPU 校验。区间仍包含 RPC 和必要读回，不是纯 Kernel 用时或性能基准。实际数值和范围见验收报告。
 
-## 3. Managed 业务链路
+## 通用任务与真实竞争
 
 ```bash
-./demo.sh run api --backend both
-./demo.sh run transformer --backend corex --size medium
-./demo.sh run image --backend mlu --size large
-./demo.sh run kmeans --backend both --size large
+./demo.sh --config bin/demo/config.v3.json template --backend corex --image corex-custom-compute:demo-v3-20261209 --name custom-compute --file demo/jobs/custom.json
+./demo.sh --config bin/demo/config.v3.json submit demo/jobs/corex-vector.json
+./demo.sh --config bin/demo/config.v3.json jobs
+./demo.sh --config bin/demo/config.v3.json test scheduling-demo --backend both
 ```
 
-终端 C 展示 `selectedMode=Remote`、Workload phase、实际 Pod phase 和 Lease phase。A 的最终 PASS 要等应用 exit=0、独立数值通过、正确 UID、Released、无 Claim、完成后的新鲜观察和日志导出全部满足。Pod Running/Ready 不是计算通过。
+模板是一个现有 AcceleratorWorkload，包含镜像、command/args、设备请求、placement、env/volumes；按实际应用修改 `/app/compute`。提交入口仅接受单个本 namespace Workload，不批量 apply 任意资源。示例自定义镜像直接执行兼容 Runtime 的向量数值程序，不使用 DEMO_EVENT，也不依赖 demo summary 约定；平台只根据 Pod/Lease/退出状态判断执行，Numerical Verification 为 N/A（未配置校验器）。输出文件只按用户声明的卷/annotation 契约获取，不自动抓取任意主机目录。
 
-实际产物：
+Docker Client 的 YAML 目录是 `/inputs`，只读映射自宿主机 `demo/jobs`（可用 `DEMO_INPUTS` 指定）。在 TUI 选 Custom Job 后输入 `/inputs/corex-vector.json`，或用 `./demo-docker.sh submit /inputs/corex-vector.json`。
 
-- Transformer：`attention_head0.png`、`prefill.f32`、所有 `decode.f32` 输出、每层 `cache-L*-k/v.f32`、`stage_checks.csv`、`kv_cache_checks.csv`、形状和层日志。
-- 图像：input/reference/difference/edges/mask/overlay PNG、`inspection_labeled.png`、`regions.csv`、`detection.json`；CPU 做连通域和渲染。
-- K-Means：全量 `labels.i32`、`distances.f32`、`centroids.csv`、`cluster_counts.csv`、`convergence.csv/png`、抽样聚类图和异常候选 CSV。二维图不是计算输入规模；原始 N/D/K 写入 metrics。
+`test scheduling-demo` 先确认只有一个同后端候选 Endpoint，A 真实计算活跃后提交 B，保存 B Selected=False/Unschedulable、无 Pod 的证据；A 正常退出后 B 自动接续。`--backend both` 还提交另一后端的独立图像任务并记录重叠。没有观察到真实竞争会失败，不补造 Pending。旧 `test platform` 的小 Kernel + Hold 机制验收保留，标注 Session alive / compute completed。
 
-图像可直接用系统查看器打开导出的 PNG。终结 worker 不再可 exec；collector 从本轮 PVC 只读导出，成功导出后才清理自身。
-
-## 4. 竞争、外部占用与释放
+取消和恢复时使用 `jobs` 打印的真实名称/UID：
 
 ```bash
-./demo.sh test scheduling --backend both
+./demo.sh --config bin/demo/config.v3.json describe workload "$JOB"
+./demo.sh --config bin/demo/config.v3.json logs workload "$JOB" --follow
+./demo.sh --config bin/demo/config.v3.json cancel "$JOB" --uid "$UID"
+./demo.sh --config bin/demo/config.v3.json resume "$RUN_ID"
 ```
 
-这个序列真实执行 P01–P06：先看两个 Endpoint 和无本地匹配资源；两个异构持有任务有真实运行重叠；每个后端 A 已建立 Session 并完成小 Kernel 后才创建 B，B 的真实 Selected=False/Unschedulable、无 Pod 和唯一 Claim 被保存。A 退出后 B 才获配，两个结果均复核。
+取消使用 Kubernetes UID precondition，Controller finalizer 只回收该任务资源。不得直接改 Lease status。外部占用保留：`./demo.sh --config bin/demo/config.v3.json test occupation --backend both`，它验证实际 Standalone 会话、UntrackedSessions、Managed 等待及恢复。
 
-P05 另起无 Lease 的 Standalone 持有客户端。先等控制面真正出现 `UntrackedSessions`，再创建等待任务，确认已评估不可调度且无 Pod。外部客户端正常退出、Session 清零后，等待任务继续，最终核对 Lease Released、无 Claim、新鲜观察恢复。原始 Endpoint 状态可能省略整数零字段；这是现有 CRD 的 `omitempty` 编码，不是缺失的 Session 值。
+## 输出、异常与清理
 
-Source logs 和实际状态快照在该 `acceptance-scheduling-*` 目录。持有测试始终注明 `Session Hold`，不是持续 GPU 计算演示。
-
-## 5. 真正独立的 Docker server
-
-仅在独占维护窗口执行，先检查所有 namespace 活跃 Workload/Lease 和 Claim。当前单卡上的 K3s Runtime 未停止前，不重复启动同后端 server。
-
-自动维护窗口及恢复：
+默认宿主机结果为仓库下 `results/`。每次输出都显示 `host:/实际路径/run-id`，在 SSH 服务器执行时就是该服务器的文件。Docker 内 `/results` 是映射路径，优先显示宿主机映射；K3s PVC 的 `/results` 在 collector 导出前显示 Pending export，失败保留实际错误和 `resume` 命令。
 
 ```bash
-./demo.sh test standalone --backend both --allow-disruption
+./demo.sh --config bin/demo/config.v3.json results "$RUN_ID"
+./demo.sh --config bin/demo/config.v3.json results "$RUN_ID" --export exported-results
+./demo.sh --config bin/demo/config.v3.json verify "$RUN_ID"
 ```
 
-它保存原部署与 replicas，只停止目标后端 Runtime，启动只映射实际设备的 Docker server，用同一业务镜像执行 K-Means smoke，另在没有 kubeconfig/socket/设备的 CLI 容器中做 Direct Observer，确认清理后恢复原 K3s server。Controller 全程保留。维护期间旧转发和 Observer 可能显示 STALE，恢复后重新运行 B 窗口命令。
+`summary.json/txt`、`manifest.json`、`artifacts/verification.json`、`execution/`、`platform/` 分别保存真实结果、输入/二进制/镜像哈希、独立数值校验、Runtime 记录和 CRD 状态。Demo 每批在 `artifacts/batches/001/` 等目录；全量 labels/distances/cache/PGM/CSV 留文件，终端只显示摘要。只为代表批次生成已有预览，不开发终端图片或复杂表格渲染。
 
-在没有控制面的独立持卡主机，先由设备所有者确认无现有 Runtime/原生作业，再执行：
+无日志、EOF、Pod 替换、权限拒绝、观察过期、数值失败都不能变成 PASS。Direct URL 不通先检查当前配置的 loopback 转发与对应真实服务；日志缺失检查 `serverLogFile` 与宿主机只读采集进程。重新运行 `configure` 不会重启共享 Runtime。资源页区分物理设备、容器可见权限与 K8s allocatable；没有 Device Plugin 的 LocalOnly 仍不能调度。
+
+`Q` 只退出终端。`./demo.sh stop` 保留共享服务。完成证据导出后，`./demo.sh stop --cleanup-run "$RUN_ID" --confirm` 仅清理已独立复核的指定运行。独立 Docker Server 的维护切换使用原 `test standalone --allow-disruption`，先核对整个验收环境空闲，再停止该卡 K3s Runtime、验证独立服务，最后恢复；不会叠加两个独占服务。
+
+## 镜像与离线交付
+
+交付目录为 `dist/demo-v3-20261209/`：镜像、完整三仓库源码、配置、原始证据、预生成参考、Native 工具、SHA256 清单及离线说明。凭据单独保存，不进入交付包。已有管理员 kubeconfig 下创建/确认 namespace 后应用 `demo/rbac-v3.yaml`，以 `kubectl -n accelerator-demo-v3 create token demo-operator --duration=24h` 或 `demo-monitor` 取得临时凭据，结合当前 cluster 的 CA/server 生成自包含 kubeconfig；不要把管理员凭据交给 Observer。机器现有配置位于 `bin/demo/credentials-v3/`，到期后重新签发。依次校验 SHA256、`docker load -i images.tar`、解包源码和工具，按 OFFLINE_README 操作。K3s 导入沿用 `demo.lifecycle.import_images`；重建可使用 `./demo.sh build --export --import-k3s`，依赖本轮记录的厂商 SDK/Driver。
+
+在已有管理员上下文中，以下命令生成两个受限、自包含的临时 kubeconfig；Token 直接写入权限为 0600 的文件，不打印到终端。只复制 cluster 连接信息，不复制管理员 user：
 
 ```bash
-./demo.sh start --mode standalone --backend mlu \
-  --compute-port 64051 --observation-port 64052 \
-  --confirm-device-free --out-config bin/demo/mlu-standalone.json
-./demo.sh --config bin/demo/mlu-standalone.json inspect remote --backend mlu --source direct
-./demo.sh --config bin/demo/mlu-standalone.json run kmeans --backend mlu --mode standalone
-./demo.sh --config bin/demo/mlu-standalone.json stop --server mlu --confirm
+kubectl create namespace accelerator-demo-v3 --dry-run=client -o yaml | kubectl apply -f -
+kubectl apply -f demo/rbac-v3.yaml
+bin/demo/venv/bin/python - <<'PY'
+import json, os, subprocess
+from pathlib import Path
+cluster = json.loads(subprocess.check_output(['kubectl','config','view','--minify','--flatten','--raw','-o','json']))['clusters'][0]['cluster']
+directory = Path('bin/demo/credentials-v3'); directory.mkdir(parents=True, exist_ok=True)
+for role in ('demo-operator','demo-monitor'):
+    token = subprocess.check_output(['kubectl','-n','accelerator-demo-v3','create','token',role,'--duration=24h'], text=True).strip()
+    config = dict(apiVersion='v1', kind='Config', clusters=[dict(name='demo',cluster=cluster)], users=[dict(name=role,user=dict(token=token))], contexts=[dict(name='demo',context=dict(cluster='demo',user=role,namespace='accelerator-demo-v3'))], **{'current-context':'demo'})
+    path = directory/(role+'.json')
+    with os.fdopen(os.open(path, os.O_WRONLY|os.O_CREAT|os.O_TRUNC, 0o600), 'w') as target: json.dump(config,target)
+    path.chmod(0o600)
+PY
 ```
 
-这个独立启动入口不调用 K8s，不自动停掉任何共享服务。`--confirm-device-free` 是操作者对单卡部署前提的显式确认。安全停止要求真实 Session=0、无 cleanup error 和本轮 Docker 所有权；默认保留容器日志。
-
-## 6. 日志与诊断 / Logs and diagnosis
-
-| 现象 | 查看来源 |
-|---|---|
-| Pending/无 Pod | `describe workload`、`events`、C 的真实 Selected condition、Endpoint/Lease/Claim |
-| 初始化/注入失败 | Pod conditions/initContainer statuses、Pod events、controller 日志 |
-| Session 活跃但无计算证明 | 原始 server.log 中 native launch/sync；不能以连接成功判 PASS |
-| 数值错误 | `stderr.log`、`stage_checks.csv`、`verification.json`、当前输入/reference manifest |
-| 日志 EOF/403 | `logs ... --raw`、实际 Pod UID、原有 `scripts/diagnose-k3s-log-channel.py`；不自动改代理 |
-| Direct Unknown | 核对实际观察地址、转发日志/进程及持卡主机 Runtime 日志；不连接计算口伪造探针 Session |
-| Session/Claim 未清理 | 保存 after Snapshot、Lease/Claim、server cleanup 原文；结果不能 PASS |
-
-Raw 日志不翻译、不篡改；双语解释附加在已知状态/事件旁。无法确认的错误保持原文及来源。`--level` 仅适用于真实 level 字段；当前 Runtime 没有该字段时使用 `--grep`。
-
-## 7. 导出、结束和回滚
+新机器解包后的配置生成与已有单节点 K3s 镜像导入：
 
 ```bash
-./demo.sh results <run-id> --export ./export
-./demo.sh verify <run-id>
-./demo.sh stop
-# 已导出并通过复核，才按本轮 ID 清理：
-./demo.sh stop --cleanup-run <run-id> --confirm
+./demo.sh --config bin/demo/config.portable.json configure --out-config bin/demo/config.v3.json
+cp bin/demo/config.v3.json bin/demo/config.local.json
+bin/demo/venv/bin/python - <<'PY'
+from pathlib import Path
+from demo.system import System
+from demo.lifecycle import import_images
+import_images(System('bin/demo/config.v3.json'), Path('dist/demo-v3-20261209/images.tar').resolve(), Path('bin/demo/import-v3'))
+PY
 ```
 
-`q`/Ctrl-C 结束 Observer/Monitor 订阅，不删除任务。Managed 退出观察后可用 Workload/run ID 恢复查看；Standalone 的 Docker 客户端进程与观察进程是不同生命周期，取消应由宿主机针对具体 Docker 名称执行，保留退出和清理证据。
+镜像归档可从交付目录放到上述相对位置。若是新部署，先按仓库现有 `config/samples/*-remote-server.yaml`、Provider/Pool/Endpoint 与 Controller 部署流程建立唯一控制面；不要把本机记录的 Pod IP/UID 当作新环境配置。MLU 大任务限额补丁只在该卡所有任务空闲时执行：`kubectl -n accelerator-system patch deployment mlu-remote-server --type=strategic --patch-file demo/mlu-demo-budget.patch.json`，再等待 rollout ready。完整原始资源快照见本轮 `final-state/`。
 
-不执行全局 prune、namespace/CRD 删除、他人 server 停止或活跃 Lease 强制删除。镜像导入不重启 Controller。Runtime 升级前后的真实部署记录位于 `docs/evidence/demo-v2-20261209/runtime-upgrade/`；需要回滚时先核对空闲，再用其中原 image/replicas 通过现有部署脚本恢复，避免用旧完整对象覆盖新的 resourceVersion/status。
-
-## 8. 跨物理主机时的差异
-
-终端 B 必须登录实际持卡主机运行同一 CLI。计算和观察配置改为授权私网地址，分别确认 client/server 主机身份、Node UID 和实际连接来源；不能把 127.0.0.1 转发称为跨物理主机。当前没有第二台物理主机，报告只验收同机隔离 TCP；未来物理双机资格需要重新采集身份、路由和相同矩阵证据。
-
-## 9. CLI 容器与权限
-
-`demo/rbac.yaml` 提供 monitor/operator 分离的受限 ServiceAccount：monitor 只读；operator 额外仅能在演示 namespace 创建/删除 Workload、PVC、collector，以及 collector 所需 exec。部署升级/镜像导入权限由宿主机单独提供。凭据由运维提供，禁止把完整 kubeconfig/token 打进镜像或终端。
-
-CLI Docker 使用只读受限 kubeconfig、只读配置、可写结果目录；本机 API 为 127.0.0.1 时可用 host networking。配置 `results=/results`，reference 默认随 CLI 镜像提供。没有 `/dev`、SDK、Docker socket 或 privileged。持卡主机的 native 工具在宿主机运行，不能把 CLI 容器里不可见的主机状态填成健康。
-
-宿主机生成的 `serverLogFile` 是宿主机路径。CLI 容器未挂载该文件时，应在其专用配置中删除 `serverLogFile`/`runtimeLogPid`，让 Managed 的同一采集代码使用明确的平台日志来源；若用于 Direct，另将已授权日志只读挂载后改为容器内路径。不要把不可达宿主机路径冒充容器可读文件。
-
-## 10. 提前完整验收
-
-`test matrix --backend both` 执行 60 个 Native/Standalone/Managed 组合；`test scheduling` 和 `test standalone --allow-disruption` 分别补调度及真正独立部署。报告生成器拒绝缺行、失败或证据不完整的集合。详细执行矩阵、误差、图片、原始数据及失败保留范围见机器可读总结和验收报告。
-
-离线交付位置：`dist/demo-v2-20261209/`。先在该目录执行 `sha256sum -c SHA256SUMS`，再按 `OFFLINE_README.txt` 解包。`images.json` 区分实际 manifest/config digest；`repositories.json` 保留三个 HEAD 和当前差异，基线工作树另存原始 evidence。恢复后的每次运行仍生成新证据，旧结果不冒充重放计算。受限 kubeconfig 不在交付包中。
-
-当前 Docker 29 的 `docker image inspect .Id` 对这些镜像返回 manifest digest。最终 `images.json` 将其写为 `dockerImageID`，另从实际导出的 config 字节计算 `configDigest`，并保留 `descriptor`、`manifestDigest` 和真实 Pod `imageID` 对应关系。早期构建清单中名为 `configDigest` 的字段实际记录的是 Docker Image ID；原始文件保留，镜像身份以最终交付清单的明确字段为准。
+V2 原档位完整回归使用 `./demo.sh --config bin/demo/config.v3.json test matrix --backend both`；本轮 Demo、双端交互、通用任务、取消/恢复及异常另在验收报告 T01–T17 列明。可选的跨物理主机、真实 LocalOnly 或未支持框架不扩大为已验收。

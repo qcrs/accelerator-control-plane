@@ -1,0 +1,10 @@
+ARG WORKLOAD_IMAGE
+FROM ${WORKLOAD_IMAGE}
+ARG BINARY
+USER 0
+RUN mkdir -p /app && cp /opt/demo/bin/${BINARY} /app/program && chmod 755 /app/program
+COPY custom-entry.sh /app/compute
+RUN chmod 755 /app/compute
+USER 65532:65532
+LABEL org.qcrs.demo.role="custom-compatible-compute-example"
+ENTRYPOINT ["/app/compute"]

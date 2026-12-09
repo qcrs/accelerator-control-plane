@@ -108,8 +108,9 @@ def kmeans_data(n, d, k, seed):
     samples = np.arange(n)
     for feature in range(d):
         # Counter indexing matches the application without sharing its kernels.
-        noise = deterministic(n, seed, .3, feature*n)
-        data[feature] = 7 if feature == 0 else (samples % k).astype(np.float32)*np.float32(6*(-1 if feature % 2 else 1)) + np.float32(feature*.125) + noise + np.where((samples > k) & (samples % 997 == 0), np.float32(20), np.float32(0))
+        noise = deterministic(n, seed, .3 if seed == 42 else .3+(seed % 5)*.2, feature*n)
+        center = (samples % k).astype(np.float32)*np.float32(6 if seed == 42 else 6+(seed % 3)*.2)
+        data[feature] = 7 if feature == 0 else center*np.float32(-1 if feature % 2 else 1) + np.float32(feature*.125) + noise + np.where((samples > k) & (samples % 997 == 0), np.float32(20), np.float32(0))
     return data
 
 
@@ -170,7 +171,8 @@ def generate(app, size, folder, seed=42):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("experiment", choices=["transformer", "kmeans"])
-    p.add_argument("--size", choices=["smoke", "medium", "large"], required=True)
+    p.add_argument("--size", choices=["smoke", "medium", "large", "demo"], required=True)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument('--seed', type=int, default=42)
     a = p.parse_args()
-    generate(a.experiment, a.size, a.out)
+    generate(a.experiment, a.size, a.out, a.seed)

@@ -51,20 +51,29 @@ class Execution:
     def __init__(self, system, args, backend):
         self.system, self.args, self.backend = system, args, backend
         self.config = system.config["backends"][backend]
-        self.id = "demo-"+dt.datetime.now(dt.timezone.utc).strftime("%m%d%H%M%S")+"-"+backend+"-"+uuid.uuid4().hex[:6]
+        self.is_job = getattr(args, 'verification', 'isolated') == 'job'
+        self.resuming = getattr(args, 'resume', None)
+        self.id = self.resuming or "demo-"+dt.datetime.now(dt.timezone.utc).strftime("%m%d%H%M%S")+"-"+backend+"-"+uuid.uuid4().hex[:6]
         self.folder = Path(args.out or system.config["results"]).resolve() / self.id
         self.artifacts = self.folder / "artifacts"
-        self.folder.mkdir(parents=True, exist_ok=False)
+        self.folder.mkdir(parents=True, exist_ok=bool(self.resuming))
         for name in ("execution", "platform", "artifacts"):
             (self.folder / name).mkdir(exist_ok=True)
-        self.started = dt.datetime.now(dt.timezone.utc).isoformat().replace("+00:00", "Z")
+        request=load(self.folder/'request.json') if self.resuming else {}
+        self.started = request.get('startedAt', dt.datetime.now(dt.timezone.utc).isoformat().replace("+00:00", "Z"))
         self.stop = threading.Event()
         self.active = None
         self.errors = []
         self.url = args.observer_url or self.config.get("observationURL")
-        if not self.url:
+        if not self.url and not self.is_job:
             raise ValueError("explicit --observer-url or backend observationURL required")
         self.reference = Path(system.config.get("references", ROOT / "bin/demo/references")) / (args.experiment+"-"+args.size)
+        from .profiles import plan,PROFILES
+        requested=plan(args.experiment,args.size,backend)
+        computation=dict(PROFILES.get(args.experiment,{}).get(requested['profile'],{}),**requested)
+        write(self.folder/'request.json', dict(runId=self.id, startedAt=self.started, experiment=args.experiment,
+              backend=backend, profile=args.size, mode=args.mode, verification='job' if self.is_job else 'isolated',
+              output=system.result_location(self.folder), computation=computation,containerOutput='/results',export='Pending export' if args.mode=='managed' else 'bind mount'))
         print(f'[INFO] 运行标识 / Run ID: {self.id}; 执行模式 / Execution Mode: {args.mode}\n日志 / Logs: ./demo.sh logs file {self.folder}/stdout.log --follow',flush=True)
 
     def save(self, name, value):
@@ -88,7 +97,7 @@ class Execution:
                 except Exception as error:
                     self.errors.append(str(error))
                     log.write(json.dumps({"collectedAt": time.time(), "error": str(error)})+"\n");log.flush()
-                self.stop.wait(.15)
+                self.stop.wait(.03)
 
     def standalone(self):
         address = self.args.endpoint or self.config.get("computeEndpoint")
@@ -128,25 +137,38 @@ class Execution:
                 raise
             s.kube("create", "-f", "-", obj={"apiVersion": "v1", "kind": "Namespace", "metadata": {"name": s.namespace}})
         pvc = {"apiVersion": "v1", "kind": "PersistentVolumeClaim", "metadata": {"name": self.id, "namespace": s.namespace, "labels": {"accelerator.qcrs.io/demo-run": self.id}},
-               "spec": {"accessModes": ["ReadWriteOnce"], "resources": {"requests": {"storage": "2Gi"}}}}
-        s.kube("create", "-f", "-", obj=pvc)
+               "spec": {"accessModes": ["ReadWriteOnce"], "resources": {"requests": {"storage": "3Gi" if self.args.experiment in {'image','kmeans'} and self.args.size=='demo' else '2Gi'}}}}
         spec = workload(s, self.backend, self.args.experiment, self.args.size, self.id, self.id)
-        self.save("platform/submitted.json", spec)
-        s.kube("create", "-f", "-", obj=spec)
+        if not self.resuming:
+            s.kube("create", "-f", "-", obj=pvc)
+            created=json.loads(s.kube("create", "-f", "-", '-o','json', obj=spec))
+            self.save("platform/submitted.json", created)
+        else:
+            created=load(self.folder/'platform/submitted.json')
+        uid=created['metadata']['uid']
+        self.save('execution/state.json', {'runId':self.id,'workloadUID':uid,'phase':'Submitted','export':'Pending export','output':s.result_location(self.folder)})
         history = []
 
         def finished():
-            w = s.get("acceleratorworkload", self.id, s.namespace)
+            try:w = s.get("acceleratorworkload", self.id, s.namespace)
+            except RuntimeError as error:
+                cancellation=self.folder/'cancellation.json'
+                if 'NotFound' in str(error) and cancellation.is_file() and load(cancellation).get('uid')==uid:
+                    raise RuntimeError('Cancelled: Workload '+self.id+' deleted by selected UID; inspect cancellation evidence for cleanup') from error
+                raise
+            if w['metadata']['uid'] != uid:raise ValueError('Workload replaced; UID mismatch')
             status = w.get("status", {})
             phase = status.get("phase", "Unknown")
             if not history or history[-1]["status"] != status:
                 history.append({"at": time.time(), "status": status});self.save("platform/transitions.json", history)
                 print(f"[INFO] 任务状态 / Workload: {self.id} {phase} selectedMode={status.get('selectedMode','Unknown')}", flush=True)
+                self.save('execution/state.json', {'runId':self.id,'workloadUID':uid,'phase':phase,'export':'Pending export','output':s.result_location(self.folder)})
             if phase in {"Succeeded", "Failed"}:
                 return w
         w = wait_for("Managed workload terminal state: "+self.id, finished, self.args.timeout)
         self.save("platform/workload.json", w)
         pod = s.get("pod", w["status"]["podRef"]["name"], s.namespace)
+        if pod['metadata']['uid'] != w['status']['podRef']['uid']:raise ValueError('Pod replaced; UID mismatch')
         self.save("platform/pod.json", pod)
         leases = s.get("acceleratorleases", namespace=s.namespace)["items"]
         owned = [lease for lease in leases if lease["spec"]["owner"]["uid"] == w["metadata"]["uid"]]
@@ -154,12 +176,22 @@ class Execution:
             raise ValueError("expected one actual allocation Lease")
         lease_name = owned[0]["metadata"]["name"]
         lease = wait_for("Lease release", lambda: (lambda value: value if value.get("status", {}).get("phase") == "Released" else None)(s.get("acceleratorlease", lease_name, s.namespace)), 120)
+        if lease['spec']['owner']['uid'] != uid:raise ValueError('Lease owner UID mismatch')
         self.save("platform/lease.json", lease)
+        own_claims=[c for c in claim_snapshot(s,self.config['endpointName'])['items'] if c.get('metadata',{}).get('annotations',{}).get('accelerator.qcrs.io/lease-name') == lease_name and c['metadata']['annotations'].get('accelerator.qcrs.io/lease-namespace') == s.namespace]
+        self.save('platform/own-claims-after.json',{'items':own_claims})
+        if own_claims:raise ValueError('own claim remains after Lease release')
         stdout = s.kube("logs", pod["metadata"]["name"], "-n", s.namespace, "-c", "worker", "--timestamps")
         (self.folder / "stdout.log").write_text(stdout)
         (self.folder / "stderr.log").write_text("Application stderr is merged into the Kubernetes worker log.\n")
-        self.save("platform/events.json", s.get("events", namespace=s.namespace))
-        (self.folder / "platform/controller.log").write_text(s.kube("logs", "deployment/accelerator-manager", "-n", s.config["systemNamespace"], "--all-pods=true", "--since-time="+self.started, "--tail=-1"))
+        event_data=s.get("events", namespace=s.namespace)
+        if self.is_job:
+            own_ids={uid,pod['metadata']['uid'],lease['metadata']['uid']}
+            event_data['items']=[e for e in event_data['items'] if e.get('involvedObject',{}).get('uid') in own_ids]
+        self.save("platform/events.json", event_data)
+        controller_log=s.kube("logs", "deployment/accelerator-manager", "-n", s.config["systemNamespace"], "--all-pods=true", "--since-time="+self.started, "--tail=-1")
+        if self.is_job:controller_log='\n'.join(line for line in controller_log.splitlines() if self.id in line or uid in line)
+        (self.folder / "platform/controller.log").write_text(controller_log)
         self.image_id = next(c["imageID"] for c in pod["status"]["containerStatuses"] if c["name"] == "worker")
         self.worker_finished_at=max(dt.datetime.fromisoformat(c['state']['terminated']['finishedAt'].replace('Z','+00:00')).timestamp() for c in pod['status']['containerStatuses'])
         collector = {"apiVersion": "v1", "kind": "Pod", "metadata": {"name": self.id+"-collect", "namespace": s.namespace, "labels": {"accelerator.qcrs.io/demo-run": self.id}},
@@ -168,10 +200,16 @@ class Execution:
                               "containers": [{"name": "collector", "image": self.config["image"], "imagePullPolicy": "Never", "command": ["/bin/sleep", "600"],
                                   "volumeMounts": [{"name": "results", "mountPath": "/results", "readOnly": True}],
                                   "securityContext": {"runAsNonRoot": True, "runAsUser": 65532, "allowPrivilegeEscalation": False, "capabilities": {"drop": ["ALL"]}}}]}}
-        s.kube("create", "-f", "-", obj=collector)
+        if self.resuming:
+            old=s.kube('get','pods','-n',s.namespace,'-l','accelerator.qcrs.io/demo-run='+self.id,'-o','json')
+            if not any(p['metadata']['name']==self.id+'-collect' for p in json.loads(old)['items']):s.kube('create','-f','-',obj=collector)
+        else:s.kube("create", "-f", "-", obj=collector)
         s.kube("wait", "--for=condition=Ready", "pod/"+self.id+"-collect", "-n", s.namespace, "--timeout=90s", timeout=100)
-        s.kube("cp", s.namespace+"/"+self.id+"-collect:/results/.", str(self.artifacts), "-c", "collector", timeout=180)
+        try:s.kube("cp", s.namespace+"/"+self.id+"-collect:/results/.", str(self.artifacts), "-c", "collector", timeout=600)
+        except Exception as error:
+            self.save('execution/state.json',{'runId':self.id,'phase':'Export failed','export':str(error),'recovery':'./demo.sh resume '+self.id});raise
         s.kube("delete", "pod", self.id+"-collect", "-n", s.namespace, "--wait=false")
+        self.save('execution/state.json', {'runId':self.id,'workloadUID':uid,'phase':w['status']['phase'],'export':'Exported','output':s.result_location(self.folder),'release':'Released'})
         return next(c["state"]["terminated"]["exitCode"] for c in pod["status"]["containerStatuses"] if c["name"] == "worker")
 
     def server_log(self):
@@ -220,6 +258,7 @@ class Execution:
         self.save('execution/log-channel.json',{'source':'live Runtime log subscription','complete':True,'endedAt':time.time(),'stoppedByCollector':True})
 
     def run(self):
+        if self.is_job:return self.run_job()
         self.log_offset = len(Path(self.config["serverLogFile"]).read_text()) if self.config.get("serverLogFile") else 0
         self.save("execution/client-host.json", host_inspect())
         before = observe(self.url)
@@ -285,7 +324,44 @@ class Execution:
                     "files": {str(p.relative_to(self.folder)): sha(p) for p in self.folder.rglob("*") if p.is_file() and p.name not in {"manifest.json", "summary.json", "summary.txt"}}}
         self.save("manifest.json", manifest)
         report = verify_run(self.folder)
+        report.update(runId=self.id,execution='Succeeded',exitCode=code,verification='PASS',
+                      release='Released' if self.args.mode=='managed' else 'Session cleanup observed',
+                      output=self.system.result_location(self.folder),export='Exported',finishedAt=time.time())
         self.save("summary.json", report)
         (self.folder / "summary.txt").write_text(f"[PASS] 真实计算、独立数值验证及资源回收 / Computation, independent numerical verification and cleanup\n{self.backend} {self.args.experiment} {self.args.size} {self.args.mode}\n{report['scope']}\n")
         print(f"[PASS] 最终结果 / Final Result: {self.id}\n证据目录 / Evidence: {self.folder}", flush=True)
+        return self.folder
+
+    def run_job(self):
+        """Own Pod/Lease and numerical results; no endpoint-wide idle assertion."""
+        from .jobs import execution_summary
+        self.save('execution/client-host.json',host_inspect())
+        if self.args.mode == 'standalone':
+            if not self.url:raise ValueError('Standalone requires observationURL to check target occupancy')
+            before=observe(self.url);self.save('execution/remote-before.json',before)
+            if not before['data']['healthy'] or before['data']['activeSessions'] or before['data']['cleanupErrors']:
+                raise ValueError('Standalone target is busy/unhealthy; no platform Lease protection')
+        code=self.standalone() if self.args.mode == 'standalone' else self.managed()
+        if self.args.mode == 'managed':
+            w,pod,lease=(load(self.folder/('platform/'+name+'.json')) for name in ('workload','pod','lease'))
+            report=execution_summary(w,pod,lease)
+            if report['result']!='PASS':raise ValueError('Managed execution failed: '+json.dumps(report))
+        else:
+            after=wait_for('Standalone session cleanup',lambda:(lambda v:v if v['data']['activeSessions']==0 else None)(observe(self.url)),60,.5)
+            self.save('execution/remote-after.json',after)
+            if after['data']['cleanupErrors'] or code:raise ValueError('Standalone exit/cleanup failed')
+            report={'result':'PASS','execution':'Succeeded','exitCode':code,'release':'Session cleanup observed','scope':'Standalone job; idle precheck, no atomic platform Lease'}
+        if code:raise ValueError('worker exit='+str(code))
+        numerical=verify_numerical(self.artifacts,self.reference,self.args.experiment,self.args.size)
+        from .render import render
+        render(self.artifacts,self.reference,self.args.experiment,self.args.size)
+        report.update(verification=numerical['result'],numerical=numerical,runId=self.id,mode=self.args.mode,
+                      output=self.system.result_location(self.folder),export='Exported',finishedAt=time.time())
+        self.save('summary.json',report)
+        self.save('manifest.json',{'schemaVersion':1,'verification':'job','runId':self.id,'experiment':self.args.experiment,
+                  'backend':self.backend,'profile':self.args.size,'mode':self.args.mode,'startedAt':self.started,
+                  'exitCode':code,'imageID':self.image_id,'scope':report['scope'],
+                  'files':{str(p.relative_to(self.folder)):sha(p) for p in self.folder.rglob('*') if p.is_file() and p.name not in {'manifest.json','summary.json','summary.txt'}}})
+        (self.folder/'summary.txt').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+        print(f'[PASS] Final Result: {self.id}\nNumerical verification: PASS; own resource released\nOutput: {report["output"]}\nEvidence scope: {report["scope"]}',flush=True)
         return self.folder

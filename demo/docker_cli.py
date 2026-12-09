@@ -6,17 +6,26 @@ import subprocess
 import sys
 import tempfile
 
-from .system import ROOT
+from .system import ROOT,System
 
 
 def main(args=None):
     args=list(sys.argv[1:] if args is None else args)
     config=Path(os.environ.get('DEMO_CONFIG',ROOT/'bin/demo/config.local.json')).resolve()
-    value=json.loads(config.read_text())
+    value=System(config).config
     results=Path(value['results']).resolve();results.mkdir(parents=True,exist_ok=True)
-    value['results']='/results';value.pop('references',None)
+    import socket
+    value['hostResults']=value.get('hostResults',socket.gethostname()+':'+str(results))
+    value['hostConfig']=str(config)
+    cli_config=str(config.relative_to(ROOT)) if config.is_relative_to(ROOT) else str(config)
+    import shlex
+    value['observerCommand']='./demo.sh --config '+shlex.quote(cli_config)+' observe all --source direct'
+    value['results']='/results';value['workspaceRoot']='/opt/accelerator';value.pop('references',None)
     image=os.environ.get('DEMO_CLI_IMAGE',value['cliImage'])
     mounts=['--mount',f'type=bind,src={results},dst=/results']
+    # Custom manifests are a read-only input contract, separate from results.
+    inputs=Path(os.environ.get('DEMO_INPUTS',ROOT/'demo/jobs')).resolve()
+    if inputs.is_dir():mounts+=['--mount',f'type=bind,src={inputs},dst=/inputs,readonly']
     for backend,cfg in value['backends'].items():
         cfg.pop('runtimeLogPid',None);cfg.pop('forwardPid',None)
         source=cfg.pop('serverLogFile',None)
@@ -49,7 +58,7 @@ def main(args=None):
                                     '/opt/python/bin/python3','-m','demo.cli','--config','/run/demo-config.json',*args])
         finally:
             processes=subprocess.check_output(['docker','top',container,'-eo','pid,args'],text=True)
-            active=[line for line in processes.splitlines() if ' demo.cli ' in line and (' run ' in line or ' test platform ' in line)]
+            active=[line for line in processes.splitlines() if ' demo.cli ' in line and any(action in line for action in (' run ',' test ',' resume '))]
             if active:
                 print('后台验收仍在运行；会话容器已保留 / Background validation continues; console container retained: '+container[:12],flush=True)
                 print('再次打开 / Reopen: docker exec -it '+container[:12]+' /opt/python/bin/python3 -m demo.cli --config /run/demo-config.json',flush=True)

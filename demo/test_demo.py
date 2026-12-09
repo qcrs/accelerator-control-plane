@@ -100,7 +100,8 @@ class ModeAndLogTests(unittest.TestCase):
     def test_pod_not_created(self):
         s=Mock();s.namespace='demo';s.get.return_value={'status':{}}
         a=parser().parse_args(['logs','workload','waiter'])
-        with self.assertRaisesRegex(ValueError,'Pod not created'):logs(s,a)
+        with contextlib.redirect_stdout(io.StringIO()) as stream:logs(s,a)
+        self.assertIn('Pod not created',stream.getvalue())
 
     def test_pod_replaced(self):
         s=Mock();s.namespace='demo';s.get.side_effect=[{'status':{'podRef':{'name':'p','uid':'old'}}},{'metadata':{'uid':'new'}}]

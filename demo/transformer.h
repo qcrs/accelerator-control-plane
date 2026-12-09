@@ -17,6 +17,7 @@ int main(int argc,char **argv){try{
     auto check=[&](std::string name,const float *ptr,size_t count){checks.compare(name,read_floats(a.reference+"/"+name+".f32",count),rt.read(ptr,count),2e-4,2e-4);};
     std::ofstream cachecsv((a.out+"/kv_cache_checks.csv").c_str());cachecsv<<"step,layer,valid_length,capacity,verified\n";
     std::ofstream layercsv((a.out+"/layer_summary.csv").c_str());layercsv<<"phase,step,layer,rows,kernel_launches\n";
+    event("transformer","compute_started",0,steps+1);
     for(int step=-1;step<steps;++step){int rows=step<0?s:1,start=step<0?0:s+step,length=start+rows;
         if(step>=0)rt.upload(x,decode_input.data()+step*h,h);
         for(int l=0;l<layers;++l){Layer &w=ls[l];std::string tag=(step<0?"prefill":"decode"+std::to_string(step))+"-L"+std::to_string(l)+"-";
@@ -37,14 +38,16 @@ int main(int argc,char **argv){try{
             gemm(rt,activation,w.down,proj,rows,h,ff);LAUNCH(rt,residual,rows*h,x,proj,rows*h);
             if(a.profile=="smoke")check(tag+"output",x,rows*h);
             layercsv<<(step<0?"prefill":"decode")<<','<<step<<','<<l<<','<<rows<<','<<rt.launches<<'\n';layercsv.flush();
-            event("transformer",step<0?"prefill_layer":"decode_layer",step<0?l+1:step*layers+l+1,step<0?layers:steps*layers);
+            event("transformer",step<0?"prefill_layer_submitted":"decode_layer_submitted",step<0?l+1:step*layers+l+1,step<0?layers:steps*layers);
         }
         if(step<0){auto v=rt.read(x,s*h);save_floats(a.out+"/prefill.f32",v);checks.compare("prefill",read_floats(a.reference+"/prefill.f32",s*h),v,2e-4,2e-4);}
         else {auto v=rt.read(x,h);decoded.insert(decoded.end(),v.begin(),v.end());}
+        event("transformer","step_sync_completed",step+2,steps+1);
         for(int l=0;l<layers;++l)cachecsv<<step<<','<<l<<','<<length<<','<<cap<<",final full cache comparison\n";
     }
     checks.compare("decode-all-steps",read_floats(a.reference+"/decode.f32",steps*h),decoded,2e-4,2e-4);save_floats(a.out+"/decode.f32",decoded);
     for(int l=0;l<layers;++l){for(int v=0;v<2;++v){std::string name="cache-L"+std::to_string(l)+(v?"-v":"-k");auto actual=rt.read(v?ls[l].v:ls[l].k,(size_t)cap*h);checks.compare(name,read_floats(a.reference+"/"+name+".f32",(size_t)cap*h),actual,2e-4,2e-4);save_floats(a.out+"/"+name+".f32",actual);}}
+    event("transformer","compute_sync_completed",steps+1,steps+1);
     int launches=rt.launches;rt.finish();
     std::ofstream shapes((a.out+"/tensor_shapes.json").c_str());shapes<<"{\"sequence\":"<<s<<",\"hidden\":"<<h<<",\"heads\":"<<heads<<",\"intermediate\":"<<ff<<",\"layers\":"<<layers<<",\"decode\":"<<steps<<",\"cacheLayout\":\"heads,capacity,head_dim\",\"cacheCapacity\":"<<cap<<"}\n";
     summary(a.out,"transformer",checks,launches,a.profile);std::puts("资源释放 / Resources freed; 同步完成 / Synchronization completed");event("transformer","run_end",1,1);return checks.mismatch?1:0;

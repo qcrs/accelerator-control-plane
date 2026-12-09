@@ -2,12 +2,14 @@
   "transformer": {
     "smoke": {"sequence":128,"hidden":256,"heads":4,"intermediate":1024,"layers":1,"decode":8},
     "medium": {"sequence":512,"hidden":512,"heads":8,"intermediate":2048,"layers":2,"decode":32},
-    "large": {"sequence":1024,"hidden":1024,"heads":16,"intermediate":4096,"layers":4,"decode":128}
+    "large": {"sequence":1024,"hidden":1024,"heads":16,"intermediate":4096,"layers":4,"decode":128},
+    "demo": {"profile":{"corex":"large","mlu":"medium"},"batches":{"corex":2,"mlu":8}}
   },
   "kmeans": {
     "smoke": {"samples":10000,"dimensions":8,"clusters":8,"iterations":20},
     "medium": {"samples":1000000,"dimensions":16,"clusters":16,"iterations":30},
-    "large": {"samples":5000000,"dimensions":32,"clusters":32,"iterations":50}
+    "large": {"samples":5000000,"dimensions":32,"clusters":32,"iterations":50},
+    "demo": {"profile":"large","referenceProfile":"demo","samples":5000000,"dimensions":32,"clusters":256,"iterations":50,"datasets":8,"batches":{"corex":48,"mlu":3}}
   },
-  "image": {"smoke":{"size":64},"medium":{"size":512},"large":{"size":1024}}
+  "image": {"smoke":{"size":64},"medium":{"size":512},"large":{"size":1024},"demo":{"profile":"large","size":{"corex":2048,"mlu":1024},"batches":{"corex":48,"mlu":24}}}
 }

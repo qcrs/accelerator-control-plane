@@ -1,0 +1,132 @@
+{
+  "accelerator-control-plane:arm64-correctness-20261119-v2": {
+    "dockerImageID": "sha256:61557888080c34565a6b85383ea31789e306aa693cb74fbb18c06605204e488c",
+    "descriptor": {
+      "digest": "sha256:61557888080c34565a6b85383ea31789e306aa693cb74fbb18c06605204e488c",
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "size": 3067
+    },
+    "repoDigests": [
+      "accelerator-control-plane@sha256:61557888080c34565a6b85383ea31789e306aa693cb74fbb18c06605204e488c"
+    ],
+    "architecture": "arm64",
+    "manifestDigest": "sha256:61557888080c34565a6b85383ea31789e306aa693cb74fbb18c06605204e488c"
+  },
+  "accelerator-demo-cli:demo-v3-20261209-final": {
+    "dockerImageID": "sha256:b3f7b14c418ec4bd11491b961b9fecd99ca6f158e028be0fc570f7ff2e105c64",
+    "descriptor": {
+      "digest": "sha256:b3f7b14c418ec4bd11491b961b9fecd99ca6f158e028be0fc570f7ff2e105c64",
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "size": 2311
+    },
+    "repoDigests": [
+      "accelerator-demo-cli@sha256:b3f7b14c418ec4bd11491b961b9fecd99ca6f158e028be0fc570f7ff2e105c64"
+    ],
+    "architecture": "arm64",
+    "manifestDigest": "sha256:b3f7b14c418ec4bd11491b961b9fecd99ca6f158e028be0fc570f7ff2e105c64"
+  },
+  "corex-custom-compute:demo-v3-20261209": {
+    "dockerImageID": "sha256:bac7d86987928225bdbdfc4d1692f306b3047884701ea357811f07c3e388365f",
+    "descriptor": {
+      "digest": "sha256:bac7d86987928225bdbdfc4d1692f306b3047884701ea357811f07c3e388365f",
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "size": 2954
+    },
+    "repoDigests": [
+      "corex-custom-compute@sha256:bac7d86987928225bdbdfc4d1692f306b3047884701ea357811f07c3e388365f"
+    ],
+    "architecture": "arm64",
+    "manifestDigest": "sha256:bac7d86987928225bdbdfc4d1692f306b3047884701ea357811f07c3e388365f"
+  },
+  "corex-demo-workloads:demo-v3-20261209-final": {
+    "dockerImageID": "sha256:29e107e90f6bcbe6d745831ea768282264e8512f8765cc0f79ef7e80d0b2a0ab",
+    "descriptor": {
+      "digest": "sha256:29e107e90f6bcbe6d745831ea768282264e8512f8765cc0f79ef7e80d0b2a0ab",
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "size": 2304
+    },
+    "repoDigests": [
+      "corex-demo-workloads@sha256:29e107e90f6bcbe6d745831ea768282264e8512f8765cc0f79ef7e80d0b2a0ab"
+    ],
+    "architecture": "arm64",
+    "manifestDigest": "sha256:29e107e90f6bcbe6d745831ea768282264e8512f8765cc0f79ef7e80d0b2a0ab"
+  },
+  "corex-remote-client:arm64-observed-v1": {
+    "dockerImageID": "sha256:b30358b934ee5ed7729367d425b97f3406cbb905fcc11668063f228cf71f6cd4",
+    "descriptor": {
+      "digest": "sha256:b30358b934ee5ed7729367d425b97f3406cbb905fcc11668063f228cf71f6cd4",
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "size": 750
+    },
+    "repoDigests": [
+      "corex-remote-client@sha256:b30358b934ee5ed7729367d425b97f3406cbb905fcc11668063f228cf71f6cd4"
+    ],
+    "architecture": "arm64",
+    "manifestDigest": "sha256:b30358b934ee5ed7729367d425b97f3406cbb905fcc11668063f228cf71f6cd4"
+  },
+  "corex-remote-server:arm64-demo-v2-20261209": {
+    "dockerImageID": "sha256:7be4d1423a7a723a46311c20e46d03743b180fa4645bb051bd84ec7a9fb54f79",
+    "descriptor": {
+      "digest": "sha256:7be4d1423a7a723a46311c20e46d03743b180fa4645bb051bd84ec7a9fb54f79",
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "size": 1194
+    },
+    "repoDigests": [
+      "corex-remote-server@sha256:7be4d1423a7a723a46311c20e46d03743b180fa4645bb051bd84ec7a9fb54f79"
+    ],
+    "architecture": "arm64",
+    "manifestDigest": "sha256:7be4d1423a7a723a46311c20e46d03743b180fa4645bb051bd84ec7a9fb54f79"
+  },
+  "mlu-custom-compute:demo-v3-20261209": {
+    "dockerImageID": "sha256:eb07b56935b109f6e35cffd5bfa9adb5c05f21c710dfd5cef1c93cea4f59cc0b",
+    "descriptor": {
+      "digest": "sha256:eb07b56935b109f6e35cffd5bfa9adb5c05f21c710dfd5cef1c93cea4f59cc0b",
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "size": 2953
+    },
+    "repoDigests": [
+      "mlu-custom-compute@sha256:eb07b56935b109f6e35cffd5bfa9adb5c05f21c710dfd5cef1c93cea4f59cc0b"
+    ],
+    "architecture": "arm64",
+    "manifestDigest": "sha256:eb07b56935b109f6e35cffd5bfa9adb5c05f21c710dfd5cef1c93cea4f59cc0b"
+  },
+  "mlu-demo-workloads:demo-v3-20261209-final": {
+    "dockerImageID": "sha256:b498de2cad566111a289e90875fb5802692b21c4f0840b7b91183cbece46dea1",
+    "descriptor": {
+      "digest": "sha256:b498de2cad566111a289e90875fb5802692b21c4f0840b7b91183cbece46dea1",
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "size": 2304
+    },
+    "repoDigests": [
+      "mlu-demo-workloads@sha256:b498de2cad566111a289e90875fb5802692b21c4f0840b7b91183cbece46dea1"
+    ],
+    "architecture": "arm64",
+    "manifestDigest": "sha256:b498de2cad566111a289e90875fb5802692b21c4f0840b7b91183cbece46dea1"
+  },
+  "mlu-remote-client:arm64-observed-v1": {
+    "dockerImageID": "sha256:ea0f6bbd08611f2ffdedecd791b3028f400c888d797416ae7fca0436382f382e",
+    "descriptor": {
+      "digest": "sha256:ea0f6bbd08611f2ffdedecd791b3028f400c888d797416ae7fca0436382f382e",
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "size": 750
+    },
+    "repoDigests": [
+      "mlu-remote-client@sha256:ea0f6bbd08611f2ffdedecd791b3028f400c888d797416ae7fca0436382f382e"
+    ],
+    "architecture": "arm64",
+    "manifestDigest": "sha256:ea0f6bbd08611f2ffdedecd791b3028f400c888d797416ae7fca0436382f382e"
+  },
+  "mlu-remote-server:arm64-demo-v2-20261209": {
+    "dockerImageID": "sha256:015f314dae4bb08b7802a72516b4ba83cf5d771f0a222efe78d12fbac31dac3c",
+    "descriptor": {
+      "digest": "sha256:015f314dae4bb08b7802a72516b4ba83cf5d771f0a222efe78d12fbac31dac3c",
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "size": 1194
+    },
+    "repoDigests": [
+      "mlu-remote-server@sha256:015f314dae4bb08b7802a72516b4ba83cf5d771f0a222efe78d12fbac31dac3c"
+    ],
+    "architecture": "arm64",
+    "manifestDigest": "sha256:015f314dae4bb08b7802a72516b4ba83cf5d771f0a222efe78d12fbac31dac3c"
+  }
+}

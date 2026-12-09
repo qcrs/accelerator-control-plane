@@ -6,6 +6,7 @@ COPY --from=client /opt/ /opt/
 COPY bin/ /opt/demo/bin/
 COPY references/ /opt/demo/references/
 COPY container_entry.py /opt/demo/container_entry.py
+COPY profiles.py profiles.json /opt/demo/
 WORKDIR /opt/demo
 USER 65532:65532
 CMD ["/bin/sh"]

@@ -1,0 +1,266 @@
+{
+  "result": "PASS",
+  "scope": "same computation binaries across final matrix, Demo and delivered workload images; entry adds legacy Hold support only",
+  "rows": [
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209092917-corex-72486f",
+      "applicationSha256": "ddce1986cf3edd137141b976872987132405d5b30e8e543f5d830c6f60073f5c",
+      "imageID": "sha256:33227dcd13ebe669a74acaa1067aaee745d6eb3cd30cc85b030a528a2f6710a3"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209092938-corex-e7bee9",
+      "applicationSha256": "69d28b0120634f79f20e2d00fdfc2c0cd6f50289b1deec1ece95dd68f289cc4d",
+      "imageID": "sha256:33227dcd13ebe669a74acaa1067aaee745d6eb3cd30cc85b030a528a2f6710a3"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209092945-corex-800751",
+      "applicationSha256": "69d28b0120634f79f20e2d00fdfc2c0cd6f50289b1deec1ece95dd68f289cc4d",
+      "imageID": "sha256:33227dcd13ebe669a74acaa1067aaee745d6eb3cd30cc85b030a528a2f6710a3"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209092953-corex-6dd776",
+      "applicationSha256": "69d28b0120634f79f20e2d00fdfc2c0cd6f50289b1deec1ece95dd68f289cc4d",
+      "imageID": "sha256:33227dcd13ebe669a74acaa1067aaee745d6eb3cd30cc85b030a528a2f6710a3"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209093019-corex-621e51",
+      "applicationSha256": "a5436791b3b456e02bcd1dbed44a0e9633c83145e487ec057c146496f497d8de",
+      "imageID": "sha256:33227dcd13ebe669a74acaa1067aaee745d6eb3cd30cc85b030a528a2f6710a3"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209093022-corex-60cd1e",
+      "applicationSha256": "a5436791b3b456e02bcd1dbed44a0e9633c83145e487ec057c146496f497d8de",
+      "imageID": "sha256:33227dcd13ebe669a74acaa1067aaee745d6eb3cd30cc85b030a528a2f6710a3"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209093026-corex-8e1354",
+      "applicationSha256": "a5436791b3b456e02bcd1dbed44a0e9633c83145e487ec057c146496f497d8de",
+      "imageID": "sha256:33227dcd13ebe669a74acaa1067aaee745d6eb3cd30cc85b030a528a2f6710a3"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209093031-corex-9aae30",
+      "applicationSha256": "53e0536d1a90d6f9731fc44b87f75b40fbc7bf4532f85ec869b19b7ca567d890",
+      "imageID": "sha256:33227dcd13ebe669a74acaa1067aaee745d6eb3cd30cc85b030a528a2f6710a3"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209093034-corex-9e2b51",
+      "applicationSha256": "53e0536d1a90d6f9731fc44b87f75b40fbc7bf4532f85ec869b19b7ca567d890",
+      "imageID": "sha256:33227dcd13ebe669a74acaa1067aaee745d6eb3cd30cc85b030a528a2f6710a3"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209093037-corex-494779",
+      "applicationSha256": "53e0536d1a90d6f9731fc44b87f75b40fbc7bf4532f85ec869b19b7ca567d890",
+      "imageID": "sha256:33227dcd13ebe669a74acaa1067aaee745d6eb3cd30cc85b030a528a2f6710a3"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209093050-corex-12f6f6",
+      "applicationSha256": "ddce1986cf3edd137141b976872987132405d5b30e8e543f5d830c6f60073f5c",
+      "imageID": "sha256:0d6405446a5589e5055932fac89af01a987808c6ebd14a7cc200adacddd1ed45"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209093136-corex-ac04d9",
+      "applicationSha256": "69d28b0120634f79f20e2d00fdfc2c0cd6f50289b1deec1ece95dd68f289cc4d",
+      "imageID": "sha256:0d6405446a5589e5055932fac89af01a987808c6ebd14a7cc200adacddd1ed45"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209093153-corex-47471a",
+      "applicationSha256": "69d28b0120634f79f20e2d00fdfc2c0cd6f50289b1deec1ece95dd68f289cc4d",
+      "imageID": "sha256:0d6405446a5589e5055932fac89af01a987808c6ebd14a7cc200adacddd1ed45"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209093211-corex-ca3f75",
+      "applicationSha256": "69d28b0120634f79f20e2d00fdfc2c0cd6f50289b1deec1ece95dd68f289cc4d",
+      "imageID": "sha256:0d6405446a5589e5055932fac89af01a987808c6ebd14a7cc200adacddd1ed45"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209093239-corex-62eacc",
+      "applicationSha256": "a5436791b3b456e02bcd1dbed44a0e9633c83145e487ec057c146496f497d8de",
+      "imageID": "sha256:0d6405446a5589e5055932fac89af01a987808c6ebd14a7cc200adacddd1ed45"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209093256-corex-c13d5a",
+      "applicationSha256": "a5436791b3b456e02bcd1dbed44a0e9633c83145e487ec057c146496f497d8de",
+      "imageID": "sha256:0d6405446a5589e5055932fac89af01a987808c6ebd14a7cc200adacddd1ed45"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209093312-corex-3b18fb",
+      "applicationSha256": "a5436791b3b456e02bcd1dbed44a0e9633c83145e487ec057c146496f497d8de",
+      "imageID": "sha256:0d6405446a5589e5055932fac89af01a987808c6ebd14a7cc200adacddd1ed45"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209093328-corex-4cdb58",
+      "applicationSha256": "53e0536d1a90d6f9731fc44b87f75b40fbc7bf4532f85ec869b19b7ca567d890",
+      "imageID": "sha256:0d6405446a5589e5055932fac89af01a987808c6ebd14a7cc200adacddd1ed45"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209093341-corex-d7ed18",
+      "applicationSha256": "53e0536d1a90d6f9731fc44b87f75b40fbc7bf4532f85ec869b19b7ca567d890",
+      "imageID": "sha256:0d6405446a5589e5055932fac89af01a987808c6ebd14a7cc200adacddd1ed45"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209093357-corex-6b8494",
+      "applicationSha256": "53e0536d1a90d6f9731fc44b87f75b40fbc7bf4532f85ec869b19b7ca567d890",
+      "imageID": "sha256:0d6405446a5589e5055932fac89af01a987808c6ebd14a7cc200adacddd1ed45"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209094551-mlu-8e4bcd",
+      "applicationSha256": "31a2dd50cd9d7a3232b074234e2ea531a0ce8f2acd2fae1e52399ee1786ab3cd",
+      "imageID": "sha256:753d7977d01240d03c931edf63c75f1d4622fb44e1da47b6f6e4d72599ec6150"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209094606-mlu-d9253b",
+      "applicationSha256": "45fc9714d92c38d1a362751b6cff10ba72a4705706ac7009e242527c33ad4585",
+      "imageID": "sha256:753d7977d01240d03c931edf63c75f1d4622fb44e1da47b6f6e4d72599ec6150"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209094609-mlu-8c98bc",
+      "applicationSha256": "45fc9714d92c38d1a362751b6cff10ba72a4705706ac7009e242527c33ad4585",
+      "imageID": "sha256:753d7977d01240d03c931edf63c75f1d4622fb44e1da47b6f6e4d72599ec6150"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209094618-mlu-ccbfb1",
+      "applicationSha256": "45fc9714d92c38d1a362751b6cff10ba72a4705706ac7009e242527c33ad4585",
+      "imageID": "sha256:753d7977d01240d03c931edf63c75f1d4622fb44e1da47b6f6e4d72599ec6150"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209094738-mlu-9cddc7",
+      "applicationSha256": "54b7b07659130847ec206f2d86e0a2c1bb514e7eb131302530523c8f24a6c748",
+      "imageID": "sha256:753d7977d01240d03c931edf63c75f1d4622fb44e1da47b6f6e4d72599ec6150"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209094742-mlu-e89cf0",
+      "applicationSha256": "54b7b07659130847ec206f2d86e0a2c1bb514e7eb131302530523c8f24a6c748",
+      "imageID": "sha256:753d7977d01240d03c931edf63c75f1d4622fb44e1da47b6f6e4d72599ec6150"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209094746-mlu-3a6f92",
+      "applicationSha256": "54b7b07659130847ec206f2d86e0a2c1bb514e7eb131302530523c8f24a6c748",
+      "imageID": "sha256:753d7977d01240d03c931edf63c75f1d4622fb44e1da47b6f6e4d72599ec6150"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209094755-mlu-d2d4d1",
+      "applicationSha256": "9dfaf8a67e82fb4484391de0aa9d7a7339028dd725b8efe60f12bda5ae8ceea5",
+      "imageID": "sha256:753d7977d01240d03c931edf63c75f1d4622fb44e1da47b6f6e4d72599ec6150"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209094757-mlu-6d58bd",
+      "applicationSha256": "9dfaf8a67e82fb4484391de0aa9d7a7339028dd725b8efe60f12bda5ae8ceea5",
+      "imageID": "sha256:753d7977d01240d03c931edf63c75f1d4622fb44e1da47b6f6e4d72599ec6150"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209094801-mlu-709eb4",
+      "applicationSha256": "9dfaf8a67e82fb4484391de0aa9d7a7339028dd725b8efe60f12bda5ae8ceea5",
+      "imageID": "sha256:753d7977d01240d03c931edf63c75f1d4622fb44e1da47b6f6e4d72599ec6150"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209094812-mlu-712b68",
+      "applicationSha256": "31a2dd50cd9d7a3232b074234e2ea531a0ce8f2acd2fae1e52399ee1786ab3cd",
+      "imageID": "sha256:f6868bbc6ae3966740df339b5707baec9e4f1d37a399daed297e83d415fced2f"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209094851-mlu-e7c810",
+      "applicationSha256": "45fc9714d92c38d1a362751b6cff10ba72a4705706ac7009e242527c33ad4585",
+      "imageID": "sha256:f6868bbc6ae3966740df339b5707baec9e4f1d37a399daed297e83d415fced2f"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209094905-mlu-e0b7da",
+      "applicationSha256": "45fc9714d92c38d1a362751b6cff10ba72a4705706ac7009e242527c33ad4585",
+      "imageID": "sha256:f6868bbc6ae3966740df339b5707baec9e4f1d37a399daed297e83d415fced2f"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209094922-mlu-6e93b5",
+      "applicationSha256": "45fc9714d92c38d1a362751b6cff10ba72a4705706ac7009e242527c33ad4585",
+      "imageID": "sha256:f6868bbc6ae3966740df339b5707baec9e4f1d37a399daed297e83d415fced2f"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209095052-mlu-dd14d2",
+      "applicationSha256": "54b7b07659130847ec206f2d86e0a2c1bb514e7eb131302530523c8f24a6c748",
+      "imageID": "sha256:f6868bbc6ae3966740df339b5707baec9e4f1d37a399daed297e83d415fced2f"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209095106-mlu-26c50c",
+      "applicationSha256": "54b7b07659130847ec206f2d86e0a2c1bb514e7eb131302530523c8f24a6c748",
+      "imageID": "sha256:f6868bbc6ae3966740df339b5707baec9e4f1d37a399daed297e83d415fced2f"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209095123-mlu-23bd47",
+      "applicationSha256": "54b7b07659130847ec206f2d86e0a2c1bb514e7eb131302530523c8f24a6c748",
+      "imageID": "sha256:f6868bbc6ae3966740df339b5707baec9e4f1d37a399daed297e83d415fced2f"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209095501-mlu-cb2370",
+      "applicationSha256": "9dfaf8a67e82fb4484391de0aa9d7a7339028dd725b8efe60f12bda5ae8ceea5",
+      "imageID": "sha256:f6868bbc6ae3966740df339b5707baec9e4f1d37a399daed297e83d415fced2f"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209095154-mlu-1fbdb2",
+      "applicationSha256": "9dfaf8a67e82fb4484391de0aa9d7a7339028dd725b8efe60f12bda5ae8ceea5",
+      "imageID": "sha256:f6868bbc6ae3966740df339b5707baec9e4f1d37a399daed297e83d415fced2f"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209095208-mlu-a01694",
+      "applicationSha256": "9dfaf8a67e82fb4484391de0aa9d7a7339028dd725b8efe60f12bda5ae8ceea5",
+      "imageID": "sha256:f6868bbc6ae3966740df339b5707baec9e4f1d37a399daed297e83d415fced2f"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209093418-corex-065220",
+      "applicationSha256": "69d28b0120634f79f20e2d00fdfc2c0cd6f50289b1deec1ece95dd68f289cc4d",
+      "imageID": "sha256:33227dcd13ebe669a74acaa1067aaee745d6eb3cd30cc85b030a528a2f6710a3"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209093509-corex-bd258a",
+      "applicationSha256": "53e0536d1a90d6f9731fc44b87f75b40fbc7bf4532f85ec869b19b7ca567d890",
+      "imageID": "sha256:33227dcd13ebe669a74acaa1067aaee745d6eb3cd30cc85b030a528a2f6710a3"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209094421-corex-2c53e7",
+      "applicationSha256": "a5436791b3b456e02bcd1dbed44a0e9633c83145e487ec057c146496f497d8de",
+      "imageID": "sha256:33227dcd13ebe669a74acaa1067aaee745d6eb3cd30cc85b030a528a2f6710a3"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209094728-corex-74ba1b",
+      "applicationSha256": "69d28b0120634f79f20e2d00fdfc2c0cd6f50289b1deec1ece95dd68f289cc4d",
+      "imageID": "sha256:0d6405446a5589e5055932fac89af01a987808c6ebd14a7cc200adacddd1ed45"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209094809-corex-60b173",
+      "applicationSha256": "53e0536d1a90d6f9731fc44b87f75b40fbc7bf4532f85ec869b19b7ca567d890",
+      "imageID": "sha256:0d6405446a5589e5055932fac89af01a987808c6ebd14a7cc200adacddd1ed45"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209095505-corex-8a3c11",
+      "applicationSha256": "a5436791b3b456e02bcd1dbed44a0e9633c83145e487ec057c146496f497d8de",
+      "imageID": "sha256:0d6405446a5589e5055932fac89af01a987808c6ebd14a7cc200adacddd1ed45"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209095729-mlu-6c77e9",
+      "applicationSha256": "45fc9714d92c38d1a362751b6cff10ba72a4705706ac7009e242527c33ad4585",
+      "imageID": "sha256:753d7977d01240d03c931edf63c75f1d4622fb44e1da47b6f6e4d72599ec6150"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209095818-mlu-417236",
+      "applicationSha256": "9dfaf8a67e82fb4484391de0aa9d7a7339028dd725b8efe60f12bda5ae8ceea5",
+      "imageID": "sha256:753d7977d01240d03c931edf63c75f1d4622fb44e1da47b6f6e4d72599ec6150"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209095933-mlu-02c990",
+      "applicationSha256": "54b7b07659130847ec206f2d86e0a2c1bb514e7eb131302530523c8f24a6c748",
+      "imageID": "sha256:753d7977d01240d03c931edf63c75f1d4622fb44e1da47b6f6e4d72599ec6150"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209100110-mlu-53ee1a",
+      "applicationSha256": "45fc9714d92c38d1a362751b6cff10ba72a4705706ac7009e242527c33ad4585",
+      "imageID": "sha256:f6868bbc6ae3966740df339b5707baec9e4f1d37a399daed297e83d415fced2f"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209100159-mlu-161065",
+      "applicationSha256": "9dfaf8a67e82fb4484391de0aa9d7a7339028dd725b8efe60f12bda5ae8ceea5",
+      "imageID": "sha256:f6868bbc6ae3966740df339b5707baec9e4f1d37a399daed297e83d415fced2f"
+    },
+    {
+      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209100312-mlu-bd5e03",
+      "applicationSha256": "54b7b07659130847ec206f2d86e0a2c1bb514e7eb131302530523c8f24a6c748",
+      "imageID": "sha256:f6868bbc6ae3966740df339b5707baec9e4f1d37a399daed297e83d415fced2f"
+    }
+  ]
+}

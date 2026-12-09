@@ -15,8 +15,19 @@ from .system import ROOT, command, fresh, observe, wait_for
 from .verification import load, sha, verify_numerical, write
 
 
-def native(system, backend, app, size, folder, timeout):
+def native(system, backend, app, size, folder, timeout, seed=42,image_size=None,scale=None):
     folder.mkdir(parents=True,exist_ok=False)
+    if size=='demo' and app!='api':
+        from .profiles import plan,reference_name,batch_seed
+        cfg=plan(app,size,backend);batches=[]
+        for i in range(cfg['batches']):
+            target=folder/'batches'/f'{i+1:03d}';target.parent.mkdir(exist_ok=True)
+            seed=batch_seed(app,cfg,i);started=time.time()
+            native(system,backend,app,cfg['profile'],target,timeout,seed,cfg.get('size'),cfg if app=='kmeans' else None)
+            batches.append(dict(index=i+1,seed=seed,directory=str(target.relative_to(folder)),reference=reference_name(app,cfg,i),exitCode=0,startedAt=started,finishedAt=time.time()))
+        write(folder/'batches.json',dict(experiment=app,profile=size,backend=backend,config=cfg,batches=batches))
+        reference=Path(system.config.get('references',ROOT/'bin/demo/references'))/(app+'-demo')
+        return verify_numerical(folder,reference,app,size)
     build=Path(system.config['build']).resolve()
     env={k:v for k,v in os.environ.items() if k not in {'LD_LIBRARY_PATH','LD_PRELOAD','DEMO_OBSERVATION_HOLD_SECONDS'} and not k.startswith(('COREX_REMOTE_','MLU_REMOTE_'))}
     sdk=Path(os.environ.get('COREX','/usr/local/corex-4.4.0') if backend=='corex' else os.environ.get('NEUWARE_HOME','/usr/local/neuware'))
@@ -34,13 +45,14 @@ def native(system, backend, app, size, folder, timeout):
         if result['result']!='PASS':raise ValueError('Native API case failed')
         return result
     binary=build/(app+('-corex-native' if backend=='corex' else '-mlu'))
-    reference=Path(system.config.get('references',ROOT/'bin/demo/references'))/(app+'-'+size)
-    args=['--size',str({'smoke':64,'medium':512,'large':1024}[size])] if app=='image' else ['--profile',size,'--reference',str(reference)]
+    reference=Path(system.config.get('references',ROOT/'bin/demo/references'))/(app+'-'+('demo' if scale else size)+(f'-seed{seed}' if app=='kmeans' and seed!=42 else ''))
+    args=['--size',str(image_size or {'smoke':64,'medium':512,'large':1024}[size])] if app=='image' else ['--profile',size,'--reference',str(reference)]
+    if scale:args+=['--clusters',str(scale['clusters'])]
     with (folder/'stdout.log').open('w') as stdout,(folder/'stderr.log').open('w') as stderr:
-        p=subprocess.run([str(binary),*args,'--out',str(folder)],env=env,stdout=stdout,stderr=stderr,timeout=timeout)
+        p=subprocess.run([str(binary),*args,'--seed',str(seed),'--out',str(folder)],env=env,stdout=stdout,stderr=stderr,timeout=timeout)
     write(folder/'execution.json',{'binarySha256':sha(binary),'exitCode':p.returncode,'environment':'native SDK; remote bindings removed','backend':backend,'experiment':app,'profile':size})
     if p.returncode:raise ValueError('Native exit='+str(p.returncode))
-    result=verify_numerical(folder,reference,app,size)
+    result=verify_numerical(folder,reference,app,size,image_size=image_size,scale=scale)
     from .render import render
     render(folder,reference,app,size)
     return result
@@ -211,6 +223,9 @@ def run(system,args):
     folder.mkdir(parents=True,exist_ok=False)
     print('验收证据 / Acceptance evidence: '+str(folder),flush=True)
     if args.scenario=='matrix':return matrix(system,args,folder)
+    if args.scenario=='scheduling-demo':
+        from .scheduling_demo import run as real_competition
+        return real_competition(system,args,folder)
     if args.scenario=='standalone':
         from .standalone_window import run as independent_window
         return independent_window(system,args,folder)

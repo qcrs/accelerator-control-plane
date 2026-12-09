@@ -15,6 +15,11 @@ COLORS = [(40, 160, 230), (235, 90, 90), (40, 175, 125), (230, 165, 45), (160, 1
 
 def render(folder, reference, app, size):
     folder = Path(folder)
+    if size == 'demo' and app != 'api':
+        batches=load(folder/'batches.json')
+        # A representative preview; every batch retains its full raw evidence.
+        first=batches['batches'][0]
+        return render(folder/first['directory'], Path(reference).parent/first['reference'], app, batches['config']['profile'])
     m = load(folder / "metrics.json")
     if app == "image":
         source = Path(__file__).resolve().parents[1] / "examples/compute-suite/render.py"
@@ -29,7 +34,7 @@ def render(folder, reference, app, size):
         rgb = np.stack((np.minimum(1, heat*2), np.maximum(0, 1-np.abs(heat*2-1)), np.maximum(0, 1-heat*2)), axis=-1)
         Image.fromarray((rgb*255).astype(np.uint8)).resize((768, 768)).save(folder / "attention_head0.png")
     elif app == "kmeans":
-        cfg = PROFILES[app][size]
+        cfg = {key:m[key] for key in ('samples','dimensions','clusters')}
         n, d, k = (cfg[key] for key in ("samples", "dimensions", "clusters"))
         labels, distances = np.fromfile(folder / "labels.i32", "<i4"), np.fromfile(folder / "distances.f32", "<f4")
         centers = np.fromfile(folder / "centroids.f32", "<f4").reshape(k, d)

@@ -1,0 +1,32 @@
+{
+  "result": "PASS",
+  "at": 1796813821.5725453,
+  "backends": {
+    "corex": {
+      "healthy": true,
+      "sessions": 0,
+      "reserved": 0,
+      "available": 1,
+      "cleanupErrors": 0,
+      "endpointUID": "a9f1294d-7563-4b31-9de0-534a9594d1d5",
+      "observedAt": "2026-12-09T10:56:47Z",
+      "compute": "127.0.0.1:61051",
+      "observation": "http://127.0.0.1:61052"
+    },
+    "mlu": {
+      "healthy": true,
+      "sessions": 0,
+      "reserved": 0,
+      "available": 1,
+      "cleanupErrors": 0,
+      "endpointUID": "fc1be005-8ddf-49e2-9c69-68f7f63282f6",
+      "observedAt": "2026-12-09T10:57:01Z",
+      "compute": "127.0.0.1:62051",
+      "observation": "http://127.0.0.1:62052"
+    }
+  },
+  "activeWorkloads": 0,
+  "activeLeases": 0,
+  "activeClaims": 0,
+  "scope": "all namespaces idle at final check; completed Workloads and output PVCs intentionally retained"
+}

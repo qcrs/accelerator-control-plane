@@ -18,17 +18,14 @@ def package(config,out):
         images.update(cfg[k] for k in ('image','clientImage','serverImage'))
     evidence=load(ROOT/'DEMO_VALIDATION_SUMMARY.json')
     images.update(check['image'] for check in evidence.get('software',{}).get('checks',[]) if 'image' in check)
-    software_cli=ROOT/'docs/evidence/demo-v2-20261209/cli-unified-container-result.json'
-    if software_cli.exists():images.add(load(software_cli)['image'])
-    reused_cli=ROOT/'docs/evidence/demo-v2-20261209/cli-final-image-reuse.json'
-    if reused_cli.exists():images.add(load(reused_cli)['finalImage'])
-    ui_cli=ROOT/'docs/evidence/terminal-ui-20261209/docker-terminal-flow.json'
-    if ui_cli.exists():images.add(load(ui_cli)['image'])
-    prior_ui=ROOT/'docs/evidence/terminal-ui-20261209/summary.json'
-    if prior_ui.exists():images.add(load(prior_ui)['finalImage'])
-    simple_ui=ROOT/'docs/evidence/simple-terminal-20261209/docker-platform.json'
-    if simple_ui.exists():images.add(load(simple_ui)['image'])
+    if evidence.get('schemaVersion',2)<3:
+        for relative,key in [('demo-v2-20261209/cli-unified-container-result.json','image'),('demo-v2-20261209/cli-final-image-reuse.json','finalImage'),('terminal-ui-20261209/docker-terminal-flow.json','image'),('terminal-ui-20261209/summary.json','finalImage'),('simple-terminal-20261209/docker-platform.json','image')]:
+            path=ROOT/'docs/evidence'/relative
+            if path.exists():images.add(load(path)[key])
     selected=[r for r in evidence['matrix']['rows'] if r['mode']!='native']+evidence['independentDocker']['rows']
+    selected += [r for r in evidence.get('v3Runs',[]) if r['mode']!='native' and r.get('result')=='PASS']
+    for bc in s.config['backends'].values():
+        if bc.get('customImage'):images.add(bc['customImage'])
     selected += [r for r in evidence.get('legacyOperators',{}).get('rows',[]) if r['mode']=='standalone']
     for path in Path(evidence['evidenceSets']['independentDocker']).glob('*-standalone-config.json'):
         images.add(load(path)['cliImage'])
@@ -77,18 +74,27 @@ def package(config,out):
         for name in ('demo.sh','demo-docker.sh','README.zh-CN.md','TERMINAL_GUIDE.md','DEMO_RUNBOOK.md','DEMO_VALIDATION_REPORT.md','DEMO_VALIDATION_SUMMARY.json'):
             target.add(ROOT/name,arcname='source/accelerator-control-plane/'+name)
         target.add(ROOT/'docs/Accelerator_System_Demo_Implementation_Plan_v2.md',arcname='source/accelerator-control-plane/docs/Accelerator_System_Demo_Implementation_Plan_v2.md')
+        v3=ROOT/'docs/Accelerator_Platform_Demo_Enhancement_V3.md'
+        if v3.exists():target.add(v3,arcname='source/accelerator-control-plane/docs/'+v3.name)
     write(out/'repositories.json',repositories)
     evidence_archive=out/'evidence-and-native-tools.tar.gz'
     with tarfile.open(evidence_archive,'w:gz',compresslevel=1) as target:
-        for relative in ('results','docs/evidence/demo-v2-20261209','docs/evidence/terminal-ui-20261209','docs/evidence/simple-terminal-20261209','bin/demo/build','bin/demo/runtime','bin/demo/references','bin/demo/wheels'):
+        directories=['results','bin/demo/build','bin/demo/runtime','bin/demo/references','bin/demo/wheels']
+        directories += ['docs/evidence/demo-v3-20261209'] if evidence.get('schemaVersion')==3 else ['docs/evidence/demo-v2-20261209','docs/evidence/terminal-ui-20261209','docs/evidence/simple-terminal-20261209']
+        for relative in directories:
             target.add(ROOT/relative,arcname=relative,filter=lambda info:None if '/__pycache__/' in info.name else info)
         for relative in ('bin/demo/get-pip.py',):target.add(ROOT/relative,arcname=relative)
         # Generated live config contains paths/addresses and binary hashes only.
         target.add(config,arcname='bin/demo/config.recorded.json')
-    files={p.name:{'bytes':p.stat().st_size,'sha256':sha(p)} for p in (archive,code_archive,evidence_archive,out/'images.json',out/'images-archive.json',out/'repositories.json')}
+        portable=s.portable_config(ROOT/'bin/demo/config.portable.json')
+        for backend in portable['backends'].values():
+            for key in ('forwardPid','runtimeLogPid','serverLogFile','serverContainer'):backend.pop(key,None)
+        startup=out/'config.portable.json';write(startup,portable)
+        target.add(startup,arcname='bin/demo/config.portable.json')
+    files={p.name:{'bytes':p.stat().st_size,'sha256':sha(p)} for p in (archive,code_archive,evidence_archive,out/'images.json',out/'images-archive.json',out/'repositories.json',out/'config.portable.json')}
     write(out/'DELIVERY_MANIFEST.json',{'scope':'same-host multi-window real device acceptance','files':files,'credentialsIncluded':False,'architecture':'arm64'})
-    (out/'OFFLINE_README.txt').write_text('Offline delivery / 离线交付\n1. sha256sum -c SHA256SUMS\n2. docker load -i images.tar\n3. mkdir restored; tar -xzf sources.tar.gz -C restored\n4. tar -xzf evidence-and-native-tools.tar.gz -C restored/source/accelerator-control-plane\n5. cd restored/source/accelerator-control-plane; bash demo/bootstrap.sh --offline\n6. export COREX_ROOT=../x-remote-runtime MLU_ROOT=../mlu-remote-runtime before a source rebuild. Rebuilding Native applications requires the recorded vendor SDK/driver; runnable images and binaries are included.\n7. Supply authorized restricted kubeconfig separately; no credential is included.\n8. Regenerate host-specific config/forwards and verify Node UID/image identity before deployment.\n9. Recorded config is bin/demo/config.recorded.json, not a startup configuration. Do not replay recorded host paths/PIDs on another host. Per-run verify accepts the extracted run folder; aggregate report links retain original provenance paths. See DEMO_RUNBOOK.md for startup, ownership and rollback.\n')
-    for name in ('DELIVERY_MANIFEST.json','OFFLINE_README.txt'):files[name]={'bytes':(out/name).stat().st_size,'sha256':sha(out/name)}
+    (out/'OFFLINE_README.txt').write_text('Offline delivery / 离线交付\n1. sha256sum -c SHA256SUMS\n2. docker load -i images.tar\n3. mkdir restored; tar -xzf sources.tar.gz -C restored\n4. tar -xzf evidence-and-native-tools.tar.gz -C restored/source/accelerator-control-plane\n5. cd restored/source/accelerator-control-plane; bash demo/bootstrap.sh --offline\n6. export COREX_ROOT=../x-remote-runtime MLU_ROOT=../mlu-remote-runtime before a source rebuild. Rebuilding Native applications requires the recorded vendor SDK/driver; runnable images and binaries are included.\n7. Supply authorized restricted kubeconfig separately; no credential is included. Existing K3s is required for Managed; apply demo/rbac-v3.yaml after creating accelerator-demo-v3. The deployment sources and actual resource snapshots are included.\n8. For a matching existing cluster: ./demo.sh --config bin/demo/config.portable.json configure --out-config bin/demo/config.v3.json; cp bin/demo/config.v3.json bin/demo/config.local.json. Configure resolves actual Endpoints and attaches fresh loopback forwards/log readers. Verify Node UID, device and image identity before use. Import images to the existing K3s containerd using demo.lifecycle.import_images as documented.\n9. bin/demo/config.recorded.json is provenance, not a startup configuration. Never replay recorded PIDs. bin/demo/config.portable.json uses relative workspace paths and excludes process/log subscriptions; configure creates these anew. Loopback addresses are same-host only.\n10. ./demo.sh --config bin/demo/config.v3.json windows prints the actual Client/Observer commands. See DEMO_RUNBOOK.md for three windows, outputs, quota, credentials, ownership and rollback. Per-run verification accepts an extracted run folder; original recorded host identities remain provenance.\n')
+    for name in ('DELIVERY_MANIFEST.json','OFFLINE_README.txt','config.portable.json'):files[name]={'bytes':(out/name).stat().st_size,'sha256':sha(out/name)}
     (out/'SHA256SUMS').write_text(''.join(value['sha256']+'  '+name+'\n' for name,value in files.items()))
     print('交付包 / Delivery: '+str(out),flush=True)
 

@@ -5,7 +5,6 @@ from pathlib import Path
 import shutil
 import subprocess
 import glob
-import copy
 import os
 import time
 
@@ -19,9 +18,10 @@ def attach_runtime_logs(system,output):
     for backend,cfg in system.config['backends'].items():
         if cfg.get('serverLogFile') and not cfg.get('runtimeLogPid'):continue
         pid=cfg.get('runtimeLogPid')
-        if pid and Path(f'/proc/{pid}/cmdline').exists():
-            cmdline=Path(f'/proc/{pid}/cmdline').read_bytes()
-            if b'logs' in cmdline and (cfg.get('serverContainer') or cfg['serverResource']).encode() in cmdline:continue
+        # K3s's kubectl can rewrite /proc/cmdline to just "kubectl".
+        # Its actual stdout file identifies our existing subscription.
+        if pid and cfg.get('serverLogFile'):
+            if Path(f'/proc/{pid}/fd/1').resolve()==Path(cfg['serverLogFile']).resolve():continue
         path=output/(backend+'-'+str(time.time_ns())+'.log')
         since=dt.datetime.now(dt.timezone.utc).isoformat().replace('+00:00','Z')
         if cfg.get('serverContainer'):argv=['docker','logs','--follow','--timestamps','--since',since,cfg['serverContainer']]
@@ -42,14 +42,28 @@ def configure(system,args):
         endpoint=system.endpoint(backend);address=endpoint['spec']['address'];remote_port=int(address.rsplit(':',1)[1]);observation_port=int(endpoint['spec']['parameters']['observationPort'])
         provider=system.get('acceleratorprovider',backend+'-remote')
         cfg['clientImage']=provider['spec']['clientRuntime']['image']
+        cfg['model']=', '.join(sorted({d.get('model','Unknown') for d in endpoint['spec'].get('devices',[])}))
+        cfg['deviceSource']='Endpoint spec / declared'
         local=args.corex_port if backend=='corex' else args.mlu_port
+        if cfg.get('computeEndpoint')==f'127.0.0.1:{local}' and cfg.get('observationURL')==f'http://127.0.0.1:{local+1}':
+            try:
+                current=observe(cfg['observationURL'])
+                records.append({'backend':backend,'reused':True,'registeredAddress':address,'localEndpoint':cfg['computeEndpoint'],'observation':current})
+                continue
+            except Exception:pass
         argv=['kubectl']
         if system.context:argv += ['--context',system.context]
         argv += ['port-forward','-n',system.config['systemNamespace'],'service/'+backend+'-remote-server',f'{local}:{remote_port}',f'{local+1}:{observation_port}','--address=127.0.0.1']
         with (folder/(backend+'-forward.log')).open('w') as log:process=subprocess.Popen(argv,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
         cfg.update(computeEndpoint=f'127.0.0.1:{local}',observationURL=f'http://127.0.0.1:{local+1}',forwardPid=process.pid)
+        def reachable():
+            if process.poll() is not None:raise RuntimeError('port-forward exited; inspect '+str(folder/(backend+'-forward.log')))
+            try:return observe(cfg['observationURL'])
+            except Exception:return None
+        wait_for('configured observation port reachable',reachable,20,.2)
         records.append({'backend':backend,'pid':process.pid,'registeredEndpointUID':endpoint['metadata']['uid'],'registeredAddress':address,'localEndpoint':cfg['computeEndpoint'],'observationURL':cfg['observationURL']})
-    write(args.out_config,system.config)
+    attach_runtime_logs(system,system.workspace/'bin/demo/observer')
+    write(args.out_config,system.portable_config(args.out_config))
     return {'config':str(args.out_config),'topology':system.config['topology'],'forwards':records,'state':'INFO','note':'loopback forwards are owned host processes; check preflight before running'}
 
 
@@ -107,9 +121,10 @@ def start(system,args):
         raise ValueError('Independent creation requires explicit ports and --confirm-device-free after checking the physical device has no existing Runtime. This boundary prevents duplicate single-card servers; start never stops shared services. test standalone --allow-disruption performs the existing-cluster switch and restore.')
     name=args.server_name or 'accelerator-demo-'+args.backend+'-server'
     container=launch_server(cfg,args.backend,name,args.compute_port,args.observation_port)
-    config=copy.deepcopy(system.config);config['backends']={args.backend:config['backends'][args.backend]};bc=config['backends'][args.backend]
+    output=args.out_config or Path('bin/demo')/(args.backend+'-standalone.json')
+    config=system.portable_config(output);config['backends']={args.backend:config['backends'][args.backend]};bc=config['backends'][args.backend]
     bc.update(serverContainer=name,computeEndpoint=f'127.0.0.1:{args.compute_port}',observationURL=f'http://127.0.0.1:{args.observation_port}')
-    output=args.out_config or Path('bin/demo')/(args.backend+'-standalone.json');output.parent.mkdir(parents=True,exist_ok=True);write(output,config)
+    output.parent.mkdir(parents=True,exist_ok=True);write(output,config)
     return {'action':'Docker server created; no K8s calls','containerId':container,'config':str(output),'observationURL':bc['observationURL'],'state':'STARTING; inspect remote before running'}
 
 
@@ -122,6 +137,7 @@ def launch_server(cfg,backend,name,port,observation_port):
     if backend=='corex':argv.append('--privileged')
     for device in devices:argv += ['--device',device+':'+device]
     for key,value in {'BIND':'127.0.0.1','PORT':str(port),'OBSERVATION_PORT':str(observation_port)}.items():argv += ['--env',backend.upper()+'_REMOTE_'+key+'='+value]
+    for key,value in cfg.get('serverEnv',{}).items():argv += ['--env',key+'='+str(value)]
     argv.append(cfg['serverImage'])
     return command(argv).stdout.strip()
 

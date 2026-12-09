@@ -90,8 +90,102 @@ def report(matrix,scheduling,standalone,out,operators=None):
     return result
 
 
+def report_v3(index_path,out):
+    """Compile this run's evidence, without converting missing evidence to PASS."""
+    index=load(index_path);out=Path(out);out.mkdir(parents=True,exist_ok=True)
+    from .system import ROOT
+    def portable(row):
+        row=dict(row);path=Path(row['evidence']).resolve()
+        if path.is_relative_to(ROOT):row['evidence']=str(path.relative_to(ROOT))
+        return row
+    matrix=[]
+    for folder in index['matrixDirectories']:
+        value=load(Path(folder)/'summary.json')
+        if not value.get('complete') or value.get('result')!='PASS':raise ValueError('incomplete final V2 regression: '+folder)
+        matrix.extend(portable(r) for r in value['rows'])
+    expected={(b,m,a,p) for b in ('corex','mlu') for m in ('native','standalone','managed') for a,profiles in [('api',['smoke']),('transformer',['smoke','medium','large']),('kmeans',['smoke','medium','large']),('image',['smoke','medium','large'])] for p in profiles}
+    if len(matrix)!=60 or {(r['backend'],r['mode'],r['experiment'],r['profile']) for r in matrix}!=expected:raise ValueError('60 distinct required V2 combinations not present')
+    runs=[]
+    for path in index['demoSummaries']:
+        value=load(path)
+        if not value.get('complete') or value.get('result')!='PASS':raise ValueError('Demo execution set incomplete: '+path)
+        runs.extend(portable(r) for r in value['rows'])
+    expected_demo={(b,m,a) for b in ('corex','mlu') for m in ('standalone','managed') for a in ('transformer','kmeans','image')}
+    if len(runs)!=12 or {(r['backend'],r['mode'],r['experiment']) for r in runs}!=expected_demo:raise ValueError('12 distinct required Demo combinations not present')
+    metrics=[]
+    for row in matrix+runs:
+        if row['result']!='PASS':raise ValueError('failed computation row')
+        folder=Path(row['evidence'])
+        if row['mode']!='native':verify_run(folder)
+        if row['experiment']=='api':continue
+        artifacts=folder if row['mode']=='native' else folder/'artifacts'
+        numerical=load(artifacts/'verification.json')
+        if numerical.get('result')!='PASS' or numerical.get('mismatch')!=0:raise ValueError('numerical evidence failed')
+        measured=load(artifacts/'metrics.json')
+        metrics.append(dict(row,checkedElements=numerical['checkedElements'],maxAbsError=measured['maxAbsError']))
+    scheduling=load(Path(index['scheduling'])/'summary.json')
+    independent=load(Path(index['independentDocker'])/'summary.json')
+    occupation=load(Path(index['occupation'])/'summary.json')
+    for value in (scheduling,independent,occupation):
+        value['rows']=[portable(r) if r.get('evidence') else r for r in value['rows']]
+    for name,value in [('real computation competition',scheduling),('independent Docker',independent),('external occupation',occupation)]:
+        if not value.get('complete') or value.get('result')!='PASS':raise ValueError(name+' did not pass')
+    for row in independent['rows']:verify_run(row['evidence'])
+    for row in scheduling['rows']:verify_run(row['evidence'])
+    checks=index['checks']
+    if {c['id'] for c in checks}!={f'T{i:02d}' for i in range(1,18)}:raise ValueError('T01–T17 coverage incomplete')
+    for check in checks:
+        if not check.get('evidence'):raise ValueError('check without evidence: '+check['id'])
+        for path in check['evidence']:
+            if not Path(path).is_file() or Path(path).stat().st_size==0:raise ValueError('missing evidence: '+path)
+    required=all(c['result']=='PASS' for c in checks)
+    result=dict(schemaVersion=3,result='PASS' if required else 'PARTIAL',scope='Same-host isolated TCP; independent device-free Client containers and real CoreX/MLU hardware',
+                matrix=dict(complete=True,result='PASS',rows=matrix),v3Runs=runs,scheduling=scheduling,independentDocker=independent,occupation=occupation,
+                evidenceSets=dict(matrix=index['matrixDirectories'],scheduling=index['scheduling'],independentDocker=index['independentDocker']),
+                checks=checks,software=index['software'],versions=load(index['baseline']),images=load(index['images']),
+                calibration=load(index['calibration']),finalState=load(index['finalState']),boundaries=index['boundaries'],failureEvidence=index.get('failureEvidence',[]))
+    if index.get('operators'):
+        operators=load(Path(index['operators'])/'summary.json')
+        if not operators.get('complete') or operators.get('result')!='PASS':raise ValueError('retained operator regression failed')
+        result['legacyOperators']=operators
+        for row in operators['rows']:
+            if row['mode']=='standalone':verify_run(row['evidence'])
+    write(out/'DEMO_VALIDATION_SUMMARY.json',result)
+    lines=['# V3 演示验收报告','',
+           '本报告由 `python -m demo.report --v3` 从本轮原始证据生成。普通任务、严格独占验收、数值状态和资源回收分开记录。',
+           '', '**总体：'+result['result']+'。拓扑：Same-host isolated TCP，多窗口模拟两端；未宣称跨物理主机。**','',
+           '本轮新增 Client 五页、Observer 三页、真实批次与结果留存、YAML 提交、按 UID 取消/恢复、普通并发与严格验收分离、可访问输出映射、分来源日志跟随/暂停/筛选/导出。计算默认无 Hold；旧平台 Hold 机制测试明确单独保留。',
+           '', '## T01–T17','', '| 编号 | 场景 | 结果 | 证据与说明 |','|---|---|---|---|']
+    for c in checks:lines.append('| '+c['id']+' | '+c['name']+' | '+c['result']+' | '+c['detail']+'；'+', '.join('['+Path(p).name+']('+p+')' for p in c['evidence'])+' |')
+    lines += ['', '## 计算与档位','',
+              'V2 规定的两个后端 × Native/Standalone/Managed 共 60/60 组合重新执行；最终 Demo 两后端、两模式、三种计算共 12/12 组合另行执行。每个远程隔离运行都重新通过 `verify_run`，没有用历史成功替代新行为。',
+              '', '| 后端 | 模式 | Demo | 结果 | 产物 |','|---|---|---|---|---|']
+    for r in runs:lines.append('| '+r['backend']+' | '+r['mode']+' | '+r['experiment']+' | '+r['result']+' | ['+Path(r['evidence']).name+']('+r['evidence']+') |')
+    lines += ['', '规模及参考统一见 `demo/profiles.json` 与每次 `request.json/manifest.json/batches.json`。CoreX 聚类使用 8 组确定性数据循环 6 轮，48 批均真实重新计算并全量复核；MLU 使用 3 个不同批次。提前收敛如实记录。Transformer 重建 Cache；所有轮次检查输出与 KV。图像为不同合成缺陷输入，完整 PGM/CSV/数值结果留文件，代表批次提供已有预览。',
+              '', '计算区间来自 compute_started 到已完成同步，并与原生 launch/sync、观察快照对应。该区间包含必要 RPC/读回及程序内检查，排除排队、上传、容器启动和事后独立 CPU 校验。下表为逐批区间之和，不代表连续占用；批次之间存在输入传输和检查间隔，不计作计算。它用于现场可观察性，不是纯内核耗时或性能基准。',
+              '', '| 后端 | 模式 | 任务 | 批次数 | 实际计算与同步区间之和（秒） |','|---|---|---|---|---|']
+    for r in result['calibration']['rows']:lines.append('| '+r['backend']+' | '+r['mode']+' | '+r['experiment']+' | '+str(r['batches'])+' | '+str(round(r['applicationComputationAndSyncSeconds'],2))+' |')
+    lines += ['', '30–90 秒是交互目标，未作为固定时长承诺：CoreX Managed Transformer 约 14 秒、图像约 7 秒，Standalone 图像约 28 秒。本轮保持最多 48 张和已验证图像规模，没有用等待补足；较长的聚类任务用于完整竞争演示。其余具体批间时间和原始事件见 calibration.json。',
+              '', 'MLU 最终矩阵由同配置的 29 个成功组合加完整重跑的 1 个 Smoke 组合组成；原始 29/30 扫描保留。独立 Docker 验收使用 Medium 以获得可采样的真实会话；此前短 Smoke 数值通过但未采到活跃观察帧，仍保留为严格验收失败。全部是本轮重新执行的结果。最终 workload 镜像仅补充旧 Hold 入口兼容性，计算应用、输入和参考哈希与完整矩阵/Demo 一致；镜像 ID 按各次 manifest 保留并随包导出。',
+              '', '## 状态、隔离与输出','',
+              '普通 Managed 任务按自己的 Workload/Pod/Lease UID、exit 和回收判定，不要求整个 Endpoint 归零。严格验收仍核对完整 Runtime 证据和无其他任务时的恢复。Runtime 没有 run-ID handshake，普通任务日志标注 aggregate scope，不把其他 Session 或 Kernel 算到本任务。',
+              '', 'Client 不挂设备、SDK 或 Docker Socket；Observer 使用只读数据源。容器内部 /results 与宿主机路径分别记录，PVC 导出前为 Pending export；SSH 下显示实际主机路径。启动配置与文档采用相对仓库路径，内部 /opt 与 /results 是容器契约。',
+              '', '## 环境边界','', '| 边界 | 状态 | 原因 |','|---|---|---|']
+    for b in index['boundaries']:lines.append('| '+b['name']+' | '+b['result']+' | '+b['reason']+' |')
+    lines += ['', '原始失败、原型矩阵中断与校准尝试保留在 `docs/evidence/demo-v3-20261209/`。最终通过仅引用上面的固定镜像和完整结果集合。三个仓库远端 HEAD、工作树、SDK/Driver/K3s 版本来自 baseline.json；两 Runtime 复用既有实现，本轮主要修改 demo 和图像应用。',
+              '', '启动、三窗口、通用任务、两模式、日志与结果获取：`DEMO_RUNBOOK.md`。完整代码/镜像/配置/预生成参考/证据/校验清单：`dist/demo-v3-20261209/`。凭据不打包。']
+    (out/'DEMO_VALIDATION_REPORT.md').write_text('\n'.join(lines)+'\n')
+    return result
+
+
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
-    for name in ('matrix','scheduling','standalone','out'):p.add_argument('--'+name,type=Path,required=True)
+    for name in ('matrix','scheduling','standalone'):p.add_argument('--'+name,type=Path)
+    p.add_argument('--out',type=Path,required=True)
+    p.add_argument('--v3',type=Path)
     p.add_argument('--operators',type=Path)
-    a=p.parse_args();report(a.matrix,a.scheduling,a.standalone,a.out,a.operators)
+    a=p.parse_args()
+    if a.v3:report_v3(a.v3,a.out)
+    else:
+        if not all((a.matrix,a.scheduling,a.standalone)):p.error('--matrix, --scheduling and --standalone are required without --v3')
+        report(a.matrix,a.scheduling,a.standalone,a.out,a.operators)

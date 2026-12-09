@@ -32,7 +32,7 @@ def exported_image_info(archive,images):
     return images
 
 
-def build(config, out, export=False, import_k3s=False,kinds=('python','workloads','cli'),drivers=('corex','mlu')):
+def build(config, out, export=False, import_k3s=False,kinds=('python','workloads','cli','custom'),drivers=('corex','mlu')):
     out=Path(out).resolve();out.mkdir(parents=True,exist_ok=True)
     images={}
 
@@ -65,12 +65,22 @@ def build(config, out, export=False, import_k3s=False,kinds=('python','workloads
                     shutil.copy2(binary,ctx/"bin"/binary.name)
                     (ctx/'bin'/binary.name).chmod(0o755 if os.access(binary,os.X_OK) else 0o644)
             for directory in Path(config.get("references",ROOT/"bin/demo/references")).iterdir():
-                if directory.is_dir() and directory.name in {app+'-'+size for app in ('transformer','kmeans') for size in ('smoke','medium','large')}:shutil.copytree(directory,ctx/"references"/directory.name)
+                if directory.is_dir() and directory.name.startswith(('transformer-', 'kmeans-')):shutil.copytree(directory,ctx/"references"/directory.name)
             shutil.copy2(ROOT/"demo/container_entry.py",ctx/"container_entry.py")
+            for name in ('profiles.py', 'profiles.json'):
+                shutil.copy2(ROOT/'demo'/name, ctx/name)
             bconfig['applicationHashes']={app:sha(ctx/'bin'/(app+('-corex-remote' if backend=='corex' else '-mlu'))) for app in ('transformer','kmeans','image','hold','operators')}
             cases=json.loads((ctx/'bin/api_cases.json').read_text())[backend]
             bconfig['applicationHashes']['api']=sha(ctx/'bin'/('api-'+cases[0]['id']+('-corex-remote' if backend=='corex' else '-mlu')))
             docker(ctx,"Dockerfile.workloads",bconfig["image"],["--build-arg","BACKEND="+backend,"--build-arg","CLIENT_IMAGE="+bconfig["clientImage"]])
+    if 'custom' in kinds:
+        for backend in drivers:
+            bc=config['backends'][backend]
+            bc.setdefault('customImage',backend+'-custom-compute:demo-v3-20261209')
+            binary='api-numerical_pipeline-corex-remote' if backend=='corex' else 'api-queue_notifier-mlu'
+            with tempfile.TemporaryDirectory(prefix='accelerator-custom-') as temp:
+                shutil.copy2(ROOT/'demo/custom-entry.sh',Path(temp)/'custom-entry.sh')
+                docker(Path(temp),'Dockerfile.custom',bc['customImage'],['--build-arg','WORKLOAD_IMAGE='+bc['image'],'--build-arg','BINARY='+binary])
     with tempfile.TemporaryDirectory(prefix="accelerator-demo-cli-") as temp:
         ctx=Path(temp)
         site=Path(os.environ.get("DEMO_SITE_PACKAGES",ROOT/"bin/demo/venv/lib/python3.10/site-packages"))
@@ -82,9 +92,9 @@ def build(config, out, export=False, import_k3s=False,kinds=('python','workloads
         shutil.copytree(ROOT/"demo",ctx/"demo",ignore=shutil.ignore_patterns("__pycache__"))
         shutil.copytree(ROOT/"examples/compute-suite",ctx/"examples/compute-suite",ignore=shutil.ignore_patterns("__pycache__"))
         reference_root=Path(config.get('references',ROOT/'bin/demo/references'))
-        for app in ('transformer','kmeans'):
-            for size in ('smoke','medium','large'):
-                source=reference_root/(app+'-'+size);dest=ctx/'references'/source.name;dest.mkdir(parents=True)
+        for source in reference_root.iterdir():
+            if source.is_dir() and source.name.startswith(('transformer-', 'kmeans-')):
+                app=source.name.split('-')[0];dest=ctx/'references'/source.name;dest.mkdir(parents=True)
                 for path in source.iterdir():
                     if path.name=='manifest.json' or (app=='transformer' and (path.name in {'prefill.f32','decode.f32'} or path.name.startswith('cache-L'))) or (app=='kmeans' and path.name in {'centroids.f32','feature_stats.f32','distances.f32','labels.i32'}):shutil.copy2(path,dest/path.name)
         if 'cli' in kinds:docker(ctx,"Dockerfile.cli",config.get('cliImage','accelerator-demo-cli:v2'))
@@ -106,5 +116,8 @@ def build(config, out, export=False, import_k3s=False,kinds=('python','workloads
 
 
 if __name__=="__main__":
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--config",type=Path,default=ROOT/"demo/config.example.json");p.add_argument("--out",type=Path,required=True);p.add_argument("--export",action="store_true");p.add_argument("--import-k3s",action="store_true");p.add_argument('--kinds',nargs='+',choices=['python','workloads','cli'],default=['python','workloads','cli']);p.add_argument('--drivers',nargs='+',choices=['corex','mlu'],default=['corex','mlu']);a=p.parse_args()
-    build(json.loads(a.config.read_text()),a.out,a.export,a.import_k3s,a.kinds,a.drivers)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--config",type=Path,default=ROOT/"demo/config.example.json");p.add_argument("--out",type=Path,required=True);p.add_argument("--export",action="store_true");p.add_argument("--import-k3s",action="store_true");p.add_argument('--kinds',nargs='+',choices=['python','workloads','cli','custom'],default=['python','workloads','cli','custom']);p.add_argument('--drivers',nargs='+',choices=['corex','mlu'],default=['corex','mlu']);a=p.parse_args()
+    from .system import System
+    system=System(a.config)
+    build(system.config,a.out,a.export,a.import_k3s,a.kinds,a.drivers)
+    write(a.out/'config.json',system.portable_config(a.out/'config.json'))

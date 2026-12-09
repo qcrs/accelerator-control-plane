@@ -1,0 +1,1858 @@
+{
+  "result": "PASS",
+  "scope": "per-batch persistent application logs; compute-start to actual sync, includes RPC/readback and in-application checks; excludes startup, uploads, queuing and post-run independent verification; not pure kernel timing or benchmark",
+  "rows": [
+    {
+      "backend": "corex",
+      "mode": "standalone",
+      "experiment": "transformer",
+      "batches": 2,
+      "config": {
+        "profile": "large",
+        "batches": 2,
+        "seed": 42
+      },
+      "applicationComputationAndSyncSeconds": 34.28786110877991,
+      "intervals": [
+        {
+          "batch": 1,
+          "startedAt": 1796808865.971758,
+          "synchronizedAt": 1796808883.143157,
+          "seconds": 17.171399116516113
+        },
+        {
+          "batch": 2,
+          "startedAt": 1796808890.391438,
+          "synchronizedAt": 1796808907.5079,
+          "seconds": 17.116461992263794
+        }
+      ],
+      "holdSeconds": 0,
+      "kernelLaunches": 14448,
+      "checkedElements": 21233664,
+      "maxAbsError": 6.842613220214844e-05,
+      "evidence": "results/demo-1209093418-corex-065220"
+    },
+    {
+      "backend": "corex",
+      "mode": "standalone",
+      "experiment": "kmeans",
+      "batches": 48,
+      "config": {
+        "profile": "large",
+        "referenceProfile": "demo",
+        "samples": 5000000,
+        "dimensions": 32,
+        "clusters": 256,
+        "iterations": 50,
+        "datasets": 8,
+        "batches": 48,
+        "seed": 42
+      },
+      "applicationComputationAndSyncSeconds": 51.0462691783905,
+      "intervals": [
+        {
+          "batch": 1,
+          "startedAt": 1796808920.375587,
+          "synchronizedAt": 1796808921.427515,
+          "seconds": 1.0519280433654785
+        },
+        {
+          "batch": 2,
+          "startedAt": 1796808931.633212,
+          "synchronizedAt": 1796808932.715596,
+          "seconds": 1.0823838710784912
+        },
+        {
+          "batch": 3,
+          "startedAt": 1796808942.630478,
+          "synchronizedAt": 1796808943.687409,
+          "seconds": 1.0569310188293457
+        },
+        {
+          "batch": 4,
+          "startedAt": 1796808953.618532,
+          "synchronizedAt": 1796808954.711465,
+          "seconds": 1.092932939529419
+        },
+        {
+          "batch": 5,
+          "startedAt": 1796808964.981252,
+          "synchronizedAt": 1796808966.011469,
+          "seconds": 1.030216932296753
+        },
+        {
+          "batch": 6,
+          "startedAt": 1796808975.863242,
+          "synchronizedAt": 1796808976.939415,
+          "seconds": 1.0761730670928955
+        },
+        {
+          "batch": 7,
+          "startedAt": 1796808986.825167,
+          "synchronizedAt": 1796808987.88353,
+          "seconds": 1.0583629608154297
+        },
+        {
+          "batch": 8,
+          "startedAt": 1796808997.768414,
+          "synchronizedAt": 1796808998.835594,
+          "seconds": 1.0671799182891846
+        },
+        {
+          "batch": 9,
+          "startedAt": 1796809009.152423,
+          "synchronizedAt": 1796809010.207504,
+          "seconds": 1.0550811290740967
+        },
+        {
+          "batch": 10,
+          "startedAt": 1796809020.586747,
+          "synchronizedAt": 1796809021.643487,
+          "seconds": 1.0567400455474854
+        },
+        {
+          "batch": 11,
+          "startedAt": 1796809031.433195,
+          "synchronizedAt": 1796809032.49575,
+          "seconds": 1.0625548362731934
+        },
+        {
+          "batch": 12,
+          "startedAt": 1796809042.660074,
+          "synchronizedAt": 1796809043.715468,
+          "seconds": 1.055393934249878
+        },
+        {
+          "batch": 13,
+          "startedAt": 1796809053.613607,
+          "synchronizedAt": 1796809054.687438,
+          "seconds": 1.0738310813903809
+        },
+        {
+          "batch": 14,
+          "startedAt": 1796809064.995647,
+          "synchronizedAt": 1796809066.039448,
+          "seconds": 1.0438010692596436
+        },
+        {
+          "batch": 15,
+          "startedAt": 1796809076.242754,
+          "synchronizedAt": 1796809077.299418,
+          "seconds": 1.056663990020752
+        },
+        {
+          "batch": 16,
+          "startedAt": 1796809087.061057,
+          "synchronizedAt": 1796809088.107424,
+          "seconds": 1.0463669300079346
+        },
+        {
+          "batch": 17,
+          "startedAt": 1796809098.397019,
+          "synchronizedAt": 1796809099.439432,
+          "seconds": 1.0424129962921143
+        },
+        {
+          "batch": 18,
+          "startedAt": 1796809109.322857,
+          "synchronizedAt": 1796809110.399482,
+          "seconds": 1.076625108718872
+        },
+        {
+          "batch": 19,
+          "startedAt": 1796809120.607941,
+          "synchronizedAt": 1796809121.675449,
+          "seconds": 1.0675079822540283
+        },
+        {
+          "batch": 20,
+          "startedAt": 1796809132.028367,
+          "synchronizedAt": 1796809133.111432,
+          "seconds": 1.0830650329589844
+        },
+        {
+          "batch": 21,
+          "startedAt": 1796809143.344358,
+          "synchronizedAt": 1796809144.391455,
+          "seconds": 1.0470969676971436
+        },
+        {
+          "batch": 22,
+          "startedAt": 1796809154.642796,
+          "synchronizedAt": 1796809155.687665,
+          "seconds": 1.0448689460754395
+        },
+        {
+          "batch": 23,
+          "startedAt": 1796809165.519449,
+          "synchronizedAt": 1796809166.567389,
+          "seconds": 1.0479400157928467
+        },
+        {
+          "batch": 24,
+          "startedAt": 1796809176.794143,
+          "synchronizedAt": 1796809177.875575,
+          "seconds": 1.0814321041107178
+        },
+        {
+          "batch": 25,
+          "startedAt": 1796809188.162096,
+          "synchronizedAt": 1796809189.215389,
+          "seconds": 1.053292989730835
+        },
+        {
+          "batch": 26,
+          "startedAt": 1796809199.034349,
+          "synchronizedAt": 1796809200.103367,
+          "seconds": 1.0690181255340576
+        },
+        {
+          "batch": 27,
+          "startedAt": 1796809210.393021,
+          "synchronizedAt": 1796809211.439421,
+          "seconds": 1.0463998317718506
+        },
+        {
+          "batch": 28,
+          "startedAt": 1796809221.780008,
+          "synchronizedAt": 1796809222.86365,
+          "seconds": 1.0836420059204102
+        },
+        {
+          "batch": 29,
+          "startedAt": 1796809233.093069,
+          "synchronizedAt": 1796809234.147425,
+          "seconds": 1.0543558597564697
+        },
+        {
+          "batch": 30,
+          "startedAt": 1796809244.510671,
+          "synchronizedAt": 1796809245.539383,
+          "seconds": 1.0287120342254639
+        },
+        {
+          "batch": 31,
+          "startedAt": 1796809255.869038,
+          "synchronizedAt": 1796809256.91945,
+          "seconds": 1.0504119396209717
+        },
+        {
+          "batch": 32,
+          "startedAt": 1796809266.899958,
+          "synchronizedAt": 1796809267.987493,
+          "seconds": 1.0875351428985596
+        },
+        {
+          "batch": 33,
+          "startedAt": 1796809278.38032,
+          "synchronizedAt": 1796809279.427556,
+          "seconds": 1.0472359657287598
+        },
+        {
+          "batch": 34,
+          "startedAt": 1796809289.377092,
+          "synchronizedAt": 1796809290.447499,
+          "seconds": 1.0704071521759033
+        },
+        {
+          "batch": 35,
+          "startedAt": 1796809300.410028,
+          "synchronizedAt": 1796809301.491536,
+          "seconds": 1.081507921218872
+        },
+        {
+          "batch": 36,
+          "startedAt": 1796809311.847189,
+          "synchronizedAt": 1796809312.923557,
+          "seconds": 1.0763680934906006
+        },
+        {
+          "batch": 37,
+          "startedAt": 1796809322.860577,
+          "synchronizedAt": 1796809323.911429,
+          "seconds": 1.050851821899414
+        },
+        {
+          "batch": 38,
+          "startedAt": 1796809334.140618,
+          "synchronizedAt": 1796809335.211428,
+          "seconds": 1.0708098411560059
+        },
+        {
+          "batch": 39,
+          "startedAt": 1796809345.186673,
+          "synchronizedAt": 1796809346.243571,
+          "seconds": 1.0568981170654297
+        },
+        {
+          "batch": 40,
+          "startedAt": 1796809356.207542,
+          "synchronizedAt": 1796809357.279503,
+          "seconds": 1.0719611644744873
+        },
+        {
+          "batch": 41,
+          "startedAt": 1796809367.276851,
+          "synchronizedAt": 1796809368.35157,
+          "seconds": 1.074718952178955
+        },
+        {
+          "batch": 42,
+          "startedAt": 1796809378.829321,
+          "synchronizedAt": 1796809379.891593,
+          "seconds": 1.062272071838379
+        },
+        {
+          "batch": 43,
+          "startedAt": 1796809389.899741,
+          "synchronizedAt": 1796809390.987504,
+          "seconds": 1.0877630710601807
+        },
+        {
+          "batch": 44,
+          "startedAt": 1796809401.307443,
+          "synchronizedAt": 1796809402.371444,
+          "seconds": 1.0640010833740234
+        },
+        {
+          "batch": 45,
+          "startedAt": 1796809412.279295,
+          "synchronizedAt": 1796809413.347463,
+          "seconds": 1.0681679248809814
+        },
+        {
+          "batch": 46,
+          "startedAt": 1796809423.702864,
+          "synchronizedAt": 1796809424.799474,
+          "seconds": 1.0966100692749023
+        },
+        {
+          "batch": 47,
+          "startedAt": 1796809435.214124,
+          "synchronizedAt": 1796809436.28366,
+          "seconds": 1.0695359706878662
+        },
+        {
+          "batch": 48,
+          "startedAt": 1796809446.153149,
+          "synchronizedAt": 1796809447.21945,
+          "seconds": 1.0663011074066162
+        }
+      ],
+      "holdSeconds": 0,
+      "kernelLaunches": 528,
+      "checkedElements": 480396288,
+      "maxAbsError": 0.1539306640625,
+      "evidence": "results/demo-1209093509-corex-bd258a"
+    },
+    {
+      "backend": "corex",
+      "mode": "standalone",
+      "experiment": "image",
+      "batches": 48,
+      "config": {
+        "profile": "large",
+        "size": 2048,
+        "batches": 48,
+        "seed": 42
+      },
+      "applicationComputationAndSyncSeconds": 27.972455739974976,
+      "intervals": [
+        {
+          "batch": 1,
+          "startedAt": 1796809464.099863,
+          "synchronizedAt": 1796809464.64327,
+          "seconds": 0.5434069633483887
+        },
+        {
+          "batch": 2,
+          "startedAt": 1796809467.796028,
+          "synchronizedAt": 1796809468.367361,
+          "seconds": 0.5713331699371338
+        },
+        {
+          "batch": 3,
+          "startedAt": 1796809471.37226,
+          "synchronizedAt": 1796809471.959417,
+          "seconds": 0.5871570110321045
+        },
+        {
+          "batch": 4,
+          "startedAt": 1796809475.192095,
+          "synchronizedAt": 1796809475.783438,
+          "seconds": 0.5913429260253906
+        },
+        {
+          "batch": 5,
+          "startedAt": 1796809478.763994,
+          "synchronizedAt": 1796809479.36733,
+          "seconds": 0.6033360958099365
+        },
+        {
+          "batch": 6,
+          "startedAt": 1796809482.531946,
+          "synchronizedAt": 1796809483.083248,
+          "seconds": 0.5513019561767578
+        },
+        {
+          "batch": 7,
+          "startedAt": 1796809486.148029,
+          "synchronizedAt": 1796809486.759367,
+          "seconds": 0.6113379001617432
+        },
+        {
+          "batch": 8,
+          "startedAt": 1796809489.936132,
+          "synchronizedAt": 1796809490.527369,
+          "seconds": 0.5912370681762695
+        },
+        {
+          "batch": 9,
+          "startedAt": 1796809493.728109,
+          "synchronizedAt": 1796809494.327346,
+          "seconds": 0.5992372035980225
+        },
+        {
+          "batch": 10,
+          "startedAt": 1796809497.347899,
+          "synchronizedAt": 1796809497.947328,
+          "seconds": 0.5994291305541992
+        },
+        {
+          "batch": 11,
+          "startedAt": 1796809500.923941,
+          "synchronizedAt": 1796809501.479361,
+          "seconds": 0.5554201602935791
+        },
+        {
+          "batch": 12,
+          "startedAt": 1796809504.464274,
+          "synchronizedAt": 1796809505.087376,
+          "seconds": 0.6231021881103516
+        },
+        {
+          "batch": 13,
+          "startedAt": 1796809508.260494,
+          "synchronizedAt": 1796809508.851267,
+          "seconds": 0.5907731056213379
+        },
+        {
+          "batch": 14,
+          "startedAt": 1796809511.892115,
+          "synchronizedAt": 1796809512.459268,
+          "seconds": 0.5671529769897461
+        },
+        {
+          "batch": 15,
+          "startedAt": 1796809515.64413,
+          "synchronizedAt": 1796809516.219339,
+          "seconds": 0.5752089023590088
+        },
+        {
+          "batch": 16,
+          "startedAt": 1796809519.360123,
+          "synchronizedAt": 1796809519.931387,
+          "seconds": 0.5712640285491943
+        },
+        {
+          "batch": 17,
+          "startedAt": 1796809522.984123,
+          "synchronizedAt": 1796809523.551333,
+          "seconds": 0.5672099590301514
+        },
+        {
+          "batch": 18,
+          "startedAt": 1796809526.567896,
+          "synchronizedAt": 1796809527.131365,
+          "seconds": 0.5634691715240479
+        },
+        {
+          "batch": 19,
+          "startedAt": 1796809530.328008,
+          "synchronizedAt": 1796809530.931438,
+          "seconds": 0.6034300327301025
+        },
+        {
+          "batch": 20,
+          "startedAt": 1796809534.136087,
+          "synchronizedAt": 1796809534.731312,
+          "seconds": 0.5952250957489014
+        },
+        {
+          "batch": 21,
+          "startedAt": 1796809537.792207,
+          "synchronizedAt": 1796809538.34338,
+          "seconds": 0.5511729717254639
+        },
+        {
+          "batch": 22,
+          "startedAt": 1796809541.348096,
+          "synchronizedAt": 1796809541.907347,
+          "seconds": 0.559251070022583
+        },
+        {
+          "batch": 23,
+          "startedAt": 1796809544.959853,
+          "synchronizedAt": 1796809545.55536,
+          "seconds": 0.5955071449279785
+        },
+        {
+          "batch": 24,
+          "startedAt": 1796809548.715932,
+          "synchronizedAt": 1796809549.319304,
+          "seconds": 0.6033720970153809
+        },
+        {
+          "batch": 25,
+          "startedAt": 1796809552.536458,
+          "synchronizedAt": 1796809553.143385,
+          "seconds": 0.6069269180297852
+        },
+        {
+          "batch": 26,
+          "startedAt": 1796809556.156333,
+          "synchronizedAt": 1796809556.747381,
+          "seconds": 0.591048002243042
+        },
+        {
+          "batch": 27,
+          "startedAt": 1796809559.980038,
+          "synchronizedAt": 1796809560.571326,
+          "seconds": 0.5912880897521973
+        },
+        {
+          "batch": 28,
+          "startedAt": 1796809563.556296,
+          "synchronizedAt": 1796809564.099323,
+          "seconds": 0.5430269241333008
+        },
+        {
+          "batch": 29,
+          "startedAt": 1796809567.108184,
+          "synchronizedAt": 1796809567.679414,
+          "seconds": 0.5712299346923828
+        },
+        {
+          "batch": 30,
+          "startedAt": 1796809570.896149,
+          "synchronizedAt": 1796809571.467243,
+          "seconds": 0.5710940361022949
+        },
+        {
+          "batch": 31,
+          "startedAt": 1796809574.428197,
+          "synchronizedAt": 1796809575.015322,
+          "seconds": 0.5871250629425049
+        },
+        {
+          "batch": 32,
+          "startedAt": 1796809578.032493,
+          "synchronizedAt": 1796809578.579314,
+          "seconds": 0.546820878982544
+        },
+        {
+          "batch": 33,
+          "startedAt": 1796809581.58003,
+          "synchronizedAt": 1796809582.17137,
+          "seconds": 0.5913400650024414
+        },
+        {
+          "batch": 34,
+          "startedAt": 1796809585.303988,
+          "synchronizedAt": 1796809585.911411,
+          "seconds": 0.6074230670928955
+        },
+        {
+          "batch": 35,
+          "startedAt": 1796809588.932317,
+          "synchronizedAt": 1796809589.491345,
+          "seconds": 0.559027910232544
+        },
+        {
+          "batch": 36,
+          "startedAt": 1796809592.583929,
+          "synchronizedAt": 1796809593.207264,
+          "seconds": 0.6233348846435547
+        },
+        {
+          "batch": 37,
+          "startedAt": 1796809596.18391,
+          "synchronizedAt": 1796809596.783337,
+          "seconds": 0.5994272232055664
+        },
+        {
+          "batch": 38,
+          "startedAt": 1796809599.931948,
+          "synchronizedAt": 1796809600.531474,
+          "seconds": 0.5995261669158936
+        },
+        {
+          "batch": 39,
+          "startedAt": 1796809603.54001,
+          "synchronizedAt": 1796809604.103404,
+          "seconds": 0.5633940696716309
+        },
+        {
+          "batch": 40,
+          "startedAt": 1796809607.099855,
+          "synchronizedAt": 1796809607.667353,
+          "seconds": 0.567497968673706
+        },
+        {
+          "batch": 41,
+          "startedAt": 1796809610.811945,
+          "synchronizedAt": 1796809611.403313,
+          "seconds": 0.5913679599761963
+        },
+        {
+          "batch": 42,
+          "startedAt": 1796809614.560079,
+          "synchronizedAt": 1796809615.171273,
+          "seconds": 0.6111938953399658
+        },
+        {
+          "batch": 43,
+          "startedAt": 1796809618.30397,
+          "synchronizedAt": 1796809618.895347,
+          "seconds": 0.5913770198822021
+        },
+        {
+          "batch": 44,
+          "startedAt": 1796809622.004109,
+          "synchronizedAt": 1796809622.575421,
+          "seconds": 0.5713121891021729
+        },
+        {
+          "batch": 45,
+          "startedAt": 1796809625.583947,
+          "synchronizedAt": 1796809626.163261,
+          "seconds": 0.5793139934539795
+        },
+        {
+          "batch": 46,
+          "startedAt": 1796809629.168205,
+          "synchronizedAt": 1796809629.755423,
+          "seconds": 0.5872180461883545
+        },
+        {
+          "batch": 47,
+          "startedAt": 1796809632.808106,
+          "synchronizedAt": 1796809633.395319,
+          "seconds": 0.5872130393981934
+        },
+        {
+          "batch": 48,
+          "startedAt": 1796809636.448006,
+          "synchronizedAt": 1796809637.011256,
+          "seconds": 0.5632500648498535
+        }
+      ],
+      "holdSeconds": 0,
+      "kernelLaunches": 288,
+      "checkedElements": 1208156160,
+      "maxAbsError": 0,
+      "evidence": "results/demo-1209094421-corex-2c53e7"
+    },
+    {
+      "backend": "corex",
+      "mode": "managed",
+      "experiment": "transformer",
+      "batches": 2,
+      "config": {
+        "profile": "large",
+        "batches": 2,
+        "seed": 42
+      },
+      "applicationComputationAndSyncSeconds": 14.444967985153198,
+      "intervals": [
+        {
+          "batch": 1,
+          "startedAt": 1796809660.379486,
+          "synchronizedAt": 1796809667.62272,
+          "seconds": 7.243233919143677
+        },
+        {
+          "batch": 2,
+          "startedAt": 1796809673.127182,
+          "synchronizedAt": 1796809680.328916,
+          "seconds": 7.2017340660095215
+        }
+      ],
+      "holdSeconds": 0,
+      "kernelLaunches": 14448,
+      "checkedElements": 21233664,
+      "maxAbsError": 6.842613220214844e-05,
+      "evidence": "results/demo-1209094728-corex-74ba1b"
+    },
+    {
+      "backend": "corex",
+      "mode": "managed",
+      "experiment": "kmeans",
+      "batches": 48,
+      "config": {
+        "profile": "large",
+        "referenceProfile": "demo",
+        "samples": 5000000,
+        "dimensions": 32,
+        "clusters": 256,
+        "iterations": 50,
+        "datasets": 8,
+        "batches": 48,
+        "seed": 42
+      },
+      "applicationComputationAndSyncSeconds": 39.4995551109314,
+      "intervals": [
+        {
+          "batch": 1,
+          "startedAt": 1796809703.577234,
+          "synchronizedAt": 1796809704.407475,
+          "seconds": 0.8302409648895264
+        },
+        {
+          "batch": 2,
+          "startedAt": 1796809711.675751,
+          "synchronizedAt": 1796809712.50709,
+          "seconds": 0.8313391208648682
+        },
+        {
+          "batch": 3,
+          "startedAt": 1796809719.232198,
+          "synchronizedAt": 1796809720.035928,
+          "seconds": 0.8037300109863281
+        },
+        {
+          "batch": 4,
+          "startedAt": 1796809727.213609,
+          "synchronizedAt": 1796809728.05429,
+          "seconds": 0.8406810760498047
+        },
+        {
+          "batch": 5,
+          "startedAt": 1796809734.799758,
+          "synchronizedAt": 1796809735.611282,
+          "seconds": 0.8115241527557373
+        },
+        {
+          "batch": 6,
+          "startedAt": 1796809742.885793,
+          "synchronizedAt": 1796809743.708247,
+          "seconds": 0.8224539756774902
+        },
+        {
+          "batch": 7,
+          "startedAt": 1796809750.442786,
+          "synchronizedAt": 1796809751.251962,
+          "seconds": 0.809175968170166
+        },
+        {
+          "batch": 8,
+          "startedAt": 1796809758.528551,
+          "synchronizedAt": 1796809759.342252,
+          "seconds": 0.8137009143829346
+        },
+        {
+          "batch": 9,
+          "startedAt": 1796809766.471759,
+          "synchronizedAt": 1796809767.299494,
+          "seconds": 0.8277349472045898
+        },
+        {
+          "batch": 10,
+          "startedAt": 1796809774.580671,
+          "synchronizedAt": 1796809775.423425,
+          "seconds": 0.8427538871765137
+        },
+        {
+          "batch": 11,
+          "startedAt": 1796809782.103721,
+          "synchronizedAt": 1796809782.912443,
+          "seconds": 0.8087220191955566
+        },
+        {
+          "batch": 12,
+          "startedAt": 1796809790.08188,
+          "synchronizedAt": 1796809790.912648,
+          "seconds": 0.8307678699493408
+        },
+        {
+          "batch": 13,
+          "startedAt": 1796809797.573689,
+          "synchronizedAt": 1796809798.388142,
+          "seconds": 0.814453125
+        },
+        {
+          "batch": 14,
+          "startedAt": 1796809805.042738,
+          "synchronizedAt": 1796809805.857682,
+          "seconds": 0.8149440288543701
+        },
+        {
+          "batch": 15,
+          "startedAt": 1796809813.079667,
+          "synchronizedAt": 1796809813.914251,
+          "seconds": 0.8345839977264404
+        },
+        {
+          "batch": 16,
+          "startedAt": 1796809820.569063,
+          "synchronizedAt": 1796809821.378371,
+          "seconds": 0.8093080520629883
+        },
+        {
+          "batch": 17,
+          "startedAt": 1796809828.58414,
+          "synchronizedAt": 1796809829.409528,
+          "seconds": 0.8253879547119141
+        },
+        {
+          "batch": 18,
+          "startedAt": 1796809836.081821,
+          "synchronizedAt": 1796809836.892151,
+          "seconds": 0.8103301525115967
+        },
+        {
+          "batch": 19,
+          "startedAt": 1796809844.208658,
+          "synchronizedAt": 1796809845.031466,
+          "seconds": 0.822808027267456
+        },
+        {
+          "batch": 20,
+          "startedAt": 1796809851.708819,
+          "synchronizedAt": 1796809852.546415,
+          "seconds": 0.8375961780548096
+        },
+        {
+          "batch": 21,
+          "startedAt": 1796809859.900774,
+          "synchronizedAt": 1796809860.722167,
+          "seconds": 0.8213930130004883
+        },
+        {
+          "batch": 22,
+          "startedAt": 1796809868.073383,
+          "synchronizedAt": 1796809868.914615,
+          "seconds": 0.8412318229675293
+        },
+        {
+          "batch": 23,
+          "startedAt": 1796809875.620103,
+          "synchronizedAt": 1796809876.441293,
+          "seconds": 0.8211901187896729
+        },
+        {
+          "batch": 24,
+          "startedAt": 1796809883.787151,
+          "synchronizedAt": 1796809884.635591,
+          "seconds": 0.8484399318695068
+        },
+        {
+          "batch": 25,
+          "startedAt": 1796809891.354952,
+          "synchronizedAt": 1796809892.168468,
+          "seconds": 0.8135159015655518
+        },
+        {
+          "batch": 26,
+          "startedAt": 1796809899.570359,
+          "synchronizedAt": 1796809900.403182,
+          "seconds": 0.8328230381011963
+        },
+        {
+          "batch": 27,
+          "startedAt": 1796809907.123291,
+          "synchronizedAt": 1796809907.949833,
+          "seconds": 0.8265419006347656
+        },
+        {
+          "batch": 28,
+          "startedAt": 1796809914.698045,
+          "synchronizedAt": 1796809915.515467,
+          "seconds": 0.8174219131469727
+        },
+        {
+          "batch": 29,
+          "startedAt": 1796809922.750978,
+          "synchronizedAt": 1796809923.587714,
+          "seconds": 0.8367359638214111
+        },
+        {
+          "batch": 30,
+          "startedAt": 1796809930.353399,
+          "synchronizedAt": 1796809931.163955,
+          "seconds": 0.8105559349060059
+        },
+        {
+          "batch": 31,
+          "startedAt": 1796809938.47593,
+          "synchronizedAt": 1796809939.292526,
+          "seconds": 0.8165960311889648
+        },
+        {
+          "batch": 32,
+          "startedAt": 1796809946.030481,
+          "synchronizedAt": 1796809946.843385,
+          "seconds": 0.812903881072998
+        },
+        {
+          "batch": 33,
+          "startedAt": 1796809953.550105,
+          "synchronizedAt": 1796809954.366735,
+          "seconds": 0.8166298866271973
+        },
+        {
+          "batch": 34,
+          "startedAt": 1796809961.51159,
+          "synchronizedAt": 1796809962.335298,
+          "seconds": 0.8237080574035645
+        },
+        {
+          "batch": 35,
+          "startedAt": 1796809969.518194,
+          "synchronizedAt": 1796809970.356298,
+          "seconds": 0.8381040096282959
+        },
+        {
+          "batch": 36,
+          "startedAt": 1796809977.027154,
+          "synchronizedAt": 1796809977.83486,
+          "seconds": 0.8077061176300049
+        },
+        {
+          "batch": 37,
+          "startedAt": 1796809985.075594,
+          "synchronizedAt": 1796809985.897448,
+          "seconds": 0.8218541145324707
+        },
+        {
+          "batch": 38,
+          "startedAt": 1796809993.038953,
+          "synchronizedAt": 1796809993.867915,
+          "seconds": 0.8289618492126465
+        },
+        {
+          "batch": 39,
+          "startedAt": 1796810001.068244,
+          "synchronizedAt": 1796810001.902399,
+          "seconds": 0.8341550827026367
+        },
+        {
+          "batch": 40,
+          "startedAt": 1796810008.574437,
+          "synchronizedAt": 1796810009.391354,
+          "seconds": 0.8169171810150146
+        },
+        {
+          "batch": 41,
+          "startedAt": 1796810016.588576,
+          "synchronizedAt": 1796810017.415552,
+          "seconds": 0.8269758224487305
+        },
+        {
+          "batch": 42,
+          "startedAt": 1796810024.052798,
+          "synchronizedAt": 1796810024.863259,
+          "seconds": 0.8104610443115234
+        },
+        {
+          "batch": 43,
+          "startedAt": 1796810032.085714,
+          "synchronizedAt": 1796810032.914908,
+          "seconds": 0.8291938304901123
+        },
+        {
+          "batch": 44,
+          "startedAt": 1796810039.610188,
+          "synchronizedAt": 1796810040.418725,
+          "seconds": 0.8085370063781738
+        },
+        {
+          "batch": 45,
+          "startedAt": 1796810047.088217,
+          "synchronizedAt": 1796810047.908285,
+          "seconds": 0.8200678825378418
+        },
+        {
+          "batch": 46,
+          "startedAt": 1796810054.590308,
+          "synchronizedAt": 1796810055.401117,
+          "seconds": 0.8108091354370117
+        },
+        {
+          "batch": 47,
+          "startedAt": 1796810062.580109,
+          "synchronizedAt": 1796810063.420285,
+          "seconds": 0.8401761054992676
+        },
+        {
+          "batch": 48,
+          "startedAt": 1796810070.63742,
+          "synchronizedAt": 1796810071.461132,
+          "seconds": 0.8237121105194092
+        }
+      ],
+      "holdSeconds": 0,
+      "kernelLaunches": 528,
+      "checkedElements": 480396288,
+      "maxAbsError": 0.1539306640625,
+      "evidence": "results/demo-1209094809-corex-60b173"
+    },
+    {
+      "backend": "corex",
+      "mode": "managed",
+      "experiment": "image",
+      "batches": 48,
+      "config": {
+        "profile": "large",
+        "size": 2048,
+        "batches": 48,
+        "seed": 42
+      },
+      "applicationComputationAndSyncSeconds": 6.715359687805176,
+      "intervals": [
+        {
+          "batch": 1,
+          "startedAt": 1796810113.667048,
+          "synchronizedAt": 1796810113.784442,
+          "seconds": 0.11739397048950195
+        },
+        {
+          "batch": 2,
+          "startedAt": 1796810116.311095,
+          "synchronizedAt": 1796810116.464511,
+          "seconds": 0.15341591835021973
+        },
+        {
+          "batch": 3,
+          "startedAt": 1796810119.131059,
+          "synchronizedAt": 1796810119.291919,
+          "seconds": 0.1608600616455078
+        },
+        {
+          "batch": 4,
+          "startedAt": 1796810121.863106,
+          "synchronizedAt": 1796810121.984966,
+          "seconds": 0.12186002731323242
+        },
+        {
+          "batch": 5,
+          "startedAt": 1796810124.383009,
+          "synchronizedAt": 1796810124.502477,
+          "seconds": 0.11946797370910645
+        },
+        {
+          "batch": 6,
+          "startedAt": 1796810126.907034,
+          "synchronizedAt": 1796810127.022732,
+          "seconds": 0.11569809913635254
+        },
+        {
+          "batch": 7,
+          "startedAt": 1796810129.50704,
+          "synchronizedAt": 1796810129.660056,
+          "seconds": 0.1530160903930664
+        },
+        {
+          "batch": 8,
+          "startedAt": 1796810132.210981,
+          "synchronizedAt": 1796810132.323784,
+          "seconds": 0.11280322074890137
+        },
+        {
+          "batch": 9,
+          "startedAt": 1796810134.714968,
+          "synchronizedAt": 1796810134.836769,
+          "seconds": 0.12180113792419434
+        },
+        {
+          "batch": 10,
+          "startedAt": 1796810137.323102,
+          "synchronizedAt": 1796810137.487362,
+          "seconds": 0.1642599105834961
+        },
+        {
+          "batch": 11,
+          "startedAt": 1796810140.139071,
+          "synchronizedAt": 1796810140.296225,
+          "seconds": 0.15715408325195312
+        },
+        {
+          "batch": 12,
+          "startedAt": 1796810142.919043,
+          "synchronizedAt": 1796810143.075115,
+          "seconds": 0.15607190132141113
+        },
+        {
+          "batch": 13,
+          "startedAt": 1796810145.747057,
+          "synchronizedAt": 1796810145.90365,
+          "seconds": 0.15659308433532715
+        },
+        {
+          "batch": 14,
+          "startedAt": 1796810148.458968,
+          "synchronizedAt": 1796810148.575861,
+          "seconds": 0.11689305305480957
+        },
+        {
+          "batch": 15,
+          "startedAt": 1796810150.971066,
+          "synchronizedAt": 1796810151.089637,
+          "seconds": 0.11857104301452637
+        },
+        {
+          "batch": 16,
+          "startedAt": 1796810153.467016,
+          "synchronizedAt": 1796810153.583534,
+          "seconds": 0.11651802062988281
+        },
+        {
+          "batch": 17,
+          "startedAt": 1796810155.955107,
+          "synchronizedAt": 1796810156.071434,
+          "seconds": 0.11632704734802246
+        },
+        {
+          "batch": 18,
+          "startedAt": 1796810158.458959,
+          "synchronizedAt": 1796810158.578716,
+          "seconds": 0.11975693702697754
+        },
+        {
+          "batch": 19,
+          "startedAt": 1796810160.959006,
+          "synchronizedAt": 1796810161.075639,
+          "seconds": 0.11663293838500977
+        },
+        {
+          "batch": 20,
+          "startedAt": 1796810163.567103,
+          "synchronizedAt": 1796810163.723976,
+          "seconds": 0.15687298774719238
+        },
+        {
+          "batch": 21,
+          "startedAt": 1796810166.359088,
+          "synchronizedAt": 1796810166.517118,
+          "seconds": 0.15803003311157227
+        },
+        {
+          "batch": 22,
+          "startedAt": 1796810169.151113,
+          "synchronizedAt": 1796810169.308529,
+          "seconds": 0.15741586685180664
+        },
+        {
+          "batch": 23,
+          "startedAt": 1796810171.951116,
+          "synchronizedAt": 1796810172.10516,
+          "seconds": 0.15404391288757324
+        },
+        {
+          "batch": 24,
+          "startedAt": 1796810174.659009,
+          "synchronizedAt": 1796810174.775717,
+          "seconds": 0.11670804023742676
+        },
+        {
+          "batch": 25,
+          "startedAt": 1796810177.17904,
+          "synchronizedAt": 1796810177.297469,
+          "seconds": 0.11842894554138184
+        },
+        {
+          "batch": 26,
+          "startedAt": 1796810179.775066,
+          "synchronizedAt": 1796810179.932479,
+          "seconds": 0.15741300582885742
+        },
+        {
+          "batch": 27,
+          "startedAt": 1796810182.555144,
+          "synchronizedAt": 1796810182.713993,
+          "seconds": 0.15884900093078613
+        },
+        {
+          "batch": 28,
+          "startedAt": 1796810185.367111,
+          "synchronizedAt": 1796810185.525974,
+          "seconds": 0.15886306762695312
+        },
+        {
+          "batch": 29,
+          "startedAt": 1796810188.07103,
+          "synchronizedAt": 1796810188.184916,
+          "seconds": 0.11388611793518066
+        },
+        {
+          "batch": 30,
+          "startedAt": 1796810190.570989,
+          "synchronizedAt": 1796810190.686959,
+          "seconds": 0.11597013473510742
+        },
+        {
+          "batch": 31,
+          "startedAt": 1796810193.083012,
+          "synchronizedAt": 1796810193.198726,
+          "seconds": 0.11571383476257324
+        },
+        {
+          "batch": 32,
+          "startedAt": 1796810195.683079,
+          "synchronizedAt": 1796810195.841134,
+          "seconds": 0.15805506706237793
+        },
+        {
+          "batch": 33,
+          "startedAt": 1796810198.479117,
+          "synchronizedAt": 1796810198.640078,
+          "seconds": 0.16096115112304688
+        },
+        {
+          "batch": 34,
+          "startedAt": 1796810201.259065,
+          "synchronizedAt": 1796810201.418076,
+          "seconds": 0.1590111255645752
+        },
+        {
+          "batch": 35,
+          "startedAt": 1796810204.051105,
+          "synchronizedAt": 1796810204.206281,
+          "seconds": 0.15517592430114746
+        },
+        {
+          "batch": 36,
+          "startedAt": 1796810206.750981,
+          "synchronizedAt": 1796810206.86431,
+          "seconds": 0.11332893371582031
+        },
+        {
+          "batch": 37,
+          "startedAt": 1796810209.254996,
+          "synchronizedAt": 1796810209.375189,
+          "seconds": 0.1201930046081543
+        },
+        {
+          "batch": 38,
+          "startedAt": 1796810211.755025,
+          "synchronizedAt": 1796810211.871331,
+          "seconds": 0.11630606651306152
+        },
+        {
+          "batch": 39,
+          "startedAt": 1796810214.355175,
+          "synchronizedAt": 1796810214.517373,
+          "seconds": 0.16219806671142578
+        },
+        {
+          "batch": 40,
+          "startedAt": 1796810217.155168,
+          "synchronizedAt": 1796810217.314574,
+          "seconds": 0.15940594673156738
+        },
+        {
+          "batch": 41,
+          "startedAt": 1796810219.951067,
+          "synchronizedAt": 1796810220.102967,
+          "seconds": 0.151900053024292
+        },
+        {
+          "batch": 42,
+          "startedAt": 1796810222.767008,
+          "synchronizedAt": 1796810222.920957,
+          "seconds": 0.15394902229309082
+        },
+        {
+          "batch": 43,
+          "startedAt": 1796810225.58304,
+          "synchronizedAt": 1796810225.741794,
+          "seconds": 0.1587541103363037
+        },
+        {
+          "batch": 44,
+          "startedAt": 1796810228.271057,
+          "synchronizedAt": 1796810228.389205,
+          "seconds": 0.1181480884552002
+        },
+        {
+          "batch": 45,
+          "startedAt": 1796810230.883028,
+          "synchronizedAt": 1796810231.042873,
+          "seconds": 0.15984487533569336
+        },
+        {
+          "batch": 46,
+          "startedAt": 1796810233.663113,
+          "synchronizedAt": 1796810233.822587,
+          "seconds": 0.15947389602661133
+        },
+        {
+          "batch": 47,
+          "startedAt": 1796810236.44309,
+          "synchronizedAt": 1796810236.598554,
+          "seconds": 0.15546393394470215
+        },
+        {
+          "batch": 48,
+          "startedAt": 1796810239.25109,
+          "synchronizedAt": 1796810239.406991,
+          "seconds": 0.1559009552001953
+        }
+      ],
+      "holdSeconds": 0,
+      "kernelLaunches": 288,
+      "checkedElements": 1208156160,
+      "maxAbsError": 0,
+      "evidence": "results/demo-1209095505-corex-8a3c11"
+    },
+    {
+      "backend": "mlu",
+      "mode": "standalone",
+      "experiment": "transformer",
+      "batches": 8,
+      "config": {
+        "profile": "medium",
+        "batches": 8,
+        "seed": 42
+      },
+      "applicationComputationAndSyncSeconds": 43.016847372055054,
+      "intervals": [
+        {
+          "batch": 1,
+          "startedAt": 1796810250.380037,
+          "synchronizedAt": 1796810255.863595,
+          "seconds": 5.483557939529419
+        },
+        {
+          "batch": 2,
+          "startedAt": 1796810256.219222,
+          "synchronizedAt": 1796810261.596277,
+          "seconds": 5.377054929733276
+        },
+        {
+          "batch": 3,
+          "startedAt": 1796810261.961383,
+          "synchronizedAt": 1796810267.331558,
+          "seconds": 5.370174884796143
+        },
+        {
+          "batch": 4,
+          "startedAt": 1796810267.67368,
+          "synchronizedAt": 1796810273.047877,
+          "seconds": 5.374197006225586
+        },
+        {
+          "batch": 5,
+          "startedAt": 1796810273.393304,
+          "synchronizedAt": 1796810278.758566,
+          "seconds": 5.365261793136597
+        },
+        {
+          "batch": 6,
+          "startedAt": 1796810279.146069,
+          "synchronizedAt": 1796810284.490624,
+          "seconds": 5.344554901123047
+        },
+        {
+          "batch": 7,
+          "startedAt": 1796810284.827976,
+          "synchronizedAt": 1796810290.173398,
+          "seconds": 5.345422029495239
+        },
+        {
+          "batch": 8,
+          "startedAt": 1796810290.520343,
+          "synchronizedAt": 1796810295.876967,
+          "seconds": 5.356623888015747
+        }
+      ],
+      "holdSeconds": 0,
+      "kernelLaunches": 7392,
+      "checkedElements": 11141120,
+      "maxAbsError": 4.808604717254639e-05,
+      "evidence": "results/demo-1209095729-mlu-6c77e9"
+    },
+    {
+      "backend": "mlu",
+      "mode": "standalone",
+      "experiment": "kmeans",
+      "batches": 3,
+      "config": {
+        "profile": "large",
+        "referenceProfile": "demo",
+        "samples": 5000000,
+        "dimensions": 32,
+        "clusters": 256,
+        "iterations": 50,
+        "datasets": 8,
+        "batches": 3,
+        "seed": 42
+      },
+      "applicationComputationAndSyncSeconds": 53.05919885635376,
+      "intervals": [
+        {
+          "batch": 1,
+          "startedAt": 1796810304.886388,
+          "synchronizedAt": 1796810322.567303,
+          "seconds": 17.680914878845215
+        },
+        {
+          "batch": 2,
+          "startedAt": 1796810328.573126,
+          "synchronizedAt": 1796810346.254132,
+          "seconds": 17.68100595474243
+        },
+        {
+          "batch": 3,
+          "startedAt": 1796810352.390601,
+          "synchronizedAt": 1796810370.087879,
+          "seconds": 17.697278022766113
+        }
+      ],
+      "holdSeconds": 0,
+      "kernelLaunches": 33,
+      "checkedElements": 30024768,
+      "maxAbsError": 0.1444091796875,
+      "evidence": "results/demo-1209095818-mlu-417236"
+    },
+    {
+      "backend": "mlu",
+      "mode": "standalone",
+      "experiment": "image",
+      "batches": 24,
+      "config": {
+        "profile": "large",
+        "size": 1024,
+        "batches": 24,
+        "seed": 42
+      },
+      "applicationComputationAndSyncSeconds": 76.00336742401123,
+      "intervals": [
+        {
+          "batch": 1,
+          "startedAt": 1796810374.321041,
+          "synchronizedAt": 1796810377.480903,
+          "seconds": 3.1598618030548096
+        },
+        {
+          "batch": 2,
+          "startedAt": 1796810378.168545,
+          "synchronizedAt": 1796810381.337024,
+          "seconds": 3.1684789657592773
+        },
+        {
+          "batch": 3,
+          "startedAt": 1796810382.014149,
+          "synchronizedAt": 1796810385.196254,
+          "seconds": 3.18210506439209
+        },
+        {
+          "batch": 4,
+          "startedAt": 1796810385.879263,
+          "synchronizedAt": 1796810389.053936,
+          "seconds": 3.174673080444336
+        },
+        {
+          "batch": 5,
+          "startedAt": 1796810389.686694,
+          "synchronizedAt": 1796810392.856045,
+          "seconds": 3.169351100921631
+        },
+        {
+          "batch": 6,
+          "startedAt": 1796810393.496383,
+          "synchronizedAt": 1796810396.649684,
+          "seconds": 3.1533010005950928
+        },
+        {
+          "batch": 7,
+          "startedAt": 1796810397.322908,
+          "synchronizedAt": 1796810400.486829,
+          "seconds": 3.1639211177825928
+        },
+        {
+          "batch": 8,
+          "startedAt": 1796810401.16627,
+          "synchronizedAt": 1796810404.332349,
+          "seconds": 3.166079044342041
+        },
+        {
+          "batch": 9,
+          "startedAt": 1796810405.009814,
+          "synchronizedAt": 1796810408.180749,
+          "seconds": 3.1709349155426025
+        },
+        {
+          "batch": 10,
+          "startedAt": 1796810408.848825,
+          "synchronizedAt": 1796810412.026299,
+          "seconds": 3.177474021911621
+        },
+        {
+          "batch": 11,
+          "startedAt": 1796810412.69864,
+          "synchronizedAt": 1796810415.844599,
+          "seconds": 3.14595890045166
+        },
+        {
+          "batch": 12,
+          "startedAt": 1796810416.491007,
+          "synchronizedAt": 1796810419.631773,
+          "seconds": 3.140765905380249
+        },
+        {
+          "batch": 13,
+          "startedAt": 1796810420.270938,
+          "synchronizedAt": 1796810423.428024,
+          "seconds": 3.157086133956909
+        },
+        {
+          "batch": 14,
+          "startedAt": 1796810424.071862,
+          "synchronizedAt": 1796810427.223998,
+          "seconds": 3.1521360874176025
+        },
+        {
+          "batch": 15,
+          "startedAt": 1796810427.891934,
+          "synchronizedAt": 1796810431.074841,
+          "seconds": 3.1829071044921875
+        },
+        {
+          "batch": 16,
+          "startedAt": 1796810431.751467,
+          "synchronizedAt": 1796810434.929512,
+          "seconds": 3.1780450344085693
+        },
+        {
+          "batch": 17,
+          "startedAt": 1796810435.581758,
+          "synchronizedAt": 1796810438.747406,
+          "seconds": 3.1656479835510254
+        },
+        {
+          "batch": 18,
+          "startedAt": 1796810439.439759,
+          "synchronizedAt": 1796810442.621039,
+          "seconds": 3.1812798976898193
+        },
+        {
+          "batch": 19,
+          "startedAt": 1796810443.284542,
+          "synchronizedAt": 1796810446.435683,
+          "seconds": 3.1511409282684326
+        },
+        {
+          "batch": 20,
+          "startedAt": 1796810447.107184,
+          "synchronizedAt": 1796810450.282226,
+          "seconds": 3.175042152404785
+        },
+        {
+          "batch": 21,
+          "startedAt": 1796810450.970469,
+          "synchronizedAt": 1796810454.149342,
+          "seconds": 3.178873062133789
+        },
+        {
+          "batch": 22,
+          "startedAt": 1796810454.777737,
+          "synchronizedAt": 1796810457.953011,
+          "seconds": 3.175274133682251
+        },
+        {
+          "batch": 23,
+          "startedAt": 1796810458.627826,
+          "synchronizedAt": 1796810461.774798,
+          "seconds": 3.1469719409942627
+        },
+        {
+          "batch": 24,
+          "startedAt": 1796810462.467804,
+          "synchronizedAt": 1796810465.653862,
+          "seconds": 3.1860580444335938
+        }
+      ],
+      "holdSeconds": 0,
+      "kernelLaunches": 144,
+      "checkedElements": 151019520,
+      "maxAbsError": 0,
+      "evidence": "results/demo-1209095933-mlu-02c990"
+    },
+    {
+      "backend": "mlu",
+      "mode": "managed",
+      "experiment": "transformer",
+      "batches": 8,
+      "config": {
+        "profile": "medium",
+        "batches": 8,
+        "seed": 42
+      },
+      "applicationComputationAndSyncSeconds": 35.987687826156616,
+      "intervals": [
+        {
+          "batch": 1,
+          "startedAt": 1796810475.522107,
+          "synchronizedAt": 1796810480.018042,
+          "seconds": 4.4959352016448975
+        },
+        {
+          "batch": 2,
+          "startedAt": 1796810480.113695,
+          "synchronizedAt": 1796810484.610314,
+          "seconds": 4.496618986129761
+        },
+        {
+          "batch": 3,
+          "startedAt": 1796810484.707554,
+          "synchronizedAt": 1796810489.208283,
+          "seconds": 4.5007288455963135
+        },
+        {
+          "batch": 4,
+          "startedAt": 1796810489.295664,
+          "synchronizedAt": 1796810493.799583,
+          "seconds": 4.503918886184692
+        },
+        {
+          "batch": 5,
+          "startedAt": 1796810493.888912,
+          "synchronizedAt": 1796810498.382653,
+          "seconds": 4.493741035461426
+        },
+        {
+          "batch": 6,
+          "startedAt": 1796810498.477005,
+          "synchronizedAt": 1796810502.97627,
+          "seconds": 4.49926495552063
+        },
+        {
+          "batch": 7,
+          "startedAt": 1796810503.062338,
+          "synchronizedAt": 1796810507.558764,
+          "seconds": 4.4964258670806885
+        },
+        {
+          "batch": 8,
+          "startedAt": 1796810507.65574,
+          "synchronizedAt": 1796810512.156794,
+          "seconds": 4.501054048538208
+        }
+      ],
+      "holdSeconds": 0,
+      "kernelLaunches": 7392,
+      "checkedElements": 11141120,
+      "maxAbsError": 4.808604717254639e-05,
+      "evidence": "results/demo-1209100110-mlu-53ee1a"
+    },
+    {
+      "backend": "mlu",
+      "mode": "managed",
+      "experiment": "kmeans",
+      "batches": 3,
+      "config": {
+        "profile": "large",
+        "referenceProfile": "demo",
+        "samples": 5000000,
+        "dimensions": 32,
+        "clusters": 256,
+        "iterations": 50,
+        "datasets": 8,
+        "batches": 3,
+        "seed": 42
+      },
+      "applicationComputationAndSyncSeconds": 52.36543583869934,
+      "intervals": [
+        {
+          "batch": 1,
+          "startedAt": 1796810527.285593,
+          "synchronizedAt": 1796810544.765677,
+          "seconds": 17.48008394241333
+        },
+        {
+          "batch": 2,
+          "startedAt": 1796810546.698625,
+          "synchronizedAt": 1796810564.17674,
+          "seconds": 17.47811484336853
+        },
+        {
+          "batch": 3,
+          "startedAt": 1796810566.071555,
+          "synchronizedAt": 1796810583.478792,
+          "seconds": 17.40723705291748
+        }
+      ],
+      "holdSeconds": 0,
+      "kernelLaunches": 33,
+      "checkedElements": 30024768,
+      "maxAbsError": 0.1444091796875,
+      "evidence": "results/demo-1209100159-mlu-161065"
+    },
+    {
+      "backend": "mlu",
+      "mode": "managed",
+      "experiment": "image",
+      "batches": 24,
+      "config": {
+        "profile": "large",
+        "size": 1024,
+        "batches": 24,
+        "seed": 42
+      },
+      "applicationComputationAndSyncSeconds": 72.53042984008789,
+      "intervals": [
+        {
+          "batch": 1,
+          "startedAt": 1796810599.728175,
+          "synchronizedAt": 1796810602.749171,
+          "seconds": 3.02099609375
+        },
+        {
+          "batch": 2,
+          "startedAt": 1796810603.216136,
+          "synchronizedAt": 1796810606.229981,
+          "seconds": 3.0138449668884277
+        },
+        {
+          "batch": 3,
+          "startedAt": 1796810606.699244,
+          "synchronizedAt": 1796810609.731191,
+          "seconds": 3.031946897506714
+        },
+        {
+          "batch": 4,
+          "startedAt": 1796810610.235293,
+          "synchronizedAt": 1796810613.25504,
+          "seconds": 3.019747018814087
+        },
+        {
+          "batch": 5,
+          "startedAt": 1796810613.773961,
+          "synchronizedAt": 1796810616.795027,
+          "seconds": 3.0210659503936768
+        },
+        {
+          "batch": 6,
+          "startedAt": 1796810617.245562,
+          "synchronizedAt": 1796810620.269124,
+          "seconds": 3.023561954498291
+        },
+        {
+          "batch": 7,
+          "startedAt": 1796810620.780786,
+          "synchronizedAt": 1796810623.790538,
+          "seconds": 3.009752035140991
+        },
+        {
+          "batch": 8,
+          "startedAt": 1796810624.397082,
+          "synchronizedAt": 1796810627.404474,
+          "seconds": 3.007391929626465
+        },
+        {
+          "batch": 9,
+          "startedAt": 1796810627.876669,
+          "synchronizedAt": 1796810630.891412,
+          "seconds": 3.0147430896759033
+        },
+        {
+          "batch": 10,
+          "startedAt": 1796810631.363637,
+          "synchronizedAt": 1796810634.388096,
+          "seconds": 3.02445912361145
+        },
+        {
+          "batch": 11,
+          "startedAt": 1796810634.886816,
+          "synchronizedAt": 1796810637.910567,
+          "seconds": 3.0237510204315186
+        },
+        {
+          "batch": 12,
+          "startedAt": 1796810638.402733,
+          "synchronizedAt": 1796810641.435232,
+          "seconds": 3.032498836517334
+        },
+        {
+          "batch": 13,
+          "startedAt": 1796810641.929253,
+          "synchronizedAt": 1796810644.958298,
+          "seconds": 3.0290448665618896
+        },
+        {
+          "batch": 14,
+          "startedAt": 1796810645.455183,
+          "synchronizedAt": 1796810648.462004,
+          "seconds": 3.0068209171295166
+        },
+        {
+          "batch": 15,
+          "startedAt": 1796810648.91371,
+          "synchronizedAt": 1796810651.928908,
+          "seconds": 3.015197992324829
+        },
+        {
+          "batch": 16,
+          "startedAt": 1796810652.403238,
+          "synchronizedAt": 1796810655.421225,
+          "seconds": 3.017987012863159
+        },
+        {
+          "batch": 17,
+          "startedAt": 1796810655.878508,
+          "synchronizedAt": 1796810658.896385,
+          "seconds": 3.0178768634796143
+        },
+        {
+          "batch": 18,
+          "startedAt": 1796810659.358512,
+          "synchronizedAt": 1796810662.38713,
+          "seconds": 3.028618097305298
+        },
+        {
+          "batch": 19,
+          "startedAt": 1796810662.877776,
+          "synchronizedAt": 1796810665.893053,
+          "seconds": 3.015277147293091
+        },
+        {
+          "batch": 20,
+          "startedAt": 1796810666.342256,
+          "synchronizedAt": 1796810669.375078,
+          "seconds": 3.0328218936920166
+        },
+        {
+          "batch": 21,
+          "startedAt": 1796810669.869298,
+          "synchronizedAt": 1796810672.902592,
+          "seconds": 3.0332939624786377
+        },
+        {
+          "batch": 22,
+          "startedAt": 1796810673.354975,
+          "synchronizedAt": 1796810676.389265,
+          "seconds": 3.034290075302124
+        },
+        {
+          "batch": 23,
+          "startedAt": 1796810676.890625,
+          "synchronizedAt": 1796810679.928787,
+          "seconds": 3.0381619930267334
+        },
+        {
+          "batch": 24,
+          "startedAt": 1796810680.451619,
+          "synchronizedAt": 1796810683.468899,
+          "seconds": 3.017280101776123
+        }
+      ],
+      "holdSeconds": 0,
+      "kernelLaunches": 144,
+      "checkedElements": 151019520,
+      "maxAbsError": 0,
+      "evidence": "results/demo-1209100312-mlu-bd5e03"
+    }
+  ]
+}

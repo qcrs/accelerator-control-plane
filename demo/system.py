@@ -7,6 +7,7 @@ from pathlib import Path
 import platform
 import subprocess
 import time
+import copy
 import urllib.request
 import urllib.error
 
@@ -22,9 +23,39 @@ def command(argv, timeout=30, check=True, **kwargs):
 
 class System:
     def __init__(self, config=None, context=None, namespace=None):
-        self.config = json.loads(Path(config or ROOT / "demo/config.example.json").read_text())
+        self.config_path = Path(config or ROOT / "demo/config.example.json").resolve()
+        self.config = json.loads(self.config_path.read_text())
+        workspace = Path(os.environ.get('DEMO_WORKSPACE_ROOT', self.config.get('workspaceRoot', ROOT)))
+        self.workspace = (self.config_path.parent/workspace).resolve() if not workspace.is_absolute() else workspace
+        for name in ('results', 'build', 'references'):
+            if name in self.config:
+                self.config[name] = str(self.path(self.config[name]))
+        for cfg in self.config['backends'].values():
+            if cfg.get('serverLogFile'):
+                cfg['serverLogFile'] = str(self.path(cfg['serverLogFile']))
         self.context = context
         self.namespace = namespace or self.config["namespace"]
+
+    def path(self, value):
+        return (self.workspace/Path(value)).resolve()
+
+    def result_location(self, folder):
+        folder=Path(folder).resolve()
+        root=Path(self.config['results']).resolve()
+        host=self.config.get('hostResults')
+        return host.rstrip('/')+'/'+str(folder.relative_to(root)) if host and folder.is_relative_to(root) else platform.node()+':'+str(folder)
+
+    def portable_config(self,destination):
+        value=copy.deepcopy(self.config)
+        value['workspaceRoot']=os.path.relpath(self.workspace,Path(destination).resolve().parent)
+        def relative(path):
+            p=Path(path).resolve()
+            return str(p.relative_to(self.workspace)) if p.is_relative_to(self.workspace) else str(p)
+        for key in ('results','build','references'):
+            if key in value:value[key]=relative(value[key])
+        for cfg in value['backends'].values():
+            if cfg.get('serverLogFile'):cfg['serverLogFile']=relative(cfg['serverLogFile'])
+        return value
 
     def kube(self, *args, obj=None, timeout=35):
         cmd = ["kubectl", "--request-timeout=25s"]
@@ -158,8 +189,9 @@ def physical_observation(backend):
     program=os.environ.get('COREX','/usr/local/corex-4.4.0')+'/bin/ixsmi' if backend=='corex' else 'cnmon'
     try:
         p=command([program],check=False,timeout=10)
+        if p.returncode:return {'collectedAt':time.time(),'host':platform.node(),'source':program,'exitCode':p.returncode,'output':p.stdout+p.stderr,'state':'Unknown','reason':(p.stdout+p.stderr).strip()}
         return {'collectedAt':time.time(),'host':platform.node(),'source':program,'exitCode':p.returncode,'output':p.stdout+p.stderr,'summary':' '.join(line.strip() for line in p.stdout.splitlines() if 'MiB' in line)}
-    except OSError as e:return {'collectedAt':time.time(),'host':platform.node(),'source':program,'state':'Unknown','reason':str(e)}
+    except (OSError,subprocess.TimeoutExpired) as e:return {'collectedAt':time.time(),'host':platform.node(),'source':program,'state':'Unknown','reason':str(e)}
 
 
 def platform_inspect(system):

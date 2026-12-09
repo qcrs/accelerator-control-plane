@@ -1,0 +1,19 @@
+{
+  "result": "PASS",
+  "image": "accelerator-demo-cli:demo-v3-20261209-final",
+  "hostAndContainerHashes": {
+    "demo/cli.py": "552fe28b0ecdef60649b65e67f4822a142055db51bbe28d862b4e148e3a462ea",
+    "demo/terminal.py": "c85d9794903298bb473cd53c8f0ca00227e694a300172470b10e06a968571cd2",
+    "demo/system.py": "79cd0e4783a00a81024d7a74deaa29019fc9dfe23742f508f21a1ce57bd3baa0",
+    "demo/ui.py": "cab83a921fbf0ba223371e0170363e1e180ae4a057b9ad618216cd6bcb3939c6",
+    "demo/event_log.py": "8e6cae53f3959a2bd9ad46a79f8651aa632053ab93a2d631e42227355cefa061",
+    "demo/jobs.py": "41058171cdec3547c4b45647ed85703136b361c363f788b6f13d6da82f8d2810",
+    "demo/runner.py": "d84375a5c592aea6c631904c1c9f9a0a9e44f8ae52d4315d95b14a0bd96227db",
+    "demo/profiles.py": "c67efbc4ddc846a4b11f716a508d7386023ce9f6ae2aa8fa4341da6ed7242c75",
+    "demo/scheduling_demo.py": "44d0a737942a5a4740c22d00c1d40bd52a22db21e9314d04ff1307276e25460b",
+    "demo/report.py": "4f43ad818c5102e65557e333a422a41333d49ca2d695c3022a5d78a06ae027b3",
+    "demo/package.py": "d2d1a02eab6de51b1136df83116555bbf26af5933c19ca5081667a2dc558fa14",
+    "demo/lifecycle.py": "c430a0ff4991e533734debb30aa445ad2210563894b7c05058042d7abea6e030",
+    "demo/test_terminal.py": "64e473452013db054dca5b69942e03c963a0099f150bcf9cfaca34d0b846a77f"
+  }
+}

@@ -47,6 +47,8 @@ def snapshot(system, args):
             if not url:
                 raise ValueError(backend+": observationURL is not configured")
             resources.append(direct_row(backend, observe(url)))
+            cfg=system.config['backends'][backend]
+            resources[-1].update(model=cfg.get('model','Unknown'),address=cfg.get('computeEndpoint','Not configured'),node=cfg.get('node','Unknown'))
             resources[-1]['physicalDevice']=physical_observation(backend)
             events=getattr(args,'event_log',EventLog()).read(system.config['backends'][backend].get('serverLogFile'))
             resources[-1]['nativeEvents']=events
@@ -98,7 +100,8 @@ def draw(resources, workloads, args, error=None):
         print(summary,flush=True)
         for row in resources:
             print(" | ".join(f"{label(k,args.lang)}={row.get(k,'Unknown')}" for k in ("name","backend","model","deviceIDs","health","sessions","reserved","available","launchAccepted","syncCompleted","observedAt","source")),flush=True)
-            if row.get('physicalDevice'):print('物理设备活动 / Physical Device Activity: '+row['physicalDevice'].get('summary',row['physicalDevice'].get('state','Unknown')),flush=True)
+            if row.get('physicalDevice'):print('物理设备活动 / Physical Device Activity: '+(row['physicalDevice'].get('summary') or row['physicalDevice'].get('reason') or row['physicalDevice'].get('state','Unknown')),flush=True)
+            if row.get('nativeEvents',{}).get('state')=='Unknown':print('Runtime 日志 / Log source Unknown: '+row['nativeEvents'].get('reason','Not configured'),flush=True)
         for w in workloads:
             st = w.get("status", {})
             print(f"{w['metadata']['namespace']}/{w['metadata']['name']} Workload={st.get('phase','Unknown')} Pod={w.get('_podPhase','Unknown')} selectedMode={st.get('selectedMode','Unknown')} Lease={w.get('_leasePhase','Unknown')} allocationRef={st.get('allocationRef','Unknown')}",flush=True)

@@ -9,6 +9,15 @@ import sys
 import time
 import re
 import hashlib
+if __package__:
+    from .profiles import plan, reference_name, batch_seed
+else:
+    from profiles import plan, reference_name, batch_seed
+
+
+def event(app, stage, **fields):
+    print('DEMO_EVENT '+json.dumps(dict(schemaVersion=1, runId=os.environ.get('DEMO_RUN_ID'),
+          experiment=app, stage=stage, timestamp=time.time(), **fields)), flush=True)
 
 
 def run_api(backend, out):
@@ -37,7 +46,8 @@ def run_api(backend, out):
 
 def main():
     app, backend, size, out = sys.argv[1:5]
-    os.environ['DEMO_OBSERVATION_HOLD_SECONDS']='2'
+    # Observation holds are opt-in mechanism tests, never computation progress.
+    os.environ.setdefault('DEMO_OBSERVATION_HOLD_SECONDS', '0')
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     device = [p for pattern in ("/dev/iluvatar*", "/dev/cambricon*", "/dev/davinci*", "/dev/nvidia*", "/dev/cndrv*") for p in glob.glob(pattern)]
@@ -60,19 +70,39 @@ def main():
         raise RuntimeError("client isolation / native negative probe failed")
     if app=='api':
         return run_api(backend,out)
-    args = [program, "--out", str(out)]
-    if app == "image":
-        args += ["--size", str({"smoke":64, "medium":512, "large":1024}[size])]
-    elif app in {"kmeans", "transformer"}:
-        args += ["--profile", size, "--reference", f"/opt/demo/references/{app}-{size}"]
-    else:
-        args += ["--profile", size]
-    with (out / "stdout.log").open("w") as log:
-        child = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-        for line in child.stdout:
-            print(line, end="", flush=True)
-            log.write(line); log.flush()
-        code = child.wait()
+    cfg = plan(app, size, backend)
+    event(app, 'plan', profile=size, backend=backend, config=cfg)
+    batches = []
+    code = 0
+    for index in range(cfg['batches']):
+        target = out / 'batches' / f'{index+1:03d}' if size == 'demo' else out
+        target.mkdir(parents=True, exist_ok=True)
+        seed = batch_seed(app,cfg,index)
+        args = [program, '--out', str(target), '--seed', str(seed)]
+        if app == 'image':
+            args += ['--size', str(cfg['size'])]
+        elif app in {'kmeans','transformer'}:
+            args += ['--profile', cfg['profile'], '--reference', '/opt/demo/references/'+reference_name(app, cfg, index)]
+            if app=='kmeans' and cfg.get('clusters'):args += ['--clusters',str(cfg['clusters'])]
+        else:args += ['--profile',cfg['profile']]
+        event(app, 'batch_started', batch=index+1, total=cfg['batches'], seed=seed,
+              inputDefinition='deterministic seed; dataset cycles explicitly declared by plan' if app != 'transformer' else 'same fixed input; fresh process, cache and full computation')
+        started = time.time()
+        with (target / 'stdout.log').open('w') as log:
+            child = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+            for line in child.stdout:
+                print(line, end='', flush=True)
+                log.write(line); log.flush()
+            code = child.wait()
+        (target / 'exit-code').write_text(str(code)+'\n')
+        batches.append(dict(index=index+1, seed=seed, directory=str(target.relative_to(out)),
+                            reference=reference_name(app, cfg, index), startedAt=started, finishedAt=time.time(), exitCode=code))
+        event(app, 'batch_completed' if code == 0 else 'batch_failed', completed=index+1, total=cfg['batches'],
+              exitCode=code, verification='Pending independent verification' if app == 'kmeans' else 'in-application checks completed; export verification pending')
+        if code:
+            break
+    if size == 'demo':
+        (out / 'batches.json').write_text(json.dumps(dict(experiment=app, profile=size, backend=backend, config=cfg, batches=batches), indent=2))
     (out / "exit-code").write_text(str(code)+"\n")
     return code
 

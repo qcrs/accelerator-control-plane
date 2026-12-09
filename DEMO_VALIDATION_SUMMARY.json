@@ -1,9 +1,10 @@
 {
+  "schemaVersion": 3,
   "result": "PASS",
-  "scope": "Same-host isolated TCP; multiple terminal windows; each backend uses its real device",
+  "scope": "Same-host isolated TCP; independent device-free Client containers and real CoreX/MLU hardware",
   "matrix": {
-    "result": "PASS",
     "complete": true,
+    "result": "PASS",
     "rows": [
       {
         "backend": "corex",
@@ -11,8 +12,7 @@
         "experiment": "api",
         "profile": "smoke",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/api-clock-validation-20261209T053355/corex-native-api-smoke",
-        "evidenceReuse": "new E1 revalidation after live-clock prerequisite correction"
+        "evidence": "docs/evidence/demo-v3-20261209/final-matrix/acceptance-matrix-20261209T092906-fc02/corex-native-api-smoke"
       },
       {
         "backend": "corex",
@@ -20,8 +20,7 @@
         "experiment": "transformer",
         "profile": "smoke",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/corex-native-transformer-smoke",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "docs/evidence/demo-v3-20261209/final-matrix/acceptance-matrix-20261209T092906-fc02/corex-native-transformer-smoke"
       },
       {
         "backend": "corex",
@@ -29,8 +28,7 @@
         "experiment": "transformer",
         "profile": "medium",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/corex-native-transformer-medium",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "docs/evidence/demo-v3-20261209/final-matrix/acceptance-matrix-20261209T092906-fc02/corex-native-transformer-medium"
       },
       {
         "backend": "corex",
@@ -38,8 +36,7 @@
         "experiment": "transformer",
         "profile": "large",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/corex-native-transformer-large",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "docs/evidence/demo-v3-20261209/final-matrix/acceptance-matrix-20261209T092906-fc02/corex-native-transformer-large"
       },
       {
         "backend": "corex",
@@ -47,8 +44,7 @@
         "experiment": "image",
         "profile": "smoke",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/corex-native-image-smoke",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "docs/evidence/demo-v3-20261209/final-matrix/acceptance-matrix-20261209T092906-fc02/corex-native-image-smoke"
       },
       {
         "backend": "corex",
@@ -56,8 +52,7 @@
         "experiment": "image",
         "profile": "medium",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/corex-native-image-medium",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "docs/evidence/demo-v3-20261209/final-matrix/acceptance-matrix-20261209T092906-fc02/corex-native-image-medium"
       },
       {
         "backend": "corex",
@@ -65,8 +60,7 @@
         "experiment": "image",
         "profile": "large",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/corex-native-image-large",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "docs/evidence/demo-v3-20261209/final-matrix/acceptance-matrix-20261209T092906-fc02/corex-native-image-large"
       },
       {
         "backend": "corex",
@@ -74,8 +68,7 @@
         "experiment": "kmeans",
         "profile": "smoke",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/corex-native-kmeans-smoke",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "docs/evidence/demo-v3-20261209/final-matrix/acceptance-matrix-20261209T092906-fc02/corex-native-kmeans-smoke"
       },
       {
         "backend": "corex",
@@ -83,8 +76,7 @@
         "experiment": "kmeans",
         "profile": "medium",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/corex-native-kmeans-medium",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "docs/evidence/demo-v3-20261209/final-matrix/acceptance-matrix-20261209T092906-fc02/corex-native-kmeans-medium"
       },
       {
         "backend": "corex",
@@ -92,8 +84,7 @@
         "experiment": "kmeans",
         "profile": "large",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/corex-native-kmeans-large",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "docs/evidence/demo-v3-20261209/final-matrix/acceptance-matrix-20261209T092906-fc02/corex-native-kmeans-large"
       },
       {
         "backend": "corex",
@@ -101,8 +92,7 @@
         "experiment": "api",
         "profile": "smoke",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053355-corex-fdcc30",
-        "evidenceReuse": "new E1 revalidation after live-clock prerequisite correction"
+        "evidence": "results/demo-1209092917-corex-72486f"
       },
       {
         "backend": "corex",
@@ -110,8 +100,7 @@
         "experiment": "transformer",
         "profile": "smoke",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052016-corex-0ead68",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "results/demo-1209092938-corex-e7bee9"
       },
       {
         "backend": "corex",
@@ -119,8 +108,7 @@
         "experiment": "transformer",
         "profile": "medium",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052024-corex-933d05",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "results/demo-1209092945-corex-800751"
       },
       {
         "backend": "corex",
@@ -128,8 +116,7 @@
         "experiment": "transformer",
         "profile": "large",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052035-corex-cd90ce",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "results/demo-1209092953-corex-6dd776"
       },
       {
         "backend": "corex",
@@ -137,8 +124,7 @@
         "experiment": "image",
         "profile": "smoke",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052115-corex-b42b6a",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "results/demo-1209093019-corex-621e51"
       },
       {
         "backend": "corex",
@@ -146,8 +132,7 @@
         "experiment": "image",
         "profile": "medium",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052120-corex-92a040",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "results/demo-1209093022-corex-60cd1e"
       },
       {
         "backend": "corex",
@@ -155,8 +140,7 @@
         "experiment": "image",
         "profile": "large",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052126-corex-706e20",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "results/demo-1209093026-corex-8e1354"
       },
       {
         "backend": "corex",
@@ -164,8 +148,7 @@
         "experiment": "kmeans",
         "profile": "smoke",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052133-corex-e5eeee",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "results/demo-1209093031-corex-9aae30"
       },
       {
         "backend": "corex",
@@ -173,8 +156,7 @@
         "experiment": "kmeans",
         "profile": "medium",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052137-corex-5ef184",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "results/demo-1209093034-corex-9e2b51"
       },
       {
         "backend": "corex",
@@ -182,8 +164,7 @@
         "experiment": "kmeans",
         "profile": "large",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052145-corex-fd9a82",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "results/demo-1209093037-corex-494779"
       },
       {
         "backend": "corex",
@@ -191,8 +172,7 @@
         "experiment": "api",
         "profile": "smoke",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053416-corex-619eb0",
-        "evidenceReuse": "new E1 revalidation after live-clock prerequisite correction"
+        "evidence": "results/demo-1209093050-corex-12f6f6"
       },
       {
         "backend": "corex",
@@ -200,8 +180,7 @@
         "experiment": "transformer",
         "profile": "smoke",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052311-corex-e5e2fc",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "results/demo-1209093136-corex-ac04d9"
       },
       {
         "backend": "corex",
@@ -209,8 +188,7 @@
         "experiment": "transformer",
         "profile": "medium",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052330-corex-54f1c7",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "results/demo-1209093153-corex-47471a"
       },
       {
         "backend": "corex",
@@ -218,8 +196,7 @@
         "experiment": "transformer",
         "profile": "large",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052350-corex-de6fae",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "results/demo-1209093211-corex-ca3f75"
       },
       {
         "backend": "corex",
@@ -227,8 +204,7 @@
         "experiment": "image",
         "profile": "smoke",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052431-corex-443ffd",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "results/demo-1209093239-corex-62eacc"
       },
       {
         "backend": "corex",
@@ -236,8 +212,7 @@
         "experiment": "image",
         "profile": "medium",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052447-corex-c436ad",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "results/demo-1209093256-corex-c13d5a"
       },
       {
         "backend": "corex",
@@ -245,8 +220,7 @@
         "experiment": "image",
         "profile": "large",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052504-corex-f53cee",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "results/demo-1209093312-corex-3b18fb"
       },
       {
         "backend": "corex",
@@ -254,8 +228,7 @@
         "experiment": "kmeans",
         "profile": "smoke",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052521-corex-f9ab8b",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "results/demo-1209093328-corex-4cdb58"
       },
       {
         "backend": "corex",
@@ -263,8 +236,7 @@
         "experiment": "kmeans",
         "profile": "medium",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052537-corex-73ef03",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "results/demo-1209093341-corex-d7ed18"
       },
       {
         "backend": "corex",
@@ -272,8 +244,7 @@
         "experiment": "kmeans",
         "profile": "large",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052555-corex-5e4a01",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "results/demo-1209093357-corex-6b8494"
       },
       {
         "backend": "mlu",
@@ -281,8 +252,7 @@
         "experiment": "api",
         "profile": "smoke",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/mlu-native-api-smoke",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "docs/evidence/demo-v3-20261209/final-matrix-mlu-2g/acceptance-matrix-20261209T094416-d650/mlu-native-api-smoke"
       },
       {
         "backend": "mlu",
@@ -290,8 +260,7 @@
         "experiment": "transformer",
         "profile": "smoke",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/mlu-native-transformer-smoke",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "docs/evidence/demo-v3-20261209/final-matrix-mlu-2g/acceptance-matrix-20261209T094416-d650/mlu-native-transformer-smoke"
       },
       {
         "backend": "mlu",
@@ -299,8 +268,7 @@
         "experiment": "transformer",
         "profile": "medium",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/mlu-native-transformer-medium",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "docs/evidence/demo-v3-20261209/final-matrix-mlu-2g/acceptance-matrix-20261209T094416-d650/mlu-native-transformer-medium"
       },
       {
         "backend": "mlu",
@@ -308,8 +276,7 @@
         "experiment": "transformer",
         "profile": "large",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/mlu-native-transformer-large",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "docs/evidence/demo-v3-20261209/final-matrix-mlu-2g/acceptance-matrix-20261209T094416-d650/mlu-native-transformer-large"
       },
       {
         "backend": "mlu",
@@ -317,8 +284,7 @@
         "experiment": "image",
         "profile": "smoke",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/mlu-native-image-smoke",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "docs/evidence/demo-v3-20261209/final-matrix-mlu-2g/acceptance-matrix-20261209T094416-d650/mlu-native-image-smoke"
       },
       {
         "backend": "mlu",
@@ -326,8 +292,7 @@
         "experiment": "image",
         "profile": "medium",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/mlu-native-image-medium",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "docs/evidence/demo-v3-20261209/final-matrix-mlu-2g/acceptance-matrix-20261209T094416-d650/mlu-native-image-medium"
       },
       {
         "backend": "mlu",
@@ -335,8 +300,7 @@
         "experiment": "image",
         "profile": "large",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/mlu-native-image-large",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "docs/evidence/demo-v3-20261209/final-matrix-mlu-2g/acceptance-matrix-20261209T094416-d650/mlu-native-image-large"
       },
       {
         "backend": "mlu",
@@ -344,8 +308,7 @@
         "experiment": "kmeans",
         "profile": "smoke",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/mlu-native-kmeans-smoke",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "docs/evidence/demo-v3-20261209/final-matrix-mlu-2g/acceptance-matrix-20261209T094416-d650/mlu-native-kmeans-smoke"
       },
       {
         "backend": "mlu",
@@ -353,8 +316,7 @@
         "experiment": "kmeans",
         "profile": "medium",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/mlu-native-kmeans-medium",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "docs/evidence/demo-v3-20261209/final-matrix-mlu-2g/acceptance-matrix-20261209T094416-d650/mlu-native-kmeans-medium"
       },
       {
         "backend": "mlu",
@@ -362,8 +324,7 @@
         "experiment": "kmeans",
         "profile": "large",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/mlu-native-kmeans-large",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "docs/evidence/demo-v3-20261209/final-matrix-mlu-2g/acceptance-matrix-20261209T094416-d650/mlu-native-kmeans-large"
       },
       {
         "backend": "mlu",
@@ -371,8 +332,7 @@
         "experiment": "api",
         "profile": "smoke",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052814-mlu-d1c7c8",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "results/demo-1209094551-mlu-8e4bcd"
       },
       {
         "backend": "mlu",
@@ -380,8 +340,7 @@
         "experiment": "transformer",
         "profile": "smoke",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052829-mlu-bf47f7",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "results/demo-1209094606-mlu-d9253b"
       },
       {
         "backend": "mlu",
@@ -389,8 +348,7 @@
         "experiment": "transformer",
         "profile": "medium",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052834-mlu-4a8100",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "results/demo-1209094609-mlu-8c98bc"
       },
       {
         "backend": "mlu",
@@ -398,8 +356,7 @@
         "experiment": "transformer",
         "profile": "large",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052844-mlu-af4a04",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "results/demo-1209094618-mlu-ccbfb1"
       },
       {
         "backend": "mlu",
@@ -407,8 +364,7 @@
         "experiment": "image",
         "profile": "smoke",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053006-mlu-036134",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "results/demo-1209094738-mlu-9cddc7"
       },
       {
         "backend": "mlu",
@@ -416,8 +372,7 @@
         "experiment": "image",
         "profile": "medium",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053011-mlu-7555dc",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "results/demo-1209094742-mlu-e89cf0"
       },
       {
         "backend": "mlu",
@@ -425,8 +380,7 @@
         "experiment": "image",
         "profile": "large",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053018-mlu-b6ef19",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "results/demo-1209094746-mlu-3a6f92"
       },
       {
         "backend": "mlu",
@@ -434,8 +388,7 @@
         "experiment": "kmeans",
         "profile": "smoke",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053028-mlu-6a17ae",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "results/demo-1209094755-mlu-d2d4d1"
       },
       {
         "backend": "mlu",
@@ -443,8 +396,7 @@
         "experiment": "kmeans",
         "profile": "medium",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053033-mlu-09327f",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "results/demo-1209094757-mlu-6d58bd"
       },
       {
         "backend": "mlu",
@@ -452,8 +404,7 @@
         "experiment": "kmeans",
         "profile": "large",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053038-mlu-4b314a",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "results/demo-1209094801-mlu-709eb4"
       },
       {
         "backend": "mlu",
@@ -461,8 +412,7 @@
         "experiment": "api",
         "profile": "smoke",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053053-mlu-c04fb8",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "results/demo-1209094812-mlu-712b68"
       },
       {
         "backend": "mlu",
@@ -470,8 +420,7 @@
         "experiment": "transformer",
         "profile": "smoke",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053119-mlu-f9db2a",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "results/demo-1209094851-mlu-e7c810"
       },
       {
         "backend": "mlu",
@@ -479,8 +428,7 @@
         "experiment": "transformer",
         "profile": "medium",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053134-mlu-52e59c",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "results/demo-1209094905-mlu-e0b7da"
       },
       {
         "backend": "mlu",
@@ -488,8 +436,7 @@
         "experiment": "transformer",
         "profile": "large",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053154-mlu-75f7d1",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "results/demo-1209094922-mlu-6e93b5"
       },
       {
         "backend": "mlu",
@@ -497,8 +444,7 @@
         "experiment": "image",
         "profile": "smoke",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053325-mlu-96ba8f",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "results/demo-1209095052-mlu-dd14d2"
       },
       {
         "backend": "mlu",
@@ -506,8 +452,7 @@
         "experiment": "image",
         "profile": "medium",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053342-mlu-107b2b",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "results/demo-1209095106-mlu-26c50c"
       },
       {
         "backend": "mlu",
@@ -515,8 +460,7 @@
         "experiment": "image",
         "profile": "large",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053358-mlu-61f971",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "results/demo-1209095123-mlu-23bd47"
       },
       {
         "backend": "mlu",
@@ -524,8 +468,8 @@
         "experiment": "kmeans",
         "profile": "smoke",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053420-mlu-5ed0e7",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "results/demo-1209095501-mlu-cb2370",
+        "retestReason": "original short session had no active HTTP sample; fresh complete rerun, no hold"
       },
       {
         "backend": "mlu",
@@ -533,8 +477,7 @@
         "experiment": "kmeans",
         "profile": "medium",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053434-mlu-6a68f5",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "results/demo-1209095154-mlu-1fbdb2"
       },
       {
         "backend": "mlu",
@@ -542,41 +485,175 @@
         "experiment": "kmeans",
         "profile": "large",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053450-mlu-561446",
-        "evidenceReuse": "unchanged executable/input/reference/runtime; retained from full matrix"
+        "evidence": "results/demo-1209095208-mlu-a01694"
       }
-    ],
-    "expectedRows": 60,
-    "scope": "Same-host isolated TCP",
-    "rawFullMatrix": "results/acceptance-matrix-20261209T051945-3246",
-    "rawMatrixResult": "FAIL",
-    "revalidatedFamily": "CoreX E1 Native/Standalone/Managed; actual clock property remains recorded, positive validation replaces fixed MHz assumption",
-    "replacementEvidence": "results/api-clock-validation-20261209T053355",
-    "unchangedComputations": "57 rows reused with exact saved binary/input/reference and real execution evidence; original failed matrix untouched"
+    ]
   },
+  "v3Runs": [
+    {
+      "backend": "corex",
+      "mode": "standalone",
+      "experiment": "transformer",
+      "profile": "demo",
+      "result": "PASS",
+      "evidence": "results/demo-1209093418-corex-065220"
+    },
+    {
+      "backend": "corex",
+      "mode": "standalone",
+      "experiment": "kmeans",
+      "profile": "demo",
+      "result": "PASS",
+      "evidence": "results/demo-1209093509-corex-bd258a"
+    },
+    {
+      "backend": "corex",
+      "mode": "standalone",
+      "experiment": "image",
+      "profile": "demo",
+      "result": "PASS",
+      "evidence": "results/demo-1209094421-corex-2c53e7"
+    },
+    {
+      "backend": "corex",
+      "mode": "managed",
+      "experiment": "transformer",
+      "profile": "demo",
+      "result": "PASS",
+      "evidence": "results/demo-1209094728-corex-74ba1b"
+    },
+    {
+      "backend": "corex",
+      "mode": "managed",
+      "experiment": "kmeans",
+      "profile": "demo",
+      "result": "PASS",
+      "evidence": "results/demo-1209094809-corex-60b173"
+    },
+    {
+      "backend": "corex",
+      "mode": "managed",
+      "experiment": "image",
+      "profile": "demo",
+      "result": "PASS",
+      "evidence": "results/demo-1209095505-corex-8a3c11"
+    },
+    {
+      "backend": "mlu",
+      "mode": "standalone",
+      "experiment": "transformer",
+      "profile": "demo",
+      "result": "PASS",
+      "evidence": "results/demo-1209095729-mlu-6c77e9"
+    },
+    {
+      "backend": "mlu",
+      "mode": "standalone",
+      "experiment": "kmeans",
+      "profile": "demo",
+      "result": "PASS",
+      "evidence": "results/demo-1209095818-mlu-417236"
+    },
+    {
+      "backend": "mlu",
+      "mode": "standalone",
+      "experiment": "image",
+      "profile": "demo",
+      "result": "PASS",
+      "evidence": "results/demo-1209095933-mlu-02c990"
+    },
+    {
+      "backend": "mlu",
+      "mode": "managed",
+      "experiment": "transformer",
+      "profile": "demo",
+      "result": "PASS",
+      "evidence": "results/demo-1209100110-mlu-53ee1a"
+    },
+    {
+      "backend": "mlu",
+      "mode": "managed",
+      "experiment": "kmeans",
+      "profile": "demo",
+      "result": "PASS",
+      "evidence": "results/demo-1209100159-mlu-161065"
+    },
+    {
+      "backend": "mlu",
+      "mode": "managed",
+      "experiment": "image",
+      "profile": "demo",
+      "result": "PASS",
+      "evidence": "results/demo-1209100312-mlu-bd5e03"
+    }
+  ],
   "scheduling": {
     "result": "PASS",
     "complete": true,
     "rows": [
       {
-        "scenario": "P01/P02",
-        "result": "PASS",
-        "scope": "fresh endpoints, no local advertised capacity; all created Auto tasks require actual Remote selection"
-      },
-      {
-        "scenario": "P03",
-        "result": "PASS"
-      },
-      {
-        "scenario": "P04",
+        "label": "A",
         "backend": "corex",
+        "runId": "demo-1209100132-corex-078dde",
+        "evidence": "results/demo-1209100132-corex-078dde",
+        "mode": "managed",
         "result": "PASS"
       },
       {
-        "scenario": "P04",
-        "backend": "mlu",
+        "label": "B",
+        "backend": "corex",
+        "runId": "demo-1209100543-corex-abee3e",
+        "evidence": "results/demo-1209100543-corex-abee3e",
+        "mode": "managed",
         "result": "PASS"
       },
+      {
+        "label": "A",
+        "backend": "mlu",
+        "runId": "demo-1209102342-mlu-00de3b",
+        "evidence": "results/demo-1209102342-mlu-00de3b",
+        "result": "PASS"
+      },
+      {
+        "label": "B",
+        "backend": "mlu",
+        "runId": "demo-1209102350-mlu-9a24d0",
+        "evidence": "results/demo-1209102350-mlu-9a24d0",
+        "result": "PASS"
+      }
+    ],
+    "sources": [
+      "docs/evidence/demo-v3-20261209/live-competition",
+      "docs/evidence/demo-v3-20261209/mlu-scheduling-release/acceptance-scheduling-demo-20261209T102342-83fb"
+    ],
+    "scope": "two complete actual same-endpoint A/B handoffs, CoreX and MLU"
+  },
+  "independentDocker": {
+    "result": "PASS",
+    "complete": true,
+    "rows": [
+      {
+        "backend": "corex",
+        "result": "PASS",
+        "scope": "Same-host isolated TCP; independent Docker server; no compute/control-plane dependency",
+        "serverContainerId": "9b1b7d52c5cb1964b0df43ec5c0fe6d18fb25df6853075af75475eb9dd25a40a",
+        "evidence": "results/demo-1209104300-corex-07ba32",
+        "serverStopExitCode": 143
+      },
+      {
+        "backend": "mlu",
+        "result": "PASS",
+        "scope": "Same-host isolated TCP; independent Docker server; no compute/control-plane dependency",
+        "serverContainerId": "e49c62e13a08c9048d0aeb69162304c25bcf28b083b6947b65c5bb48af8e08fe",
+        "evidence": "results/demo-1209104311-mlu-3a8b27",
+        "serverStopExitCode": 0
+      }
+    ]
+  },
+  "occupation": {
+    "result": "PASS",
+    "complete": true,
+    "rows": [
       {
         "scenario": "P05",
         "backend": "corex",
@@ -594,630 +671,2385 @@
     ],
     "scope": "Same-host isolated TCP"
   },
-  "independentDocker": {
+  "evidenceSets": {
+    "matrix": [
+      "docs/evidence/demo-v3-20261209/final-matrix/acceptance-matrix-20261209T092906-fc02",
+      "docs/evidence/demo-v3-20261209/final-matrix-mlu-2g-complete"
+    ],
+    "scheduling": "docs/evidence/demo-v3-20261209/complete-competition",
+    "independentDocker": "docs/evidence/demo-v3-20261209/independent-docker-verified/acceptance-standalone-20261209T104225-1b0f"
+  },
+  "checks": [
+    {
+      "id": "T01",
+      "name": "两端同版本启动",
+      "result": "PASS",
+      "detail": "最终镜像与持卡主机共享 CLI；三个独立 PTY、真实地址和唯一逻辑控制面",
+      "evidence": [
+        "docs/evidence/demo-v3-20261209/terminals/release/session.json",
+        "docs/evidence/demo-v3-20261209/images.json",
+        "docs/evidence/demo-v3-20261209/source-provenance.json",
+        "docs/evidence/demo-v3-20261209/cli-version-identity.json",
+        "docs/evidence/demo-v3-20261209/configure-idempotent.json"
+      ]
+    },
+    {
+      "id": "T02",
+      "name": "Direct 独立观察",
+      "result": "PASS",
+      "detail": "无 kubeconfig 且 PATH 无 kubectl；真实 HTTP/日志，物理工具缺失为 Unknown；宿主机工具另有原始输出",
+      "evidence": [
+        "docs/evidence/demo-v3-20261209/direct-no-kubectl/summary.json",
+        "docs/evidence/demo-v3-20261209/final-state/corex-physical.json",
+        "docs/evidence/demo-v3-20261209/final-state/mlu-physical.json"
+      ]
+    },
+    {
+      "id": "T03",
+      "name": "API",
+      "result": "PASS",
+      "detail": "两后端 Native/Standalone/Managed 共 6 组完整行为检查；未延长 API",
+      "evidence": [
+        "docs/evidence/demo-v3-20261209/final-matrix/acceptance-matrix-20261209T092906-fc02/summary.json",
+        "docs/evidence/demo-v3-20261209/final-matrix-mlu-2g-complete/summary.json"
+      ]
+    },
+    {
+      "id": "T04",
+      "name": "Transformer Demo",
+      "result": "PASS",
+      "detail": "两后端两模式多轮，逐批 Prefill/Decode/KV 独立全量验证，Hold=0；时长是目标并非 SLA",
+      "evidence": [
+        "docs/evidence/demo-v3-20261209/demo-corex-summary.json",
+        "docs/evidence/demo-v3-20261209/demo-mlu-2g-summary.json",
+        "docs/evidence/demo-v3-20261209/calibration.json"
+      ]
+    },
+    {
+      "id": "T05",
+      "name": "K-Means Demo",
+      "result": "PASS",
+      "detail": "N=5M D=32 K=256；CoreX 48 批 8 数据集循环，MLU 3 批；正常提前收敛并逐批校验",
+      "evidence": [
+        "docs/evidence/demo-v3-20261209/demo-complete-summary.json",
+        "docs/evidence/demo-v3-20261209/calibration.json"
+      ]
+    },
+    {
+      "id": "T06",
+      "name": "Image Demo",
+      "result": "PASS",
+      "detail": "CoreX 48×2048² / MLU 24×1024² 不同合成缺陷图，逐批数值与文件校验",
+      "evidence": [
+        "docs/evidence/demo-v3-20261209/demo-complete-summary.json",
+        "docs/evidence/demo-v3-20261209/calibration.json"
+      ]
+    },
+    {
+      "id": "T07",
+      "name": "双模式对照",
+      "result": "PASS",
+      "detail": "同业务二进制及参考；Standalone 无账本，Managed 注入及 UID 对应；另有独立 Docker Server 完整验收",
+      "evidence": [
+        "docs/evidence/demo-v3-20261209/application-reuse.json",
+        "docs/evidence/demo-v3-20261209/independent-docker-verified/acceptance-standalone-20261209T104225-1b0f/summary.json"
+      ]
+    },
+    {
+      "id": "T08",
+      "name": "无匹配本地设备",
+      "result": "PASS",
+      "detail": "Client 不挂设备/SDK/Socket；K8s allocatable 与原生物理探测分开，Auto 真实选择 Remote",
+      "evidence": [
+        "docs/evidence/demo-v3-20261209/terminals/release/client-A-page-4.txt",
+        "docs/evidence/demo-v3-20261209/final-state/nodes.json",
+        "docs/evidence/demo-v3-20261209/final-matrix/acceptance-matrix-20261209T092906-fc02/summary.json"
+      ]
+    },
+    {
+      "id": "T09",
+      "name": "多任务竞争",
+      "result": "PASS",
+      "detail": "两个后端各完成真实 A 活跃、B Pending 无 Pod、A 释放后 B 自动接续、数值及自身回收",
+      "evidence": [
+        "docs/evidence/demo-v3-20261209/complete-competition/summary.json",
+        "docs/evidence/demo-v3-20261209/live-competition/B-pending.json",
+        "docs/evidence/demo-v3-20261209/mlu-scheduling-release/acceptance-scheduling-demo-20261209T102342-83fb/summary.json"
+      ]
+    },
+    {
+      "id": "T10",
+      "name": "异构独立并行",
+      "result": "PASS",
+      "detail": "真实 CoreX/MLU 同时 Running、有 Session 和应用同步事件；任务与输出分离",
+      "evidence": [
+        "docs/evidence/demo-v3-20261209/heterogeneous-live/summary.json"
+      ]
+    },
+    {
+      "id": "T11",
+      "name": "外部会话占用",
+      "result": "PASS",
+      "detail": "真实 Standalone Session → UntrackedSessions → Managed 等待无 Pod → 释放恢复",
+      "evidence": [
+        "docs/evidence/demo-v3-20261209/occupation-release/acceptance-occupation-20261209T102238-7463/summary.json"
+      ]
+    },
+    {
+      "id": "T12",
+      "name": "通用任务",
+      "result": "PASS",
+      "detail": "两后端无 DEMO_EVENT 兼容镜像真实计算，退出 0/Lease Released；平台数值状态 N/A",
+      "evidence": [
+        "docs/evidence/demo-v3-20261209/custom-jobs-verified/summary.json",
+        "docs/evidence/demo-v3-20261209/custom-jobs-verified/resume-cli.log"
+      ]
+    },
+    {
+      "id": "T13",
+      "name": "恢复与取消",
+      "result": "PASS",
+      "detail": "两个 Client 实际提交、Q 后继续、重新进入恢复；Pending/Running UID 取消及无关 MLU 保留",
+      "evidence": [
+        "docs/evidence/demo-v3-20261209/terminal-cancel/summary.json",
+        "docs/evidence/demo-v3-20261209/pending-cancel/summary.json",
+        "docs/evidence/demo-v3-20261209/recovery-cli/summary.json"
+      ]
+    },
+    {
+      "id": "T14",
+      "name": "日志与结果",
+      "result": "PASS",
+      "detail": "实际 Pod UID 日志跟随/暂停/筛选/原文导出，结果逐文件 hash 相同；已完成任务重新采集",
+      "evidence": [
+        "docs/evidence/demo-v3-20261209/terminal-cancel/log-export.json",
+        "docs/evidence/demo-v3-20261209/logs-results.json",
+        "docs/evidence/demo-v3-20261209/custom-jobs-verified/application-follow.log"
+      ]
+    },
+    {
+      "id": "T15",
+      "name": "宽窄终端与 Docker TTY",
+      "result": "PASS",
+      "detail": "最终版本 132×42/80×24 PTY、中英双语与英文；取消结果和完整换行输出地址可见",
+      "evidence": [
+        "docs/evidence/demo-v3-20261209/terminals/release/session.json",
+        "docs/evidence/demo-v3-20261209/final-layout/summary.json",
+        "docs/evidence/demo-v3-20261209/terminal-cancel/summary.json"
+      ]
+    },
+    {
+      "id": "T16",
+      "name": "真实失败与异常",
+      "result": "PASS",
+      "detail": "真实 URL 拒绝、日志缺失、1GiB 分配拒绝、短任务漏采和 custom 首次失败全部保留；无数值假 PASS",
+      "evidence": [
+        "docs/evidence/demo-v3-20261209/negative-observation/summary.json",
+        "docs/evidence/demo-v3-20261209/mlu-device-budget/summary.json",
+        "docs/evidence/demo-v3-20261209/final-matrix-mlu-2g-complete/summary.json",
+        "docs/evidence/demo-v3-20261209/demo-mlu-summary.json"
+      ]
+    },
+    {
+      "id": "T17",
+      "name": "最终回收",
+      "result": "PASS",
+      "detail": "全命名空间无活跃 Workload/Lease/Claim，双 Runtime 新鲜、S0/R0/A1、cleanupErrors=0",
+      "evidence": [
+        "docs/evidence/demo-v3-20261209/final-state/summary.json"
+      ]
+    }
+  ],
+  "software": {
     "result": "PASS",
-    "complete": true,
-    "rows": [
+    "checks": [
       {
-        "backend": "corex",
+        "name": "Python host",
         "result": "PASS",
-        "scope": "Same-host isolated TCP; independent Docker server; no compute/control-plane dependency",
-        "serverContainerId": "482255603bea5b10be83a42edc6f9a884793b4bb7c879927ec63022a9ce3c356",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209051623-corex-b7c973",
-        "serverStopExitCode": 143
+        "tests": 82,
+        "evidence": "docs/evidence/demo-v3-20261209/python-v3-final.log"
       },
       {
-        "backend": "mlu",
+        "name": "Python restricted final CLI image",
         "result": "PASS",
-        "scope": "Same-host isolated TCP; independent Docker server; no compute/control-plane dependency",
-        "serverContainerId": "083a87dfa754e90c77e116f97e65a70b436bc9557d7dbcc65339cdcb9fdb7903",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209051636-mlu-5d90d6",
-        "serverStopExitCode": 0
+        "tests": 82,
+        "image": "accelerator-demo-cli:demo-v3-20261209-final",
+        "evidence": "docs/evidence/demo-v3-20261209/container-python-tests-final.log"
+      },
+      {
+        "name": "make verify",
+        "result": "PASS",
+        "evidence": "docs/evidence/demo-v3-20261209/make-verify.log"
+      },
+      {
+        "name": "Go race",
+        "result": "PASS",
+        "evidence": "docs/evidence/demo-v3-20261209/go-race.log"
+      },
+      {
+        "name": "real envtest",
+        "result": "PASS",
+        "evidence": "docs/evidence/demo-v3-20261209/envtest-real.log"
+      },
+      {
+        "name": "final image build",
+        "result": "PASS",
+        "evidence": "docs/evidence/demo-v3-20261209/final-cli-image-build.log"
       }
     ]
   },
-  "numerical": [
-    {
-      "backend": "corex",
-      "mode": "native",
-      "experiment": "transformer",
-      "profile": "smoke",
-      "checkedElements": 104448,
-      "maxAbsError": 2.682209014892578e-06,
-      "kernelLaunches": 126,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/corex-native-transformer-smoke"
+  "versions": {
+    "collectedAt": 1796806137.4367833,
+    "host": "server310p",
+    "architecture": "aarch64",
+    "repositories": {
+      "control-plane": {
+        "head": {
+          "exitCode": 0,
+          "stdout": "856473faf61b048fb335d5beec791fc30bc299d0\n",
+          "stderr": ""
+        },
+        "branch": {
+          "exitCode": 0,
+          "stdout": "main\n",
+          "stderr": ""
+        },
+        "status": {
+          "exitCode": 0,
+          "stdout": "?? docs/Accelerator_Control_Plane.pdf\n?? \"docs/Accelerator_Control_Plane_\\345\\271\\263\\345\\217\\260\\350\\256\\276\\350\\256\\241\\350\\257\\264\\346\\230\\216_\\345\\242\\236\\345\\274\\272\\347\\211\\210_\\345\\237\\272\\344\\272\\216\\345\\275\\223\\345\\211\\215\\345\\256\\236\\347\\216\\260_2026-11-23 (1).md\"\n?? docs/Accelerator_Platform_Demo_Enhancement_V3.md\n?? docs/evidence/demo-v2-20261209/\n?? docs/evidence/simple-terminal-20261209/application-flow.log\n?? docs/evidence/simple-terminal-20261209/application.ansi\n?? docs/evidence/simple-terminal-20261209/application_flow.py\n?? docs/evidence/simple-terminal-20261209/container-tests.log\n?? docs/evidence/simple-terminal-20261209/docker-build-final.log\n?? docs/evidence/simple-terminal-20261209/docker-build.log\n?? docs/evidence/simple-terminal-20261209/docker-platform.ansi\n?? docs/evidence/simple-terminal-20261209/docker-platform.log\n?? docs/evidence/simple-terminal-20261209/docker_platform_flow.py\n?? docs/evidence/simple-terminal-20261209/home.svg\n?? docs/evidence/simple-terminal-20261209/logs.png\n?? docs/evidence/simple-terminal-20261209/logs.svg\n?? docs/evidence/simple-terminal-20261209/observer.png\n?? docs/evidence/simple-terminal-20261209/observer.svg\n?? docs/evidence/simple-terminal-20261209/old-interface-tests.log\n?? docs/evidence/simple-terminal-20261209/package-export.log\n?? docs/evidence/simple-terminal-20261209/package-verification.log\n?? docs/evidence/simple-terminal-20261209/platform-client.ansi\n?? docs/evidence/simple-terminal-20261209/platform-flow.log\n?? docs/evidence/simple-terminal-20261209/platform-observer.ansi\n?? docs/evidence/simple-terminal-20261209/platform_flow.py\n?? docs/evidence/simple-terminal-20261209/remote.png\n?? docs/evidence/simple-terminal-20261209/remote.svg\n?? docs/evidence/simple-terminal-20261209/render_previews.py\n?? docs/evidence/simple-terminal-20261209/render_waiting.py\n?? docs/evidence/simple-terminal-20261209/report-generation.log\n?? docs/evidence/simple-terminal-20261209/snapshots/\n?? docs/evidence/simple-terminal-20261209/software-tests-final.log\n?? docs/evidence/simple-terminal-20261209/software-tests-fixed.log\n?? docs/evidence/simple-terminal-20261209/software-tests.log\n?? docs/evidence/terminal-ui-20261209/\n?? examples/three-real-experiments/\n",
+          "stderr": ""
+        },
+        "remote": {
+          "exitCode": 0,
+          "stdout": "856473faf61b048fb335d5beec791fc30bc299d0\tHEAD\n",
+          "stderr": ""
+        }
+      },
+      "corex": {
+        "head": {
+          "exitCode": 0,
+          "stdout": "db248c720a34fdc68fdd21af67c72f5221c7b9b7\n",
+          "stderr": ""
+        },
+        "branch": {
+          "exitCode": 0,
+          "stdout": "master\n",
+          "stderr": ""
+        },
+        "status": {
+          "exitCode": 0,
+          "stdout": " M docs/PROJECT_STATE.md\n M scripts/run-remote-correctness.py\n M server/runtime_server.c\n M src/corex_remote_cuda.c\n M tests/driver/driver_smoke.c\n?? evidence/diagnostics/\n?? evidence/m37/runtime-driver-regression-20261108/device_identity.o\n?? evidence/m37/runtime-driver-regression-20261108/device_identity_native\n?? evidence/m37/runtime-driver-regression-20261108/device_identity_remote\n?? packaging/Dockerfile.workload\n?? scripts/build-workload-image.sh\n?? scripts/collect-corex-kernel.sh\n?? scripts/diagnose-corex-local.py\n?? server/endpoint_observation.h\n",
+          "stderr": ""
+        },
+        "remote": {
+          "exitCode": 0,
+          "stdout": "db248c720a34fdc68fdd21af67c72f5221c7b9b7\tHEAD\n",
+          "stderr": ""
+        }
+      },
+      "mlu": {
+        "head": {
+          "exitCode": 0,
+          "stdout": "1eb07a9679e8d9a2cc8d4cb0512e40796914ddce\n",
+          "stderr": ""
+        },
+        "branch": {
+          "exitCode": 0,
+          "stdout": "master\n",
+          "stderr": ""
+        },
+        "status": {
+          "exitCode": 0,
+          "stdout": " M compat/annotations.json\n M compat/api-ledger.csv\n M compat/family-plan.json\n M compat/family-plan.md\n M compat/summary.json\n M schema/mlu_api_schema.json\n M server/mlu_remote_server.c\n M tests/client_custom_kernel.c\n?? docs/UNSUPPORTED_API_AUDIT.md\n?? docs/unsupported-api-root-cause-analysis.md\n?? evidence/unsupported-api-audit-20261111/\n?? evidence/workloads-20261108-host-initial/\n?? evidence/workloads-20261108-realistic-fixed/\n?? evidence/workloads-20261108-realistic/\n?? native_symbols-bang-mlisa-cambricon-bang-mtp_372.bc\n?? native_symbols-bang-mlisa-cambricon-bang-mtp_372.mlui\n?? native_symbols-bang-mlisa-cambricon-bang-mtp_372.o\n?? native_symbols-bang-mlisa-cambricon-bang-mtp_372.s\n?? native_symbols-bang-mlisa-cambricon-bang.cnfatbin\n?? native_symbols-bang-mlisa-cambricon-bang.cnfatbin.c\n?? native_symbols-host-aarch64-unknown-linux-gnu.bc\n?? native_symbols-host-aarch64-unknown-linux-gnu.mlui\n?? native_symbols-host-aarch64-unknown-linux-gnu.o\n?? native_symbols-host-aarch64-unknown-linux-gnu.s\n?? probes/probe_unsupported_audit.c\n?? scripts/audit-unsupported-native.py\n?? server/endpoint_observation.h\n",
+          "stderr": ""
+        },
+        "remote": {
+          "exitCode": 0,
+          "stdout": "1eb07a9679e8d9a2cc8d4cb0512e40796914ddce\tHEAD\n",
+          "stderr": ""
+        }
+      }
     },
-    {
-      "backend": "corex",
-      "mode": "native",
-      "experiment": "transformer",
-      "profile": "medium",
-      "checkedElements": 1392640,
-      "maxAbsError": 2.4475157260894775e-05,
-      "kernelLaunches": 924,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/corex-native-transformer-medium"
+    "cluster": {
+      "exitCode": 0,
+      "stdout": "{\n  \"clientVersion\": {\n    \"major\": \"1\",\n    \"minor\": \"37\",\n    \"gitVersion\": \"v1.37.2+k3s1\",\n    \"gitCommit\": \"f6973cb850e9b245585363d15bde80904ac862fd\",\n    \"gitTreeState\": \"clean\",\n    \"buildDate\": \"2026-11-03T17:23:09Z\",\n    \"goVersion\": \"go1.26.10\",\n    \"compiler\": \"gc\",\n    \"platform\": \"linux/arm64\"\n  },\n  \"kustomizeVersion\": \"v5.8.1\",\n  \"serverVersion\": {\n    \"major\": \"1\",\n    \"minor\": \"37\",\n    \"emulationMajor\": \"1\",\n    \"emulationMinor\": \"37\",\n    \"minCompatibilityMajor\": \"1\",\n    \"minCompatibilityMinor\": \"36\",\n    \"gitVersion\": \"v1.37.2+k3s1\",\n    \"gitCommit\": \"f6973cb850e9b245585363d15bde80904ac862fd\",\n    \"gitTreeState\": \"clean\",\n    \"buildDate\": \"2026-11-03T17:23:09Z\",\n    \"goVersion\": \"go1.26.10\",\n    \"compiler\": \"gc\",\n    \"platform\": \"linux/arm64\"\n  }\n}\n",
+      "stderr": ""
     },
-    {
-      "backend": "corex",
-      "mode": "native",
-      "experiment": "transformer",
-      "profile": "large",
-      "checkedElements": 10616832,
-      "maxAbsError": 6.842613220214844e-05,
-      "kernelLaunches": 7224,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/corex-native-transformer-large"
+    "images": {
+      "exitCode": 0,
+      "stdout": "accelerator-demo-cli:simple-20261209-r2 132024825208\naccelerator-demo-cli:simple-20261209 631afcf9170d\naccelerator-demo-cli:terminal-20261209-r2 22b8c8bbde0f\naccelerator-demo-cli:terminal-20261209 d535df3134be\naccelerator-demo-cli:demo-v2-20261209h e4d4bf20d995\naccelerator-demo-cli:demo-v2-20261209g d1e92dd6bac8\naccelerator-demo-cli:demo-v2-20261209f 05acba4ba560\naccelerator-demo-cli:demo-v2-20261209e 577e227052c7\naccelerator-demo-cli:demo-v2-20261209d ed041e570f69\ncorex-demo-workloads:demo-v2-20261209c b02d01248f4f\naccelerator-demo-cli:demo-v2-20261209c 047e818a3184\nmlu-demo-workloads:demo-v2-20261209b 364bf54bc5d2\ncorex-demo-workloads:demo-v2-20261209b b01adfe73f09\naccelerator-demo-cli:demo-v2-20261209b e719e8106770\naccelerator-demo-cli:demo-v2-20261209a 70379291c74c\nmlu-demo-workloads:demo-v2-20261209a 896b0f92f7b5\ncorex-demo-workloads:demo-v2-20261209a e25f6ab9b183\naccelerator-kubectl-probe:v2 18a865ec7821\naccelerator-demo-cli:v2 fe567baec62d\nmlu-demo-workloads:v2 8d97e0af7ff4\ncorex-demo-workloads:v2 3f8102d26ab8\nmlu-remote-server:arm64-demo-v2-20261209 015f314dae4b\ncorex-remote-server:arm64-demo-v2-20261209 7be4d1423a7a\naccelerator-demo-python:v2 4ca1ba11ccf4\naccelerator-control-plane:arm64-correctness-20261119-v2 61557888080c\naccelerator-control-plane:arm64-correctness-20261119-v1 7f746f5bc0d2\naccelerator-control-plane:arm64-logic-20261119-v3 4f5938b138bf\nmlu-remote-server:arm64-observed-v4 897cd07729ea\ncorex-remote-server:arm64-observed-v4 10e7fa83fe1f\naccelerator-control-plane:arm64-logic-20261119-v2 4abdfe19b23a\nmlu-remote-server:arm64-observed-v3 101e8fca08ed\nmlu-remote-server:arm64-observed-v2 aad7359bf94b\naccelerator-control-plane:arm64-logic-20261119 ce881daec3ac\ncorex-remote-server:arm64-observed-v1 8013aed2d499\ncorex-remote-client:arm64-observed-v1 b30358b934ee\nmlu-workload:arm64-observed-v1 602497bec9ae\nmlu-remote-client:arm64-observed-v1 ea0f6bbd0861\nmlu-remote-server:arm64-observed-v1 fd75ead3b850\ncorex-workload:arm64-observed-v1 b6c562e56b1c\ncorex-remote-client:arm64 ef7ce8ccd912\naccelerator-control-plane:arm64 0fe252587132\ncorex-workload:arm64 b0d3c8bb6879\ncorex-workload:arm64-driver-smoke b0d3c8bb6879\ncorex-remote-server:arm64 a012cc1cfec4\nmlu-workload:arm64 6b9e684847dc\nmlu-remote-server:arm64 27fe8bf80bb6\nmlu-remote-client:arm64 4982b09fe98e\nubuntu:22.04 a4b6ef03a473\ncoopercept-uav:air-combat-v4-20261010 2891ba69e982\ncoopercept-uav:air-combat-v3-20261010 26919695c68f\ncoopercept-uav:air-combat-v2-20261010 e562f8705896\ncoopercept-uav:air-combat-20261010 a1fcfd9e1a57\ncoopercept-uav:case1-display-20261009 d6f774fcaa79\ncoopercept-uav:case1-scene-final-20261009 5a4bc0983656\ncoopercept-uav:case1-scene-20261009 f8ea45385143\ncoopercept-uav:case1-grounded2-20261009 4f40c8c680d2\ncoopercept-uav:case1-grounded-20261009 06ef777a1bba\ncoopercept-uav:case1-final-20261009 8b0ef876fb4e\ncoopercept-uav:case1-fix2-20261009 0c7e26f0f416\ncoopercept-uav:case1-fix-20261009 3a778c9bac5c\ncoopercept-uav:qwen-arm64-20260924 f2b37de4387c\ngolang:1.26.5-bookworm 847e36fcaad5\nquay.io/ascend/vllm-ascend:v0.19.1rc1-310p caa1a7bfda5a\ngcr.io/distroless/static-debian12:nonroot f711e549e2f7\n",
+      "stderr": ""
     },
-    {
-      "backend": "corex",
-      "mode": "native",
-      "experiment": "image",
-      "profile": "smoke",
-      "checkedElements": 24580,
-      "maxAbsError": 0,
-      "kernelLaunches": 6,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/corex-native-image-smoke"
+    "sdk": {
+      "exitCode": 0,
+      "stdout": "lrwxrwxrwx  1 root root   23 Sep 15 09:32 /usr/local/corex -> /usr/local/corex-4.4.0/\ndrwxr-xr-x  8 root root 4096 Sep 15 09:32 /usr/local/corex-4.4.0\nlrwxrwxrwx  1 root root   24 Oct 30 06:01 /usr/local/neuware -> /usr/local/neuware-3.5.2\ndrwxr-xr-x 10 root root 4096 Oct 30 06:01 /usr/local/neuware-3.5.2\nWed Dec  9 08:49:00 2026\n+------------------------------------------------------------------------------+\n| CNMON v5.10.35                                               Driver v5.10.35 |\n+-------------------------------+----------------------+-----------------------+\n| Card  VF  Name       Firmware |               Bus-Id | Util        Ecc-Error |\n| Fan   Temp      Pwr:Usage/Cap |         Memory-Usage | Mode     Compute-Mode |\n|===============================+======================+=======================|\n| 0     /   MLU370-S4    v1.1.6 |         0000:84:00.0 | 0%                N/A |\n|  0%   53C          23 W/ 75 W |     0 MiB/ 23365 MiB | FULL          Default |\n+-------------------------------+----------------------+-----------------------+\n\n+------------------------------------------------------------------------------+\n| Processes:                                                                   |\n|  Card  MI  PID     Command Line                             MLU Memory Usage |\n|==============================================================================|\n|  No running processes found                                                  |\n+------------------------------------------------------------------------------+\n\n\nTimestamp    Wed Dec  9 08:49:00 2026\n+--------------------------------------------------------------------------------+\n|  IX-ML: 4.4.0            Driver Version: 4.4.0          CUDA Version: 10.2     |\n|----------------------------------+----------------------+----------------------|\n| GPU  Name                        | Bus-Id               | Clock-SM  Clock-Mem  |\n| Fan  Temp  Perf    Pwr:Usage/Cap |      Memory-Usage    | GPU-Util  Compute M. |\n|==================================+======================+======================|\n| 0    Iluvatar MR-V100            | 00000000:81:00.0     | 1500MHz   1600MHz    |\n| N/A  53C   P0       40W / 150W   | 68MiB / 32768MiB     | 0%        Default    |\n+----------------------------------+----------------------+----------------------+\n\n+--------------------------------------------------------------------------------+\n| Processes:                                                          GPU Memory |\n|  GPU        PID      Process name                                   Usage(MiB) |\n|================================================================================|\n|  No running processes found                                                    |\n+--------------------------------------------------------------------------------+\n",
+      "stderr": ""
     },
-    {
-      "backend": "corex",
-      "mode": "native",
-      "experiment": "image",
-      "profile": "medium",
-      "checkedElements": 1573120,
-      "maxAbsError": 0,
-      "kernelLaunches": 6,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/corex-native-image-medium"
+    "nodes": {
+      "exitCode": 0,
+      "stdout": "{\n    \"apiVersion\": \"v1\",\n    \"items\": [\n        {\n            \"apiVersion\": \"v1\",\n            \"kind\": \"Node\",\n            \"metadata\": {\n                \"annotations\": {\n                    \"alpha.kubernetes.io/provided-node-ip\": \"192.168.31.244\",\n                    \"flannel.alpha.coreos.com/backend-data\": \"{\\\"VNI\\\":1,\\\"VtepMAC\\\":\\\"4e:95:5b:68:28:99\\\"}\",\n                    \"flannel.alpha.coreos.com/backend-type\": \"vxlan\",\n                    \"flannel.alpha.coreos.com/kube-subnet-manager\": \"true\",\n                    \"flannel.alpha.coreos.com/public-ip\": \"192.168.31.244\",\n                    \"k3s.io/hostname\": \"server310p\",\n                    \"k3s.io/internal-ip\": \"192.168.31.244\",\n                    \"k3s.io/node-args\": \"[\\\"server\\\",\\\"--write-kubeconfig-mode\\\",\\\"644\\\"]\",\n                    \"k3s.io/node-config-hash\": \"NME4CSI4TJQMUMCIGOV4CCH62TS6XKU3X76HI5FBHM5MLGQSQ75Q====\",\n                    \"k3s.io/node-env\": \"{}\",\n                    \"node.alpha.kubernetes.io/ttl\": \"0\",\n                    \"volumes.kubernetes.io/controller-managed-attach-detach\": \"true\"\n                },\n                \"creationTimestamp\": \"2026-11-16T02:44:41Z\",\n                \"finalizers\": [\n                    \"wrangler.cattle.io/node\"\n                ],\n                \"labels\": {\n                    \"beta.kubernetes.io/arch\": \"arm64\",\n                    \"beta.kubernetes.io/instance-type\": \"k3s\",\n                    \"beta.kubernetes.io/os\": \"linux\",\n                    \"kubernetes.io/arch\": \"arm64\",\n                    \"kubernetes.io/hostname\": \"server310p\",\n                    \"kubernetes.io/os\": \"linux\",\n                    \"node-role.kubernetes.io/control-plane\": \"true\",\n                    \"node.kubernetes.io/instance-type\": \"k3s\"\n                },\n                \"name\": \"server310p\",\n                \"resourceVersion\": \"2061655\",\n                \"uid\": \"43cb5ba1-bf4a-4728-821f-116501202546\"\n            },\n            \"spec\": {\n                \"podCIDR\": \"10.42.0.0/24\",\n                \"podCIDRs\": [\n                    \"10.42.0.0/24\"\n                ],\n                \"providerID\": \"k3s://server310p\"\n            },\n            \"status\": {\n                \"addresses\": [\n                    {\n                        \"address\": \"192.168.31.244\",\n                        \"type\": \"InternalIP\"\n                    },\n                    {\n                        \"address\": \"server310p\",\n                        \"type\": \"Hostname\"\n                    }\n                ],\n                \"allocatable\": {\n                    \"cpu\": \"64\",\n                    \"ephemeral-storage\": \"14957891255853\",\n                    \"hugepages-1Gi\": \"0\",\n                    \"hugepages-2Mi\": \"0\",\n                    \"hugepages-32Mi\": \"0\",\n                    \"hugepages-64Ki\": \"0\",\n                    \"memory\": \"197200888Ki\",\n                    \"pods\": \"110\"\n                },\n                \"capacity\": {\n                    \"cpu\": \"64\",\n                    \"ephemeral-storage\": \"15745148702720\",\n                    \"hugepages-1Gi\": \"0\",\n                    \"hugepages-2Mi\": \"0\",\n                    \"hugepages-32Mi\": \"0\",\n                    \"hugepages-64Ki\": \"0\",\n                    \"memory\": \"197200888Ki\",\n                    \"pods\": \"110\"\n                },\n                \"conditions\": [\n                    {\n                        \"lastHeartbeatTime\": \"2026-12-09T08:44:27Z\",\n                        \"lastTransitionTime\": \"2026-11-16T02:44:41Z\",\n                        \"message\": \"kubelet has sufficient memory available\",\n                        \"reason\": \"KubeletHasSufficientMemory\",\n                        \"status\": \"False\",\n                        \"type\": \"MemoryPressure\"\n                    },\n                    {\n                        \"lastHeartbeatTime\": \"2026-12-09T08:44:27Z\",\n                        \"lastTransitionTime\": \"2026-11-16T02:44:41Z\",\n                        \"message\": \"kubelet has no disk pressure\",\n                        \"reason\": \"KubeletHasNoDiskPressure\",\n                        \"status\": \"False\",\n                        \"type\": \"DiskPressure\"\n                    },\n                    {\n                        \"lastHeartbeatTime\": \"2026-12-09T08:44:27Z\",\n                        \"lastTransitionTime\": \"2026-11-16T02:44:41Z\",\n                        \"message\": \"kubelet has sufficient PID available\",\n                        \"reason\": \"KubeletHasSufficientPID\",\n                        \"status\": \"False\",\n                        \"type\": \"PIDPressure\"\n                    },\n                    {\n                        \"lastHeartbeatTime\": \"2026-12-09T08:44:27Z\",\n                        \"lastTransitionTime\": \"2026-11-16T02:44:42Z\",\n                        \"message\": \"kubelet is posting ready status\",\n                        \"reason\": \"KubeletReady\",\n                        \"status\": \"True\",\n                        \"type\": \"Ready\"\n                    }\n                ],\n                \"daemonEndpoints\": {\n                    \"kubeletEndpoint\": {\n                        \"Port\": 10250\n                    }\n                },\n                \"declaredFeatures\": [\n                    \"ExtendWebSocketsToKubelet\",\n                    \"InPlacePodLevelResourcesVerticalScaling\",\n                    \"InPlacePodVerticalScalingInitContainers\",\n                    \"RestartAllContainersOnContainerExits\"\n                ],\n                \"features\": {\n                    \"supplementalGroupsPolicy\": true\n                },\n                \"images\": [\n                    {\n                        \"names\": [\n                            \"docker.io/library/mlu-remote-server:arm64\"\n                        ],\n                        \"sizeBytes\": 511771030\n                    },\n                    {\n                        \"names\": null,\n                        \"sizeBytes\": 313526960\n                    },\n                    {\n                        \"names\": [\n                            \"docker.io/library/mlu-demo-workloads:v2\"\n                        ],\n                        \"sizeBytes\": 313526948\n                    },\n                    {\n                        \"names\": null,\n                        \"sizeBytes\": 313511196\n                    },\n                    {\n                        \"names\": [\n                            \"docker.io/library/corex-demo-workloads:v2\"\n                        ],\n                        \"sizeBytes\": 313501774\n                    },\n                    {\n                        \"names\": null,\n                        \"sizeBytes\": 313501773\n                    },\n                    {\n                        \"names\": null,\n                        \"sizeBytes\": 313484546\n                    },\n                    {\n                        \"names\": [\n                            \"docker.io/library/mlu-demo-workloads:demo-v2-20261209b\"\n                        ],\n                        \"sizeBytes\": 309444887\n                    },\n                    {\n                        \"names\": [\n                            \"docker.io/library/mlu-demo-workloads:demo-v2-20261209a\"\n                        ],\n                        \"sizeBytes\": 309444371\n                    },\n                    {\n                        \"names\": [\n                            \"docker.io/library/corex-demo-workloads:demo-v2-20261209c\"\n                        ],\n                        \"sizeBytes\": 309429332\n                    },\n                    {\n                        \"names\": [\n                            \"docker.io/library/corex-demo-workloads:demo-v2-20261209b\"\n                        ],\n                        \"sizeBytes\": 309429272\n                    },\n                    {\n                        \"names\": [\n                            \"docker.io/library/corex-demo-workloads:demo-v2-20261209a\"\n                        ],\n                        \"sizeBytes\": 309419130\n                    },\n                    {\n                        \"names\": [\n                            \"docker.io/library/accelerator-demo-cli:demo-v2-20261209e\"\n                        ],\n                        \"sizeBytes\": 241450339\n                    },\n                    {\n                        \"names\": [\n                            \"docker.io/library/accelerator-demo-cli:demo-v2-20261209d\"\n                        ],\n                        \"sizeBytes\": 241446975\n                    },\n                    {\n                        \"names\": [\n                            \"docker.io/library/accelerator-demo-cli:demo-v2-20261209c\"\n                        ],\n                        \"sizeBytes\": 241446118\n                    },\n                    {\n                        \"names\": [\n                            \"docker.io/library/accelerator-demo-cli:demo-v2-20261209b\"\n                        ],\n                        \"sizeBytes\": 241439746\n                    },\n                    {\n                        \"names\": [\n                            \"docker.io/library/accelerator-demo-cli:demo-v2-20261209a\"\n                        ],\n                        \"sizeBytes\": 241438989\n                    },\n                    {\n                        \"names\": [\n                            \"docker.io/library/accelerator-demo-cli:v2\"\n                        ],\n                        \"sizeBytes\": 176121907\n                    },\n                    {\n                        \"names\": null,\n                        \"sizeBytes\": 176115416\n                    },\n                    {\n                        \"names\": null,\n                        \"sizeBytes\": 176111302\n                    },\n                    {\n                        \"names\": null,\n                        \"sizeBytes\": 176111302\n                    },\n                    {\n                        \"names\": [\n                            \"docker.io/library/accelerator-demo-python:v2\"\n                        ],\n                        \"sizeBytes\": 86588722\n                    },\n                    {\n                        \"names\": [\n                            \"docker.io/library/corex-remote-server:arm64-demo-v2-20261209\"\n                        ],\n                        \"sizeBytes\": 78759862\n                    },\n                    {\n                        \"names\": [\n                            \"docker.io/library/corex-remote-server:arm64-observed-v4\"\n                        ],\n                        \"sizeBytes\": 78759587\n                    },\n                    {\n                        \"names\": [\n                            \"docker.io/library/corex-remote-server:arm64-observed-v1\"\n                        ],\n                        \"sizeBytes\": 78759197\n                    },\n                    {\n                        \"names\": [\n                            \"docker.io/library/corex-remote-server:arm64\"\n                        ],\n                        \"sizeBytes\": 76929155\n                    },\n                    {\n                        \"names\": [\n                            \"docker.io/library/mlu-remote-server:arm64-demo-v2-20261209\"\n                        ],\n                        \"sizeBytes\": 75917077\n                    },\n                    {\n                        \"names\": [\n                            \"docker.io/library/mlu-remote-server:arm64-observed-v3\"\n                        ],\n                        \"sizeBytes\": 75916724\n                    },\n                    {\n                        \"names\": [\n                            \"docker.io/library/mlu-remote-server:arm64-observed-v4\"\n                        ],\n                        \"sizeBytes\": 75916723\n                    },\n                    {\n                        \"names\": [\n                            \"docker.io/library/mlu-remote-server:arm64-observed-v1\"\n                        ],\n                        \"sizeBytes\": 75287140\n                    },\n                    {\n                        \"names\": [\n                            \"docker.io/library/mlu-remote-client:arm64\"\n                        ],\n                        \"sizeBytes\": 72854149\n                    },\n                    {\n                        \"names\": [\n                            \"docker.io/library/mlu-remote-client:arm64-observed-v1\"\n                        ],\n                        \"sizeBytes\": 72848052\n                    },\n                    {\n                        \"names\": null,\n                        \"sizeBytes\": 72839705\n                    },\n                    {\n                        \"names\": [\n                            \"docker.io/library/corex-remote-client:arm64\"\n                        ],\n                        \"sizeBytes\": 72833780\n                    },\n                    {\n                        \"names\": [\n                            \"docker.io/library/corex-remote-client:arm64-observed-v1\"\n                        ],\n                        \"sizeBytes\": 72833478\n                    },\n                    {\n                        \"names\": null,\n                        \"sizeBytes\": 72691998\n                    },\n                    {\n                        \"names\": [\n                            \"docker.io/library/mlu-workload:arm64\"\n                        ],\n                        \"sizeBytes\": 72687909\n                    },\n                    {\n                        \"names\": [\n                            \"docker.io/library/corex-workload:arm64-observed-v1\"\n                        ],\n                        \"sizeBytes\": 72686782\n                    },\n                    {\n                        \"names\": [\n                            \"docker.io/library/corex-workload:arm64\"\n                        ],\n                        \"sizeBytes\": 72686482\n                    },\n                    {\n                        \"names\": [\n                            \"docker.io/library/mlu-workload:arm64-observed-v1\"\n                        ],\n                        \"sizeBytes\": 72681869\n                    },\n                    {\n                        \"names\": [\n                            \"docker.io/rancher/klipper-helm@sha256:391ec9f4824d631c49b52c1e3d10e4a2ced37a784afd75852e34bb2a6c7309b1\",\n                            \"docker.io/rancher/klipper-helm:v0.13.3-build20261021\"\n                        ],\n                        \"sizeBytes\": 71124330\n                    },\n                    {\n                        \"names\": [\n                            \"docker.io/rancher/mirrored-library-traefik@sha256:0f6150202bc1fed72a7bd2107460eaa510e5b8a905f3fdb5b84f2c8619c33368\",\n                            \"docker.io/rancher/mirrored-library-traefik:3.7.15\"\n                        ],\n                        \"sizeBytes\": 50209034\n                    },\n                    {\n                        \"names\": [\n                            \"docker.io/library/ubuntu@sha256:9abcaffc92a5279fff3a6a41635c0800ea33e528425fb389658806476e7defde\",\n                            \"docker.io/library/ubuntu:22.04\"\n                        ],\n                        \"sizeBytes\": 28010590\n                    },\n                    {\n                        \"names\": [\n                            \"docker.io/rancher/mirrored-coredns-coredns@sha256:7efd3c635b03efd68c4e8398fc45f0d993d0e9ab016f72c1cefb0fd6d01aa286\",\n                            \"docker.io/rancher/mirrored-coredns-coredns:1.14.7\"\n                        ],\n                        \"sizeBytes\": 21712752\n                    },\n                    {\n                        \"names\": [\n                            \"docker.io/rancher/mirrored-metrics-server@sha256:d9862115e7c7881280d3d75ca26bda8ffc0fc213315979575bf23ce9826205c0\",\n                            \"docker.io/rancher/mirrored-metrics-server:v0.9.0\"\n                        ],\n                        \"sizeBytes\": 20915021\n                    },\n                    {\n                        \"names\": [\n                            \"docker.io/rancher/local-path-provisioner@sha256:e757967a5ec338f6a9b371c5a9688bedaa8c3578ea3dd4db329ea0084be0a86f\",\n                            \"docker.io/rancher/local-path-provisioner:v0.0.37\"\n                        ],\n                        \"sizeBytes\": 13414862\n                    },\n                    {\n                        \"names\": [\n                            \"docker.io/library/accelerator-control-plane:arm64-correctness-20261119-v2\"\n                        ],\n                        \"sizeBytes\": 13032246\n                    },\n                    {\n                        \"names\": [\n                            \"docker.io/library/accelerator-control-plane:arm64-logic-20261119-v3\"\n                        ],\n                        \"sizeBytes\": 13030428\n                    },\n                    {\n                        \"names\": [\n                            \"docker.io/library/accelerator-control-plane:arm64-logic-20261119-v2\"\n                        ],\n                        \"sizeBytes\": 13026163\n                    },\n                    {\n                        \"names\": [\n                            \"docker.io/library/accelerator-control-plane:arm64-logic-20261119\"\n                        ],\n                        \"sizeBytes\": 13026002\n                    }\n                ],\n                \"nodeInfo\": {\n                    \"architecture\": \"arm64\",\n                    \"bootID\": \"8ae59cfa-88b8-4b20-983b-4df6fd6d0507\",\n                    \"containerRuntimeVersion\": \"containerd://2.3.7-k3s1\",\n                    \"kernelVersion\": \"5.15.0-185-generic\",\n                    \"kubeProxyVersion\": \"\",\n                    \"kubeletVersion\": \"v1.37.2+k3s1\",\n                    \"machineID\": \"f8b73e53fd2944fda015a8fcd00b4b6d\",\n                    \"operatingSystem\": \"linux\",\n                    \"osImage\": \"Ubuntu 22.04.5 LTS\",\n                    \"runningInUserNamespace\": false,\n                    \"swap\": {\n                        \"capacity\": 8589930496\n                    },\n                    \"systemUUID\": \"e7544cb8-a416-b28c-eb11-24462a4fa043\"\n                },\n                \"runtimeHandlers\": [\n                    {\n                        \"features\": {\n                            \"recursiveReadOnlyMounts\": true,\n                            \"userNamespaces\": true\n                        },\n                        \"name\": \"\"\n                    },\n                    {\n                        \"features\": {\n                            \"recursiveReadOnlyMounts\": true,\n                            \"userNamespaces\": true\n                        },\n                        \"name\": \"runc\"\n                    },\n                    {\n                        \"features\": {\n                            \"recursiveReadOnlyMounts\": false,\n                            \"userNamespaces\": false\n                        },\n                        \"name\": \"runhcs-wcow-process\"\n                    }\n                ]\n            }\n        }\n    ],\n    \"kind\": \"List\",\n    \"metadata\": {\n        \"resourceVersion\": \"\"\n    }\n}\n",
+      "stderr": ""
     },
-    {
-      "backend": "corex",
-      "mode": "native",
-      "experiment": "image",
-      "profile": "large",
-      "checkedElements": 6292480,
-      "maxAbsError": 0,
-      "kernelLaunches": 6,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/corex-native-image-large"
-    },
-    {
-      "backend": "corex",
-      "mode": "native",
-      "experiment": "kmeans",
-      "profile": "smoke",
-      "checkedElements": 20080,
-      "maxAbsError": 5.7220458984375e-06,
-      "kernelLaunches": 14,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/corex-native-kmeans-smoke"
-    },
-    {
-      "backend": "corex",
-      "mode": "native",
-      "experiment": "kmeans",
-      "profile": "medium",
-      "checkedElements": 2000288,
-      "maxAbsError": 8.0108642578125e-05,
-      "kernelLaunches": 11,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/corex-native-kmeans-medium"
-    },
-    {
-      "backend": "corex",
-      "mode": "native",
-      "experiment": "kmeans",
-      "profile": "large",
-      "checkedElements": 10001088,
-      "maxAbsError": 0.003570556640625,
-      "kernelLaunches": 11,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/corex-native-kmeans-large"
-    },
-    {
-      "backend": "corex",
-      "mode": "standalone",
-      "experiment": "transformer",
-      "profile": "smoke",
-      "checkedElements": 104448,
-      "maxAbsError": 2.682209014892578e-06,
-      "kernelLaunches": 126,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052016-corex-0ead68"
-    },
-    {
-      "backend": "corex",
-      "mode": "standalone",
-      "experiment": "transformer",
-      "profile": "medium",
-      "checkedElements": 1392640,
-      "maxAbsError": 2.4475157260894775e-05,
-      "kernelLaunches": 924,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052024-corex-933d05"
-    },
-    {
-      "backend": "corex",
-      "mode": "standalone",
-      "experiment": "transformer",
-      "profile": "large",
-      "checkedElements": 10616832,
-      "maxAbsError": 6.842613220214844e-05,
-      "kernelLaunches": 7224,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052035-corex-cd90ce"
-    },
-    {
-      "backend": "corex",
-      "mode": "standalone",
-      "experiment": "image",
-      "profile": "smoke",
-      "checkedElements": 24580,
-      "maxAbsError": 0,
-      "kernelLaunches": 6,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052115-corex-b42b6a"
-    },
-    {
-      "backend": "corex",
-      "mode": "standalone",
-      "experiment": "image",
-      "profile": "medium",
-      "checkedElements": 1573120,
-      "maxAbsError": 0,
-      "kernelLaunches": 6,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052120-corex-92a040"
-    },
-    {
-      "backend": "corex",
-      "mode": "standalone",
-      "experiment": "image",
-      "profile": "large",
-      "checkedElements": 6292480,
-      "maxAbsError": 0,
-      "kernelLaunches": 6,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052126-corex-706e20"
-    },
-    {
-      "backend": "corex",
-      "mode": "standalone",
-      "experiment": "kmeans",
-      "profile": "smoke",
-      "checkedElements": 20080,
-      "maxAbsError": 5.7220458984375e-06,
-      "kernelLaunches": 14,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052133-corex-e5eeee"
-    },
-    {
-      "backend": "corex",
-      "mode": "standalone",
-      "experiment": "kmeans",
-      "profile": "medium",
-      "checkedElements": 2000288,
-      "maxAbsError": 8.0108642578125e-05,
-      "kernelLaunches": 11,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052137-corex-5ef184"
-    },
-    {
-      "backend": "corex",
-      "mode": "standalone",
-      "experiment": "kmeans",
-      "profile": "large",
-      "checkedElements": 10001088,
-      "maxAbsError": 0.003570556640625,
-      "kernelLaunches": 11,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052145-corex-fd9a82"
-    },
-    {
-      "backend": "corex",
-      "mode": "managed",
-      "experiment": "transformer",
-      "profile": "smoke",
-      "checkedElements": 104448,
-      "maxAbsError": 2.682209014892578e-06,
-      "kernelLaunches": 126,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052311-corex-e5e2fc"
-    },
-    {
-      "backend": "corex",
-      "mode": "managed",
-      "experiment": "transformer",
-      "profile": "medium",
-      "checkedElements": 1392640,
-      "maxAbsError": 2.4475157260894775e-05,
-      "kernelLaunches": 924,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052330-corex-54f1c7"
-    },
-    {
-      "backend": "corex",
-      "mode": "managed",
-      "experiment": "transformer",
-      "profile": "large",
-      "checkedElements": 10616832,
-      "maxAbsError": 6.842613220214844e-05,
-      "kernelLaunches": 7224,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052350-corex-de6fae"
-    },
-    {
-      "backend": "corex",
-      "mode": "managed",
-      "experiment": "image",
-      "profile": "smoke",
-      "checkedElements": 24580,
-      "maxAbsError": 0,
-      "kernelLaunches": 6,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052431-corex-443ffd"
-    },
-    {
-      "backend": "corex",
-      "mode": "managed",
-      "experiment": "image",
-      "profile": "medium",
-      "checkedElements": 1573120,
-      "maxAbsError": 0,
-      "kernelLaunches": 6,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052447-corex-c436ad"
-    },
-    {
-      "backend": "corex",
-      "mode": "managed",
-      "experiment": "image",
-      "profile": "large",
-      "checkedElements": 6292480,
-      "maxAbsError": 0,
-      "kernelLaunches": 6,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052504-corex-f53cee"
-    },
-    {
-      "backend": "corex",
-      "mode": "managed",
-      "experiment": "kmeans",
-      "profile": "smoke",
-      "checkedElements": 20080,
-      "maxAbsError": 5.7220458984375e-06,
-      "kernelLaunches": 14,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052521-corex-f9ab8b"
-    },
-    {
-      "backend": "corex",
-      "mode": "managed",
-      "experiment": "kmeans",
-      "profile": "medium",
-      "checkedElements": 2000288,
-      "maxAbsError": 8.0108642578125e-05,
-      "kernelLaunches": 11,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052537-corex-73ef03"
-    },
-    {
-      "backend": "corex",
-      "mode": "managed",
-      "experiment": "kmeans",
-      "profile": "large",
-      "checkedElements": 10001088,
-      "maxAbsError": 0.003570556640625,
-      "kernelLaunches": 11,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052555-corex-5e4a01"
-    },
-    {
-      "backend": "mlu",
-      "mode": "native",
-      "experiment": "transformer",
-      "profile": "smoke",
-      "checkedElements": 104448,
-      "maxAbsError": 1.574493944644928e-05,
-      "kernelLaunches": 126,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/mlu-native-transformer-smoke"
-    },
-    {
-      "backend": "mlu",
-      "mode": "native",
-      "experiment": "transformer",
-      "profile": "medium",
-      "checkedElements": 1392640,
-      "maxAbsError": 4.808604717254639e-05,
-      "kernelLaunches": 924,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/mlu-native-transformer-medium"
-    },
-    {
-      "backend": "mlu",
-      "mode": "native",
-      "experiment": "transformer",
-      "profile": "large",
-      "checkedElements": 10616832,
-      "maxAbsError": 0.00013628602027893066,
-      "kernelLaunches": 7224,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/mlu-native-transformer-large"
-    },
-    {
-      "backend": "mlu",
-      "mode": "native",
-      "experiment": "image",
-      "profile": "smoke",
-      "checkedElements": 24580,
-      "maxAbsError": 0,
-      "kernelLaunches": 6,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/mlu-native-image-smoke"
-    },
-    {
-      "backend": "mlu",
-      "mode": "native",
-      "experiment": "image",
-      "profile": "medium",
-      "checkedElements": 1573120,
-      "maxAbsError": 0,
-      "kernelLaunches": 6,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/mlu-native-image-medium"
-    },
-    {
-      "backend": "mlu",
-      "mode": "native",
-      "experiment": "image",
-      "profile": "large",
-      "checkedElements": 6292480,
-      "maxAbsError": 0,
-      "kernelLaunches": 6,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/mlu-native-image-large"
-    },
-    {
-      "backend": "mlu",
-      "mode": "native",
-      "experiment": "kmeans",
-      "profile": "smoke",
-      "checkedElements": 20080,
-      "maxAbsError": 5.7220458984375e-06,
-      "kernelLaunches": 14,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/mlu-native-kmeans-smoke"
-    },
-    {
-      "backend": "mlu",
-      "mode": "native",
-      "experiment": "kmeans",
-      "profile": "medium",
-      "checkedElements": 2000288,
-      "maxAbsError": 8.0108642578125e-05,
-      "kernelLaunches": 11,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/mlu-native-kmeans-medium"
-    },
-    {
-      "backend": "mlu",
-      "mode": "native",
-      "experiment": "kmeans",
-      "profile": "large",
-      "checkedElements": 10001088,
-      "maxAbsError": 0.003570556640625,
-      "kernelLaunches": 11,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-matrix-20261209T051945-3246/mlu-native-kmeans-large"
-    },
-    {
-      "backend": "mlu",
-      "mode": "standalone",
-      "experiment": "transformer",
-      "profile": "smoke",
-      "checkedElements": 104448,
-      "maxAbsError": 1.574493944644928e-05,
-      "kernelLaunches": 126,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052829-mlu-bf47f7"
-    },
-    {
-      "backend": "mlu",
-      "mode": "standalone",
-      "experiment": "transformer",
-      "profile": "medium",
-      "checkedElements": 1392640,
-      "maxAbsError": 4.808604717254639e-05,
-      "kernelLaunches": 924,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052834-mlu-4a8100"
-    },
-    {
-      "backend": "mlu",
-      "mode": "standalone",
-      "experiment": "transformer",
-      "profile": "large",
-      "checkedElements": 10616832,
-      "maxAbsError": 0.00013628602027893066,
-      "kernelLaunches": 7224,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209052844-mlu-af4a04"
-    },
-    {
-      "backend": "mlu",
-      "mode": "standalone",
-      "experiment": "image",
-      "profile": "smoke",
-      "checkedElements": 24580,
-      "maxAbsError": 0,
-      "kernelLaunches": 6,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053006-mlu-036134"
-    },
-    {
-      "backend": "mlu",
-      "mode": "standalone",
-      "experiment": "image",
-      "profile": "medium",
-      "checkedElements": 1573120,
-      "maxAbsError": 0,
-      "kernelLaunches": 6,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053011-mlu-7555dc"
-    },
-    {
-      "backend": "mlu",
-      "mode": "standalone",
-      "experiment": "image",
-      "profile": "large",
-      "checkedElements": 6292480,
-      "maxAbsError": 0,
-      "kernelLaunches": 6,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053018-mlu-b6ef19"
-    },
-    {
-      "backend": "mlu",
-      "mode": "standalone",
-      "experiment": "kmeans",
-      "profile": "smoke",
-      "checkedElements": 20080,
-      "maxAbsError": 5.7220458984375e-06,
-      "kernelLaunches": 14,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053028-mlu-6a17ae"
-    },
-    {
-      "backend": "mlu",
-      "mode": "standalone",
-      "experiment": "kmeans",
-      "profile": "medium",
-      "checkedElements": 2000288,
-      "maxAbsError": 8.0108642578125e-05,
-      "kernelLaunches": 11,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053033-mlu-09327f"
-    },
-    {
-      "backend": "mlu",
-      "mode": "standalone",
-      "experiment": "kmeans",
-      "profile": "large",
-      "checkedElements": 10001088,
-      "maxAbsError": 0.003570556640625,
-      "kernelLaunches": 11,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053038-mlu-4b314a"
-    },
-    {
-      "backend": "mlu",
-      "mode": "managed",
-      "experiment": "transformer",
-      "profile": "smoke",
-      "checkedElements": 104448,
-      "maxAbsError": 1.574493944644928e-05,
-      "kernelLaunches": 126,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053119-mlu-f9db2a"
-    },
-    {
-      "backend": "mlu",
-      "mode": "managed",
-      "experiment": "transformer",
-      "profile": "medium",
-      "checkedElements": 1392640,
-      "maxAbsError": 4.808604717254639e-05,
-      "kernelLaunches": 924,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053134-mlu-52e59c"
-    },
-    {
-      "backend": "mlu",
-      "mode": "managed",
-      "experiment": "transformer",
-      "profile": "large",
-      "checkedElements": 10616832,
-      "maxAbsError": 0.00013628602027893066,
-      "kernelLaunches": 7224,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053154-mlu-75f7d1"
-    },
-    {
-      "backend": "mlu",
-      "mode": "managed",
-      "experiment": "image",
-      "profile": "smoke",
-      "checkedElements": 24580,
-      "maxAbsError": 0,
-      "kernelLaunches": 6,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053325-mlu-96ba8f"
-    },
-    {
-      "backend": "mlu",
-      "mode": "managed",
-      "experiment": "image",
-      "profile": "medium",
-      "checkedElements": 1573120,
-      "maxAbsError": 0,
-      "kernelLaunches": 6,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053342-mlu-107b2b"
-    },
-    {
-      "backend": "mlu",
-      "mode": "managed",
-      "experiment": "image",
-      "profile": "large",
-      "checkedElements": 6292480,
-      "maxAbsError": 0,
-      "kernelLaunches": 6,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053358-mlu-61f971"
-    },
-    {
-      "backend": "mlu",
-      "mode": "managed",
-      "experiment": "kmeans",
-      "profile": "smoke",
-      "checkedElements": 20080,
-      "maxAbsError": 5.7220458984375e-06,
-      "kernelLaunches": 14,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053420-mlu-5ed0e7"
-    },
-    {
-      "backend": "mlu",
-      "mode": "managed",
-      "experiment": "kmeans",
-      "profile": "medium",
-      "checkedElements": 2000288,
-      "maxAbsError": 8.0108642578125e-05,
-      "kernelLaunches": 11,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053434-mlu-6a68f5"
-    },
-    {
-      "backend": "mlu",
-      "mode": "managed",
-      "experiment": "kmeans",
-      "profile": "large",
-      "checkedElements": 10001088,
-      "maxAbsError": 0.003570556640625,
-      "kernelLaunches": 11,
-      "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053450-mlu-561446"
+    "endpoints": {
+      "exitCode": 0,
+      "stdout": "{\n    \"apiVersion\": \"v1\",\n    \"items\": [\n        {\n            \"apiVersion\": \"accelerator.qcrs.io/v1alpha1\",\n            \"kind\": \"AcceleratorEndpoint\",\n            \"metadata\": {\n                \"annotations\": {\n                    \"kubectl.kubernetes.io/last-applied-configuration\": \"{\\\"apiVersion\\\":\\\"accelerator.qcrs.io/v1alpha1\\\",\\\"kind\\\":\\\"AcceleratorEndpoint\\\",\\\"metadata\\\":{\\\"annotations\\\":{},\\\"labels\\\":{\\\"accelerator.qcrs.io/runtime\\\":\\\"corex-remote\\\"},\\\"name\\\":\\\"corex-remote-server\\\"},\\\"spec\\\":{\\\"address\\\":\\\"corex-remote-server-0.corex-remote-server.accelerator-system.svc.cluster.local:50051\\\",\\\"devices\\\":[{\\\"health\\\":\\\"Healthy\\\",\\\"id\\\":\\\"gpu-0\\\",\\\"memory\\\":\\\"16Gi\\\",\\\"model\\\":\\\"MR-V100\\\",\\\"resourceForm\\\":\\\"WholeDevice\\\",\\\"vendor\\\":\\\"iluvatar\\\"}],\\\"parameters\\\":{\\\"observationPort\\\":\\\"50052\\\"},\\\"poolRef\\\":{\\\"name\\\":\\\"corex-remote\\\"},\\\"runtime\\\":{\\\"apiVersion\\\":\\\"3\\\",\\\"driver\\\":\\\"corex-remote\\\",\\\"version\\\":\\\"corex-remote-arm64-4.4\\\"}}}\\n\"\n                },\n                \"creationTimestamp\": \"2026-11-16T08:31:40Z\",\n                \"generation\": 12,\n                \"labels\": {\n                    \"accelerator.qcrs.io/runtime\": \"corex-remote\"\n                },\n                \"name\": \"corex-remote-server\",\n                \"resourceVersion\": \"2061960\",\n                \"uid\": \"a9f1294d-7563-4b31-9de0-534a9594d1d5\"\n            },\n            \"spec\": {\n                \"address\": \"corex-remote-server-0.corex-remote-server.accelerator-system.svc.cluster.local:50051\",\n                \"devices\": [\n                    {\n                        \"health\": \"Healthy\",\n                        \"id\": \"gpu-0\",\n                        \"memory\": \"16Gi\",\n                        \"model\": \"MR-V100\",\n                        \"resourceForm\": \"WholeDevice\",\n                        \"vendor\": \"iluvatar\"\n                    }\n                ],\n                \"parameters\": {\n                    \"observationPort\": \"50052\"\n                },\n                \"poolRef\": {\n                    \"name\": \"corex-remote\"\n                },\n                \"runtime\": {\n                    \"apiVersion\": \"3\",\n                    \"driver\": \"corex-remote\",\n                    \"version\": \"corex-remote-arm64-4.4\"\n                }\n            },\n            \"status\": {\n                \"activeSessions\": 0,\n                \"capacity\": {\n                    \"reserved\": 1,\n                    \"total\": 1\n                },\n                \"conditions\": [\n                    {\n                        \"lastTransitionTime\": \"2026-11-16T08:31:40Z\",\n                        \"message\": \"endpoint exposes 1 statically validated device(s)\",\n                        \"observedGeneration\": 12,\n                        \"reason\": \"ConfigurationValid\",\n                        \"status\": \"True\",\n                        \"type\": \"Configured\"\n                    },\n                    {\n                        \"lastTransitionTime\": \"2026-12-09T05:39:43Z\",\n                        \"message\": \"runtime responded with device enumeration and live session/cleanup accounting; this is not a kernel correctness test\",\n                        \"observedGeneration\": 12,\n                        \"reason\": \"RuntimeObserved\",\n                        \"status\": \"True\",\n                        \"type\": \"Ready\"\n                    },\n                    {\n                        \"lastTransitionTime\": \"2026-12-09T08:49:00Z\",\n                        \"message\": \"bound lease has no observed session; startup, completion or lost session requires confirmation; reservation retained\",\n                        \"observedGeneration\": 12,\n                        \"reason\": \"SessionUnconfirmed\",\n                        \"status\": \"Unknown\",\n                        \"type\": \"SessionsConsistent\"\n                    }\n                ],\n                \"confidence\": \"Observed\",\n                \"health\": \"Healthy\",\n                \"message\": \"runtime responded with device enumeration and live session/cleanup accounting; this is not a kernel correctness test\",\n                \"observationSource\": \"remote-probe\",\n                \"observedAt\": \"2026-12-09T08:49:00Z\",\n                \"observedGeneration\": 12,\n                \"reason\": \"RuntimeObserved\",\n                \"reserved\": 1\n            }\n        },\n        {\n            \"apiVersion\": \"accelerator.qcrs.io/v1alpha1\",\n            \"kind\": \"AcceleratorEndpoint\",\n            \"metadata\": {\n                \"annotations\": {\n                    \"kubectl.kubernetes.io/last-applied-configuration\": \"{\\\"apiVersion\\\":\\\"accelerator.qcrs.io/v1alpha1\\\",\\\"kind\\\":\\\"AcceleratorEndpoint\\\",\\\"metadata\\\":{\\\"annotations\\\":{},\\\"labels\\\":{\\\"accelerator.qcrs.io/runtime\\\":\\\"mlu-remote\\\"},\\\"name\\\":\\\"mlu-remote-server\\\"},\\\"spec\\\":{\\\"address\\\":\\\"mlu-remote-server.accelerator-system.svc:50051\\\",\\\"devices\\\":[{\\\"health\\\":\\\"Healthy\\\",\\\"id\\\":\\\"mlu-0\\\",\\\"memory\\\":\\\"24Gi\\\",\\\"model\\\":\\\"MLU370-S4\\\",\\\"resourceForm\\\":\\\"WholeDevice\\\",\\\"vendor\\\":\\\"cambricon\\\"}],\\\"parameters\\\":{\\\"observationPort\\\":\\\"50052\\\"},\\\"poolRef\\\":{\\\"name\\\":\\\"mlu-remote\\\"},\\\"runtime\\\":{\\\"apiVersion\\\":\\\"1\\\",\\\"driver\\\":\\\"mlu-remote\\\",\\\"version\\\":\\\"mlu-remote-runtime-arm64-20261116\\\"}}}\\n\"\n                },\n                \"creationTimestamp\": \"2026-11-16T03:58:55Z\",\n                \"generation\": 2,\n                \"labels\": {\n                    \"accelerator.qcrs.io/runtime\": \"mlu-remote\"\n                },\n                \"name\": \"mlu-remote-server\",\n                \"resourceVersion\": \"2061928\",\n                \"uid\": \"fc1be005-8ddf-49e2-9c69-68f7f63282f6\"\n            },\n            \"spec\": {\n                \"address\": \"mlu-remote-server.accelerator-system.svc:50051\",\n                \"devices\": [\n                    {\n                        \"health\": \"Healthy\",\n                        \"id\": \"mlu-0\",\n                        \"memory\": \"24Gi\",\n                        \"model\": \"MLU370-S4\",\n                        \"resourceForm\": \"WholeDevice\",\n                        \"vendor\": \"cambricon\"\n                    }\n                ],\n                \"parameters\": {\n                    \"observationPort\": \"50052\"\n                },\n                \"poolRef\": {\n                    \"name\": \"mlu-remote\"\n                },\n                \"runtime\": {\n                    \"apiVersion\": \"1\",\n                    \"driver\": \"mlu-remote\",\n                    \"version\": \"mlu-remote-runtime-arm64-20261116\"\n                }\n            },\n            \"status\": {\n                \"activeSessions\": 0,\n                \"available\": 1,\n                \"capacity\": {\n                    \"available\": 1,\n                    \"total\": 1\n                },\n                \"conditions\": [\n                    {\n                        \"lastTransitionTime\": \"2026-11-16T03:58:55Z\",\n                        \"message\": \"endpoint exposes 1 statically validated device(s)\",\n                        \"observedGeneration\": 2,\n                        \"reason\": \"ConfigurationValid\",\n                        \"status\": \"True\",\n                        \"type\": \"Configured\"\n                    },\n                    {\n                        \"lastTransitionTime\": \"2026-12-09T05:40:04Z\",\n                        \"message\": \"runtime responded with device enumeration and live session/cleanup accounting; this is not a kernel correctness test\",\n                        \"observedGeneration\": 2,\n                        \"reason\": \"RuntimeObserved\",\n                        \"status\": \"True\",\n                        \"type\": \"Ready\"\n                    },\n                    {\n                        \"lastTransitionTime\": \"2026-12-09T07:53:35Z\",\n                        \"message\": \"runtime sessions and the ledger are observationally compatible; aggregate counts cannot prove session ownership\",\n                        \"observedGeneration\": 2,\n                        \"reason\": \"SessionsAccounted\",\n                        \"status\": \"True\",\n                        \"type\": \"SessionsConsistent\"\n                    }\n                ],\n                \"confidence\": \"Observed\",\n                \"health\": \"Healthy\",\n                \"message\": \"runtime responded with device enumeration and live session/cleanup accounting; this is not a kernel correctness test\",\n                \"observationSource\": \"remote-probe\",\n                \"observedAt\": \"2026-12-09T08:48:53Z\",\n                \"observedGeneration\": 2,\n                \"reason\": \"RuntimeObserved\"\n            }\n        }\n    ],\n    \"kind\": \"List\",\n    \"metadata\": {\n        \"resourceVersion\": \"\"\n    }\n}\n",
+      "stderr": ""
     }
-  ],
-  "api": [
-    {
-      "backend": "corex",
-      "mode": "native",
-      "cases": 7,
-      "uniqueAPIs": 62
-    },
-    {
-      "backend": "corex",
-      "mode": "standalone",
-      "cases": 7,
-      "uniqueAPIs": 63
-    },
-    {
-      "backend": "corex",
-      "mode": "managed",
-      "cases": 7,
-      "uniqueAPIs": 63
-    },
-    {
-      "backend": "mlu",
-      "mode": "native",
-      "cases": 6,
-      "uniqueAPIs": 75
-    },
-    {
-      "backend": "mlu",
-      "mode": "standalone",
-      "cases": 6,
-      "uniqueAPIs": 75
-    },
-    {
-      "backend": "mlu",
-      "mode": "managed",
-      "cases": 6,
-      "uniqueAPIs": 75
-    }
-  ],
-  "evidenceSets": {
-    "matrix": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-final-20261209",
-    "scheduling": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-scheduling-20261209T050206-e71c",
-    "independentDocker": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-standalone-20261209T051548-0f51",
-    "legacyOperators": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/operator-regression-20261209T053912"
   },
-  "optional": {
-    "physicalTwoHost": {
+  "images": {
+    "accelerator-control-plane:arm64-correctness-20261119-v2": {
+      "dockerImageID": "sha256:61557888080c34565a6b85383ea31789e306aa693cb74fbb18c06605204e488c",
+      "descriptor": {
+        "digest": "sha256:61557888080c34565a6b85383ea31789e306aa693cb74fbb18c06605204e488c",
+        "mediaType": "application/vnd.oci.image.manifest.v1+json",
+        "size": 3067
+      },
+      "repoDigests": [
+        "accelerator-control-plane@sha256:61557888080c34565a6b85383ea31789e306aa693cb74fbb18c06605204e488c"
+      ],
+      "architecture": "arm64",
+      "manifestDigest": "sha256:61557888080c34565a6b85383ea31789e306aa693cb74fbb18c06605204e488c"
+    },
+    "accelerator-demo-cli:demo-v3-20261209-final": {
+      "dockerImageID": "sha256:b3f7b14c418ec4bd11491b961b9fecd99ca6f158e028be0fc570f7ff2e105c64",
+      "descriptor": {
+        "digest": "sha256:b3f7b14c418ec4bd11491b961b9fecd99ca6f158e028be0fc570f7ff2e105c64",
+        "mediaType": "application/vnd.oci.image.manifest.v1+json",
+        "size": 2311
+      },
+      "repoDigests": [
+        "accelerator-demo-cli@sha256:b3f7b14c418ec4bd11491b961b9fecd99ca6f158e028be0fc570f7ff2e105c64"
+      ],
+      "architecture": "arm64",
+      "manifestDigest": "sha256:b3f7b14c418ec4bd11491b961b9fecd99ca6f158e028be0fc570f7ff2e105c64"
+    },
+    "corex-custom-compute:demo-v3-20261209": {
+      "dockerImageID": "sha256:bac7d86987928225bdbdfc4d1692f306b3047884701ea357811f07c3e388365f",
+      "descriptor": {
+        "digest": "sha256:bac7d86987928225bdbdfc4d1692f306b3047884701ea357811f07c3e388365f",
+        "mediaType": "application/vnd.oci.image.manifest.v1+json",
+        "size": 2954
+      },
+      "repoDigests": [
+        "corex-custom-compute@sha256:bac7d86987928225bdbdfc4d1692f306b3047884701ea357811f07c3e388365f"
+      ],
+      "architecture": "arm64",
+      "manifestDigest": "sha256:bac7d86987928225bdbdfc4d1692f306b3047884701ea357811f07c3e388365f"
+    },
+    "corex-demo-workloads:demo-v3-20261209-final": {
+      "dockerImageID": "sha256:29e107e90f6bcbe6d745831ea768282264e8512f8765cc0f79ef7e80d0b2a0ab",
+      "descriptor": {
+        "digest": "sha256:29e107e90f6bcbe6d745831ea768282264e8512f8765cc0f79ef7e80d0b2a0ab",
+        "mediaType": "application/vnd.oci.image.manifest.v1+json",
+        "size": 2304
+      },
+      "repoDigests": [
+        "corex-demo-workloads@sha256:29e107e90f6bcbe6d745831ea768282264e8512f8765cc0f79ef7e80d0b2a0ab"
+      ],
+      "architecture": "arm64",
+      "manifestDigest": "sha256:29e107e90f6bcbe6d745831ea768282264e8512f8765cc0f79ef7e80d0b2a0ab"
+    },
+    "corex-remote-client:arm64-observed-v1": {
+      "dockerImageID": "sha256:b30358b934ee5ed7729367d425b97f3406cbb905fcc11668063f228cf71f6cd4",
+      "descriptor": {
+        "digest": "sha256:b30358b934ee5ed7729367d425b97f3406cbb905fcc11668063f228cf71f6cd4",
+        "mediaType": "application/vnd.oci.image.manifest.v1+json",
+        "size": 750
+      },
+      "repoDigests": [
+        "corex-remote-client@sha256:b30358b934ee5ed7729367d425b97f3406cbb905fcc11668063f228cf71f6cd4"
+      ],
+      "architecture": "arm64",
+      "manifestDigest": "sha256:b30358b934ee5ed7729367d425b97f3406cbb905fcc11668063f228cf71f6cd4"
+    },
+    "corex-remote-server:arm64-demo-v2-20261209": {
+      "dockerImageID": "sha256:7be4d1423a7a723a46311c20e46d03743b180fa4645bb051bd84ec7a9fb54f79",
+      "descriptor": {
+        "digest": "sha256:7be4d1423a7a723a46311c20e46d03743b180fa4645bb051bd84ec7a9fb54f79",
+        "mediaType": "application/vnd.oci.image.manifest.v1+json",
+        "size": 1194
+      },
+      "repoDigests": [
+        "corex-remote-server@sha256:7be4d1423a7a723a46311c20e46d03743b180fa4645bb051bd84ec7a9fb54f79"
+      ],
+      "architecture": "arm64",
+      "manifestDigest": "sha256:7be4d1423a7a723a46311c20e46d03743b180fa4645bb051bd84ec7a9fb54f79"
+    },
+    "mlu-custom-compute:demo-v3-20261209": {
+      "dockerImageID": "sha256:eb07b56935b109f6e35cffd5bfa9adb5c05f21c710dfd5cef1c93cea4f59cc0b",
+      "descriptor": {
+        "digest": "sha256:eb07b56935b109f6e35cffd5bfa9adb5c05f21c710dfd5cef1c93cea4f59cc0b",
+        "mediaType": "application/vnd.oci.image.manifest.v1+json",
+        "size": 2953
+      },
+      "repoDigests": [
+        "mlu-custom-compute@sha256:eb07b56935b109f6e35cffd5bfa9adb5c05f21c710dfd5cef1c93cea4f59cc0b"
+      ],
+      "architecture": "arm64",
+      "manifestDigest": "sha256:eb07b56935b109f6e35cffd5bfa9adb5c05f21c710dfd5cef1c93cea4f59cc0b"
+    },
+    "mlu-demo-workloads:demo-v3-20261209-final": {
+      "dockerImageID": "sha256:b498de2cad566111a289e90875fb5802692b21c4f0840b7b91183cbece46dea1",
+      "descriptor": {
+        "digest": "sha256:b498de2cad566111a289e90875fb5802692b21c4f0840b7b91183cbece46dea1",
+        "mediaType": "application/vnd.oci.image.manifest.v1+json",
+        "size": 2304
+      },
+      "repoDigests": [
+        "mlu-demo-workloads@sha256:b498de2cad566111a289e90875fb5802692b21c4f0840b7b91183cbece46dea1"
+      ],
+      "architecture": "arm64",
+      "manifestDigest": "sha256:b498de2cad566111a289e90875fb5802692b21c4f0840b7b91183cbece46dea1"
+    },
+    "mlu-remote-client:arm64-observed-v1": {
+      "dockerImageID": "sha256:ea0f6bbd08611f2ffdedecd791b3028f400c888d797416ae7fca0436382f382e",
+      "descriptor": {
+        "digest": "sha256:ea0f6bbd08611f2ffdedecd791b3028f400c888d797416ae7fca0436382f382e",
+        "mediaType": "application/vnd.oci.image.manifest.v1+json",
+        "size": 750
+      },
+      "repoDigests": [
+        "mlu-remote-client@sha256:ea0f6bbd08611f2ffdedecd791b3028f400c888d797416ae7fca0436382f382e"
+      ],
+      "architecture": "arm64",
+      "manifestDigest": "sha256:ea0f6bbd08611f2ffdedecd791b3028f400c888d797416ae7fca0436382f382e"
+    },
+    "mlu-remote-server:arm64-demo-v2-20261209": {
+      "dockerImageID": "sha256:015f314dae4bb08b7802a72516b4ba83cf5d771f0a222efe78d12fbac31dac3c",
+      "descriptor": {
+        "digest": "sha256:015f314dae4bb08b7802a72516b4ba83cf5d771f0a222efe78d12fbac31dac3c",
+        "mediaType": "application/vnd.oci.image.manifest.v1+json",
+        "size": 1194
+      },
+      "repoDigests": [
+        "mlu-remote-server@sha256:015f314dae4bb08b7802a72516b4ba83cf5d771f0a222efe78d12fbac31dac3c"
+      ],
+      "architecture": "arm64",
+      "manifestDigest": "sha256:015f314dae4bb08b7802a72516b4ba83cf5d771f0a222efe78d12fbac31dac3c"
+    }
+  },
+  "calibration": {
+    "result": "PASS",
+    "scope": "per-batch persistent application logs; compute-start to actual sync, includes RPC/readback and in-application checks; excludes startup, uploads, queuing and post-run independent verification; not pure kernel timing or benchmark",
+    "rows": [
+      {
+        "backend": "corex",
+        "mode": "standalone",
+        "experiment": "transformer",
+        "batches": 2,
+        "config": {
+          "profile": "large",
+          "batches": 2,
+          "seed": 42
+        },
+        "applicationComputationAndSyncSeconds": 34.28786110877991,
+        "intervals": [
+          {
+            "batch": 1,
+            "startedAt": 1796808865.971758,
+            "synchronizedAt": 1796808883.143157,
+            "seconds": 17.171399116516113
+          },
+          {
+            "batch": 2,
+            "startedAt": 1796808890.391438,
+            "synchronizedAt": 1796808907.5079,
+            "seconds": 17.116461992263794
+          }
+        ],
+        "holdSeconds": 0,
+        "kernelLaunches": 14448,
+        "checkedElements": 21233664,
+        "maxAbsError": 6.842613220214844e-05,
+        "evidence": "results/demo-1209093418-corex-065220"
+      },
+      {
+        "backend": "corex",
+        "mode": "standalone",
+        "experiment": "kmeans",
+        "batches": 48,
+        "config": {
+          "profile": "large",
+          "referenceProfile": "demo",
+          "samples": 5000000,
+          "dimensions": 32,
+          "clusters": 256,
+          "iterations": 50,
+          "datasets": 8,
+          "batches": 48,
+          "seed": 42
+        },
+        "applicationComputationAndSyncSeconds": 51.0462691783905,
+        "intervals": [
+          {
+            "batch": 1,
+            "startedAt": 1796808920.375587,
+            "synchronizedAt": 1796808921.427515,
+            "seconds": 1.0519280433654785
+          },
+          {
+            "batch": 2,
+            "startedAt": 1796808931.633212,
+            "synchronizedAt": 1796808932.715596,
+            "seconds": 1.0823838710784912
+          },
+          {
+            "batch": 3,
+            "startedAt": 1796808942.630478,
+            "synchronizedAt": 1796808943.687409,
+            "seconds": 1.0569310188293457
+          },
+          {
+            "batch": 4,
+            "startedAt": 1796808953.618532,
+            "synchronizedAt": 1796808954.711465,
+            "seconds": 1.092932939529419
+          },
+          {
+            "batch": 5,
+            "startedAt": 1796808964.981252,
+            "synchronizedAt": 1796808966.011469,
+            "seconds": 1.030216932296753
+          },
+          {
+            "batch": 6,
+            "startedAt": 1796808975.863242,
+            "synchronizedAt": 1796808976.939415,
+            "seconds": 1.0761730670928955
+          },
+          {
+            "batch": 7,
+            "startedAt": 1796808986.825167,
+            "synchronizedAt": 1796808987.88353,
+            "seconds": 1.0583629608154297
+          },
+          {
+            "batch": 8,
+            "startedAt": 1796808997.768414,
+            "synchronizedAt": 1796808998.835594,
+            "seconds": 1.0671799182891846
+          },
+          {
+            "batch": 9,
+            "startedAt": 1796809009.152423,
+            "synchronizedAt": 1796809010.207504,
+            "seconds": 1.0550811290740967
+          },
+          {
+            "batch": 10,
+            "startedAt": 1796809020.586747,
+            "synchronizedAt": 1796809021.643487,
+            "seconds": 1.0567400455474854
+          },
+          {
+            "batch": 11,
+            "startedAt": 1796809031.433195,
+            "synchronizedAt": 1796809032.49575,
+            "seconds": 1.0625548362731934
+          },
+          {
+            "batch": 12,
+            "startedAt": 1796809042.660074,
+            "synchronizedAt": 1796809043.715468,
+            "seconds": 1.055393934249878
+          },
+          {
+            "batch": 13,
+            "startedAt": 1796809053.613607,
+            "synchronizedAt": 1796809054.687438,
+            "seconds": 1.0738310813903809
+          },
+          {
+            "batch": 14,
+            "startedAt": 1796809064.995647,
+            "synchronizedAt": 1796809066.039448,
+            "seconds": 1.0438010692596436
+          },
+          {
+            "batch": 15,
+            "startedAt": 1796809076.242754,
+            "synchronizedAt": 1796809077.299418,
+            "seconds": 1.056663990020752
+          },
+          {
+            "batch": 16,
+            "startedAt": 1796809087.061057,
+            "synchronizedAt": 1796809088.107424,
+            "seconds": 1.0463669300079346
+          },
+          {
+            "batch": 17,
+            "startedAt": 1796809098.397019,
+            "synchronizedAt": 1796809099.439432,
+            "seconds": 1.0424129962921143
+          },
+          {
+            "batch": 18,
+            "startedAt": 1796809109.322857,
+            "synchronizedAt": 1796809110.399482,
+            "seconds": 1.076625108718872
+          },
+          {
+            "batch": 19,
+            "startedAt": 1796809120.607941,
+            "synchronizedAt": 1796809121.675449,
+            "seconds": 1.0675079822540283
+          },
+          {
+            "batch": 20,
+            "startedAt": 1796809132.028367,
+            "synchronizedAt": 1796809133.111432,
+            "seconds": 1.0830650329589844
+          },
+          {
+            "batch": 21,
+            "startedAt": 1796809143.344358,
+            "synchronizedAt": 1796809144.391455,
+            "seconds": 1.0470969676971436
+          },
+          {
+            "batch": 22,
+            "startedAt": 1796809154.642796,
+            "synchronizedAt": 1796809155.687665,
+            "seconds": 1.0448689460754395
+          },
+          {
+            "batch": 23,
+            "startedAt": 1796809165.519449,
+            "synchronizedAt": 1796809166.567389,
+            "seconds": 1.0479400157928467
+          },
+          {
+            "batch": 24,
+            "startedAt": 1796809176.794143,
+            "synchronizedAt": 1796809177.875575,
+            "seconds": 1.0814321041107178
+          },
+          {
+            "batch": 25,
+            "startedAt": 1796809188.162096,
+            "synchronizedAt": 1796809189.215389,
+            "seconds": 1.053292989730835
+          },
+          {
+            "batch": 26,
+            "startedAt": 1796809199.034349,
+            "synchronizedAt": 1796809200.103367,
+            "seconds": 1.0690181255340576
+          },
+          {
+            "batch": 27,
+            "startedAt": 1796809210.393021,
+            "synchronizedAt": 1796809211.439421,
+            "seconds": 1.0463998317718506
+          },
+          {
+            "batch": 28,
+            "startedAt": 1796809221.780008,
+            "synchronizedAt": 1796809222.86365,
+            "seconds": 1.0836420059204102
+          },
+          {
+            "batch": 29,
+            "startedAt": 1796809233.093069,
+            "synchronizedAt": 1796809234.147425,
+            "seconds": 1.0543558597564697
+          },
+          {
+            "batch": 30,
+            "startedAt": 1796809244.510671,
+            "synchronizedAt": 1796809245.539383,
+            "seconds": 1.0287120342254639
+          },
+          {
+            "batch": 31,
+            "startedAt": 1796809255.869038,
+            "synchronizedAt": 1796809256.91945,
+            "seconds": 1.0504119396209717
+          },
+          {
+            "batch": 32,
+            "startedAt": 1796809266.899958,
+            "synchronizedAt": 1796809267.987493,
+            "seconds": 1.0875351428985596
+          },
+          {
+            "batch": 33,
+            "startedAt": 1796809278.38032,
+            "synchronizedAt": 1796809279.427556,
+            "seconds": 1.0472359657287598
+          },
+          {
+            "batch": 34,
+            "startedAt": 1796809289.377092,
+            "synchronizedAt": 1796809290.447499,
+            "seconds": 1.0704071521759033
+          },
+          {
+            "batch": 35,
+            "startedAt": 1796809300.410028,
+            "synchronizedAt": 1796809301.491536,
+            "seconds": 1.081507921218872
+          },
+          {
+            "batch": 36,
+            "startedAt": 1796809311.847189,
+            "synchronizedAt": 1796809312.923557,
+            "seconds": 1.0763680934906006
+          },
+          {
+            "batch": 37,
+            "startedAt": 1796809322.860577,
+            "synchronizedAt": 1796809323.911429,
+            "seconds": 1.050851821899414
+          },
+          {
+            "batch": 38,
+            "startedAt": 1796809334.140618,
+            "synchronizedAt": 1796809335.211428,
+            "seconds": 1.0708098411560059
+          },
+          {
+            "batch": 39,
+            "startedAt": 1796809345.186673,
+            "synchronizedAt": 1796809346.243571,
+            "seconds": 1.0568981170654297
+          },
+          {
+            "batch": 40,
+            "startedAt": 1796809356.207542,
+            "synchronizedAt": 1796809357.279503,
+            "seconds": 1.0719611644744873
+          },
+          {
+            "batch": 41,
+            "startedAt": 1796809367.276851,
+            "synchronizedAt": 1796809368.35157,
+            "seconds": 1.074718952178955
+          },
+          {
+            "batch": 42,
+            "startedAt": 1796809378.829321,
+            "synchronizedAt": 1796809379.891593,
+            "seconds": 1.062272071838379
+          },
+          {
+            "batch": 43,
+            "startedAt": 1796809389.899741,
+            "synchronizedAt": 1796809390.987504,
+            "seconds": 1.0877630710601807
+          },
+          {
+            "batch": 44,
+            "startedAt": 1796809401.307443,
+            "synchronizedAt": 1796809402.371444,
+            "seconds": 1.0640010833740234
+          },
+          {
+            "batch": 45,
+            "startedAt": 1796809412.279295,
+            "synchronizedAt": 1796809413.347463,
+            "seconds": 1.0681679248809814
+          },
+          {
+            "batch": 46,
+            "startedAt": 1796809423.702864,
+            "synchronizedAt": 1796809424.799474,
+            "seconds": 1.0966100692749023
+          },
+          {
+            "batch": 47,
+            "startedAt": 1796809435.214124,
+            "synchronizedAt": 1796809436.28366,
+            "seconds": 1.0695359706878662
+          },
+          {
+            "batch": 48,
+            "startedAt": 1796809446.153149,
+            "synchronizedAt": 1796809447.21945,
+            "seconds": 1.0663011074066162
+          }
+        ],
+        "holdSeconds": 0,
+        "kernelLaunches": 528,
+        "checkedElements": 480396288,
+        "maxAbsError": 0.1539306640625,
+        "evidence": "results/demo-1209093509-corex-bd258a"
+      },
+      {
+        "backend": "corex",
+        "mode": "standalone",
+        "experiment": "image",
+        "batches": 48,
+        "config": {
+          "profile": "large",
+          "size": 2048,
+          "batches": 48,
+          "seed": 42
+        },
+        "applicationComputationAndSyncSeconds": 27.972455739974976,
+        "intervals": [
+          {
+            "batch": 1,
+            "startedAt": 1796809464.099863,
+            "synchronizedAt": 1796809464.64327,
+            "seconds": 0.5434069633483887
+          },
+          {
+            "batch": 2,
+            "startedAt": 1796809467.796028,
+            "synchronizedAt": 1796809468.367361,
+            "seconds": 0.5713331699371338
+          },
+          {
+            "batch": 3,
+            "startedAt": 1796809471.37226,
+            "synchronizedAt": 1796809471.959417,
+            "seconds": 0.5871570110321045
+          },
+          {
+            "batch": 4,
+            "startedAt": 1796809475.192095,
+            "synchronizedAt": 1796809475.783438,
+            "seconds": 0.5913429260253906
+          },
+          {
+            "batch": 5,
+            "startedAt": 1796809478.763994,
+            "synchronizedAt": 1796809479.36733,
+            "seconds": 0.6033360958099365
+          },
+          {
+            "batch": 6,
+            "startedAt": 1796809482.531946,
+            "synchronizedAt": 1796809483.083248,
+            "seconds": 0.5513019561767578
+          },
+          {
+            "batch": 7,
+            "startedAt": 1796809486.148029,
+            "synchronizedAt": 1796809486.759367,
+            "seconds": 0.6113379001617432
+          },
+          {
+            "batch": 8,
+            "startedAt": 1796809489.936132,
+            "synchronizedAt": 1796809490.527369,
+            "seconds": 0.5912370681762695
+          },
+          {
+            "batch": 9,
+            "startedAt": 1796809493.728109,
+            "synchronizedAt": 1796809494.327346,
+            "seconds": 0.5992372035980225
+          },
+          {
+            "batch": 10,
+            "startedAt": 1796809497.347899,
+            "synchronizedAt": 1796809497.947328,
+            "seconds": 0.5994291305541992
+          },
+          {
+            "batch": 11,
+            "startedAt": 1796809500.923941,
+            "synchronizedAt": 1796809501.479361,
+            "seconds": 0.5554201602935791
+          },
+          {
+            "batch": 12,
+            "startedAt": 1796809504.464274,
+            "synchronizedAt": 1796809505.087376,
+            "seconds": 0.6231021881103516
+          },
+          {
+            "batch": 13,
+            "startedAt": 1796809508.260494,
+            "synchronizedAt": 1796809508.851267,
+            "seconds": 0.5907731056213379
+          },
+          {
+            "batch": 14,
+            "startedAt": 1796809511.892115,
+            "synchronizedAt": 1796809512.459268,
+            "seconds": 0.5671529769897461
+          },
+          {
+            "batch": 15,
+            "startedAt": 1796809515.64413,
+            "synchronizedAt": 1796809516.219339,
+            "seconds": 0.5752089023590088
+          },
+          {
+            "batch": 16,
+            "startedAt": 1796809519.360123,
+            "synchronizedAt": 1796809519.931387,
+            "seconds": 0.5712640285491943
+          },
+          {
+            "batch": 17,
+            "startedAt": 1796809522.984123,
+            "synchronizedAt": 1796809523.551333,
+            "seconds": 0.5672099590301514
+          },
+          {
+            "batch": 18,
+            "startedAt": 1796809526.567896,
+            "synchronizedAt": 1796809527.131365,
+            "seconds": 0.5634691715240479
+          },
+          {
+            "batch": 19,
+            "startedAt": 1796809530.328008,
+            "synchronizedAt": 1796809530.931438,
+            "seconds": 0.6034300327301025
+          },
+          {
+            "batch": 20,
+            "startedAt": 1796809534.136087,
+            "synchronizedAt": 1796809534.731312,
+            "seconds": 0.5952250957489014
+          },
+          {
+            "batch": 21,
+            "startedAt": 1796809537.792207,
+            "synchronizedAt": 1796809538.34338,
+            "seconds": 0.5511729717254639
+          },
+          {
+            "batch": 22,
+            "startedAt": 1796809541.348096,
+            "synchronizedAt": 1796809541.907347,
+            "seconds": 0.559251070022583
+          },
+          {
+            "batch": 23,
+            "startedAt": 1796809544.959853,
+            "synchronizedAt": 1796809545.55536,
+            "seconds": 0.5955071449279785
+          },
+          {
+            "batch": 24,
+            "startedAt": 1796809548.715932,
+            "synchronizedAt": 1796809549.319304,
+            "seconds": 0.6033720970153809
+          },
+          {
+            "batch": 25,
+            "startedAt": 1796809552.536458,
+            "synchronizedAt": 1796809553.143385,
+            "seconds": 0.6069269180297852
+          },
+          {
+            "batch": 26,
+            "startedAt": 1796809556.156333,
+            "synchronizedAt": 1796809556.747381,
+            "seconds": 0.591048002243042
+          },
+          {
+            "batch": 27,
+            "startedAt": 1796809559.980038,
+            "synchronizedAt": 1796809560.571326,
+            "seconds": 0.5912880897521973
+          },
+          {
+            "batch": 28,
+            "startedAt": 1796809563.556296,
+            "synchronizedAt": 1796809564.099323,
+            "seconds": 0.5430269241333008
+          },
+          {
+            "batch": 29,
+            "startedAt": 1796809567.108184,
+            "synchronizedAt": 1796809567.679414,
+            "seconds": 0.5712299346923828
+          },
+          {
+            "batch": 30,
+            "startedAt": 1796809570.896149,
+            "synchronizedAt": 1796809571.467243,
+            "seconds": 0.5710940361022949
+          },
+          {
+            "batch": 31,
+            "startedAt": 1796809574.428197,
+            "synchronizedAt": 1796809575.015322,
+            "seconds": 0.5871250629425049
+          },
+          {
+            "batch": 32,
+            "startedAt": 1796809578.032493,
+            "synchronizedAt": 1796809578.579314,
+            "seconds": 0.546820878982544
+          },
+          {
+            "batch": 33,
+            "startedAt": 1796809581.58003,
+            "synchronizedAt": 1796809582.17137,
+            "seconds": 0.5913400650024414
+          },
+          {
+            "batch": 34,
+            "startedAt": 1796809585.303988,
+            "synchronizedAt": 1796809585.911411,
+            "seconds": 0.6074230670928955
+          },
+          {
+            "batch": 35,
+            "startedAt": 1796809588.932317,
+            "synchronizedAt": 1796809589.491345,
+            "seconds": 0.559027910232544
+          },
+          {
+            "batch": 36,
+            "startedAt": 1796809592.583929,
+            "synchronizedAt": 1796809593.207264,
+            "seconds": 0.6233348846435547
+          },
+          {
+            "batch": 37,
+            "startedAt": 1796809596.18391,
+            "synchronizedAt": 1796809596.783337,
+            "seconds": 0.5994272232055664
+          },
+          {
+            "batch": 38,
+            "startedAt": 1796809599.931948,
+            "synchronizedAt": 1796809600.531474,
+            "seconds": 0.5995261669158936
+          },
+          {
+            "batch": 39,
+            "startedAt": 1796809603.54001,
+            "synchronizedAt": 1796809604.103404,
+            "seconds": 0.5633940696716309
+          },
+          {
+            "batch": 40,
+            "startedAt": 1796809607.099855,
+            "synchronizedAt": 1796809607.667353,
+            "seconds": 0.567497968673706
+          },
+          {
+            "batch": 41,
+            "startedAt": 1796809610.811945,
+            "synchronizedAt": 1796809611.403313,
+            "seconds": 0.5913679599761963
+          },
+          {
+            "batch": 42,
+            "startedAt": 1796809614.560079,
+            "synchronizedAt": 1796809615.171273,
+            "seconds": 0.6111938953399658
+          },
+          {
+            "batch": 43,
+            "startedAt": 1796809618.30397,
+            "synchronizedAt": 1796809618.895347,
+            "seconds": 0.5913770198822021
+          },
+          {
+            "batch": 44,
+            "startedAt": 1796809622.004109,
+            "synchronizedAt": 1796809622.575421,
+            "seconds": 0.5713121891021729
+          },
+          {
+            "batch": 45,
+            "startedAt": 1796809625.583947,
+            "synchronizedAt": 1796809626.163261,
+            "seconds": 0.5793139934539795
+          },
+          {
+            "batch": 46,
+            "startedAt": 1796809629.168205,
+            "synchronizedAt": 1796809629.755423,
+            "seconds": 0.5872180461883545
+          },
+          {
+            "batch": 47,
+            "startedAt": 1796809632.808106,
+            "synchronizedAt": 1796809633.395319,
+            "seconds": 0.5872130393981934
+          },
+          {
+            "batch": 48,
+            "startedAt": 1796809636.448006,
+            "synchronizedAt": 1796809637.011256,
+            "seconds": 0.5632500648498535
+          }
+        ],
+        "holdSeconds": 0,
+        "kernelLaunches": 288,
+        "checkedElements": 1208156160,
+        "maxAbsError": 0,
+        "evidence": "results/demo-1209094421-corex-2c53e7"
+      },
+      {
+        "backend": "corex",
+        "mode": "managed",
+        "experiment": "transformer",
+        "batches": 2,
+        "config": {
+          "profile": "large",
+          "batches": 2,
+          "seed": 42
+        },
+        "applicationComputationAndSyncSeconds": 14.444967985153198,
+        "intervals": [
+          {
+            "batch": 1,
+            "startedAt": 1796809660.379486,
+            "synchronizedAt": 1796809667.62272,
+            "seconds": 7.243233919143677
+          },
+          {
+            "batch": 2,
+            "startedAt": 1796809673.127182,
+            "synchronizedAt": 1796809680.328916,
+            "seconds": 7.2017340660095215
+          }
+        ],
+        "holdSeconds": 0,
+        "kernelLaunches": 14448,
+        "checkedElements": 21233664,
+        "maxAbsError": 6.842613220214844e-05,
+        "evidence": "results/demo-1209094728-corex-74ba1b"
+      },
+      {
+        "backend": "corex",
+        "mode": "managed",
+        "experiment": "kmeans",
+        "batches": 48,
+        "config": {
+          "profile": "large",
+          "referenceProfile": "demo",
+          "samples": 5000000,
+          "dimensions": 32,
+          "clusters": 256,
+          "iterations": 50,
+          "datasets": 8,
+          "batches": 48,
+          "seed": 42
+        },
+        "applicationComputationAndSyncSeconds": 39.4995551109314,
+        "intervals": [
+          {
+            "batch": 1,
+            "startedAt": 1796809703.577234,
+            "synchronizedAt": 1796809704.407475,
+            "seconds": 0.8302409648895264
+          },
+          {
+            "batch": 2,
+            "startedAt": 1796809711.675751,
+            "synchronizedAt": 1796809712.50709,
+            "seconds": 0.8313391208648682
+          },
+          {
+            "batch": 3,
+            "startedAt": 1796809719.232198,
+            "synchronizedAt": 1796809720.035928,
+            "seconds": 0.8037300109863281
+          },
+          {
+            "batch": 4,
+            "startedAt": 1796809727.213609,
+            "synchronizedAt": 1796809728.05429,
+            "seconds": 0.8406810760498047
+          },
+          {
+            "batch": 5,
+            "startedAt": 1796809734.799758,
+            "synchronizedAt": 1796809735.611282,
+            "seconds": 0.8115241527557373
+          },
+          {
+            "batch": 6,
+            "startedAt": 1796809742.885793,
+            "synchronizedAt": 1796809743.708247,
+            "seconds": 0.8224539756774902
+          },
+          {
+            "batch": 7,
+            "startedAt": 1796809750.442786,
+            "synchronizedAt": 1796809751.251962,
+            "seconds": 0.809175968170166
+          },
+          {
+            "batch": 8,
+            "startedAt": 1796809758.528551,
+            "synchronizedAt": 1796809759.342252,
+            "seconds": 0.8137009143829346
+          },
+          {
+            "batch": 9,
+            "startedAt": 1796809766.471759,
+            "synchronizedAt": 1796809767.299494,
+            "seconds": 0.8277349472045898
+          },
+          {
+            "batch": 10,
+            "startedAt": 1796809774.580671,
+            "synchronizedAt": 1796809775.423425,
+            "seconds": 0.8427538871765137
+          },
+          {
+            "batch": 11,
+            "startedAt": 1796809782.103721,
+            "synchronizedAt": 1796809782.912443,
+            "seconds": 0.8087220191955566
+          },
+          {
+            "batch": 12,
+            "startedAt": 1796809790.08188,
+            "synchronizedAt": 1796809790.912648,
+            "seconds": 0.8307678699493408
+          },
+          {
+            "batch": 13,
+            "startedAt": 1796809797.573689,
+            "synchronizedAt": 1796809798.388142,
+            "seconds": 0.814453125
+          },
+          {
+            "batch": 14,
+            "startedAt": 1796809805.042738,
+            "synchronizedAt": 1796809805.857682,
+            "seconds": 0.8149440288543701
+          },
+          {
+            "batch": 15,
+            "startedAt": 1796809813.079667,
+            "synchronizedAt": 1796809813.914251,
+            "seconds": 0.8345839977264404
+          },
+          {
+            "batch": 16,
+            "startedAt": 1796809820.569063,
+            "synchronizedAt": 1796809821.378371,
+            "seconds": 0.8093080520629883
+          },
+          {
+            "batch": 17,
+            "startedAt": 1796809828.58414,
+            "synchronizedAt": 1796809829.409528,
+            "seconds": 0.8253879547119141
+          },
+          {
+            "batch": 18,
+            "startedAt": 1796809836.081821,
+            "synchronizedAt": 1796809836.892151,
+            "seconds": 0.8103301525115967
+          },
+          {
+            "batch": 19,
+            "startedAt": 1796809844.208658,
+            "synchronizedAt": 1796809845.031466,
+            "seconds": 0.822808027267456
+          },
+          {
+            "batch": 20,
+            "startedAt": 1796809851.708819,
+            "synchronizedAt": 1796809852.546415,
+            "seconds": 0.8375961780548096
+          },
+          {
+            "batch": 21,
+            "startedAt": 1796809859.900774,
+            "synchronizedAt": 1796809860.722167,
+            "seconds": 0.8213930130004883
+          },
+          {
+            "batch": 22,
+            "startedAt": 1796809868.073383,
+            "synchronizedAt": 1796809868.914615,
+            "seconds": 0.8412318229675293
+          },
+          {
+            "batch": 23,
+            "startedAt": 1796809875.620103,
+            "synchronizedAt": 1796809876.441293,
+            "seconds": 0.8211901187896729
+          },
+          {
+            "batch": 24,
+            "startedAt": 1796809883.787151,
+            "synchronizedAt": 1796809884.635591,
+            "seconds": 0.8484399318695068
+          },
+          {
+            "batch": 25,
+            "startedAt": 1796809891.354952,
+            "synchronizedAt": 1796809892.168468,
+            "seconds": 0.8135159015655518
+          },
+          {
+            "batch": 26,
+            "startedAt": 1796809899.570359,
+            "synchronizedAt": 1796809900.403182,
+            "seconds": 0.8328230381011963
+          },
+          {
+            "batch": 27,
+            "startedAt": 1796809907.123291,
+            "synchronizedAt": 1796809907.949833,
+            "seconds": 0.8265419006347656
+          },
+          {
+            "batch": 28,
+            "startedAt": 1796809914.698045,
+            "synchronizedAt": 1796809915.515467,
+            "seconds": 0.8174219131469727
+          },
+          {
+            "batch": 29,
+            "startedAt": 1796809922.750978,
+            "synchronizedAt": 1796809923.587714,
+            "seconds": 0.8367359638214111
+          },
+          {
+            "batch": 30,
+            "startedAt": 1796809930.353399,
+            "synchronizedAt": 1796809931.163955,
+            "seconds": 0.8105559349060059
+          },
+          {
+            "batch": 31,
+            "startedAt": 1796809938.47593,
+            "synchronizedAt": 1796809939.292526,
+            "seconds": 0.8165960311889648
+          },
+          {
+            "batch": 32,
+            "startedAt": 1796809946.030481,
+            "synchronizedAt": 1796809946.843385,
+            "seconds": 0.812903881072998
+          },
+          {
+            "batch": 33,
+            "startedAt": 1796809953.550105,
+            "synchronizedAt": 1796809954.366735,
+            "seconds": 0.8166298866271973
+          },
+          {
+            "batch": 34,
+            "startedAt": 1796809961.51159,
+            "synchronizedAt": 1796809962.335298,
+            "seconds": 0.8237080574035645
+          },
+          {
+            "batch": 35,
+            "startedAt": 1796809969.518194,
+            "synchronizedAt": 1796809970.356298,
+            "seconds": 0.8381040096282959
+          },
+          {
+            "batch": 36,
+            "startedAt": 1796809977.027154,
+            "synchronizedAt": 1796809977.83486,
+            "seconds": 0.8077061176300049
+          },
+          {
+            "batch": 37,
+            "startedAt": 1796809985.075594,
+            "synchronizedAt": 1796809985.897448,
+            "seconds": 0.8218541145324707
+          },
+          {
+            "batch": 38,
+            "startedAt": 1796809993.038953,
+            "synchronizedAt": 1796809993.867915,
+            "seconds": 0.8289618492126465
+          },
+          {
+            "batch": 39,
+            "startedAt": 1796810001.068244,
+            "synchronizedAt": 1796810001.902399,
+            "seconds": 0.8341550827026367
+          },
+          {
+            "batch": 40,
+            "startedAt": 1796810008.574437,
+            "synchronizedAt": 1796810009.391354,
+            "seconds": 0.8169171810150146
+          },
+          {
+            "batch": 41,
+            "startedAt": 1796810016.588576,
+            "synchronizedAt": 1796810017.415552,
+            "seconds": 0.8269758224487305
+          },
+          {
+            "batch": 42,
+            "startedAt": 1796810024.052798,
+            "synchronizedAt": 1796810024.863259,
+            "seconds": 0.8104610443115234
+          },
+          {
+            "batch": 43,
+            "startedAt": 1796810032.085714,
+            "synchronizedAt": 1796810032.914908,
+            "seconds": 0.8291938304901123
+          },
+          {
+            "batch": 44,
+            "startedAt": 1796810039.610188,
+            "synchronizedAt": 1796810040.418725,
+            "seconds": 0.8085370063781738
+          },
+          {
+            "batch": 45,
+            "startedAt": 1796810047.088217,
+            "synchronizedAt": 1796810047.908285,
+            "seconds": 0.8200678825378418
+          },
+          {
+            "batch": 46,
+            "startedAt": 1796810054.590308,
+            "synchronizedAt": 1796810055.401117,
+            "seconds": 0.8108091354370117
+          },
+          {
+            "batch": 47,
+            "startedAt": 1796810062.580109,
+            "synchronizedAt": 1796810063.420285,
+            "seconds": 0.8401761054992676
+          },
+          {
+            "batch": 48,
+            "startedAt": 1796810070.63742,
+            "synchronizedAt": 1796810071.461132,
+            "seconds": 0.8237121105194092
+          }
+        ],
+        "holdSeconds": 0,
+        "kernelLaunches": 528,
+        "checkedElements": 480396288,
+        "maxAbsError": 0.1539306640625,
+        "evidence": "results/demo-1209094809-corex-60b173"
+      },
+      {
+        "backend": "corex",
+        "mode": "managed",
+        "experiment": "image",
+        "batches": 48,
+        "config": {
+          "profile": "large",
+          "size": 2048,
+          "batches": 48,
+          "seed": 42
+        },
+        "applicationComputationAndSyncSeconds": 6.715359687805176,
+        "intervals": [
+          {
+            "batch": 1,
+            "startedAt": 1796810113.667048,
+            "synchronizedAt": 1796810113.784442,
+            "seconds": 0.11739397048950195
+          },
+          {
+            "batch": 2,
+            "startedAt": 1796810116.311095,
+            "synchronizedAt": 1796810116.464511,
+            "seconds": 0.15341591835021973
+          },
+          {
+            "batch": 3,
+            "startedAt": 1796810119.131059,
+            "synchronizedAt": 1796810119.291919,
+            "seconds": 0.1608600616455078
+          },
+          {
+            "batch": 4,
+            "startedAt": 1796810121.863106,
+            "synchronizedAt": 1796810121.984966,
+            "seconds": 0.12186002731323242
+          },
+          {
+            "batch": 5,
+            "startedAt": 1796810124.383009,
+            "synchronizedAt": 1796810124.502477,
+            "seconds": 0.11946797370910645
+          },
+          {
+            "batch": 6,
+            "startedAt": 1796810126.907034,
+            "synchronizedAt": 1796810127.022732,
+            "seconds": 0.11569809913635254
+          },
+          {
+            "batch": 7,
+            "startedAt": 1796810129.50704,
+            "synchronizedAt": 1796810129.660056,
+            "seconds": 0.1530160903930664
+          },
+          {
+            "batch": 8,
+            "startedAt": 1796810132.210981,
+            "synchronizedAt": 1796810132.323784,
+            "seconds": 0.11280322074890137
+          },
+          {
+            "batch": 9,
+            "startedAt": 1796810134.714968,
+            "synchronizedAt": 1796810134.836769,
+            "seconds": 0.12180113792419434
+          },
+          {
+            "batch": 10,
+            "startedAt": 1796810137.323102,
+            "synchronizedAt": 1796810137.487362,
+            "seconds": 0.1642599105834961
+          },
+          {
+            "batch": 11,
+            "startedAt": 1796810140.139071,
+            "synchronizedAt": 1796810140.296225,
+            "seconds": 0.15715408325195312
+          },
+          {
+            "batch": 12,
+            "startedAt": 1796810142.919043,
+            "synchronizedAt": 1796810143.075115,
+            "seconds": 0.15607190132141113
+          },
+          {
+            "batch": 13,
+            "startedAt": 1796810145.747057,
+            "synchronizedAt": 1796810145.90365,
+            "seconds": 0.15659308433532715
+          },
+          {
+            "batch": 14,
+            "startedAt": 1796810148.458968,
+            "synchronizedAt": 1796810148.575861,
+            "seconds": 0.11689305305480957
+          },
+          {
+            "batch": 15,
+            "startedAt": 1796810150.971066,
+            "synchronizedAt": 1796810151.089637,
+            "seconds": 0.11857104301452637
+          },
+          {
+            "batch": 16,
+            "startedAt": 1796810153.467016,
+            "synchronizedAt": 1796810153.583534,
+            "seconds": 0.11651802062988281
+          },
+          {
+            "batch": 17,
+            "startedAt": 1796810155.955107,
+            "synchronizedAt": 1796810156.071434,
+            "seconds": 0.11632704734802246
+          },
+          {
+            "batch": 18,
+            "startedAt": 1796810158.458959,
+            "synchronizedAt": 1796810158.578716,
+            "seconds": 0.11975693702697754
+          },
+          {
+            "batch": 19,
+            "startedAt": 1796810160.959006,
+            "synchronizedAt": 1796810161.075639,
+            "seconds": 0.11663293838500977
+          },
+          {
+            "batch": 20,
+            "startedAt": 1796810163.567103,
+            "synchronizedAt": 1796810163.723976,
+            "seconds": 0.15687298774719238
+          },
+          {
+            "batch": 21,
+            "startedAt": 1796810166.359088,
+            "synchronizedAt": 1796810166.517118,
+            "seconds": 0.15803003311157227
+          },
+          {
+            "batch": 22,
+            "startedAt": 1796810169.151113,
+            "synchronizedAt": 1796810169.308529,
+            "seconds": 0.15741586685180664
+          },
+          {
+            "batch": 23,
+            "startedAt": 1796810171.951116,
+            "synchronizedAt": 1796810172.10516,
+            "seconds": 0.15404391288757324
+          },
+          {
+            "batch": 24,
+            "startedAt": 1796810174.659009,
+            "synchronizedAt": 1796810174.775717,
+            "seconds": 0.11670804023742676
+          },
+          {
+            "batch": 25,
+            "startedAt": 1796810177.17904,
+            "synchronizedAt": 1796810177.297469,
+            "seconds": 0.11842894554138184
+          },
+          {
+            "batch": 26,
+            "startedAt": 1796810179.775066,
+            "synchronizedAt": 1796810179.932479,
+            "seconds": 0.15741300582885742
+          },
+          {
+            "batch": 27,
+            "startedAt": 1796810182.555144,
+            "synchronizedAt": 1796810182.713993,
+            "seconds": 0.15884900093078613
+          },
+          {
+            "batch": 28,
+            "startedAt": 1796810185.367111,
+            "synchronizedAt": 1796810185.525974,
+            "seconds": 0.15886306762695312
+          },
+          {
+            "batch": 29,
+            "startedAt": 1796810188.07103,
+            "synchronizedAt": 1796810188.184916,
+            "seconds": 0.11388611793518066
+          },
+          {
+            "batch": 30,
+            "startedAt": 1796810190.570989,
+            "synchronizedAt": 1796810190.686959,
+            "seconds": 0.11597013473510742
+          },
+          {
+            "batch": 31,
+            "startedAt": 1796810193.083012,
+            "synchronizedAt": 1796810193.198726,
+            "seconds": 0.11571383476257324
+          },
+          {
+            "batch": 32,
+            "startedAt": 1796810195.683079,
+            "synchronizedAt": 1796810195.841134,
+            "seconds": 0.15805506706237793
+          },
+          {
+            "batch": 33,
+            "startedAt": 1796810198.479117,
+            "synchronizedAt": 1796810198.640078,
+            "seconds": 0.16096115112304688
+          },
+          {
+            "batch": 34,
+            "startedAt": 1796810201.259065,
+            "synchronizedAt": 1796810201.418076,
+            "seconds": 0.1590111255645752
+          },
+          {
+            "batch": 35,
+            "startedAt": 1796810204.051105,
+            "synchronizedAt": 1796810204.206281,
+            "seconds": 0.15517592430114746
+          },
+          {
+            "batch": 36,
+            "startedAt": 1796810206.750981,
+            "synchronizedAt": 1796810206.86431,
+            "seconds": 0.11332893371582031
+          },
+          {
+            "batch": 37,
+            "startedAt": 1796810209.254996,
+            "synchronizedAt": 1796810209.375189,
+            "seconds": 0.1201930046081543
+          },
+          {
+            "batch": 38,
+            "startedAt": 1796810211.755025,
+            "synchronizedAt": 1796810211.871331,
+            "seconds": 0.11630606651306152
+          },
+          {
+            "batch": 39,
+            "startedAt": 1796810214.355175,
+            "synchronizedAt": 1796810214.517373,
+            "seconds": 0.16219806671142578
+          },
+          {
+            "batch": 40,
+            "startedAt": 1796810217.155168,
+            "synchronizedAt": 1796810217.314574,
+            "seconds": 0.15940594673156738
+          },
+          {
+            "batch": 41,
+            "startedAt": 1796810219.951067,
+            "synchronizedAt": 1796810220.102967,
+            "seconds": 0.151900053024292
+          },
+          {
+            "batch": 42,
+            "startedAt": 1796810222.767008,
+            "synchronizedAt": 1796810222.920957,
+            "seconds": 0.15394902229309082
+          },
+          {
+            "batch": 43,
+            "startedAt": 1796810225.58304,
+            "synchronizedAt": 1796810225.741794,
+            "seconds": 0.1587541103363037
+          },
+          {
+            "batch": 44,
+            "startedAt": 1796810228.271057,
+            "synchronizedAt": 1796810228.389205,
+            "seconds": 0.1181480884552002
+          },
+          {
+            "batch": 45,
+            "startedAt": 1796810230.883028,
+            "synchronizedAt": 1796810231.042873,
+            "seconds": 0.15984487533569336
+          },
+          {
+            "batch": 46,
+            "startedAt": 1796810233.663113,
+            "synchronizedAt": 1796810233.822587,
+            "seconds": 0.15947389602661133
+          },
+          {
+            "batch": 47,
+            "startedAt": 1796810236.44309,
+            "synchronizedAt": 1796810236.598554,
+            "seconds": 0.15546393394470215
+          },
+          {
+            "batch": 48,
+            "startedAt": 1796810239.25109,
+            "synchronizedAt": 1796810239.406991,
+            "seconds": 0.1559009552001953
+          }
+        ],
+        "holdSeconds": 0,
+        "kernelLaunches": 288,
+        "checkedElements": 1208156160,
+        "maxAbsError": 0,
+        "evidence": "results/demo-1209095505-corex-8a3c11"
+      },
+      {
+        "backend": "mlu",
+        "mode": "standalone",
+        "experiment": "transformer",
+        "batches": 8,
+        "config": {
+          "profile": "medium",
+          "batches": 8,
+          "seed": 42
+        },
+        "applicationComputationAndSyncSeconds": 43.016847372055054,
+        "intervals": [
+          {
+            "batch": 1,
+            "startedAt": 1796810250.380037,
+            "synchronizedAt": 1796810255.863595,
+            "seconds": 5.483557939529419
+          },
+          {
+            "batch": 2,
+            "startedAt": 1796810256.219222,
+            "synchronizedAt": 1796810261.596277,
+            "seconds": 5.377054929733276
+          },
+          {
+            "batch": 3,
+            "startedAt": 1796810261.961383,
+            "synchronizedAt": 1796810267.331558,
+            "seconds": 5.370174884796143
+          },
+          {
+            "batch": 4,
+            "startedAt": 1796810267.67368,
+            "synchronizedAt": 1796810273.047877,
+            "seconds": 5.374197006225586
+          },
+          {
+            "batch": 5,
+            "startedAt": 1796810273.393304,
+            "synchronizedAt": 1796810278.758566,
+            "seconds": 5.365261793136597
+          },
+          {
+            "batch": 6,
+            "startedAt": 1796810279.146069,
+            "synchronizedAt": 1796810284.490624,
+            "seconds": 5.344554901123047
+          },
+          {
+            "batch": 7,
+            "startedAt": 1796810284.827976,
+            "synchronizedAt": 1796810290.173398,
+            "seconds": 5.345422029495239
+          },
+          {
+            "batch": 8,
+            "startedAt": 1796810290.520343,
+            "synchronizedAt": 1796810295.876967,
+            "seconds": 5.356623888015747
+          }
+        ],
+        "holdSeconds": 0,
+        "kernelLaunches": 7392,
+        "checkedElements": 11141120,
+        "maxAbsError": 4.808604717254639e-05,
+        "evidence": "results/demo-1209095729-mlu-6c77e9"
+      },
+      {
+        "backend": "mlu",
+        "mode": "standalone",
+        "experiment": "kmeans",
+        "batches": 3,
+        "config": {
+          "profile": "large",
+          "referenceProfile": "demo",
+          "samples": 5000000,
+          "dimensions": 32,
+          "clusters": 256,
+          "iterations": 50,
+          "datasets": 8,
+          "batches": 3,
+          "seed": 42
+        },
+        "applicationComputationAndSyncSeconds": 53.05919885635376,
+        "intervals": [
+          {
+            "batch": 1,
+            "startedAt": 1796810304.886388,
+            "synchronizedAt": 1796810322.567303,
+            "seconds": 17.680914878845215
+          },
+          {
+            "batch": 2,
+            "startedAt": 1796810328.573126,
+            "synchronizedAt": 1796810346.254132,
+            "seconds": 17.68100595474243
+          },
+          {
+            "batch": 3,
+            "startedAt": 1796810352.390601,
+            "synchronizedAt": 1796810370.087879,
+            "seconds": 17.697278022766113
+          }
+        ],
+        "holdSeconds": 0,
+        "kernelLaunches": 33,
+        "checkedElements": 30024768,
+        "maxAbsError": 0.1444091796875,
+        "evidence": "results/demo-1209095818-mlu-417236"
+      },
+      {
+        "backend": "mlu",
+        "mode": "standalone",
+        "experiment": "image",
+        "batches": 24,
+        "config": {
+          "profile": "large",
+          "size": 1024,
+          "batches": 24,
+          "seed": 42
+        },
+        "applicationComputationAndSyncSeconds": 76.00336742401123,
+        "intervals": [
+          {
+            "batch": 1,
+            "startedAt": 1796810374.321041,
+            "synchronizedAt": 1796810377.480903,
+            "seconds": 3.1598618030548096
+          },
+          {
+            "batch": 2,
+            "startedAt": 1796810378.168545,
+            "synchronizedAt": 1796810381.337024,
+            "seconds": 3.1684789657592773
+          },
+          {
+            "batch": 3,
+            "startedAt": 1796810382.014149,
+            "synchronizedAt": 1796810385.196254,
+            "seconds": 3.18210506439209
+          },
+          {
+            "batch": 4,
+            "startedAt": 1796810385.879263,
+            "synchronizedAt": 1796810389.053936,
+            "seconds": 3.174673080444336
+          },
+          {
+            "batch": 5,
+            "startedAt": 1796810389.686694,
+            "synchronizedAt": 1796810392.856045,
+            "seconds": 3.169351100921631
+          },
+          {
+            "batch": 6,
+            "startedAt": 1796810393.496383,
+            "synchronizedAt": 1796810396.649684,
+            "seconds": 3.1533010005950928
+          },
+          {
+            "batch": 7,
+            "startedAt": 1796810397.322908,
+            "synchronizedAt": 1796810400.486829,
+            "seconds": 3.1639211177825928
+          },
+          {
+            "batch": 8,
+            "startedAt": 1796810401.16627,
+            "synchronizedAt": 1796810404.332349,
+            "seconds": 3.166079044342041
+          },
+          {
+            "batch": 9,
+            "startedAt": 1796810405.009814,
+            "synchronizedAt": 1796810408.180749,
+            "seconds": 3.1709349155426025
+          },
+          {
+            "batch": 10,
+            "startedAt": 1796810408.848825,
+            "synchronizedAt": 1796810412.026299,
+            "seconds": 3.177474021911621
+          },
+          {
+            "batch": 11,
+            "startedAt": 1796810412.69864,
+            "synchronizedAt": 1796810415.844599,
+            "seconds": 3.14595890045166
+          },
+          {
+            "batch": 12,
+            "startedAt": 1796810416.491007,
+            "synchronizedAt": 1796810419.631773,
+            "seconds": 3.140765905380249
+          },
+          {
+            "batch": 13,
+            "startedAt": 1796810420.270938,
+            "synchronizedAt": 1796810423.428024,
+            "seconds": 3.157086133956909
+          },
+          {
+            "batch": 14,
+            "startedAt": 1796810424.071862,
+            "synchronizedAt": 1796810427.223998,
+            "seconds": 3.1521360874176025
+          },
+          {
+            "batch": 15,
+            "startedAt": 1796810427.891934,
+            "synchronizedAt": 1796810431.074841,
+            "seconds": 3.1829071044921875
+          },
+          {
+            "batch": 16,
+            "startedAt": 1796810431.751467,
+            "synchronizedAt": 1796810434.929512,
+            "seconds": 3.1780450344085693
+          },
+          {
+            "batch": 17,
+            "startedAt": 1796810435.581758,
+            "synchronizedAt": 1796810438.747406,
+            "seconds": 3.1656479835510254
+          },
+          {
+            "batch": 18,
+            "startedAt": 1796810439.439759,
+            "synchronizedAt": 1796810442.621039,
+            "seconds": 3.1812798976898193
+          },
+          {
+            "batch": 19,
+            "startedAt": 1796810443.284542,
+            "synchronizedAt": 1796810446.435683,
+            "seconds": 3.1511409282684326
+          },
+          {
+            "batch": 20,
+            "startedAt": 1796810447.107184,
+            "synchronizedAt": 1796810450.282226,
+            "seconds": 3.175042152404785
+          },
+          {
+            "batch": 21,
+            "startedAt": 1796810450.970469,
+            "synchronizedAt": 1796810454.149342,
+            "seconds": 3.178873062133789
+          },
+          {
+            "batch": 22,
+            "startedAt": 1796810454.777737,
+            "synchronizedAt": 1796810457.953011,
+            "seconds": 3.175274133682251
+          },
+          {
+            "batch": 23,
+            "startedAt": 1796810458.627826,
+            "synchronizedAt": 1796810461.774798,
+            "seconds": 3.1469719409942627
+          },
+          {
+            "batch": 24,
+            "startedAt": 1796810462.467804,
+            "synchronizedAt": 1796810465.653862,
+            "seconds": 3.1860580444335938
+          }
+        ],
+        "holdSeconds": 0,
+        "kernelLaunches": 144,
+        "checkedElements": 151019520,
+        "maxAbsError": 0,
+        "evidence": "results/demo-1209095933-mlu-02c990"
+      },
+      {
+        "backend": "mlu",
+        "mode": "managed",
+        "experiment": "transformer",
+        "batches": 8,
+        "config": {
+          "profile": "medium",
+          "batches": 8,
+          "seed": 42
+        },
+        "applicationComputationAndSyncSeconds": 35.987687826156616,
+        "intervals": [
+          {
+            "batch": 1,
+            "startedAt": 1796810475.522107,
+            "synchronizedAt": 1796810480.018042,
+            "seconds": 4.4959352016448975
+          },
+          {
+            "batch": 2,
+            "startedAt": 1796810480.113695,
+            "synchronizedAt": 1796810484.610314,
+            "seconds": 4.496618986129761
+          },
+          {
+            "batch": 3,
+            "startedAt": 1796810484.707554,
+            "synchronizedAt": 1796810489.208283,
+            "seconds": 4.5007288455963135
+          },
+          {
+            "batch": 4,
+            "startedAt": 1796810489.295664,
+            "synchronizedAt": 1796810493.799583,
+            "seconds": 4.503918886184692
+          },
+          {
+            "batch": 5,
+            "startedAt": 1796810493.888912,
+            "synchronizedAt": 1796810498.382653,
+            "seconds": 4.493741035461426
+          },
+          {
+            "batch": 6,
+            "startedAt": 1796810498.477005,
+            "synchronizedAt": 1796810502.97627,
+            "seconds": 4.49926495552063
+          },
+          {
+            "batch": 7,
+            "startedAt": 1796810503.062338,
+            "synchronizedAt": 1796810507.558764,
+            "seconds": 4.4964258670806885
+          },
+          {
+            "batch": 8,
+            "startedAt": 1796810507.65574,
+            "synchronizedAt": 1796810512.156794,
+            "seconds": 4.501054048538208
+          }
+        ],
+        "holdSeconds": 0,
+        "kernelLaunches": 7392,
+        "checkedElements": 11141120,
+        "maxAbsError": 4.808604717254639e-05,
+        "evidence": "results/demo-1209100110-mlu-53ee1a"
+      },
+      {
+        "backend": "mlu",
+        "mode": "managed",
+        "experiment": "kmeans",
+        "batches": 3,
+        "config": {
+          "profile": "large",
+          "referenceProfile": "demo",
+          "samples": 5000000,
+          "dimensions": 32,
+          "clusters": 256,
+          "iterations": 50,
+          "datasets": 8,
+          "batches": 3,
+          "seed": 42
+        },
+        "applicationComputationAndSyncSeconds": 52.36543583869934,
+        "intervals": [
+          {
+            "batch": 1,
+            "startedAt": 1796810527.285593,
+            "synchronizedAt": 1796810544.765677,
+            "seconds": 17.48008394241333
+          },
+          {
+            "batch": 2,
+            "startedAt": 1796810546.698625,
+            "synchronizedAt": 1796810564.17674,
+            "seconds": 17.47811484336853
+          },
+          {
+            "batch": 3,
+            "startedAt": 1796810566.071555,
+            "synchronizedAt": 1796810583.478792,
+            "seconds": 17.40723705291748
+          }
+        ],
+        "holdSeconds": 0,
+        "kernelLaunches": 33,
+        "checkedElements": 30024768,
+        "maxAbsError": 0.1444091796875,
+        "evidence": "results/demo-1209100159-mlu-161065"
+      },
+      {
+        "backend": "mlu",
+        "mode": "managed",
+        "experiment": "image",
+        "batches": 24,
+        "config": {
+          "profile": "large",
+          "size": 1024,
+          "batches": 24,
+          "seed": 42
+        },
+        "applicationComputationAndSyncSeconds": 72.53042984008789,
+        "intervals": [
+          {
+            "batch": 1,
+            "startedAt": 1796810599.728175,
+            "synchronizedAt": 1796810602.749171,
+            "seconds": 3.02099609375
+          },
+          {
+            "batch": 2,
+            "startedAt": 1796810603.216136,
+            "synchronizedAt": 1796810606.229981,
+            "seconds": 3.0138449668884277
+          },
+          {
+            "batch": 3,
+            "startedAt": 1796810606.699244,
+            "synchronizedAt": 1796810609.731191,
+            "seconds": 3.031946897506714
+          },
+          {
+            "batch": 4,
+            "startedAt": 1796810610.235293,
+            "synchronizedAt": 1796810613.25504,
+            "seconds": 3.019747018814087
+          },
+          {
+            "batch": 5,
+            "startedAt": 1796810613.773961,
+            "synchronizedAt": 1796810616.795027,
+            "seconds": 3.0210659503936768
+          },
+          {
+            "batch": 6,
+            "startedAt": 1796810617.245562,
+            "synchronizedAt": 1796810620.269124,
+            "seconds": 3.023561954498291
+          },
+          {
+            "batch": 7,
+            "startedAt": 1796810620.780786,
+            "synchronizedAt": 1796810623.790538,
+            "seconds": 3.009752035140991
+          },
+          {
+            "batch": 8,
+            "startedAt": 1796810624.397082,
+            "synchronizedAt": 1796810627.404474,
+            "seconds": 3.007391929626465
+          },
+          {
+            "batch": 9,
+            "startedAt": 1796810627.876669,
+            "synchronizedAt": 1796810630.891412,
+            "seconds": 3.0147430896759033
+          },
+          {
+            "batch": 10,
+            "startedAt": 1796810631.363637,
+            "synchronizedAt": 1796810634.388096,
+            "seconds": 3.02445912361145
+          },
+          {
+            "batch": 11,
+            "startedAt": 1796810634.886816,
+            "synchronizedAt": 1796810637.910567,
+            "seconds": 3.0237510204315186
+          },
+          {
+            "batch": 12,
+            "startedAt": 1796810638.402733,
+            "synchronizedAt": 1796810641.435232,
+            "seconds": 3.032498836517334
+          },
+          {
+            "batch": 13,
+            "startedAt": 1796810641.929253,
+            "synchronizedAt": 1796810644.958298,
+            "seconds": 3.0290448665618896
+          },
+          {
+            "batch": 14,
+            "startedAt": 1796810645.455183,
+            "synchronizedAt": 1796810648.462004,
+            "seconds": 3.0068209171295166
+          },
+          {
+            "batch": 15,
+            "startedAt": 1796810648.91371,
+            "synchronizedAt": 1796810651.928908,
+            "seconds": 3.015197992324829
+          },
+          {
+            "batch": 16,
+            "startedAt": 1796810652.403238,
+            "synchronizedAt": 1796810655.421225,
+            "seconds": 3.017987012863159
+          },
+          {
+            "batch": 17,
+            "startedAt": 1796810655.878508,
+            "synchronizedAt": 1796810658.896385,
+            "seconds": 3.0178768634796143
+          },
+          {
+            "batch": 18,
+            "startedAt": 1796810659.358512,
+            "synchronizedAt": 1796810662.38713,
+            "seconds": 3.028618097305298
+          },
+          {
+            "batch": 19,
+            "startedAt": 1796810662.877776,
+            "synchronizedAt": 1796810665.893053,
+            "seconds": 3.015277147293091
+          },
+          {
+            "batch": 20,
+            "startedAt": 1796810666.342256,
+            "synchronizedAt": 1796810669.375078,
+            "seconds": 3.0328218936920166
+          },
+          {
+            "batch": 21,
+            "startedAt": 1796810669.869298,
+            "synchronizedAt": 1796810672.902592,
+            "seconds": 3.0332939624786377
+          },
+          {
+            "batch": 22,
+            "startedAt": 1796810673.354975,
+            "synchronizedAt": 1796810676.389265,
+            "seconds": 3.034290075302124
+          },
+          {
+            "batch": 23,
+            "startedAt": 1796810676.890625,
+            "synchronizedAt": 1796810679.928787,
+            "seconds": 3.0381619930267334
+          },
+          {
+            "batch": 24,
+            "startedAt": 1796810680.451619,
+            "synchronizedAt": 1796810683.468899,
+            "seconds": 3.017280101776123
+          }
+        ],
+        "holdSeconds": 0,
+        "kernelLaunches": 144,
+        "checkedElements": 151019520,
+        "maxAbsError": 0,
+        "evidence": "results/demo-1209100312-mlu-bd5e03"
+      }
+    ]
+  },
+  "finalState": {
+    "result": "PASS",
+    "at": 1796813821.5725453,
+    "backends": {
+      "corex": {
+        "healthy": true,
+        "sessions": 0,
+        "reserved": 0,
+        "available": 1,
+        "cleanupErrors": 0,
+        "endpointUID": "a9f1294d-7563-4b31-9de0-534a9594d1d5",
+        "observedAt": "2026-12-09T10:56:47Z",
+        "compute": "127.0.0.1:61051",
+        "observation": "http://127.0.0.1:61052"
+      },
+      "mlu": {
+        "healthy": true,
+        "sessions": 0,
+        "reserved": 0,
+        "available": 1,
+        "cleanupErrors": 0,
+        "endpointUID": "fc1be005-8ddf-49e2-9c69-68f7f63282f6",
+        "observedAt": "2026-12-09T10:57:01Z",
+        "compute": "127.0.0.1:62051",
+        "observation": "http://127.0.0.1:62052"
+      }
+    },
+    "activeWorkloads": 0,
+    "activeLeases": 0,
+    "activeClaims": 0,
+    "scope": "all namespaces idle at final check; completed Workloads and output PVCs intentionally retained"
+  },
+  "boundaries": [
+    {
+      "name": "真实跨物理主机",
       "result": "BLOCKED",
-      "reason": "no second physical host; no cross-physical-host claim"
+      "reason": "仅一台持卡主机；本轮验收为同机容器隔离 TCP，多窗口模拟两端"
     },
-    "P07": {
+    {
+      "name": "Device Plugin LocalOnly",
       "result": "SKIP",
-      "reason": "no matching local Device Plugin resource advertised"
+      "reason": "当前节点无匹配 K8s allocatable；保留既有 LocalOnly 语义，Auto 实测 Remote"
     },
-    "P08": {
-      "result": "SKIP",
-      "reason": "optional disruptive recovery excluded from default demonstration"
+    {
+      "name": "30–90 秒连续计算目标",
+      "result": "PARTIAL",
+      "reason": "记录逐批真实计算区间之和和间隔；部分 CoreX Managed 任务较快，未用等待补足"
+    },
+    {
+      "name": "完整模型/任意框架/分布式与性能基准",
+      "result": "OUT OF SCOPE",
+      "reason": "按 V3 不实施"
     }
-  },
-  "softwareEvidence": "docs/evidence/demo-v2-20261209/",
-  "failureEvidence": "initial runs and failed matrix retained separately; not counted as final passes",
+  ],
+  "failureEvidence": [
+    "docs/evidence/demo-v3-20261209/prototype-regression-interrupted.json",
+    "docs/evidence/demo-v3-20261209/demo-mlu-summary.json",
+    "docs/evidence/demo-v3-20261209/real-scheduling.log",
+    "docs/evidence/demo-v3-20261209/occupation.log",
+    "docs/evidence/demo-v3-20261209/independent-docker.log",
+    "docs/evidence/demo-v3-20261209/terminal-cancel-initial",
+    "docs/evidence/demo-v3-20261209/terminal-cancel-detach-proof",
+    "docs/evidence/demo-v3-20261209/final-matrix-mlu-2g"
+  ],
   "legacyOperators": {
     "result": "PASS",
     "complete": true,
@@ -1227,472 +3059,85 @@
         "mode": "native",
         "profile": "smoke",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/operator-regression-20261209T053912/corex-native-smoke"
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/operator-regression-20261209T104316/corex-native-smoke"
       },
       {
         "backend": "corex",
         "mode": "native",
         "profile": "medium",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/operator-regression-20261209T053912/corex-native-medium"
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/operator-regression-20261209T104316/corex-native-medium"
       },
       {
         "backend": "corex",
         "mode": "native",
         "profile": "large",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/operator-regression-20261209T053912/corex-native-large"
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/operator-regression-20261209T104316/corex-native-large"
       },
       {
         "backend": "corex",
         "mode": "standalone",
         "profile": "smoke",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053913-corex-b8e488"
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209104317-corex-d36286"
       },
       {
         "backend": "corex",
         "mode": "standalone",
         "profile": "medium",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053919-corex-070d7a"
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209104320-corex-946fe6"
       },
       {
         "backend": "corex",
         "mode": "standalone",
         "profile": "large",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053923-corex-e1a503"
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209104323-corex-9f479d"
       },
       {
         "backend": "mlu",
         "mode": "native",
         "profile": "smoke",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/operator-regression-20261209T053912/mlu-native-smoke"
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/operator-regression-20261209T104316/mlu-native-smoke"
       },
       {
         "backend": "mlu",
         "mode": "native",
         "profile": "medium",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/operator-regression-20261209T053912/mlu-native-medium"
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/operator-regression-20261209T104316/mlu-native-medium"
       },
       {
         "backend": "mlu",
         "mode": "native",
         "profile": "large",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/operator-regression-20261209T053912/mlu-native-large"
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/operator-regression-20261209T104316/mlu-native-large"
       },
       {
         "backend": "mlu",
         "mode": "standalone",
         "profile": "smoke",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053936-mlu-ca4412"
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209104333-mlu-36f36a"
       },
       {
         "backend": "mlu",
         "mode": "standalone",
         "profile": "medium",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053940-mlu-edab30"
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209104336-mlu-065db6"
       },
       {
         "backend": "mlu",
         "mode": "standalone",
         "profile": "large",
         "result": "PASS",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209053946-mlu-6fca26"
+        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209104339-mlu-e4f7ff"
       }
     ]
-  },
-  "finalState": {
-    "result": "PASS",
-    "collectedAt": "2026-12-09T06:01:21.075184+00:00",
-    "scope": "Same-host isolated TCP; live final collection",
-    "resources": [
-      {
-        "name": "corex-remote-server",
-        "health": "Healthy",
-        "backend": "corex",
-        "capacity": 1,
-        "deviceIDs": "gpu-0",
-        "model": "MR-V100",
-        "deviceSource": "Endpoint spec / declared",
-        "sessions": 0,
-        "reserved": 0,
-        "available": 1,
-        "observedAt": "2026-12-09T06:01:15Z",
-        "reason": "RuntimeObserved",
-        "address": "corex-remote-server-0.corex-remote-server.accelerator-system.svc.cluster.local:50051",
-        "source": "platform"
-      },
-      {
-        "name": "mlu-remote-server",
-        "health": "Healthy",
-        "backend": "mlu",
-        "capacity": 1,
-        "deviceIDs": "mlu-0",
-        "model": "MLU370-S4",
-        "deviceSource": "Endpoint spec / declared",
-        "sessions": 0,
-        "reserved": 0,
-        "available": 1,
-        "observedAt": "2026-12-09T06:01:09Z",
-        "reason": "RuntimeObserved",
-        "address": "mlu-remote-server.accelerator-system.svc:50051",
-        "source": "platform"
-      }
-    ],
-    "unifiedRemoteTotal": {
-      "source": "platform",
-      "capacity": 2,
-      "available": 2,
-      "reserved": 0,
-      "sessions": 0
-    },
-    "activeDemoLeases": [],
-    "controllerReadyReplicas": 2,
-    "history": "Failed experiments retained; only active resource leaks are forbidden"
-  },
-  "software": {
-    "scope": "Software tests and additional CLI-container execution; excluded from 60-row numerical matrix counts",
-    "checks": [
-      {
-        "command": "make verify",
-        "result": "PASS",
-        "evidence": "verify-final.log"
-      },
-      {
-        "command": "go test -race ./...",
-        "result": "PASS",
-        "evidence": "race-final.log"
-      },
-      {
-        "command": "KUBEBUILDER_ASSETS=<recorded assets> make envtest",
-        "result": "PASS",
-        "evidence": "envtest.log"
-      },
-      {
-        "command": "python3 -m unittest discover -s examples/remote-real-smoke -p 'test_*.py'",
-        "result": "PASS",
-        "tests": 28,
-        "evidence": "existing-python-tests.log"
-      },
-      {
-        "command": "python -m unittest demo.test_demo -v (host)",
-        "result": "PASS",
-        "tests": 42,
-        "evidence": "cli-tests-unified-inventory.log"
-      },
-      {
-        "command": "python -m unittest demo.test_demo -v (final CLI container)",
-        "result": "PASS",
-        "tests": 42,
-        "evidence": "cli-delivery-tests.log",
-        "image": "accelerator-demo-cli:demo-v2-20261209h"
-      },
-      {
-        "command": "restricted CLI interactive: use corex; run api; use mlu; run api",
-        "result": "PASS",
-        "runs": [
-          "demo-1209055918-corex-d6c585",
-          "demo-1209055948-mlu-9b8ae9"
-        ],
-        "evidence": "cli-unified-interactive-managed.log"
-      },
-      {
-        "command": "restricted read-only CLI monitor; RBAC denies workload creation",
-        "result": "PASS",
-        "evidence": "cli-restricted-monitor.log"
-      },
-      {
-        "command": "offline pinned Python bootstrap",
-        "result": "PASS",
-        "evidence": "offline-bootstrap.log"
-      },
-      {
-        "command": "python -m compileall -q demo; git diff --check (all three repos)",
-        "result": "PASS",
-        "evidence": "final-source-checks.json"
-      },
-      {
-        "command": "host preflight with Docker image identities, cluster discovery and claims",
-        "result": "PASS",
-        "evidence": "preflight-delivery.log"
-      },
-      {
-        "command": "final nonprivileged CLI preflight using read-only monitor credentials",
-        "result": "PASS",
-        "evidence": "cli-final-readonly-preflight.log"
-      },
-      {
-        "command": "final versus interactive-validated CLI module hashes",
-        "result": "PASS",
-        "evidence": "cli-final-image-reuse.json"
-      },
-      {
-        "command": "real Docker export manifest and config digest correspondence",
-        "result": "PASS",
-        "images": 15,
-        "evidence": "image-digest-correction.json"
-      },
-      {
-        "command": "final restricted CLI unified inventory and execution module identity",
-        "result": "PASS",
-        "evidence": "cli-delivery-inventory.log",
-        "identity": "cli-delivery-image-reuse.json",
-        "image": "accelerator-demo-cli:demo-v2-20261209h"
-      }
-    ]
-  },
-  "terminalUI": {
-    "result": "PASS",
-    "scope": "same host, independent terminal PTYs; no physical multi-host claim",
-    "flows": [
-      {
-        "result": "PASS",
-        "clientExitCode": 0,
-        "observerExitCode": 0,
-        "runId": "demo-1209064543-corex-eca60e",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209064543-corex-eca60e",
-        "flow": [
-          "home",
-          "new computation",
-          "Managed CoreX API",
-          "verified outcome",
-          "raw worker logs",
-          "actual node/remote access",
-          "commands",
-          "quit"
-        ],
-        "physicalScope": "same host; two independent PTYs; no tmux",
-        "collectedAt": "2026-12-09T06:46:17.789848+00:00"
-      },
-      {
-        "result": "PASS",
-        "image": "accelerator-demo-cli:terminal-20261209",
-        "container": "72d0a04aab64",
-        "runId": "demo-1209065514-corex-19f34f",
-        "exitUIWhileRunnerActive": true,
-        "runnerCompletedAfterUIExit": true,
-        "privileged": false,
-        "devices": false,
-        "dockerSocket": false,
-        "workerEvidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209065514-corex-19f34f",
-        "collectedAt": "2026-12-09T06:55:47.019146+00:00"
-      },
-      {
-        "result": "PASS",
-        "clientExitCode": 0,
-        "observerExitCode": 0,
-        "runId": "demo-1209065800-mlu-44f43e",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209065800-mlu-44f43e",
-        "flow": [
-          "home",
-          "new computation",
-          "Managed MLU K-Means Medium",
-          "verified outcome",
-          "raw worker logs",
-          "actual node/remote access",
-          "commands",
-          "quit"
-        ],
-        "physicalScope": "same host; two independent PTYs; no tmux",
-        "collectedAt": "2026-12-09T06:58:21.121507+00:00"
-      }
-    ],
-    "softwareTests": 49,
-    "softwareEvidence": "software-tests-complete.log",
-    "containerTestsEvidence": "container-tests-final.log",
-    "dependenciesAdded": [],
-    "finalImage": "accelerator-demo-cli:terminal-20261209-r2",
-    "resourcesAfter": [
-      {
-        "name": "corex-remote-server",
-        "health": "Healthy",
-        "backend": "corex",
-        "capacity": 1,
-        "deviceIDs": "gpu-0",
-        "model": "MR-V100",
-        "deviceSource": "Endpoint spec / declared",
-        "sessions": 0,
-        "reserved": 0,
-        "available": 1,
-        "observedAt": "2026-12-09T07:02:12Z",
-        "reason": "RuntimeObserved",
-        "address": "corex-remote-server-0.corex-remote-server.accelerator-system.svc.cluster.local:50051",
-        "source": "platform"
-      },
-      {
-        "name": "mlu-remote-server",
-        "health": "Healthy",
-        "backend": "mlu",
-        "capacity": 1,
-        "deviceIDs": "mlu-0",
-        "model": "MLU370-S4",
-        "deviceSource": "Endpoint spec / declared",
-        "sessions": 0,
-        "reserved": 0,
-        "available": 1,
-        "observedAt": "2026-12-09T07:02:11Z",
-        "reason": "RuntimeObserved",
-        "address": "mlu-remote-server.accelerator-system.svc:50051",
-        "source": "platform"
-      }
-    ],
-    "totalsAfter": {
-      "source": "platform",
-      "capacity": 2,
-      "available": 2,
-      "reserved": 0,
-      "sessions": 0
-    },
-    "multiNodeValidation": "software-only Pod/Service/Node mapping; no second physical node available",
-    "computeReuse": "existing full P0 matrix, application binaries, references and runtime unchanged; UI-specific CoreX API and MLU K-Means medium executed again"
-  },
-  "simpleTerminal": {
-    "result": "PASS",
-    "pages": [
-      "home",
-      "local logs",
-      "remote instructions"
-    ],
-    "defaults": {
-      "mode": "managed",
-      "api": "smoke",
-      "transformer": "medium",
-      "image": "large",
-      "kmeans": "medium"
-    },
-    "platformDemo": "real P04, 8-second confirmed session hold for presentation",
-    "flows": {
-      "platform-flow.json": {
-        "result": "PASS",
-        "flow": [
-          "home",
-          "Enter platform demo",
-          "A holds real session",
-          "B Pending/Unschedulable",
-          "local logs",
-          "remote instructions",
-          "A release",
-          "B completes",
-          "fresh idle"
-        ],
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-platform-20261209T074859-b676",
-        "launcher": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/console-1209074859639247",
-        "pageSwitchLatencyMs": [
-          {
-            "page": "LOCAL LOGS",
-            "ms": 4.6
-          },
-          {
-            "page": "REMOTE STARTUP",
-            "ms": 4.4
-          },
-          {
-            "page": "PLATFORM",
-            "ms": 7.1
-          }
-        ],
-        "scope": "UI latency only; no accelerator performance comparison; same-host independent PTYs",
-        "collectedAt": "2026-12-09T07:49:35.796233+00:00"
-      },
-      "docker-platform.json": {
-        "result": "PASS",
-        "image": "accelerator-demo-cli:simple-20261209",
-        "backend": "mlu",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/acceptance-platform-20261209T075302-e550",
-        "launcher": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/console-1209075301556133",
-        "quitWhileBPending": true,
-        "containerRetained": true,
-        "backgroundDemoCompleted": true,
-        "privileged": false,
-        "devices": false,
-        "dockerSocket": false,
-        "collectedAt": "2026-12-09T07:53:38.224838+00:00"
-      },
-      "application-flow.json": {
-        "result": "PASS",
-        "backend": "corex",
-        "experiment": "api",
-        "profile": "smoke",
-        "mode": "managed",
-        "runId": "demo-1209075623-corex-15437b",
-        "evidence": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/results/demo-1209075623-corex-15437b",
-        "actions": [
-          "down once to API",
-          "Enter start",
-          "2 local logs",
-          "Q exit"
-        ],
-        "noWizard": true
-      }
-    },
-    "hostAndContainerSoftwareTests": 52,
-    "softwareLogs": [
-      "software-tests-complete.log",
-      "container-tests-final.log"
-    ],
-    "readCost": {
-      "scope": "CLI read path only; not accelerator performance",
-      "measurements": [
-        {
-          "phase": "cold",
-          "kubectlProcesses": 4,
-          "snapshotMs": 1047.1,
-          "resources": 2,
-          "error": null
-        },
-        {
-          "phase": "warm",
-          "kubectlProcesses": 2,
-          "snapshotMs": 741.8,
-          "resources": 2,
-          "error": null
-        }
-      ]
-    },
-    "queryWorker": "one in-process daemon read thread; network does not block keys; topology cache 30s; redraw only on input or changed data",
-    "finalImage": "accelerator-demo-cli:simple-20261209-r2",
-    "resourcesAfter": [
-      {
-        "name": "corex-remote-server",
-        "health": "Healthy",
-        "backend": "corex",
-        "capacity": 1,
-        "deviceIDs": "gpu-0",
-        "model": "MR-V100",
-        "deviceSource": "Endpoint spec / declared",
-        "sessions": 0,
-        "reserved": 0,
-        "available": 1,
-        "observedAt": "2026-12-09T07:57:49Z",
-        "reason": "RuntimeObserved",
-        "address": "corex-remote-server-0.corex-remote-server.accelerator-system.svc.cluster.local:50051",
-        "source": "platform"
-      },
-      {
-        "name": "mlu-remote-server",
-        "health": "Healthy",
-        "backend": "mlu",
-        "capacity": 1,
-        "deviceIDs": "mlu-0",
-        "model": "MLU370-S4",
-        "deviceSource": "Endpoint spec / declared",
-        "sessions": 0,
-        "reserved": 0,
-        "available": 1,
-        "observedAt": "2026-12-09T07:57:50Z",
-        "reason": "RuntimeObserved",
-        "address": "mlu-remote-server.accelerator-system.svc:50051",
-        "source": "platform"
-      }
-    ],
-    "dependenciesAdded": [],
-    "scope": "same-host real devices; two independent PTYs; no physical multi-node validation claim"
   }
 }

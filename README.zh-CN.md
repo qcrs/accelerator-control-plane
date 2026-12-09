@@ -1,3 +1,5 @@
+> 当前演示为 V3：同一 CLI 的 Client 五页和 Observer 三页；支持 Demo 真计算批次、普通并发任务、YAML 提交、UID 取消/恢复及日志/产物导出。入口为 `./demo.sh` / `./demo-docker.sh`，两端命令与实际端口见 [DEMO_RUNBOOK.md](DEMO_RUNBOOK.md)，最新实测状态见 [DEMO_VALIDATION_REPORT.md](DEMO_VALIDATION_REPORT.md)。本轮为 Same-host isolated TCP，多窗口模拟两端。
+
 # 单机多窗口真实演示 / Same-host multi-window demonstration
 
 本轮以 `docs/Accelerator_System_Demo_Implementation_Plan_v2.md` 为验收契约。每个后端使用本机实际设备，通过多个终端窗口模拟客户端、持卡服务器和平台观察角色；应用计算真实执行在设备上。`Same-host isolated TCP` 不表示第二台物理服务器，也不表示多卡协同算法。

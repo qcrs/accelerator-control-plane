@@ -1,0 +1,183 @@
+"""Small Kubernetes client helpers. The existing controller owns scheduling."""
+import datetime as dt
+import json
+from pathlib import Path
+import time
+
+from .system import command
+from .verification import load, write
+
+
+def reason(workload):
+    status=workload.get('status', {})
+    conditions=status.get('conditions', [])
+    waiting=[c for c in conditions if c.get('status') == 'False' and c.get('type') in {'Accepted','Selected','Reserved','RuntimeReady','PodReady'}]
+    return '; '.join(c.get('reason','')+': '+c.get('message','') for c in waiting) or status.get('decision', {}).get('reason', 'Not observed')
+
+
+def worker_exit(pod):
+    name=pod.get('_containerName','worker')
+    worker=next((c for c in pod.get('status', {}).get('containerStatuses', []) if c['name'] == name), None)
+    return worker.get('state', {}).get('terminated', {}).get('exitCode') if worker else None
+
+
+def identities(system, workload):
+    status=workload.get('status', {})
+    ref=status.get('podRef')
+    pod=system.get('pod',ref['name'],system.namespace) if ref else {}
+    if ref and pod['metadata']['uid'] != ref['uid']:
+        raise ValueError('Pod replaced; UID mismatch')
+    pod['_containerName']=workload['spec']['accelerator']['containerName']
+    lease=system.get('acceleratorlease',status['allocationRef'],system.namespace) if status.get('allocationRef') else {}
+    if lease and lease['spec']['owner']['uid'] != workload['metadata']['uid']:
+        raise ValueError('Lease owner UID mismatch')
+    return pod,lease
+
+
+def execution_summary(workload, pod, lease):
+    status=workload.get('status', {})
+    code=worker_exit(pod)
+    phase=status.get('phase','Unknown')
+    released=lease.get('status', {}).get('phase') == 'Released'
+    return dict(workload=workload['metadata']['name'], uid=workload['metadata']['uid'], phase=phase,
+                execution='Succeeded' if phase == 'Succeeded' and code == 0 else phase,
+                exitCode=code, release='Released' if released else lease.get('status', {}).get('phase','Not allocated'),
+                numerical='N/A (not configured)',
+                result='PASS' if phase == 'Succeeded' and code == 0 and released else 'FAIL' if phase == 'Failed' or code not in (None,0) else 'Pending',
+                scope='Job execution; Workload/Pod/Lease identities, exit and own release. No isolated Runtime attribution.',
+                artifacts=workload['metadata'].get('annotations', {}).get('accelerator.qcrs.io/output', 'Not configured'), reason=reason(workload))
+
+
+def template(system, backend, image, name):
+    return {'apiVersion':'accelerator.qcrs.io/v1alpha1','kind':'AcceleratorWorkload',
+            'metadata':{'name':name,'namespace':system.namespace},
+            'spec':{'accelerator':{'deviceType':'GPU' if backend == 'corex' else 'NPU',
+                      'vendor':'iluvatar' if backend == 'corex' else 'cambricon', 'count':1, 'containerName':'worker'},
+                    'placement':{'mode':'Auto','order':['Local','Remote'],'reservationTTL':'30m'},
+                    'podTemplate':{'spec':{'restartPolicy':'Never','automountServiceAccountToken':False,
+                        'containers':[{'name':'worker','image':image,'imagePullPolicy':'IfNotPresent',
+                                       'command':['/app/compute']}]}}}}
+
+
+def submit(system, path):
+    # Let kubectl parse YAML, including Kubernetes validation. Never apply an
+    # arbitrary multi-resource manifest from this narrow task submission entry.
+    spec=json.loads(system.kube('create','--dry-run=client','--validate=false','-f',str(path),'-o','json'))
+    if spec.get('kind') != 'AcceleratorWorkload' or spec.get('apiVersion') != 'accelerator.qcrs.io/v1alpha1':
+        raise ValueError('submit requires one AcceleratorWorkload')
+    meta=spec.setdefault('metadata', {})
+    if meta.get('namespace',system.namespace) != system.namespace:
+        raise ValueError('YAML namespace differs from selected namespace')
+    meta['namespace']=system.namespace
+    meta.setdefault('labels', {})['accelerator.qcrs.io/console']='custom'
+    obj=json.loads(system.kube('create','-f','-','-o','json',obj=spec))
+    folder=Path(system.config['results'])/(obj['metadata']['name']+'-'+obj['metadata']['uid'][:8])
+    folder.mkdir(parents=True,exist_ok=True)
+    write(folder/'custom-workload.json',obj)
+    return dict(name=obj['metadata']['name'],uid=obj['metadata']['uid'],namespace=system.namespace,
+                runId=folder.name, output=system.result_location(folder), numerical='N/A (not configured)')
+
+
+def cancel(system, name, expected_uid=None):
+    workload=system.get('acceleratorworkload',name,system.namespace)
+    uid=workload['metadata']['uid']
+    if expected_uid and uid != expected_uid:
+        raise ValueError('Workload replaced; UID mismatch; cancellation refused')
+    # Kubernetes DELETE preconditions prevent deleting a replacement between
+    # this read and the delete. Controller finalizers perform its own cleanup.
+    path='/apis/accelerator.qcrs.io/v1alpha1/namespaces/'+system.namespace+'/acceleratorworkloads/'+name
+    result=system.kube('delete','--raw='+path,'-f','-',obj={'apiVersion':'v1','kind':'DeleteOptions','preconditions':{'uid':uid}})
+    folder=Path(system.config['results'])/('cancel-'+name+'-'+uid[:8]);folder.mkdir(parents=True,exist_ok=True)
+    record={'name':name,'uid':uid,'requestedAt':time.time(),'state':'Deletion requested; controller cleanup pending','response':json.loads(result)}
+    write(folder/'cancellation.json',record)
+    own=Path(system.config['results'])/name
+    if (own/'request.json').is_file():write(own/'cancellation.json',record)
+    return record
+
+
+def list_jobs(system):
+    workloads=system.get('acceleratorworkloads',namespace=system.namespace)['items']
+    items=json.loads(system.kube('get','pods,acceleratorleases','-n',system.namespace,'-o','json'))['items']
+    pods={v['metadata']['uid']:v for v in items if v['kind']=='Pod'}
+    leases={v['metadata']['name']:v for v in items if v['kind']=='AcceleratorLease'}
+    result=[]
+    for w in sorted(workloads,key=lambda v:v['metadata']['creationTimestamp'],reverse=True):
+        status=w.get('status', {});pod=pods.get(status.get('podRef', {}).get('uid'),{})
+        pod['_containerName']=w['spec']['accelerator']['containerName']
+        row=execution_summary(w,pod,leases.get(status.get('allocationRef'),{}))
+        folder=Path(system.config['results'])/w['metadata']['name']
+        if w['metadata'].get('labels',{}).get('accelerator.qcrs.io/demo-run'):
+            row['numerical']='Pending (built-in validator)'
+        if (folder/'summary.json').is_file():
+            summary=load(folder/'summary.json')
+            row['verification']=summary.get('verification','Pending')
+            row['numerical']=summary.get('numerical','Pending')
+            row['output']=system.result_location(folder)
+        result.append(row)
+    return result
+
+
+def collect_custom(system, folder):
+    original=load(folder/'custom-workload.json')
+    w=system.get('acceleratorworkload',original['metadata']['name'],system.namespace)
+    if w['metadata']['uid'] != original['metadata']['uid']:
+        raise ValueError('Workload replaced; UID mismatch')
+    pod,lease=identities(system,w)
+    result=execution_summary(w,pod,lease)
+    write(folder/'workload.json',w);write(folder/'pod.json',pod);write(folder/'lease.json',lease)
+    if pod:
+        text=system.kube('logs',pod['metadata']['name'],'-n',system.namespace,'-c',w['spec']['accelerator']['containerName'],'--timestamps','--tail=-1')
+        (folder/'stdout.log').write_text(text)
+    write(folder/'summary.json',result)
+    return result
+
+
+def pipeline(workload, lease_phase='Unknown', application_events=(), summary=None):
+    """Only label stages supported by observed conditions or application events."""
+    meta=workload.get('metadata',{});status=workload.get('status',{})
+    conditions={c['type']:c for c in status.get('conditions',[])}
+    rows=[('Submitted', 'Confirmed' if meta.get('uid') else 'Not observed',meta.get('creationTimestamp',''),meta.get('uid',''))]
+    decision=status.get('decision',{})
+    rows.append(('Inspection / decision','Confirmed' if decision else 'Not observed',decision.get('decidedAt',''),decision.get('reason','No candidate detail observed')))
+    for label,kind in [('Selected / waiting','Selected'),('Reserved','Reserved'),('Runtime injected / Pod created','RuntimeReady')]:
+        cond=conditions.get(kind,{})
+        rows.append((label,'Confirmed' if cond.get('status')=='True' else 'Waiting' if cond.get('status')=='False' else 'Not observed',cond.get('lastTransitionTime',''),cond.get('reason','')))
+    rows.append(('Lease',lease_phase,'',status.get('allocationRef','Not allocated')))
+    complete=[e for e in application_events if e.get('stage') in {'compute_sync_completed','step_sync_completed','iteration','batch_completed'}]
+    submitted=any(e.get('stage') in {'compute_started','prefill_layer_submitted','decode_layer_submitted'} for e in application_events)
+    rows.append(('Device computation','Sync observed' if complete else 'Submitted' if submitted else 'Not observed','',complete[-1].get('stage','') if complete else ''))
+    rows.append(('Execution',status.get('phase','Unknown'),'','Pod '+workload.get('_podPhase','Unknown')))
+    rows.append(('Verification',str((summary or {}).get('verification',(summary or {}).get('numerical','Pending'))),'',''))
+    rows.append(('Release','Released' if lease_phase=='Released' else 'Pending','',''))
+    return rows
+
+
+def read_logs(system, name, uid, source='application', tail=250):
+    w=system.get('acceleratorworkload',name,system.namespace)
+    if uid and w['metadata']['uid'] != uid:
+        raise ValueError('Workload replaced; UID mismatch')
+    status=w.get('status',{});ref=status.get('podRef')
+    if source=='events':
+        data=system.get('events',namespace=system.namespace)['items']
+        ids={w['metadata']['uid']} | ({ref['uid']} if ref else set())
+        return 'Scheduler Events · exact Workload/Pod UID', '\n'.join(json.dumps(e,ensure_ascii=False) for e in data if e.get('involvedObject',{}).get('uid') in ids)
+    if source=='application':
+        if not ref:return 'Application · Pending; no Pod',reason(w)
+        pod=system.get('pod',ref['name'],system.namespace)
+        if pod['metadata']['uid'] != ref['uid']:raise ValueError('Pod replaced; UID mismatch')
+        states=pod.get('status',{}).get('containerStatuses',[])
+        worker=next((c for c in states if c['name']==w['spec']['accelerator']['containerName']),{})
+        if not worker or 'waiting' in worker.get('state',{}):
+            return 'Application · Container waiting',json.dumps(worker.get('state',{}),ensure_ascii=False)
+        return 'Application · Pod UID '+ref['uid'],system.kube('logs',ref['name'],'-n',system.namespace,'-c',w['spec']['accelerator']['containerName'],'--timestamps','--tail='+str(tail))
+    since=w['metadata']['creationTimestamp']
+    if source=='controller':
+        raw=system.kube('logs','deployment/accelerator-manager','-n',system.config['systemNamespace'],'--all-pods=true','--since-time='+since,'--tail='+str(tail))
+        return 'Controller · name/UID filter', '\n'.join(line for line in raw.splitlines() if name in line or w['metadata']['uid'] in line)
+    targets=status.get('decision',{}).get('targets',[])
+    endpoint_names={v.get('endpointName') for v in targets}
+    backend=next((b for b,c in system.config['backends'].items() if c.get('endpointName') in endpoint_names),None)
+    if not backend:return 'Runtime · no remote target selected','N/A; '+reason(w)
+    # The Runtime has no client run-ID handshake. These are explicitly aggregate
+    # source-window logs, never evidence that a different session belongs to w.
+    return 'Runtime · aggregate since '+since+'; no per-task attribution',system.logs(backend,since=since,tail=tail)

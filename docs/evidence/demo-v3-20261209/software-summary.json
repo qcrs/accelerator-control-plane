@@ -1,0 +1,38 @@
+{
+  "result": "PASS",
+  "checks": [
+    {
+      "name": "Python host",
+      "result": "PASS",
+      "tests": 82,
+      "evidence": "docs/evidence/demo-v3-20261209/python-v3-final.log"
+    },
+    {
+      "name": "Python restricted final CLI image",
+      "result": "PASS",
+      "tests": 82,
+      "image": "accelerator-demo-cli:demo-v3-20261209-final",
+      "evidence": "docs/evidence/demo-v3-20261209/container-python-tests-final.log"
+    },
+    {
+      "name": "make verify",
+      "result": "PASS",
+      "evidence": "docs/evidence/demo-v3-20261209/make-verify.log"
+    },
+    {
+      "name": "Go race",
+      "result": "PASS",
+      "evidence": "docs/evidence/demo-v3-20261209/go-race.log"
+    },
+    {
+      "name": "real envtest",
+      "result": "PASS",
+      "evidence": "docs/evidence/demo-v3-20261209/envtest-real.log"
+    },
+    {
+      "name": "final image build",
+      "result": "PASS",
+      "evidence": "docs/evidence/demo-v3-20261209/final-cli-image-build.log"
+    }
+  ]
+}

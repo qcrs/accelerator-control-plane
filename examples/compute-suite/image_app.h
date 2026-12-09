@@ -75,14 +75,17 @@ static std::vector<float> load_pgm(const std::string &path,int &w,int &h){
 static void generate_images(int w,int h,unsigned seed,std::vector<float>& reference,
                             std::vector<float>& input,std::vector<float>& truth){
     reference.resize(w*h);input.resize(w*h);truth.assign(w*h,0);
+    int variant=seed==42?0:(int)seed;
+    int rx=w/5+(variant%7)*w/80,ry=h/4+(variant%5)*h/70;
+    int sx=7*w/10-(variant%9)*w/90,sy=3*h/10+(variant%6)*h/60;
     for(int y=0;y<h;++y)for(int x=0;x<w;++x){
         int i=y*w+x;
         reference[i]=150+(x*7+y*11)%13+((x%64<2||y%64<2)?-25:0);
         input[i]=reference[i]+(int)(next_random(seed)%7)-3;
-        bool rectangle=x>w/5&&x<w/3&&y>h/4&&y<h/3;
-        int cx=x-7*w/10,cy=y-3*h/10,r=std::min(w,h)/18;
+        bool rectangle=x>rx&&x<rx+w/8+(variant%3)*w/100&&y>ry&&y<ry+h/12;
+        int cx=x-sx,cy=y-sy,r=std::min(w,h)/(18+variant%5);
         bool spot=cx*cx+cy*cy<r*r;
-        bool scratch=x>w/3&&x<2*w/3&&std::abs(y-(h/2+(x-w/3)/3))<4;
+        bool scratch=x>w/3&&x<2*w/3&&std::abs(y-(h/2+(x-w/3)/(3+variant%3)))<4+(int)(variant%2);
         if(rectangle||scratch){input[i]-=90;truth[i]=1;}
         if(spot){input[i]+=70;truth[i]=1;}
     }
@@ -165,6 +168,8 @@ int main(int argc,char **argv){
         Runtime runtime;float *di=runtime.buffer<float>(input.size(),&input),*dr=runtime.buffer<float>(reference.size(),&reference);
         float *db=runtime.buffer<float>(w*h),*dd=runtime.buffer<float>(w*h),*de=runtime.buffer<float>(w*h);
         float *dm=runtime.buffer<float>(w*h),*dt=runtime.buffer<float>(w*h),*dc=runtime.buffer<float>(tiles_x*tiles_y);
+        auto compute_event=[&](const char *stage){std::printf("DEMO_EVENT {\"experiment\":\"image\",\"stage\":\"%s\",\"timestamp\":%.6f,\"seed\":%u}\n",stage,std::chrono::duration<double>(std::chrono::system_clock::now().time_since_epoch()).count(),seed);std::fflush(stdout);};
+        compute_event("compute_started");
         LAUNCH(runtime,image_gaussian_difference,w*h,di,dr,db,dd,w,h);
         LAUNCH(runtime,image_sobel,w*h,db,de,w,h);
         LAUNCH(runtime,image_threshold,w*h,dd,dm,w*h,threshold);
@@ -173,6 +178,7 @@ int main(int argc,char **argv){
         LAUNCH(runtime,image_morphology,w*h,dm,dt,w,h,0);got.push_back(runtime.read(dt,w*h));
         LAUNCH(runtime,image_morphology,w*h,dt,dm,w,h,1);got.push_back(runtime.read(dm,w*h));
         LAUNCH(runtime,image_tile_count,tiles_x*tiles_y,dm,dc,w,h);counts=runtime.read(dc,tiles_x*tiles_y);
+        compute_event("compute_sync_completed");
         launches=runtime.launches;runtime.finish();
 #else
         got=ref;counts=expected_counts;

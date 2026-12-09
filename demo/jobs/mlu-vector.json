@@ -1,0 +1,40 @@
+{
+  "apiVersion": "accelerator.qcrs.io/v1alpha1",
+  "kind": "AcceleratorWorkload",
+  "metadata": {
+    "namespace": "accelerator-demo-v3",
+    "generateName": "mlu-custom-vector-"
+  },
+  "spec": {
+    "accelerator": {
+      "deviceType": "NPU",
+      "vendor": "cambricon",
+      "count": 1,
+      "containerName": "worker"
+    },
+    "placement": {
+      "mode": "Auto",
+      "order": [
+        "Local",
+        "Remote"
+      ],
+      "reservationTTL": "30m"
+    },
+    "podTemplate": {
+      "spec": {
+        "restartPolicy": "Never",
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "name": "worker",
+            "image": "mlu-custom-compute:demo-v3-20261209",
+            "imagePullPolicy": "Never",
+            "command": [
+              "/app/compute"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

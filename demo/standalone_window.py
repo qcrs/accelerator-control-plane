@@ -48,7 +48,9 @@ def run(system,args,folder):
             observer=command(['docker','run','--rm','--network','host','--cap-drop=ALL','--security-opt=no-new-privileges','--mount',f'type=bind,src={config},dst=/tmp/direct.json,readonly',system.config.get('cliImage','accelerator-demo-cli:v2'),'--config','/tmp/direct.json','observe',backend,'--source','direct','--once','--plain'])
             (folder/(backend+'-direct-cli-no-kubeconfig.log')).write_text(observer.stdout+observer.stderr)
             s=System(config)
-            run_args=argparse.Namespace(experiment='kmeans',size='smoke',mode='standalone',endpoint=None,observer_url=None,out=None,timeout=1800)
+            # A real Medium computation gives the independent HTTP observer an
+            # observable session; tiny MLU smoke sessions can finish between polls.
+            run_args=argparse.Namespace(experiment='kmeans',size='medium',mode='standalone',endpoint=None,observer_url=None,out=None,timeout=1800)
             execution=Execution(s,run_args,backend);row['evidence']=str(execution.run())
             after=observe(bc['observationURL']);write(folder/(backend+'-docker-idle.json'),after)
             if after['data']['activeSessions'] or after['data']['cleanupErrors']:raise ValueError('independent sessions not cleaned')
@@ -78,6 +80,6 @@ def run(system,args,folder):
             wait_for('restored runtime healthy',restored,60)
         write(folder/'summary.json',{'result':'PASS' if all(r['result']=='PASS' for r in rows) else 'FAIL','complete':False,'rows':rows})
     attach_runtime_logs(system,ROOT/'bin/demo/observer')
-    write(args.config,system.config)
+    write(args.config,system.portable_config(args.config))
     write(folder/'summary.json',{'result':'PASS' if all(r['result']=='PASS' for r in rows) else 'FAIL','complete':True,'rows':rows})
     return 0 if all(r['result']=='PASS' for r in rows) else 1

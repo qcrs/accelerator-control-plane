@@ -42,11 +42,47 @@ def compare(name, ref, actual, atol, rtol):
             "maxAbsError": float(error.max()) if np.all(finite) else None, "atol": atol, "rtol": rtol}
 
 
-def verify_numerical(folder, reference, app, size):
+def verify_numerical(folder, reference, app, size, image_size=None, scale=None):
     import numpy as np
     folder, reference = Path(folder), Path(reference)
+    if size == 'demo' and app != 'api':
+        from .profiles import plan, reference_name,batch_seed
+        batch_manifest = load(folder/'batches.json')
+        cfg = plan(app, size, batch_manifest['backend'])
+        batches = batch_manifest['batches']
+        if batch_manifest.get('config') != cfg or len(batches) != cfg['batches']:
+            raise ValueError('incomplete/different actual batch plan')
+        rows, metrics = [], []
+        for index, batch in enumerate(batches):
+            name = reference_name(app, cfg, index)
+            target = folder/'batches'/f'{index+1:03d}'
+            if batch.get('index') != index+1 or batch.get('exitCode') != 0 or batch.get('reference') != name or batch.get('seed') != batch_seed(app,cfg,index):
+                raise ValueError('batch identity/seed/exit mismatch')
+            ref = reference.parent/name
+            if app in {'transformer','kmeans'} and load(ref/'manifest.json')['seed'] != batch['seed']:
+                raise ValueError('independent reference seed differs')
+            report = verify_numerical(target, ref, app, cfg['profile'],image_size=cfg.get('size'),scale=cfg if app=='kmeans' else None)
+            rows.extend(dict(row, batch=index+1) for row in report['rows'])
+            metrics.append(load(target/'metrics.json'))
+        report = {'result':'PASS','mismatch':0,'checkedElements':sum(r['elements'] for r in rows),'rows':rows}
+        combined = dict(workload=app, profile=size, baseProfile=cfg['profile'], batches=len(batches),
+                        result='PASS', mismatch=0, checkedElements=report['checkedElements'],
+                        maxAbsError=max((r['maxAbsError'] or 0) for r in rows),
+                        kernelLaunches=sum(m['kernelLaunches'] for m in metrics), batchMetrics=metrics)
+        if app == 'image':
+            combined.update(processed=len(batches), regions=sum(load(folder/b['directory']/'detection.json')['regions'] for b in batches))
+        elif app == 'kmeans':
+            combined.update(samplesPerBatch=metrics[0]['samples'], samples=sum(m['samples'] for m in metrics),
+                            iterations=sum(m['iterations'] for m in metrics), inertia=metrics[-1]['inertia'])
+        else:
+            base = PROFILES[app][cfg['profile']]
+            combined.update(layers=base['layers'], cacheLength=base['sequence']+base['decode'])
+        write(folder/'verification.json',report);write(folder/'metrics.json',combined)
+        return report
     m = load(folder / "metrics.json")
     cfg = PROFILES.get(app, {}).get(size, {})
+    if scale is not None:cfg=dict(cfg,**{k:scale[k] for k in ('samples','dimensions','clusters','iterations')})
+    if app == 'image' and image_size is not None:cfg=dict(cfg,size=image_size)
     rows = []
     if app == "transformer":
         shapes = load(folder / "tensor_shapes.json")
@@ -60,7 +96,7 @@ def verify_numerical(folder, reference, app, size):
         p = np.fromfile(folder / "attention_head0.f32", "<f4").reshape(cfg["sequence"], cfg["sequence"])
         if not np.isfinite(p).all() or np.max(np.abs(p.sum(1)-1)) > 2e-5 or np.any(np.triu(p, 1) != 0) or np.any(p < 0):
             raise ValueError("softmax/mask invariant failed")
-        stage = list(csv.DictReader((folder / "stage_checks.csv").open()))
+        stage = list(csv.DictReader((folder / "stage_checks.csv").read_text().splitlines()))
         if not stage or any(int(r["mismatch"]) for r in stage):
             raise ValueError("stage verification missing/failed")
     elif app == "kmeans":
@@ -76,10 +112,10 @@ def verify_numerical(folder, reference, app, size):
         if len(labels) != n or labels.shape != ref.shape or np.any(labels < 0) or np.any(labels >= k):
             raise ValueError("invalid labels")
         rows.append({"stage": "all-labels", "elements": n, "mismatch": int(np.count_nonzero(labels != ref)), "maxAbsError": int(np.max(np.abs(labels-ref)))})
-        counts = list(csv.DictReader((folder / "cluster_counts.csv").open()))
+        counts = list(csv.DictReader((folder / "cluster_counts.csv").read_text().splitlines()))
         if [int(r["count"]) for r in counts] != list(np.bincount(labels, minlength=k)) or sum(int(r["count"]) for r in counts) != n or m.get("assignedSamples") != n:
             raise ValueError("counts do not sum to N/match labels")
-        history = list(csv.DictReader((folder / "convergence.csv").open()))
+        history = list(csv.DictReader((folder / "convergence.csv").read_text().splitlines()))
         if len(history) != m["iterations"] or m["kernelLaunches"] != 5+3*len(history):
             raise ValueError("missing real iterations/launches")
         last = math.inf
@@ -101,7 +137,7 @@ def verify_numerical(folder, reference, app, size):
             raise ValueError('legacy operator suite failed/profile mismatch')
         names=['rmsnorm','layernorm','silu','gemm_gate_up','swiglu','ffn_output','rope_q','attention_probabilities','attention_output']
         for name in names:rows.append(compare(name,np.fromfile(reference/(name+'.f32'),'<f4'),np.fromfile(folder/(name+'.f32'),'<f4'),1e-4,1e-4))
-        stages=list(csv.DictReader((folder/'stage_checks.csv').open()))
+        stages=list(csv.DictReader((folder/'stage_checks.csv').read_text().splitlines()))
         if not stages or any(int(r['mismatch']) for r in stages):raise ValueError('legacy operator stage check failed')
     elif app == "api":
         cases = m.get('cases',[])
@@ -114,7 +150,7 @@ def verify_numerical(folder, reference, app, size):
     elif app == "image":
         if m.get("kernelLaunches") != 6 or m.get("mismatch") != 0 or m.get("result") != "PASS" or m.get("checkedElements", 0) < cfg["size"]**2:
             raise ValueError("image numerical evidence missing")
-        stages = list(csv.DictReader((folder / "stage_checks.csv").open()))
+        stages = list(csv.DictReader((folder / "stage_checks.csv").read_text().splitlines()))
         if {r['stage'] for r in stages} != {'gaussian','difference','sobel','threshold','erosion','opening','tile_counts'} or any(int(r["mismatch"]) or int(r["elements"]) <= 0 for r in stages):
             raise ValueError("image stages incomplete")
         for name in ("input.pgm", "reference.pgm", "mask.pgm", "overlay.ppm", "regions.csv", "detection.json"):
@@ -146,6 +182,21 @@ def verify_run(folder):
         path = (folder / name).resolve()
         if not path.is_relative_to(folder.resolve()) or not path.is_file() or sha(path) != digest:
             raise ValueError("missing/changed artifact: " + name)
+    if m.get('verification') == 'job':
+        summary=load(folder/'summary.json')
+        numerical=load(folder/'artifacts/verification.json')
+        if numerical.get('result') != 'PASS' or numerical.get('mismatch') != 0 or numerical.get('checkedElements',0) < 1:
+            raise ValueError('missing actual job numerical proof')
+        if m['mode']=='managed':
+            from .jobs import execution_summary
+            w,pod,lease=(load(folder/('platform/'+n+'.json')) for n in ('workload','pod','lease'))
+            status=w.get('status',{})
+            if status.get('podRef',{}).get('uid') != pod['metadata']['uid'] or lease['spec']['owner']['uid'] != w['metadata']['uid'] or status.get('allocationRef') != lease['metadata']['name']:
+                raise ValueError('job Workload/Pod/Lease identity mismatch')
+            if execution_summary(w,pod,lease)['result'] != 'PASS' or load(folder/'platform/own-claims-after.json')['items']:
+                raise ValueError('job execution/own resource cleanup failed')
+        if summary.get('result') != 'PASS':raise ValueError('job summary failed')
+        return summary
     numerical = load(folder / "artifacts/verification.json")
     metrics = load(folder / "artifacts/metrics.json")
     if numerical.get("result") != "PASS" or numerical.get("mismatch") != 0 or numerical.get("checkedElements", 0) <= 0 or metrics.get("result") != "PASS" or metrics.get("mismatch") != 0:

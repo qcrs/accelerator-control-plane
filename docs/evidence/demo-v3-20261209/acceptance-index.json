@@ -1,0 +1,269 @@
+{
+  "matrixDirectories": [
+    "docs/evidence/demo-v3-20261209/final-matrix/acceptance-matrix-20261209T092906-fc02",
+    "docs/evidence/demo-v3-20261209/final-matrix-mlu-2g-complete"
+  ],
+  "demoSummaries": [
+    "docs/evidence/demo-v3-20261209/demo-corex-summary.json",
+    "docs/evidence/demo-v3-20261209/demo-mlu-2g-summary.json"
+  ],
+  "scheduling": "docs/evidence/demo-v3-20261209/complete-competition",
+  "independentDocker": "docs/evidence/demo-v3-20261209/independent-docker-verified/acceptance-standalone-20261209T104225-1b0f",
+  "occupation": "docs/evidence/demo-v3-20261209/occupation-release/acceptance-occupation-20261209T102238-7463",
+  "checks": [
+    {
+      "id": "T01",
+      "name": "两端同版本启动",
+      "result": "PASS",
+      "detail": "最终镜像与持卡主机共享 CLI；三个独立 PTY、真实地址和唯一逻辑控制面",
+      "evidence": [
+        "docs/evidence/demo-v3-20261209/terminals/release/session.json",
+        "docs/evidence/demo-v3-20261209/images.json",
+        "docs/evidence/demo-v3-20261209/source-provenance.json",
+        "docs/evidence/demo-v3-20261209/cli-version-identity.json",
+        "docs/evidence/demo-v3-20261209/configure-idempotent.json"
+      ]
+    },
+    {
+      "id": "T02",
+      "name": "Direct 独立观察",
+      "result": "PASS",
+      "detail": "无 kubeconfig 且 PATH 无 kubectl；真实 HTTP/日志，物理工具缺失为 Unknown；宿主机工具另有原始输出",
+      "evidence": [
+        "docs/evidence/demo-v3-20261209/direct-no-kubectl/summary.json",
+        "docs/evidence/demo-v3-20261209/final-state/corex-physical.json",
+        "docs/evidence/demo-v3-20261209/final-state/mlu-physical.json"
+      ]
+    },
+    {
+      "id": "T03",
+      "name": "API",
+      "result": "PASS",
+      "detail": "两后端 Native/Standalone/Managed 共 6 组完整行为检查；未延长 API",
+      "evidence": [
+        "docs/evidence/demo-v3-20261209/final-matrix/acceptance-matrix-20261209T092906-fc02/summary.json",
+        "docs/evidence/demo-v3-20261209/final-matrix-mlu-2g-complete/summary.json"
+      ]
+    },
+    {
+      "id": "T04",
+      "name": "Transformer Demo",
+      "result": "PASS",
+      "detail": "两后端两模式多轮，逐批 Prefill/Decode/KV 独立全量验证，Hold=0；时长是目标并非 SLA",
+      "evidence": [
+        "docs/evidence/demo-v3-20261209/demo-corex-summary.json",
+        "docs/evidence/demo-v3-20261209/demo-mlu-2g-summary.json",
+        "docs/evidence/demo-v3-20261209/calibration.json"
+      ]
+    },
+    {
+      "id": "T05",
+      "name": "K-Means Demo",
+      "result": "PASS",
+      "detail": "N=5M D=32 K=256；CoreX 48 批 8 数据集循环，MLU 3 批；正常提前收敛并逐批校验",
+      "evidence": [
+        "docs/evidence/demo-v3-20261209/demo-complete-summary.json",
+        "docs/evidence/demo-v3-20261209/calibration.json"
+      ]
+    },
+    {
+      "id": "T06",
+      "name": "Image Demo",
+      "result": "PASS",
+      "detail": "CoreX 48×2048² / MLU 24×1024² 不同合成缺陷图，逐批数值与文件校验",
+      "evidence": [
+        "docs/evidence/demo-v3-20261209/demo-complete-summary.json",
+        "docs/evidence/demo-v3-20261209/calibration.json"
+      ]
+    },
+    {
+      "id": "T07",
+      "name": "双模式对照",
+      "result": "PASS",
+      "detail": "同业务二进制及参考；Standalone 无账本，Managed 注入及 UID 对应；另有独立 Docker Server 完整验收",
+      "evidence": [
+        "docs/evidence/demo-v3-20261209/application-reuse.json",
+        "docs/evidence/demo-v3-20261209/independent-docker-verified/acceptance-standalone-20261209T104225-1b0f/summary.json"
+      ]
+    },
+    {
+      "id": "T08",
+      "name": "无匹配本地设备",
+      "result": "PASS",
+      "detail": "Client 不挂设备/SDK/Socket；K8s allocatable 与原生物理探测分开，Auto 真实选择 Remote",
+      "evidence": [
+        "docs/evidence/demo-v3-20261209/terminals/release/client-A-page-4.txt",
+        "docs/evidence/demo-v3-20261209/final-state/nodes.json",
+        "docs/evidence/demo-v3-20261209/final-matrix/acceptance-matrix-20261209T092906-fc02/summary.json"
+      ]
+    },
+    {
+      "id": "T09",
+      "name": "多任务竞争",
+      "result": "PASS",
+      "detail": "两个后端各完成真实 A 活跃、B Pending 无 Pod、A 释放后 B 自动接续、数值及自身回收",
+      "evidence": [
+        "docs/evidence/demo-v3-20261209/complete-competition/summary.json",
+        "docs/evidence/demo-v3-20261209/live-competition/B-pending.json",
+        "docs/evidence/demo-v3-20261209/mlu-scheduling-release/acceptance-scheduling-demo-20261209T102342-83fb/summary.json"
+      ]
+    },
+    {
+      "id": "T10",
+      "name": "异构独立并行",
+      "result": "PASS",
+      "detail": "真实 CoreX/MLU 同时 Running、有 Session 和应用同步事件；任务与输出分离",
+      "evidence": [
+        "docs/evidence/demo-v3-20261209/heterogeneous-live/summary.json"
+      ]
+    },
+    {
+      "id": "T11",
+      "name": "外部会话占用",
+      "result": "PASS",
+      "detail": "真实 Standalone Session → UntrackedSessions → Managed 等待无 Pod → 释放恢复",
+      "evidence": [
+        "docs/evidence/demo-v3-20261209/occupation-release/acceptance-occupation-20261209T102238-7463/summary.json"
+      ]
+    },
+    {
+      "id": "T12",
+      "name": "通用任务",
+      "result": "PASS",
+      "detail": "两后端无 DEMO_EVENT 兼容镜像真实计算，退出 0/Lease Released；平台数值状态 N/A",
+      "evidence": [
+        "docs/evidence/demo-v3-20261209/custom-jobs-verified/summary.json",
+        "docs/evidence/demo-v3-20261209/custom-jobs-verified/resume-cli.log"
+      ]
+    },
+    {
+      "id": "T13",
+      "name": "恢复与取消",
+      "result": "PASS",
+      "detail": "两个 Client 实际提交、Q 后继续、重新进入恢复；Pending/Running UID 取消及无关 MLU 保留",
+      "evidence": [
+        "docs/evidence/demo-v3-20261209/terminal-cancel/summary.json",
+        "docs/evidence/demo-v3-20261209/pending-cancel/summary.json",
+        "docs/evidence/demo-v3-20261209/recovery-cli/summary.json"
+      ]
+    },
+    {
+      "id": "T14",
+      "name": "日志与结果",
+      "result": "PASS",
+      "detail": "实际 Pod UID 日志跟随/暂停/筛选/原文导出，结果逐文件 hash 相同；已完成任务重新采集",
+      "evidence": [
+        "docs/evidence/demo-v3-20261209/terminal-cancel/log-export.json",
+        "docs/evidence/demo-v3-20261209/logs-results.json",
+        "docs/evidence/demo-v3-20261209/custom-jobs-verified/application-follow.log"
+      ]
+    },
+    {
+      "id": "T15",
+      "name": "宽窄终端与 Docker TTY",
+      "result": "PASS",
+      "detail": "最终版本 132×42/80×24 PTY、中英双语与英文；取消结果和完整换行输出地址可见",
+      "evidence": [
+        "docs/evidence/demo-v3-20261209/terminals/release/session.json",
+        "docs/evidence/demo-v3-20261209/final-layout/summary.json",
+        "docs/evidence/demo-v3-20261209/terminal-cancel/summary.json"
+      ]
+    },
+    {
+      "id": "T16",
+      "name": "真实失败与异常",
+      "result": "PASS",
+      "detail": "真实 URL 拒绝、日志缺失、1GiB 分配拒绝、短任务漏采和 custom 首次失败全部保留；无数值假 PASS",
+      "evidence": [
+        "docs/evidence/demo-v3-20261209/negative-observation/summary.json",
+        "docs/evidence/demo-v3-20261209/mlu-device-budget/summary.json",
+        "docs/evidence/demo-v3-20261209/final-matrix-mlu-2g-complete/summary.json",
+        "docs/evidence/demo-v3-20261209/demo-mlu-summary.json"
+      ]
+    },
+    {
+      "id": "T17",
+      "name": "最终回收",
+      "result": "PASS",
+      "detail": "全命名空间无活跃 Workload/Lease/Claim，双 Runtime 新鲜、S0/R0/A1、cleanupErrors=0",
+      "evidence": [
+        "docs/evidence/demo-v3-20261209/final-state/summary.json"
+      ]
+    }
+  ],
+  "software": {
+    "result": "PASS",
+    "checks": [
+      {
+        "name": "Python host",
+        "result": "PASS",
+        "tests": 82,
+        "evidence": "docs/evidence/demo-v3-20261209/python-v3-final.log"
+      },
+      {
+        "name": "Python restricted final CLI image",
+        "result": "PASS",
+        "tests": 82,
+        "image": "accelerator-demo-cli:demo-v3-20261209-final",
+        "evidence": "docs/evidence/demo-v3-20261209/container-python-tests-final.log"
+      },
+      {
+        "name": "make verify",
+        "result": "PASS",
+        "evidence": "docs/evidence/demo-v3-20261209/make-verify.log"
+      },
+      {
+        "name": "Go race",
+        "result": "PASS",
+        "evidence": "docs/evidence/demo-v3-20261209/go-race.log"
+      },
+      {
+        "name": "real envtest",
+        "result": "PASS",
+        "evidence": "docs/evidence/demo-v3-20261209/envtest-real.log"
+      },
+      {
+        "name": "final image build",
+        "result": "PASS",
+        "evidence": "docs/evidence/demo-v3-20261209/final-cli-image-build.log"
+      }
+    ]
+  },
+  "baseline": "docs/evidence/demo-v3-20261209/baseline.json",
+  "images": "docs/evidence/demo-v3-20261209/images.json",
+  "calibration": "docs/evidence/demo-v3-20261209/calibration.json",
+  "finalState": "docs/evidence/demo-v3-20261209/final-state/summary.json",
+  "operators": "results/operator-regression-20261209T104316",
+  "boundaries": [
+    {
+      "name": "真实跨物理主机",
+      "result": "BLOCKED",
+      "reason": "仅一台持卡主机；本轮验收为同机容器隔离 TCP，多窗口模拟两端"
+    },
+    {
+      "name": "Device Plugin LocalOnly",
+      "result": "SKIP",
+      "reason": "当前节点无匹配 K8s allocatable；保留既有 LocalOnly 语义，Auto 实测 Remote"
+    },
+    {
+      "name": "30–90 秒连续计算目标",
+      "result": "PARTIAL",
+      "reason": "记录逐批真实计算区间之和和间隔；部分 CoreX Managed 任务较快，未用等待补足"
+    },
+    {
+      "name": "完整模型/任意框架/分布式与性能基准",
+      "result": "OUT OF SCOPE",
+      "reason": "按 V3 不实施"
+    }
+  ],
+  "failureEvidence": [
+    "docs/evidence/demo-v3-20261209/prototype-regression-interrupted.json",
+    "docs/evidence/demo-v3-20261209/demo-mlu-summary.json",
+    "docs/evidence/demo-v3-20261209/real-scheduling.log",
+    "docs/evidence/demo-v3-20261209/occupation.log",
+    "docs/evidence/demo-v3-20261209/independent-docker.log",
+    "docs/evidence/demo-v3-20261209/terminal-cancel-initial",
+    "docs/evidence/demo-v3-20261209/terminal-cancel-detach-proof",
+    "docs/evidence/demo-v3-20261209/final-matrix-mlu-2g"
+  ]
+}
