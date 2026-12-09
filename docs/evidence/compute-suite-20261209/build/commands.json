@@ -1,0 +1,168 @@
+[
+  {
+    "label": "image-cpu-build",
+    "command": [
+      "g++",
+      "-std=c++11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Wno-unused-function",
+      "/home/lvtong/vGPU/vGPU/accelerator-control-plane/examples/compute-suite/image_cpu.cpp",
+      "-o",
+      "/tmp/compute-demo-20261209/build/image-cpu"
+    ]
+  },
+  {
+    "label": "image-mlu-build",
+    "command": [
+      "/usr/local/neuware/bin/cncc",
+      "-std=c++11",
+      "-isystem",
+      "/usr/include/c++/11",
+      "-isystem",
+      "/usr/include/aarch64-linux-gnu/c++/11",
+      "-isystem",
+      "/usr/include/c++/11/backward",
+      "--bang-mlu-arch=mtp_372",
+      "/home/lvtong/vGPU/vGPU/accelerator-control-plane/examples/compute-suite/image.mlu",
+      "-L/usr/lib/gcc/aarch64-linux-gnu/11",
+      "-lstdc++",
+      "-lm",
+      "-o",
+      "/tmp/compute-demo-20261209/build/image-mlu"
+    ]
+  },
+  {
+    "label": "image-corex-compile",
+    "command": [
+      "/usr/local/corex-4.4.0/bin/clang++",
+      "-std=c++11",
+      "-x",
+      "ivcore",
+      "--cuda-path=/usr/local/corex-4.4.0",
+      "-I/usr/local/corex-4.4.0/include",
+      "-isystem",
+      "/usr/include/c++/11",
+      "-isystem",
+      "/usr/include/aarch64-linux-gnu/c++/11",
+      "-isystem",
+      "/usr/include/c++/11/backward",
+      "-c",
+      "/home/lvtong/vGPU/vGPU/accelerator-control-plane/examples/compute-suite/image.cu",
+      "-o",
+      "/tmp/compute-demo-20261209/build/image-corex.o"
+    ]
+  },
+  {
+    "label": "image-corex-native-link",
+    "command": [
+      "g++",
+      "/tmp/compute-demo-20261209/build/image-corex.o",
+      "-L/usr/local/corex-4.4.0/lib64",
+      "-lcudart",
+      "-pthread",
+      "-lm",
+      "-Wl,-rpath,/usr/local/corex-4.4.0/lib64",
+      "-o",
+      "/tmp/compute-demo-20261209/build/image-corex-native"
+    ]
+  },
+  {
+    "label": "image-corex-remote-link",
+    "command": [
+      "g++",
+      "/tmp/compute-demo-20261209/build/image-corex.o",
+      "-L/tmp/pointcloud-demo-20261209/runtime/corex-lib",
+      "-lcorex_remote_cudart",
+      "-pthread",
+      "-lm",
+      "-Wl,-rpath,/tmp/pointcloud-demo-20261209/runtime/corex-lib",
+      "-o",
+      "/tmp/compute-demo-20261209/build/image-corex-remote"
+    ]
+  },
+  {
+    "label": "operators-cpu-build",
+    "command": [
+      "g++",
+      "-std=c++11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Wno-unused-function",
+      "/home/lvtong/vGPU/vGPU/accelerator-control-plane/examples/compute-suite/operators_cpu.cpp",
+      "-o",
+      "/tmp/compute-demo-20261209/build/operators-cpu"
+    ]
+  },
+  {
+    "label": "operators-mlu-build",
+    "command": [
+      "/usr/local/neuware/bin/cncc",
+      "-std=c++11",
+      "-isystem",
+      "/usr/include/c++/11",
+      "-isystem",
+      "/usr/include/aarch64-linux-gnu/c++/11",
+      "-isystem",
+      "/usr/include/c++/11/backward",
+      "--bang-mlu-arch=mtp_372",
+      "/home/lvtong/vGPU/vGPU/accelerator-control-plane/examples/compute-suite/operators.mlu",
+      "-L/usr/lib/gcc/aarch64-linux-gnu/11",
+      "-lstdc++",
+      "-lm",
+      "-o",
+      "/tmp/compute-demo-20261209/build/operators-mlu"
+    ]
+  },
+  {
+    "label": "operators-corex-compile",
+    "command": [
+      "/usr/local/corex-4.4.0/bin/clang++",
+      "-std=c++11",
+      "-x",
+      "ivcore",
+      "--cuda-path=/usr/local/corex-4.4.0",
+      "-I/usr/local/corex-4.4.0/include",
+      "-isystem",
+      "/usr/include/c++/11",
+      "-isystem",
+      "/usr/include/aarch64-linux-gnu/c++/11",
+      "-isystem",
+      "/usr/include/c++/11/backward",
+      "-c",
+      "/home/lvtong/vGPU/vGPU/accelerator-control-plane/examples/compute-suite/operators.cu",
+      "-o",
+      "/tmp/compute-demo-20261209/build/operators-corex.o"
+    ]
+  },
+  {
+    "label": "operators-corex-native-link",
+    "command": [
+      "g++",
+      "/tmp/compute-demo-20261209/build/operators-corex.o",
+      "-L/usr/local/corex-4.4.0/lib64",
+      "-lcudart",
+      "-pthread",
+      "-lm",
+      "-Wl,-rpath,/usr/local/corex-4.4.0/lib64",
+      "-o",
+      "/tmp/compute-demo-20261209/build/operators-corex-native"
+    ]
+  },
+  {
+    "label": "operators-corex-remote-link",
+    "command": [
+      "g++",
+      "/tmp/compute-demo-20261209/build/operators-corex.o",
+      "-L/tmp/pointcloud-demo-20261209/runtime/corex-lib",
+      "-lcorex_remote_cudart",
+      "-pthread",
+      "-lm",
+      "-Wl,-rpath,/tmp/pointcloud-demo-20261209/runtime/corex-lib",
+      "-o",
+      "/tmp/compute-demo-20261209/build/operators-corex-remote"
+    ]
+  }
+]

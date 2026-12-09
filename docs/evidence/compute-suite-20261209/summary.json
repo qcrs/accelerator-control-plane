@@ -1,0 +1,46 @@
+{
+  "result": "PASS",
+  "createdAt": "2026-12-09T02:45:35.187075+00:00",
+  "deviceExecutions": 24,
+  "independentTensorElements": 35883144,
+  "maxIndependentAbsError": 2.6226043701171875e-06,
+  "nativeRemoteByteIdentical": true,
+  "imageDimensions": [
+    1024,
+    1024
+  ],
+  "normalizationDimensions": [
+    2048,
+    1024
+  ],
+  "attentionQKVDimensions": [
+    2,
+    4,
+    256,
+    32
+  ],
+  "inspection": {
+    "regions": 3,
+    "foregroundPixels": 24661,
+    "input": "generated inspection fixture",
+    "maskIoU": 0.958801
+  },
+  "scope": "same physical ARM host; independent TCP; remote client /dev and vendor SDKs hidden; no k3s validation",
+  "sourceDirectory": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/examples/compute-suite",
+  "artifactSources": {
+    "operators_cpu.cpp": "c4eb39ddb90d629344c85adcd67adec2c7593f4d2fd3e86002838dd77408976b",
+    "build.py": "f83edaeede2d59ea849285b0cc564cf230bb41932eb728d8cfa3a9eb95d04a3f",
+    "operators.cu": "4979b137b9e08f042609eeccdec1483f0bfda4130c8b5cd273d1c8a2dab597cc",
+    "operators_app.h": "f491cce53d5c10b57944f4b80e1e1b88448bf2f693698fa9d876dee82a83faee",
+    "verify.py": "e4151722f0a15e00822a88c37ab75f8b343ffc46bc820a702122ff30ac9d6515",
+    "presentation.py": "6d2050f43557792c4d0fc0c55d255c8e1de8a5a90e3441648826d11671a0a945",
+    "operators.mlu": "d6e05fb31fa7134d0ca917ae0a69a1759f3fe496e2d6eb40259e306fd7c82ffe",
+    "audit.py": "74296ee2237d324918f70b87bccd081392bdddc5e9cd2fd2ebec98bb4cd84267",
+    "render.py": "2ea9f81213050835d94b0285f5424bbffa214ae3123fe056ba3e87dc09f63f41",
+    "image.mlu": "7e6e740ba7bad2983cd9cc83c2cb29a01945bf9233dadc48004575705c75f496",
+    "common.h": "4715b402c3f8523a07f0d0efe15b3f14898cb4003051dd01c78418e2e021028b",
+    "image_cpu.cpp": "27b9ba2b9dcb41ec521c8a69fd1ac8559d2ab4a36cdb2513dbc325fa79813711",
+    "image_app.h": "fce704ea1c339ceb526a2f81abf136338032250cf480157c106b3b6e948d97ac",
+    "image.cu": "ac650d928e3528efdff6e5bd6103763b2c889355b03d81a332cc0f3025665340"
+  }
+}

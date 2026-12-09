@@ -1,0 +1,674 @@
+{
+  "result": "PASS",
+  "scope": "same physical ARM host; independent TCP; remote client /dev and vendor SDKs hidden; no k3s validation",
+  "sources": {
+    "operators_cpu.cpp": "c4eb39ddb90d629344c85adcd67adec2c7593f4d2fd3e86002838dd77408976b",
+    "build.py": "f83edaeede2d59ea849285b0cc564cf230bb41932eb728d8cfa3a9eb95d04a3f",
+    "operators.cu": "4979b137b9e08f042609eeccdec1483f0bfda4130c8b5cd273d1c8a2dab597cc",
+    "operators_app.h": "f491cce53d5c10b57944f4b80e1e1b88448bf2f693698fa9d876dee82a83faee",
+    "verify.py": "e4151722f0a15e00822a88c37ab75f8b343ffc46bc820a702122ff30ac9d6515",
+    "operators.mlu": "d6e05fb31fa7134d0ca917ae0a69a1759f3fe496e2d6eb40259e306fd7c82ffe",
+    "render.py": "2ea9f81213050835d94b0285f5424bbffa214ae3123fe056ba3e87dc09f63f41",
+    "image.mlu": "7e6e740ba7bad2983cd9cc83c2cb29a01945bf9233dadc48004575705c75f496",
+    "common.h": "4715b402c3f8523a07f0d0efe15b3f14898cb4003051dd01c78418e2e021028b",
+    "image_cpu.cpp": "27b9ba2b9dcb41ec521c8a69fd1ac8559d2ab4a36cdb2513dbc325fa79813711",
+    "image_app.h": "fce704ea1c339ceb526a2f81abf136338032250cf480157c106b3b6e948d97ac",
+    "image.cu": "ac650d928e3528efdff6e5bd6103763b2c889355b03d81a332cc0f3025665340"
+  },
+  "backends": {
+    "corex": {
+      "result": "PASS",
+      "cases": [
+        {
+          "name": "image-smoke",
+          "mode": "native",
+          "command": [
+            "/tmp/compute-demo-20261209/build/image-corex-native",
+            "--size",
+            "64",
+            "--out",
+            "/tmp/compute-demo-20261209/hardware/corex/native-image-smoke"
+          ],
+          "binarySha256": "801a62f8014d2311ab54cdb94bacd5e459ea253991d0405a74caad26366a8b00",
+          "result": "PASS",
+          "returncode": 0,
+          "metrics": {
+            "workload": "reference_image_inspection",
+            "backend": "COREX",
+            "checkedElements": 24580,
+            "mismatch": 0,
+            "maxAbsError": 0,
+            "kernelLaunches": 6,
+            "dimensions": "64x64",
+            "result": "PASS"
+          }
+        },
+        {
+          "name": "operators-smoke",
+          "mode": "native",
+          "command": [
+            "/tmp/compute-demo-20261209/build/operators-corex-native",
+            "--profile",
+            "smoke",
+            "--out",
+            "/tmp/compute-demo-20261209/hardware/corex/native-operators-smoke"
+          ],
+          "binarySha256": "1e8f9866101b37a8944b5ce0995e953167987ec0d35682cb236712f129c9d981",
+          "result": "PASS",
+          "returncode": 0,
+          "metrics": {
+            "workload": "llm_operator_suite",
+            "backend": "COREX",
+            "checkedElements": 26857,
+            "mismatch": 0,
+            "maxAbsError": 7.15256e-07,
+            "kernelLaunches": 12,
+            "dimensions": "smoke norm=17x64 attention=1x2x17x16",
+            "result": "PASS"
+          }
+        },
+        {
+          "name": "image-medium",
+          "mode": "native",
+          "command": [
+            "/tmp/compute-demo-20261209/build/image-corex-native",
+            "--size",
+            "512",
+            "--out",
+            "/tmp/compute-demo-20261209/hardware/corex/native-image-medium"
+          ],
+          "binarySha256": "801a62f8014d2311ab54cdb94bacd5e459ea253991d0405a74caad26366a8b00",
+          "result": "PASS",
+          "returncode": 0,
+          "metrics": {
+            "workload": "reference_image_inspection",
+            "backend": "COREX",
+            "checkedElements": 1573120,
+            "mismatch": 0,
+            "maxAbsError": 0,
+            "kernelLaunches": 6,
+            "dimensions": "512x512",
+            "result": "PASS"
+          }
+        },
+        {
+          "name": "operators-medium",
+          "mode": "native",
+          "command": [
+            "/tmp/compute-demo-20261209/build/operators-corex-native",
+            "--profile",
+            "medium",
+            "--out",
+            "/tmp/compute-demo-20261209/hardware/corex/native-operators-medium"
+          ],
+          "binarySha256": "1e8f9866101b37a8944b5ce0995e953167987ec0d35682cb236712f129c9d981",
+          "result": "PASS",
+          "returncode": 0,
+          "metrics": {
+            "workload": "llm_operator_suite",
+            "backend": "COREX",
+            "checkedElements": 1885729,
+            "mismatch": 0,
+            "maxAbsError": 2.14577e-06,
+            "kernelLaunches": 12,
+            "dimensions": "medium norm=1024x512 attention=1x4x128x32",
+            "result": "PASS"
+          }
+        },
+        {
+          "name": "image-large",
+          "mode": "native",
+          "command": [
+            "/tmp/compute-demo-20261209/build/image-corex-native",
+            "--size",
+            "1024",
+            "--out",
+            "/tmp/compute-demo-20261209/hardware/corex/native-image-large"
+          ],
+          "binarySha256": "801a62f8014d2311ab54cdb94bacd5e459ea253991d0405a74caad26366a8b00",
+          "result": "PASS",
+          "returncode": 0,
+          "metrics": {
+            "workload": "reference_image_inspection",
+            "backend": "COREX",
+            "checkedElements": 6292480,
+            "mismatch": 0,
+            "maxAbsError": 0,
+            "kernelLaunches": 6,
+            "dimensions": "1024x1024",
+            "result": "PASS"
+          }
+        },
+        {
+          "name": "operators-large",
+          "mode": "native",
+          "command": [
+            "/tmp/compute-demo-20261209/build/operators-corex-native",
+            "--profile",
+            "large",
+            "--out",
+            "/tmp/compute-demo-20261209/hardware/corex/native-operators-large"
+          ],
+          "binarySha256": "1e8f9866101b37a8944b5ce0995e953167987ec0d35682cb236712f129c9d981",
+          "result": "PASS",
+          "returncode": 0,
+          "metrics": {
+            "workload": "llm_operator_suite",
+            "backend": "COREX",
+            "checkedElements": 7787041,
+            "mismatch": 0,
+            "maxAbsError": 2.6226e-06,
+            "kernelLaunches": 12,
+            "dimensions": "large norm=2048x1024 attention=2x4x256x32",
+            "result": "PASS"
+          }
+        },
+        {
+          "name": "image-smoke",
+          "mode": "remote",
+          "command": [
+            "bash",
+            "/home/lvtong/vGPU/vGPU/accelerator-control-plane/examples/pointcloud/isolated-client.sh",
+            "/tmp/compute-demo-20261209/build/image-corex-remote",
+            "--size",
+            "64",
+            "--out",
+            "/tmp/compute-demo-20261209/hardware/corex/remote-image-smoke"
+          ],
+          "binarySha256": "2fd6a9ce221487a6e6bc5f5368b7cd6c8572ce8ac043970c7b6bdeb0cb85ca8e",
+          "result": "PASS",
+          "returncode": 0,
+          "metrics": {
+            "workload": "reference_image_inspection",
+            "backend": "COREX",
+            "checkedElements": 24580,
+            "mismatch": 0,
+            "maxAbsError": 0,
+            "kernelLaunches": 6,
+            "dimensions": "64x64",
+            "result": "PASS"
+          }
+        },
+        {
+          "name": "operators-smoke",
+          "mode": "remote",
+          "command": [
+            "bash",
+            "/home/lvtong/vGPU/vGPU/accelerator-control-plane/examples/pointcloud/isolated-client.sh",
+            "/tmp/compute-demo-20261209/build/operators-corex-remote",
+            "--profile",
+            "smoke",
+            "--out",
+            "/tmp/compute-demo-20261209/hardware/corex/remote-operators-smoke"
+          ],
+          "binarySha256": "d498e659c6cde79f59a70bc3229a0dba5928d417ca421a9e4ab4c44cd43a710e",
+          "result": "PASS",
+          "returncode": 0,
+          "metrics": {
+            "workload": "llm_operator_suite",
+            "backend": "COREX",
+            "checkedElements": 26857,
+            "mismatch": 0,
+            "maxAbsError": 7.15256e-07,
+            "kernelLaunches": 12,
+            "dimensions": "smoke norm=17x64 attention=1x2x17x16",
+            "result": "PASS"
+          }
+        },
+        {
+          "name": "image-medium",
+          "mode": "remote",
+          "command": [
+            "bash",
+            "/home/lvtong/vGPU/vGPU/accelerator-control-plane/examples/pointcloud/isolated-client.sh",
+            "/tmp/compute-demo-20261209/build/image-corex-remote",
+            "--size",
+            "512",
+            "--out",
+            "/tmp/compute-demo-20261209/hardware/corex/remote-image-medium"
+          ],
+          "binarySha256": "2fd6a9ce221487a6e6bc5f5368b7cd6c8572ce8ac043970c7b6bdeb0cb85ca8e",
+          "result": "PASS",
+          "returncode": 0,
+          "metrics": {
+            "workload": "reference_image_inspection",
+            "backend": "COREX",
+            "checkedElements": 1573120,
+            "mismatch": 0,
+            "maxAbsError": 0,
+            "kernelLaunches": 6,
+            "dimensions": "512x512",
+            "result": "PASS"
+          }
+        },
+        {
+          "name": "operators-medium",
+          "mode": "remote",
+          "command": [
+            "bash",
+            "/home/lvtong/vGPU/vGPU/accelerator-control-plane/examples/pointcloud/isolated-client.sh",
+            "/tmp/compute-demo-20261209/build/operators-corex-remote",
+            "--profile",
+            "medium",
+            "--out",
+            "/tmp/compute-demo-20261209/hardware/corex/remote-operators-medium"
+          ],
+          "binarySha256": "d498e659c6cde79f59a70bc3229a0dba5928d417ca421a9e4ab4c44cd43a710e",
+          "result": "PASS",
+          "returncode": 0,
+          "metrics": {
+            "workload": "llm_operator_suite",
+            "backend": "COREX",
+            "checkedElements": 1885729,
+            "mismatch": 0,
+            "maxAbsError": 2.14577e-06,
+            "kernelLaunches": 12,
+            "dimensions": "medium norm=1024x512 attention=1x4x128x32",
+            "result": "PASS"
+          }
+        },
+        {
+          "name": "image-large",
+          "mode": "remote",
+          "command": [
+            "bash",
+            "/home/lvtong/vGPU/vGPU/accelerator-control-plane/examples/pointcloud/isolated-client.sh",
+            "/tmp/compute-demo-20261209/build/image-corex-remote",
+            "--size",
+            "1024",
+            "--out",
+            "/tmp/compute-demo-20261209/hardware/corex/remote-image-large"
+          ],
+          "binarySha256": "2fd6a9ce221487a6e6bc5f5368b7cd6c8572ce8ac043970c7b6bdeb0cb85ca8e",
+          "result": "PASS",
+          "returncode": 0,
+          "metrics": {
+            "workload": "reference_image_inspection",
+            "backend": "COREX",
+            "checkedElements": 6292480,
+            "mismatch": 0,
+            "maxAbsError": 0,
+            "kernelLaunches": 6,
+            "dimensions": "1024x1024",
+            "result": "PASS"
+          }
+        },
+        {
+          "name": "operators-large",
+          "mode": "remote",
+          "command": [
+            "bash",
+            "/home/lvtong/vGPU/vGPU/accelerator-control-plane/examples/pointcloud/isolated-client.sh",
+            "/tmp/compute-demo-20261209/build/operators-corex-remote",
+            "--profile",
+            "large",
+            "--out",
+            "/tmp/compute-demo-20261209/hardware/corex/remote-operators-large"
+          ],
+          "binarySha256": "d498e659c6cde79f59a70bc3229a0dba5928d417ca421a9e4ab4c44cd43a710e",
+          "result": "PASS",
+          "returncode": 0,
+          "metrics": {
+            "workload": "llm_operator_suite",
+            "backend": "COREX",
+            "checkedElements": 7787041,
+            "mismatch": 0,
+            "maxAbsError": 2.6226e-06,
+            "kernelLaunches": 12,
+            "dimensions": "large norm=2048x1024 attention=2x4x256x32",
+            "result": "PASS"
+          }
+        }
+      ],
+      "serverSha256": "bad107a9e0fc5677d682b9ba902c3a3f86c36e61da136fd755519450c0ce19df",
+      "serverContainsApplicationKernels": false,
+      "serverPid": 249670,
+      "endpoint": "127.0.0.1:54269",
+      "observationBefore": {
+        "schemaVersion": 1,
+        "driver": "corex-remote",
+        "healthy": true,
+        "capacity": 1,
+        "activeSessions": 0,
+        "cleanupErrors": 0
+      },
+      "observationAfter": {
+        "schemaVersion": 1,
+        "driver": "corex-remote",
+        "healthy": true,
+        "capacity": 1,
+        "activeSessions": 0,
+        "cleanupErrors": 0
+      },
+      "cleanupConfirmed": true,
+      "serverExitCode": -15
+    },
+    "mlu": {
+      "result": "PASS",
+      "cases": [
+        {
+          "name": "image-smoke",
+          "mode": "native",
+          "command": [
+            "/tmp/compute-demo-20261209/build/image-mlu",
+            "--size",
+            "64",
+            "--out",
+            "/tmp/compute-demo-20261209/hardware/mlu/native-image-smoke"
+          ],
+          "binarySha256": "53bb6e8823ceaeac3683ae5fac445b2323dd2c7eef58ce7935a2884787f675a5",
+          "result": "PASS",
+          "returncode": 0,
+          "metrics": {
+            "workload": "reference_image_inspection",
+            "backend": "MLU",
+            "checkedElements": 24580,
+            "mismatch": 0,
+            "maxAbsError": 0,
+            "kernelLaunches": 6,
+            "dimensions": "64x64",
+            "result": "PASS"
+          }
+        },
+        {
+          "name": "operators-smoke",
+          "mode": "native",
+          "command": [
+            "/tmp/compute-demo-20261209/build/operators-mlu",
+            "--profile",
+            "smoke",
+            "--out",
+            "/tmp/compute-demo-20261209/hardware/mlu/native-operators-smoke"
+          ],
+          "binarySha256": "10444a79ef46d4dd29eacd8b161b8d7aa3d5c8c657fad80c3c3bb4f98e80e1ec",
+          "result": "PASS",
+          "returncode": 0,
+          "metrics": {
+            "workload": "llm_operator_suite",
+            "backend": "MLU",
+            "checkedElements": 26857,
+            "mismatch": 0,
+            "maxAbsError": 0,
+            "kernelLaunches": 12,
+            "dimensions": "smoke norm=17x64 attention=1x2x17x16",
+            "result": "PASS"
+          }
+        },
+        {
+          "name": "image-medium",
+          "mode": "native",
+          "command": [
+            "/tmp/compute-demo-20261209/build/image-mlu",
+            "--size",
+            "512",
+            "--out",
+            "/tmp/compute-demo-20261209/hardware/mlu/native-image-medium"
+          ],
+          "binarySha256": "53bb6e8823ceaeac3683ae5fac445b2323dd2c7eef58ce7935a2884787f675a5",
+          "result": "PASS",
+          "returncode": 0,
+          "metrics": {
+            "workload": "reference_image_inspection",
+            "backend": "MLU",
+            "checkedElements": 1573120,
+            "mismatch": 0,
+            "maxAbsError": 0,
+            "kernelLaunches": 6,
+            "dimensions": "512x512",
+            "result": "PASS"
+          }
+        },
+        {
+          "name": "operators-medium",
+          "mode": "native",
+          "command": [
+            "/tmp/compute-demo-20261209/build/operators-mlu",
+            "--profile",
+            "medium",
+            "--out",
+            "/tmp/compute-demo-20261209/hardware/mlu/native-operators-medium"
+          ],
+          "binarySha256": "10444a79ef46d4dd29eacd8b161b8d7aa3d5c8c657fad80c3c3bb4f98e80e1ec",
+          "result": "PASS",
+          "returncode": 0,
+          "metrics": {
+            "workload": "llm_operator_suite",
+            "backend": "MLU",
+            "checkedElements": 1885729,
+            "mismatch": 0,
+            "maxAbsError": 0,
+            "kernelLaunches": 12,
+            "dimensions": "medium norm=1024x512 attention=1x4x128x32",
+            "result": "PASS"
+          }
+        },
+        {
+          "name": "image-large",
+          "mode": "native",
+          "command": [
+            "/tmp/compute-demo-20261209/build/image-mlu",
+            "--size",
+            "1024",
+            "--out",
+            "/tmp/compute-demo-20261209/hardware/mlu/native-image-large"
+          ],
+          "binarySha256": "53bb6e8823ceaeac3683ae5fac445b2323dd2c7eef58ce7935a2884787f675a5",
+          "result": "PASS",
+          "returncode": 0,
+          "metrics": {
+            "workload": "reference_image_inspection",
+            "backend": "MLU",
+            "checkedElements": 6292480,
+            "mismatch": 0,
+            "maxAbsError": 0,
+            "kernelLaunches": 6,
+            "dimensions": "1024x1024",
+            "result": "PASS"
+          }
+        },
+        {
+          "name": "operators-large",
+          "mode": "native",
+          "command": [
+            "/tmp/compute-demo-20261209/build/operators-mlu",
+            "--profile",
+            "large",
+            "--out",
+            "/tmp/compute-demo-20261209/hardware/mlu/native-operators-large"
+          ],
+          "binarySha256": "10444a79ef46d4dd29eacd8b161b8d7aa3d5c8c657fad80c3c3bb4f98e80e1ec",
+          "result": "PASS",
+          "returncode": 0,
+          "metrics": {
+            "workload": "llm_operator_suite",
+            "backend": "MLU",
+            "checkedElements": 7787041,
+            "mismatch": 0,
+            "maxAbsError": 0,
+            "kernelLaunches": 12,
+            "dimensions": "large norm=2048x1024 attention=2x4x256x32",
+            "result": "PASS"
+          }
+        },
+        {
+          "name": "image-smoke",
+          "mode": "remote",
+          "command": [
+            "bash",
+            "/home/lvtong/vGPU/vGPU/accelerator-control-plane/examples/pointcloud/isolated-client.sh",
+            "/tmp/compute-demo-20261209/build/image-mlu",
+            "--size",
+            "64",
+            "--out",
+            "/tmp/compute-demo-20261209/hardware/mlu/remote-image-smoke"
+          ],
+          "binarySha256": "53bb6e8823ceaeac3683ae5fac445b2323dd2c7eef58ce7935a2884787f675a5",
+          "result": "PASS",
+          "returncode": 0,
+          "metrics": {
+            "workload": "reference_image_inspection",
+            "backend": "MLU",
+            "checkedElements": 24580,
+            "mismatch": 0,
+            "maxAbsError": 0,
+            "kernelLaunches": 6,
+            "dimensions": "64x64",
+            "result": "PASS"
+          }
+        },
+        {
+          "name": "operators-smoke",
+          "mode": "remote",
+          "command": [
+            "bash",
+            "/home/lvtong/vGPU/vGPU/accelerator-control-plane/examples/pointcloud/isolated-client.sh",
+            "/tmp/compute-demo-20261209/build/operators-mlu",
+            "--profile",
+            "smoke",
+            "--out",
+            "/tmp/compute-demo-20261209/hardware/mlu/remote-operators-smoke"
+          ],
+          "binarySha256": "10444a79ef46d4dd29eacd8b161b8d7aa3d5c8c657fad80c3c3bb4f98e80e1ec",
+          "result": "PASS",
+          "returncode": 0,
+          "metrics": {
+            "workload": "llm_operator_suite",
+            "backend": "MLU",
+            "checkedElements": 26857,
+            "mismatch": 0,
+            "maxAbsError": 0,
+            "kernelLaunches": 12,
+            "dimensions": "smoke norm=17x64 attention=1x2x17x16",
+            "result": "PASS"
+          }
+        },
+        {
+          "name": "image-medium",
+          "mode": "remote",
+          "command": [
+            "bash",
+            "/home/lvtong/vGPU/vGPU/accelerator-control-plane/examples/pointcloud/isolated-client.sh",
+            "/tmp/compute-demo-20261209/build/image-mlu",
+            "--size",
+            "512",
+            "--out",
+            "/tmp/compute-demo-20261209/hardware/mlu/remote-image-medium"
+          ],
+          "binarySha256": "53bb6e8823ceaeac3683ae5fac445b2323dd2c7eef58ce7935a2884787f675a5",
+          "result": "PASS",
+          "returncode": 0,
+          "metrics": {
+            "workload": "reference_image_inspection",
+            "backend": "MLU",
+            "checkedElements": 1573120,
+            "mismatch": 0,
+            "maxAbsError": 0,
+            "kernelLaunches": 6,
+            "dimensions": "512x512",
+            "result": "PASS"
+          }
+        },
+        {
+          "name": "operators-medium",
+          "mode": "remote",
+          "command": [
+            "bash",
+            "/home/lvtong/vGPU/vGPU/accelerator-control-plane/examples/pointcloud/isolated-client.sh",
+            "/tmp/compute-demo-20261209/build/operators-mlu",
+            "--profile",
+            "medium",
+            "--out",
+            "/tmp/compute-demo-20261209/hardware/mlu/remote-operators-medium"
+          ],
+          "binarySha256": "10444a79ef46d4dd29eacd8b161b8d7aa3d5c8c657fad80c3c3bb4f98e80e1ec",
+          "result": "PASS",
+          "returncode": 0,
+          "metrics": {
+            "workload": "llm_operator_suite",
+            "backend": "MLU",
+            "checkedElements": 1885729,
+            "mismatch": 0,
+            "maxAbsError": 0,
+            "kernelLaunches": 12,
+            "dimensions": "medium norm=1024x512 attention=1x4x128x32",
+            "result": "PASS"
+          }
+        },
+        {
+          "name": "image-large",
+          "mode": "remote",
+          "command": [
+            "bash",
+            "/home/lvtong/vGPU/vGPU/accelerator-control-plane/examples/pointcloud/isolated-client.sh",
+            "/tmp/compute-demo-20261209/build/image-mlu",
+            "--size",
+            "1024",
+            "--out",
+            "/tmp/compute-demo-20261209/hardware/mlu/remote-image-large"
+          ],
+          "binarySha256": "53bb6e8823ceaeac3683ae5fac445b2323dd2c7eef58ce7935a2884787f675a5",
+          "result": "PASS",
+          "returncode": 0,
+          "metrics": {
+            "workload": "reference_image_inspection",
+            "backend": "MLU",
+            "checkedElements": 6292480,
+            "mismatch": 0,
+            "maxAbsError": 0,
+            "kernelLaunches": 6,
+            "dimensions": "1024x1024",
+            "result": "PASS"
+          }
+        },
+        {
+          "name": "operators-large",
+          "mode": "remote",
+          "command": [
+            "bash",
+            "/home/lvtong/vGPU/vGPU/accelerator-control-plane/examples/pointcloud/isolated-client.sh",
+            "/tmp/compute-demo-20261209/build/operators-mlu",
+            "--profile",
+            "large",
+            "--out",
+            "/tmp/compute-demo-20261209/hardware/mlu/remote-operators-large"
+          ],
+          "binarySha256": "10444a79ef46d4dd29eacd8b161b8d7aa3d5c8c657fad80c3c3bb4f98e80e1ec",
+          "result": "PASS",
+          "returncode": 0,
+          "metrics": {
+            "workload": "llm_operator_suite",
+            "backend": "MLU",
+            "checkedElements": 7787041,
+            "mismatch": 0,
+            "maxAbsError": 0,
+            "kernelLaunches": 12,
+            "dimensions": "large norm=2048x1024 attention=2x4x256x32",
+            "result": "PASS"
+          }
+        }
+      ],
+      "serverSha256": "899315c3bd3fe74958c7a0aa920777694c938cc3b8c9d10df5fe00bc5968873f",
+      "serverContainsApplicationKernels": false,
+      "serverPid": 251765,
+      "endpoint": "127.0.0.1:50353",
+      "observationBefore": {
+        "schemaVersion": 1,
+        "driver": "mlu-remote",
+        "healthy": true,
+        "capacity": 1,
+        "activeSessions": 0,
+        "cleanupErrors": 0
+      },
+      "observationAfter": {
+        "schemaVersion": 1,
+        "driver": "mlu-remote",
+        "healthy": true,
+        "capacity": 1,
+        "activeSessions": 0,
+        "cleanupErrors": 0
+      },
+      "cleanupConfirmed": true,
+      "serverExitCode": 0
+    }
+  }
+}

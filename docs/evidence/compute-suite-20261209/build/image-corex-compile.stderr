@@ -1,0 +1,13 @@
+In file included from /home/lvtong/vGPU/vGPU/accelerator-control-plane/examples/compute-suite/image.cu:2:
+In file included from /home/lvtong/vGPU/vGPU/accelerator-control-plane/examples/compute-suite/image_app.h:2:
+/home/lvtong/vGPU/vGPU/accelerator-control-plane/examples/compute-suite/common.h:114:103: warning: format specifies type 'float' but the argument has type 'double' [-Wformat]
+  114 |         std::printf("STAGE=%s ELEMENTS=%zu MAX_ABS_ERROR=%.9g MISMATCH=%zu\n",name.c_str(),ref.size(),error,bad);
+      |                                                          ~~~~                                         ^~~~~
+      |                                                          %.9f
+/home/lvtong/vGPU/vGPU/accelerator-control-plane/examples/compute-suite/common.h:165:82: warning: format specifies type 'float' but the argument has type 'double' [-Wformat]
+  164 |     std::printf("WORKLOAD=%s\nBACKEND=%s\nDIMENSIONS=%s\nCHECKED_ELEMENTS=%zu\nMISMATCH=%zu\nMAX_ABS_ERROR=%.9g\nKERNELS=%d\nRESULT=%s\n",
+      |                                                                                                            ~~~~
+      |                                                                                                            %.9f
+  165 |                 workload,backend_name(),dimensions.c_str(),c.elements,c.mismatch,c.maximum,launches,c.mismatch?"FAIL":"PASS");
+      |                                                                                  ^~~~~~~~~
+2 warnings generated when compiling for ivcore11.

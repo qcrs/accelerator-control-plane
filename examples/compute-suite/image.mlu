@@ -1,0 +1,2 @@
+#define DEMO_MLU
+#include "image_app.h"

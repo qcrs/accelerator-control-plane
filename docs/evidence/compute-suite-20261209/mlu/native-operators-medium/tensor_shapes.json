@@ -1,0 +1,1 @@
+{"profile":"medium","dtype":"float32 little endian","normalization":[1024,512],"GEMM_gate_up":[128,128,512],"SwiGLU":[128,256],"attention_QKV":[1,4,128,32],"attention_probabilities":[1,4,128,128]}

@@ -1,0 +1,15 @@
+stage,elements,max_abs_error,mismatch
+RMSNorm,2097152,0,0
+LayerNorm,2097152,0,0
+SiLU,2097152,0,0
+GEMM_gate_up,131072,0,0
+SwiGLU,65536,0,0
+GEMM_down,32768,0,0
+RoPE_Q,65536,0,0
+RoPE_K,65536,0,0
+QK_transpose_scaled_causal,524288,0,0
+Softmax_attention,524288,0,0
+Attention_PV,65536,0,0
+Softmax_extreme_logits,16929,0,0
+Probability_row_sum,2048,0,0
+Causal_mask_zero,2048,0,0

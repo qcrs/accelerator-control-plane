@@ -1,0 +1,26 @@
+In file included from /home/lvtong/vGPU/vGPU/accelerator-control-plane/examples/pointcloud/pointcloud.cu:2:
+/home/lvtong/vGPU/vGPU/accelerator-control-plane/examples/pointcloud/pointcloud_app.h:339:51: warning: format specifies type 'float' but the argument has type 'double' [-Wformat]
+  332 |                     "MAX_ABS_ERROR=%.9g\nMISMATCH=%zu\nACCELERATOR_PHASE_MS=%.6f\nRESULT=%s\n",
+      |                                    ~~~~
+      |                                    %.9f
+  333 |                     backend,o.map_file.empty()?"generated":"csv",point_count,query_count,o.seed,o.radius,
+  334 | #if defined(POINTCLOUD_MLU) || defined(POINTCLOUD_COREX)
+  335 |                     3,
+  336 | #else
+  337 |                     0,
+  338 | #endif
+  339 |                     counts[0],counts[1],counts[2],max_error,mismatches,elapsed,mismatches?"FAIL":"PASS");
+      |                                                   ^~~~~~~~~
+/home/lvtong/vGPU/vGPU/accelerator-control-plane/examples/pointcloud/pointcloud_app.h:339:72: warning: format specifies type 'float' but the argument has type 'double' [-Wformat]
+  332 |                     "MAX_ABS_ERROR=%.9g\nMISMATCH=%zu\nACCELERATOR_PHASE_MS=%.6f\nRESULT=%s\n",
+      |                                                                             ~~~~
+      |                                                                             %.6f
+  333 |                     backend,o.map_file.empty()?"generated":"csv",point_count,query_count,o.seed,o.radius,
+  334 | #if defined(POINTCLOUD_MLU) || defined(POINTCLOUD_COREX)
+  335 |                     3,
+  336 | #else
+  337 |                     0,
+  338 | #endif
+  339 |                     counts[0],counts[1],counts[2],max_error,mismatches,elapsed,mismatches?"FAIL":"PASS");
+      |                                                                        ^~~~~~~
+2 warnings generated when compiling for ivcore11.

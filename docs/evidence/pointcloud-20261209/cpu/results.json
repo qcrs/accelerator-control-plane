@@ -1,0 +1,154 @@
+{
+  "result": "PASS",
+  "backend": "cpu",
+  "cases": [
+    {
+      "name": "cpu-analytical",
+      "command": [
+        "/tmp/pointcloud-demo-20261209/pointcloud-cpu",
+        "--map",
+        "/tmp/pointcloud-demo-20261209/cpu-validation/map.csv",
+        "--query-file",
+        "/tmp/pointcloud-demo-20261209/cpu-validation/queries.csv",
+        "--radius",
+        "1",
+        "--output",
+        "/tmp/pointcloud-demo-20261209/cpu-validation/cpu-analytical.csv"
+      ],
+      "binarySha256": "0e6028a75f386450755d7a825df3286ab0fbcaeec02b7031ceaa00bf7531ef74",
+      "returncode": 0,
+      "metrics": {
+        "WORKLOAD": "pointcloud_clearance",
+        "BACKEND": "CPU_REFERENCE_ONLY",
+        "INPUT": "csv",
+        "POINTS": "4",
+        "QUERIES": "4",
+        "SEED": "42",
+        "RADIUS": "1",
+        "KERNELS": "0",
+        "CLEAR": "1",
+        "WARNING": "1",
+        "DANGER": "2",
+        "MAX_ABS_ERROR": "0",
+        "MISMATCH": "0",
+        "ACCELERATOR_PHASE_MS": "0.000150",
+        "RESULT": "PASS"
+      }
+    },
+    {
+      "name": "cpu-seed42",
+      "command": [
+        "/tmp/pointcloud-demo-20261209/pointcloud-cpu",
+        "--points",
+        "1024",
+        "--queries",
+        "257",
+        "--seed",
+        "42",
+        "--radius",
+        "0.5",
+        "--output",
+        "/tmp/pointcloud-demo-20261209/cpu-validation/cpu-seed42.csv"
+      ],
+      "binarySha256": "0e6028a75f386450755d7a825df3286ab0fbcaeec02b7031ceaa00bf7531ef74",
+      "returncode": 0,
+      "metrics": {
+        "WORKLOAD": "pointcloud_clearance",
+        "BACKEND": "CPU_REFERENCE_ONLY",
+        "INPUT": "generated",
+        "POINTS": "1024",
+        "QUERIES": "257",
+        "SEED": "42",
+        "RADIUS": "0.5",
+        "KERNELS": "0",
+        "CLEAR": "157",
+        "WARNING": "11",
+        "DANGER": "89",
+        "MAX_ABS_ERROR": "0",
+        "MISMATCH": "0",
+        "ACCELERATOR_PHASE_MS": "0.000560",
+        "RESULT": "PASS"
+      }
+    },
+    {
+      "name": "cpu-seed97",
+      "command": [
+        "/tmp/pointcloud-demo-20261209/pointcloud-cpu",
+        "--points",
+        "2048",
+        "--queries",
+        "513",
+        "--seed",
+        "97",
+        "--radius",
+        "1",
+        "--output",
+        "/tmp/pointcloud-demo-20261209/cpu-validation/cpu-seed97.csv"
+      ],
+      "binarySha256": "0e6028a75f386450755d7a825df3286ab0fbcaeec02b7031ceaa00bf7531ef74",
+      "returncode": 0,
+      "metrics": {
+        "WORKLOAD": "pointcloud_clearance",
+        "BACKEND": "CPU_REFERENCE_ONLY",
+        "INPUT": "generated",
+        "POINTS": "2048",
+        "QUERIES": "513",
+        "SEED": "97",
+        "RADIUS": "1",
+        "KERNELS": "0",
+        "CLEAR": "52",
+        "WARNING": "225",
+        "DANGER": "236",
+        "MAX_ABS_ERROR": "0",
+        "MISMATCH": "0",
+        "ACCELERATOR_PHASE_MS": "0.002000",
+        "RESULT": "PASS"
+      }
+    },
+    {
+      "name": "cpu-single-query",
+      "command": [
+        "/tmp/pointcloud-demo-20261209/pointcloud-cpu",
+        "--points",
+        "17",
+        "--queries",
+        "1",
+        "--seed",
+        "3",
+        "--radius",
+        "0.25",
+        "--output",
+        "/tmp/pointcloud-demo-20261209/cpu-validation/cpu-single-query.csv"
+      ],
+      "binarySha256": "0e6028a75f386450755d7a825df3286ab0fbcaeec02b7031ceaa00bf7531ef74",
+      "returncode": 0,
+      "metrics": {
+        "WORKLOAD": "pointcloud_clearance",
+        "BACKEND": "CPU_REFERENCE_ONLY",
+        "INPUT": "generated",
+        "POINTS": "17",
+        "QUERIES": "1",
+        "SEED": "3",
+        "RADIUS": "0.25",
+        "KERNELS": "0",
+        "CLEAR": "0",
+        "WARNING": "0",
+        "DANGER": "1",
+        "MAX_ABS_ERROR": "0",
+        "MISMATCH": "0",
+        "ACCELERATOR_PHASE_MS": "0.000210",
+        "RESULT": "PASS"
+      }
+    }
+  ],
+  "scope": "CPU reference only",
+  "sources": {
+    "build.py": "79313291bf59ff64e39cf9475cbfa97a997c267b11709720a048faae416c3299",
+    "pointcloud_app.h": "a5aa4ca72236e16be41670b679c88eb9ec54cf8604d28cb261ea2fd85b951e0e",
+    "isolated-client.sh": "bb435a8f9481dd635ab9ace784f8af61ba1505c44a1295293bd89e2f3b0f4ef8",
+    "verify.py": "668e0149bb95b572aeaa1f326d93de8a6e2abcd0e76c9122f8060592c5266a90",
+    "pointcloud.cu": "c8c274ab66d7ab9d31ad97171240ba7f5ca0ea653f009533e659f0edc2338f6b",
+    "pointcloud.mlu": "4e7bd46fdf07e1da24380edc3f1ff5b6819f0d73bfd9ab5e987f4e703072ffbf",
+    "reference.cpp": "71b7b4b940e0e2e30f891c7cc3ea15ddcbb5353f3fab7508f3465603e9234562"
+  }
+}

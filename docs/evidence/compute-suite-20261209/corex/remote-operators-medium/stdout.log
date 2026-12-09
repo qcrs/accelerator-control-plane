@@ -1,0 +1,361 @@
+CLIENT_ACCELERATOR_DEVICES=HIDDEN
+CLIENT_VENDOR_SDKS=HIDDEN
+CLIENT_NETWORK=HOST_TCP
+G7C_REGISTER_FATBINARY handle=0xffff8d9c86f0 generation=1 wrapper=0xaaaade778020
+G7C_FATBIN_SPAN handle=0xffff8d9c86f0 generation=1 bytes=29206 object=<main>
+G7C_IMAGE_EXTRACT handle=0xffff8d9c86f0 generation=1 offset=51 bytes=21416 result=PASS
+G6A_VA_ARENA base=0xffef8d0a0000 bytes=68719476736 protection=PROT_NONE
+M2_S2_HELLO=NEGOTIATED server=1.1.0 backend=1 backend_version=10020 devices=1 profile=1 capabilities=10
+G6E_REMOTE_SESSION=CONNECTED generation=1 host=127.0.0.1 port=54269 protocol=CRX9 version=3 default_stream=LEGACY
+G7C_MODULE_AUTO_LOAD handle=0xffff8d9c86f0 generation=1 module_handle=0xffff8d97cef0 module_id=1 bytes=21416 result=PASS
+G7D_FUNCTION_BIND handle=0xffff8d9c86f0 generation=1 module_id=1 host_fun=0xaaaade752854 kernel_handle=0xffff8d97e6f0 kernel_id=1 name=_Z12op_normalizePKfS0_S0_Pfiii abi=UNKNOWN result=PASS
+G7E_ABI_ARG kernel_id=1 name=_Z12op_normalizePKfS0_S0_Pfiii arg=0 meta_kind=global_buffer offset=0 size=8 normalized=DEVICE_PTR
+G7E_ABI_ARG kernel_id=1 name=_Z12op_normalizePKfS0_S0_Pfiii arg=1 meta_kind=global_buffer offset=8 size=8 normalized=DEVICE_PTR
+G7E_ABI_ARG kernel_id=1 name=_Z12op_normalizePKfS0_S0_Pfiii arg=2 meta_kind=global_buffer offset=16 size=8 normalized=DEVICE_PTR
+G7E_ABI_ARG kernel_id=1 name=_Z12op_normalizePKfS0_S0_Pfiii arg=3 meta_kind=global_buffer offset=24 size=8 normalized=DEVICE_PTR
+G7E_ABI_ARG kernel_id=1 name=_Z12op_normalizePKfS0_S0_Pfiii arg=4 meta_kind=by_value offset=32 size=4 normalized=BY_VALUE
+G7E_ABI_ARG kernel_id=1 name=_Z12op_normalizePKfS0_S0_Pfiii arg=5 meta_kind=by_value offset=36 size=4 normalized=BY_VALUE
+G7E_ABI_ARG kernel_id=1 name=_Z12op_normalizePKfS0_S0_Pfiii arg=6 meta_kind=by_value offset=40 size=4 normalized=BY_VALUE
+G7E_ABI_ATTACH generation=1 module_id=1 kernel_id=1 name=_Z12op_normalizePKfS0_S0_Pfiii argc=7 kernarg_size=44 kernarg_align=8 abi=READY result=PASS
+G7D_FUNCTION_BIND handle=0xffff8d9c86f0 generation=1 module_id=1 host_fun=0xaaaade752928 kernel_handle=0xffff8d97e940 kernel_id=2 name=_Z7op_siluPKfPfi abi=UNKNOWN result=PASS
+G7E_ABI_ARG kernel_id=2 name=_Z7op_siluPKfPfi arg=0 meta_kind=global_buffer offset=0 size=8 normalized=DEVICE_PTR
+G7E_ABI_ARG kernel_id=2 name=_Z7op_siluPKfPfi arg=1 meta_kind=global_buffer offset=8 size=8 normalized=DEVICE_PTR
+G7E_ABI_ARG kernel_id=2 name=_Z7op_siluPKfPfi arg=2 meta_kind=by_value offset=16 size=4 normalized=BY_VALUE
+G7E_ABI_ATTACH generation=1 module_id=1 kernel_id=2 name=_Z7op_siluPKfPfi argc=3 kernarg_size=20 kernarg_align=8 abi=READY result=PASS
+G7D_FUNCTION_BIND handle=0xffff8d9c86f0 generation=1 module_id=1 host_fun=0xaaaade7529cc kernel_handle=0xffff8d97eb90 kernel_id=3 name=_Z7op_gemmPKfS0_Pfiii abi=UNKNOWN result=PASS
+G7E_ABI_ARG kernel_id=3 name=_Z7op_gemmPKfS0_Pfiii arg=0 meta_kind=global_buffer offset=0 size=8 normalized=DEVICE_PTR
+G7E_ABI_ARG kernel_id=3 name=_Z7op_gemmPKfS0_Pfiii arg=1 meta_kind=global_buffer offset=8 size=8 normalized=DEVICE_PTR
+G7E_ABI_ARG kernel_id=3 name=_Z7op_gemmPKfS0_Pfiii arg=2 meta_kind=global_buffer offset=16 size=8 normalized=DEVICE_PTR
+G7E_ABI_ARG kernel_id=3 name=_Z7op_gemmPKfS0_Pfiii arg=3 meta_kind=by_value offset=24 size=4 normalized=BY_VALUE
+G7E_ABI_ARG kernel_id=3 name=_Z7op_gemmPKfS0_Pfiii arg=4 meta_kind=by_value offset=28 size=4 normalized=BY_VALUE
+G7E_ABI_ARG kernel_id=3 name=_Z7op_gemmPKfS0_Pfiii arg=5 meta_kind=by_value offset=32 size=4 normalized=BY_VALUE
+G7E_ABI_ATTACH generation=1 module_id=1 kernel_id=3 name=_Z7op_gemmPKfS0_Pfiii argc=6 kernarg_size=36 kernarg_align=8 abi=READY result=PASS
+G7D_FUNCTION_BIND handle=0xffff8d9c86f0 generation=1 module_id=1 host_fun=0xaaaade752a94 kernel_handle=0xffff8d97ede0 kernel_id=4 name=_Z9op_swigluPKfPfii abi=UNKNOWN result=PASS
+G7E_ABI_ARG kernel_id=4 name=_Z9op_swigluPKfPfii arg=0 meta_kind=global_buffer offset=0 size=8 normalized=DEVICE_PTR
+G7E_ABI_ARG kernel_id=4 name=_Z9op_swigluPKfPfii arg=1 meta_kind=global_buffer offset=8 size=8 normalized=DEVICE_PTR
+G7E_ABI_ARG kernel_id=4 name=_Z9op_swigluPKfPfii arg=2 meta_kind=by_value offset=16 size=4 normalized=BY_VALUE
+G7E_ABI_ARG kernel_id=4 name=_Z9op_swigluPKfPfii arg=3 meta_kind=by_value offset=20 size=4 normalized=BY_VALUE
+G7E_ABI_ATTACH generation=1 module_id=1 kernel_id=4 name=_Z9op_swigluPKfPfii argc=4 kernarg_size=24 kernarg_align=8 abi=READY result=PASS
+G7D_FUNCTION_BIND handle=0xffff8d9c86f0 generation=1 module_id=1 host_fun=0xaaaade752b44 kernel_handle=0xffff8d97f030 kernel_id=5 name=_Z7op_ropePKfS0_S0_Pfiii abi=UNKNOWN result=PASS
+G7E_ABI_ARG kernel_id=5 name=_Z7op_ropePKfS0_S0_Pfiii arg=0 meta_kind=global_buffer offset=0 size=8 normalized=DEVICE_PTR
+G7E_ABI_ARG kernel_id=5 name=_Z7op_ropePKfS0_S0_Pfiii arg=1 meta_kind=global_buffer offset=8 size=8 normalized=DEVICE_PTR
+G7E_ABI_ARG kernel_id=5 name=_Z7op_ropePKfS0_S0_Pfiii arg=2 meta_kind=global_buffer offset=16 size=8 normalized=DEVICE_PTR
+G7E_ABI_ARG kernel_id=5 name=_Z7op_ropePKfS0_S0_Pfiii arg=3 meta_kind=global_buffer offset=24 size=8 normalized=DEVICE_PTR
+G7E_ABI_ARG kernel_id=5 name=_Z7op_ropePKfS0_S0_Pfiii arg=4 meta_kind=by_value offset=32 size=4 normalized=BY_VALUE
+G7E_ABI_ARG kernel_id=5 name=_Z7op_ropePKfS0_S0_Pfiii arg=5 meta_kind=by_value offset=36 size=4 normalized=BY_VALUE
+G7E_ABI_ARG kernel_id=5 name=_Z7op_ropePKfS0_S0_Pfiii arg=6 meta_kind=by_value offset=40 size=4 normalized=BY_VALUE
+G7E_ABI_ATTACH generation=1 module_id=1 kernel_id=5 name=_Z7op_ropePKfS0_S0_Pfiii argc=7 kernarg_size=44 kernarg_align=8 abi=READY result=PASS
+G7D_FUNCTION_BIND handle=0xffff8d9c86f0 generation=1 module_id=1 host_fun=0xaaaade752c18 kernel_handle=0xffff8d97f280 kernel_id=6 name=_Z19op_attention_scoresPKfS0_Pfiiif abi=UNKNOWN result=PASS
+G7E_ABI_ARG kernel_id=6 name=_Z19op_attention_scoresPKfS0_Pfiiif arg=0 meta_kind=global_buffer offset=0 size=8 normalized=DEVICE_PTR
+G7E_ABI_ARG kernel_id=6 name=_Z19op_attention_scoresPKfS0_Pfiiif arg=1 meta_kind=global_buffer offset=8 size=8 normalized=DEVICE_PTR
+G7E_ABI_ARG kernel_id=6 name=_Z19op_attention_scoresPKfS0_Pfiiif arg=2 meta_kind=global_buffer offset=16 size=8 normalized=DEVICE_PTR
+G7E_ABI_ARG kernel_id=6 name=_Z19op_attention_scoresPKfS0_Pfiiif arg=3 meta_kind=by_value offset=24 size=4 normalized=BY_VALUE
+G7E_ABI_ARG kernel_id=6 name=_Z19op_attention_scoresPKfS0_Pfiiif arg=4 meta_kind=by_value offset=28 size=4 normalized=BY_VALUE
+G7E_ABI_ARG kernel_id=6 name=_Z19op_attention_scoresPKfS0_Pfiiif arg=5 meta_kind=by_value offset=32 size=4 normalized=BY_VALUE
+G7E_ABI_ARG kernel_id=6 name=_Z19op_attention_scoresPKfS0_Pfiiif arg=6 meta_kind=by_value offset=36 size=4 normalized=BY_VALUE
+G7E_ABI_ATTACH generation=1 module_id=1 kernel_id=6 name=_Z19op_attention_scoresPKfS0_Pfiiif argc=7 kernarg_size=40 kernarg_align=8 abi=READY result=PASS
+G7D_FUNCTION_BIND handle=0xffff8d9c86f0 generation=1 module_id=1 host_fun=0xaaaade752cec kernel_handle=0xffff8d97f4d0 kernel_id=7 name=_Z10op_softmaxPKfPfii abi=UNKNOWN result=PASS
+G7E_ABI_ARG kernel_id=7 name=_Z10op_softmaxPKfPfii arg=0 meta_kind=global_buffer offset=0 size=8 normalized=DEVICE_PTR
+G7E_ABI_ARG kernel_id=7 name=_Z10op_softmaxPKfPfii arg=1 meta_kind=global_buffer offset=8 size=8 normalized=DEVICE_PTR
+G7E_ABI_ARG kernel_id=7 name=_Z10op_softmaxPKfPfii arg=2 meta_kind=by_value offset=16 size=4 normalized=BY_VALUE
+G7E_ABI_ARG kernel_id=7 name=_Z10op_softmaxPKfPfii arg=3 meta_kind=by_value offset=20 size=4 normalized=BY_VALUE
+G7E_ABI_ATTACH generation=1 module_id=1 kernel_id=7 name=_Z10op_softmaxPKfPfii argc=4 kernarg_size=24 kernarg_align=8 abi=READY result=PASS
+G7D_FUNCTION_BIND handle=0xffff8d9c86f0 generation=1 module_id=1 host_fun=0xaaaade752d9c kernel_handle=0xffff8d97f720 kernel_id=8 name=_Z19op_attention_valuesPKfS0_Pfiii abi=UNKNOWN result=PASS
+G7E_ABI_ARG kernel_id=8 name=_Z19op_attention_valuesPKfS0_Pfiii arg=0 meta_kind=global_buffer offset=0 size=8 normalized=DEVICE_PTR
+G7E_ABI_ARG kernel_id=8 name=_Z19op_attention_valuesPKfS0_Pfiii arg=1 meta_kind=global_buffer offset=8 size=8 normalized=DEVICE_PTR
+G7E_ABI_ARG kernel_id=8 name=_Z19op_attention_valuesPKfS0_Pfiii arg=2 meta_kind=global_buffer offset=16 size=8 normalized=DEVICE_PTR
+G7E_ABI_ARG kernel_id=8 name=_Z19op_attention_valuesPKfS0_Pfiii arg=3 meta_kind=by_value offset=24 size=4 normalized=BY_VALUE
+G7E_ABI_ARG kernel_id=8 name=_Z19op_attention_valuesPKfS0_Pfiii arg=4 meta_kind=by_value offset=28 size=4 normalized=BY_VALUE
+G7E_ABI_ARG kernel_id=8 name=_Z19op_attention_valuesPKfS0_Pfiii arg=5 meta_kind=by_value offset=32 size=4 normalized=BY_VALUE
+G7E_ABI_ATTACH generation=1 module_id=1 kernel_id=8 name=_Z19op_attention_valuesPKfS0_Pfiii argc=6 kernarg_size=36 kernarg_align=8 abi=READY result=PASS
+G7C_REGISTER_FATBINARY_END handle=0xffff8d9c86f0 generation=1 state=LIVE module_id=1 function_registrations=8
+G6C_CUDA_STREAM_CREATE handle=0xffff8d5d6488 stream_id=1 result=PASS
+G6A_CUDA_MALLOC ptr=0xffef8d0a0000 allocation_id=1 bytes=2097152 span=2162688 result=PASS
+G6A_PTR_RESOLVE ptr=0xffef8d0a0000 allocation_id=1 offset=0 bytes=2097152
+G6A_CUDA_MEMCPY kind=H2D allocation_id=1 offset=0 bytes=2097152 result=PASS
+G6A_CUDA_MALLOC ptr=0xffef8d2b0000 allocation_id=2 bytes=2048 span=131072 result=PASS
+G6A_PTR_RESOLVE ptr=0xffef8d2b0000 allocation_id=2 offset=0 bytes=2048
+G6A_CUDA_MEMCPY kind=H2D allocation_id=2 offset=0 bytes=2048 result=PASS
+G6A_CUDA_MALLOC ptr=0xffef8d2d0000 allocation_id=3 bytes=2048 span=131072 result=PASS
+G6A_PTR_RESOLVE ptr=0xffef8d2d0000 allocation_id=3 offset=0 bytes=2048
+G6A_CUDA_MEMCPY kind=H2D allocation_id=3 offset=0 bytes=2048 result=PASS
+G6A_CUDA_MALLOC ptr=0xffef8d2f0000 allocation_id=4 bytes=2097152 span=2162688 result=PASS
+G6A_PTR_RESOLVE ptr=0xffef8d2f0000 allocation_id=4 offset=0 bytes=2097152
+G6A_CUDA_MEMCPY kind=H2D allocation_id=4 offset=0 bytes=2097152 result=PASS
+G8A_PUSH_CONFIG depth=1 grid=(8,1,1) block=(128,1,1) shared=0 stream=0xffff8d5d6488 result=PASS
+G8A_POP_CONFIG depth=0 grid=(8,1,1) block=(128,1,1) shared=0 stream=0xffff8d5d6488 result=PASS
+G6A_PTR_RESOLVE ptr=0xffef8d0a0000 allocation_id=1 offset=0 bytes=1
+G6D_LAUNCH_ARG arg=0 kind=REMOTE_PTR allocation_id=1 offset=0
+G6A_PTR_RESOLVE ptr=0xffef8d2b0000 allocation_id=2 offset=0 bytes=1
+G6D_LAUNCH_ARG arg=1 kind=REMOTE_PTR allocation_id=2 offset=0
+G6A_PTR_RESOLVE ptr=0xffef8d2d0000 allocation_id=3 offset=0 bytes=1
+G6D_LAUNCH_ARG arg=2 kind=REMOTE_PTR allocation_id=3 offset=0
+G6A_PTR_RESOLVE ptr=0xffef8d2f0000 allocation_id=4 offset=0 bytes=1
+G6D_LAUNCH_ARG arg=3 kind=REMOTE_PTR allocation_id=4 offset=0
+G6D_LAUNCH_ARG arg=4 kind=RAW_VALUE bytes=4
+G6D_LAUNCH_ARG arg=5 kind=RAW_VALUE bytes=4
+G6D_LAUNCH_ARG arg=6 kind=RAW_VALUE bytes=4
+G6E_CUDA_STREAM_SYNC handle=0xffff8d5d6488 stream_id=1 host_visible=YES result=PASS
+G6A_PTR_RESOLVE ptr=0xffef8d2f0000 allocation_id=4 offset=0 bytes=2097152
+G6A_CUDA_MEMCPY kind=D2H allocation_id=4 offset=0 bytes=2097152 result=PASS
+STAGE=RMSNorm ELEMENTS=524288 MAX_ABS_ERROR=2.14576721e-06 MISMATCH=0
+G8A_PUSH_CONFIG depth=1 grid=(8,1,1) block=(128,1,1) shared=0 stream=0xffff8d5d6488 result=PASS
+G8A_POP_CONFIG depth=0 grid=(8,1,1) block=(128,1,1) shared=0 stream=0xffff8d5d6488 result=PASS
+G6A_PTR_RESOLVE ptr=0xffef8d0a0000 allocation_id=1 offset=0 bytes=1
+G6D_LAUNCH_ARG arg=0 kind=REMOTE_PTR allocation_id=1 offset=0
+G6A_PTR_RESOLVE ptr=0xffef8d2b0000 allocation_id=2 offset=0 bytes=1
+G6D_LAUNCH_ARG arg=1 kind=REMOTE_PTR allocation_id=2 offset=0
+G6A_PTR_RESOLVE ptr=0xffef8d2d0000 allocation_id=3 offset=0 bytes=1
+G6D_LAUNCH_ARG arg=2 kind=REMOTE_PTR allocation_id=3 offset=0
+G6A_PTR_RESOLVE ptr=0xffef8d2f0000 allocation_id=4 offset=0 bytes=1
+G6D_LAUNCH_ARG arg=3 kind=REMOTE_PTR allocation_id=4 offset=0
+G6D_LAUNCH_ARG arg=4 kind=RAW_VALUE bytes=4
+G6D_LAUNCH_ARG arg=5 kind=RAW_VALUE bytes=4
+G6D_LAUNCH_ARG arg=6 kind=RAW_VALUE bytes=4
+G6E_CUDA_STREAM_SYNC handle=0xffff8d5d6488 stream_id=1 host_visible=YES result=PASS
+G6A_PTR_RESOLVE ptr=0xffef8d2f0000 allocation_id=4 offset=0 bytes=2097152
+G6A_CUDA_MEMCPY kind=D2H allocation_id=4 offset=0 bytes=2097152 result=PASS
+STAGE=LayerNorm ELEMENTS=524288 MAX_ABS_ERROR=2.14576721e-06 MISMATCH=0
+G8A_PUSH_CONFIG depth=1 grid=(4096,1,1) block=(128,1,1) shared=0 stream=0xffff8d5d6488 result=PASS
+G8A_POP_CONFIG depth=0 grid=(4096,1,1) block=(128,1,1) shared=0 stream=0xffff8d5d6488 result=PASS
+G6A_PTR_RESOLVE ptr=0xffef8d0a0000 allocation_id=1 offset=0 bytes=1
+G6D_LAUNCH_ARG arg=0 kind=REMOTE_PTR allocation_id=1 offset=0
+G6A_PTR_RESOLVE ptr=0xffef8d2f0000 allocation_id=4 offset=0 bytes=1
+G6D_LAUNCH_ARG arg=1 kind=REMOTE_PTR allocation_id=4 offset=0
+G6D_LAUNCH_ARG arg=2 kind=RAW_VALUE bytes=4
+G6E_CUDA_STREAM_SYNC handle=0xffff8d5d6488 stream_id=1 host_visible=YES result=PASS
+G6A_PTR_RESOLVE ptr=0xffef8d2f0000 allocation_id=4 offset=0 bytes=2097152
+G6A_CUDA_MEMCPY kind=D2H allocation_id=4 offset=0 bytes=2097152 result=PASS
+STAGE=SiLU ELEMENTS=524288 MAX_ABS_ERROR=5.96046448e-08 MISMATCH=0
+G6A_CUDA_MALLOC ptr=0xffef8d500000 allocation_id=5 bytes=65536 span=131072 result=PASS
+G6A_PTR_RESOLVE ptr=0xffef8d500000 allocation_id=5 offset=0 bytes=65536
+G6A_CUDA_MEMCPY kind=H2D allocation_id=5 offset=0 bytes=65536 result=PASS
+G6A_CUDA_MALLOC ptr=0xffef8d520000 allocation_id=6 bytes=262144 span=327680 result=PASS
+G6A_PTR_RESOLVE ptr=0xffef8d520000 allocation_id=6 offset=0 bytes=262144
+G6A_CUDA_MEMCPY kind=H2D allocation_id=6 offset=0 bytes=262144 result=PASS
+G6A_CUDA_MALLOC ptr=0xffef8d570000 allocation_id=7 bytes=131072 span=196608 result=PASS
+G6A_PTR_RESOLVE ptr=0xffef8d570000 allocation_id=7 offset=0 bytes=131072
+G6A_CUDA_MEMCPY kind=H2D allocation_id=7 offset=0 bytes=131072 result=PASS
+G6A_CUDA_MALLOC ptr=0xffef8d5a0000 allocation_id=8 bytes=262144 span=327680 result=PASS
+G6A_PTR_RESOLVE ptr=0xffef8d5a0000 allocation_id=8 offset=0 bytes=262144
+G6A_CUDA_MEMCPY kind=H2D allocation_id=8 offset=0 bytes=262144 result=PASS
+G6A_CUDA_MALLOC ptr=0xffef8d5f0000 allocation_id=9 bytes=131072 span=196608 result=PASS
+G6A_PTR_RESOLVE ptr=0xffef8d5f0000 allocation_id=9 offset=0 bytes=131072
+G6A_CUDA_MEMCPY kind=H2D allocation_id=9 offset=0 bytes=131072 result=PASS
+G6A_CUDA_MALLOC ptr=0xffef8d620000 allocation_id=10 bytes=65536 span=131072 result=PASS
+G6A_PTR_RESOLVE ptr=0xffef8d620000 allocation_id=10 offset=0 bytes=65536
+G6A_CUDA_MEMCPY kind=H2D allocation_id=10 offset=0 bytes=65536 result=PASS
+G8A_PUSH_CONFIG depth=1 grid=(512,1,1) block=(128,1,1) shared=0 stream=0xffff8d5d6488 result=PASS
+G8A_POP_CONFIG depth=0 grid=(512,1,1) block=(128,1,1) shared=0 stream=0xffff8d5d6488 result=PASS
+G6A_PTR_RESOLVE ptr=0xffef8d500000 allocation_id=5 offset=0 bytes=1
+G6D_LAUNCH_ARG arg=0 kind=REMOTE_PTR allocation_id=5 offset=0
+G6A_PTR_RESOLVE ptr=0xffef8d520000 allocation_id=6 offset=0 bytes=1
+G6D_LAUNCH_ARG arg=1 kind=REMOTE_PTR allocation_id=6 offset=0
+G6A_PTR_RESOLVE ptr=0xffef8d5a0000 allocation_id=8 offset=0 bytes=1
+G6D_LAUNCH_ARG arg=2 kind=REMOTE_PTR allocation_id=8 offset=0
+G6D_LAUNCH_ARG arg=3 kind=RAW_VALUE bytes=4
+G6D_LAUNCH_ARG arg=4 kind=RAW_VALUE bytes=4
+G6D_LAUNCH_ARG arg=5 kind=RAW_VALUE bytes=4
+G6E_CUDA_STREAM_SYNC handle=0xffff8d5d6488 stream_id=1 host_visible=YES result=PASS
+G6A_PTR_RESOLVE ptr=0xffef8d5a0000 allocation_id=8 offset=0 bytes=262144
+G6A_CUDA_MEMCPY kind=D2H allocation_id=8 offset=0 bytes=262144 result=PASS
+STAGE=GEMM_gate_up ELEMENTS=65536 MAX_ABS_ERROR=1.1920929e-07 MISMATCH=0
+G8A_PUSH_CONFIG depth=1 grid=(256,1,1) block=(128,1,1) shared=0 stream=0xffff8d5d6488 result=PASS
+G8A_POP_CONFIG depth=0 grid=(256,1,1) block=(128,1,1) shared=0 stream=0xffff8d5d6488 result=PASS
+G6A_PTR_RESOLVE ptr=0xffef8d5a0000 allocation_id=8 offset=0 bytes=1
+G6D_LAUNCH_ARG arg=0 kind=REMOTE_PTR allocation_id=8 offset=0
+G6A_PTR_RESOLVE ptr=0xffef8d5f0000 allocation_id=9 offset=0 bytes=1
+G6D_LAUNCH_ARG arg=1 kind=REMOTE_PTR allocation_id=9 offset=0
+G6D_LAUNCH_ARG arg=2 kind=RAW_VALUE bytes=4
+G6D_LAUNCH_ARG arg=3 kind=RAW_VALUE bytes=4
+G6E_CUDA_STREAM_SYNC handle=0xffff8d5d6488 stream_id=1 host_visible=YES result=PASS
+G6A_PTR_RESOLVE ptr=0xffef8d5f0000 allocation_id=9 offset=0 bytes=131072
+G6A_CUDA_MEMCPY kind=D2H allocation_id=9 offset=0 bytes=131072 result=PASS
+STAGE=SwiGLU ELEMENTS=32768 MAX_ABS_ERROR=1.1920929e-07 MISMATCH=0
+G8A_PUSH_CONFIG depth=1 grid=(128,1,1) block=(128,1,1) shared=0 stream=0xffff8d5d6488 result=PASS
+G8A_POP_CONFIG depth=0 grid=(128,1,1) block=(128,1,1) shared=0 stream=0xffff8d5d6488 result=PASS
+G6A_PTR_RESOLVE ptr=0xffef8d5f0000 allocation_id=9 offset=0 bytes=1
+G6D_LAUNCH_ARG arg=0 kind=REMOTE_PTR allocation_id=9 offset=0
+G6A_PTR_RESOLVE ptr=0xffef8d570000 allocation_id=7 offset=0 bytes=1
+G6D_LAUNCH_ARG arg=1 kind=REMOTE_PTR allocation_id=7 offset=0
+G6A_PTR_RESOLVE ptr=0xffef8d620000 allocation_id=10 offset=0 bytes=1
+G6D_LAUNCH_ARG arg=2 kind=REMOTE_PTR allocation_id=10 offset=0
+G6D_LAUNCH_ARG arg=3 kind=RAW_VALUE bytes=4
+G6D_LAUNCH_ARG arg=4 kind=RAW_VALUE bytes=4
+G6D_LAUNCH_ARG arg=5 kind=RAW_VALUE bytes=4
+G6E_CUDA_STREAM_SYNC handle=0xffff8d5d6488 stream_id=1 host_visible=YES result=PASS
+G6A_PTR_RESOLVE ptr=0xffef8d620000 allocation_id=10 offset=0 bytes=65536
+G6A_CUDA_MEMCPY kind=D2H allocation_id=10 offset=0 bytes=65536 result=PASS
+STAGE=GEMM_down ELEMENTS=16384 MAX_ABS_ERROR=3.57627869e-07 MISMATCH=0
+G6A_CUDA_MALLOC ptr=0xffef8d640000 allocation_id=11 bytes=65536 span=131072 result=PASS
+G6A_PTR_RESOLVE ptr=0xffef8d640000 allocation_id=11 offset=0 bytes=65536
+G6A_CUDA_MEMCPY kind=H2D allocation_id=11 offset=0 bytes=65536 result=PASS
+G6A_CUDA_MALLOC ptr=0xffef8d660000 allocation_id=12 bytes=65536 span=131072 result=PASS
+G6A_PTR_RESOLVE ptr=0xffef8d660000 allocation_id=12 offset=0 bytes=65536
+G6A_CUDA_MEMCPY kind=H2D allocation_id=12 offset=0 bytes=65536 result=PASS
+G6A_CUDA_MALLOC ptr=0xffef8d680000 allocation_id=13 bytes=65536 span=131072 result=PASS
+G6A_PTR_RESOLVE ptr=0xffef8d680000 allocation_id=13 offset=0 bytes=65536
+G6A_CUDA_MEMCPY kind=H2D allocation_id=13 offset=0 bytes=65536 result=PASS
+G6A_CUDA_MALLOC ptr=0xffef8d6a0000 allocation_id=14 bytes=8192 span=131072 result=PASS
+G6A_PTR_RESOLVE ptr=0xffef8d6a0000 allocation_id=14 offset=0 bytes=8192
+G6A_CUDA_MEMCPY kind=H2D allocation_id=14 offset=0 bytes=8192 result=PASS
+G6A_CUDA_MALLOC ptr=0xffef8d6c0000 allocation_id=15 bytes=8192 span=131072 result=PASS
+G6A_PTR_RESOLVE ptr=0xffef8d6c0000 allocation_id=15 offset=0 bytes=8192
+G6A_CUDA_MEMCPY kind=H2D allocation_id=15 offset=0 bytes=8192 result=PASS
+G6A_CUDA_MALLOC ptr=0xffef8d6e0000 allocation_id=16 bytes=65536 span=131072 result=PASS
+G6A_PTR_RESOLVE ptr=0xffef8d6e0000 allocation_id=16 offset=0 bytes=65536
+G6A_CUDA_MEMCPY kind=H2D allocation_id=16 offset=0 bytes=65536 result=PASS
+G6A_CUDA_MALLOC ptr=0xffef8d700000 allocation_id=17 bytes=65536 span=131072 result=PASS
+G6A_PTR_RESOLVE ptr=0xffef8d700000 allocation_id=17 offset=0 bytes=65536
+G6A_CUDA_MEMCPY kind=H2D allocation_id=17 offset=0 bytes=65536 result=PASS
+G6A_CUDA_MALLOC ptr=0xffef8d720000 allocation_id=18 bytes=262144 span=327680 result=PASS
+G6A_PTR_RESOLVE ptr=0xffef8d720000 allocation_id=18 offset=0 bytes=262144
+G6A_CUDA_MEMCPY kind=H2D allocation_id=18 offset=0 bytes=262144 result=PASS
+G6A_CUDA_MALLOC ptr=0xffef8d770000 allocation_id=19 bytes=262144 span=327680 result=PASS
+G6A_PTR_RESOLVE ptr=0xffef8d770000 allocation_id=19 offset=0 bytes=262144
+G6A_CUDA_MEMCPY kind=H2D allocation_id=19 offset=0 bytes=262144 result=PASS
+G6A_CUDA_MALLOC ptr=0xffef8d7c0000 allocation_id=20 bytes=65536 span=131072 result=PASS
+G6A_PTR_RESOLVE ptr=0xffef8d7c0000 allocation_id=20 offset=0 bytes=65536
+G6A_CUDA_MEMCPY kind=H2D allocation_id=20 offset=0 bytes=65536 result=PASS
+G8A_PUSH_CONFIG depth=1 grid=(64,1,1) block=(128,1,1) shared=0 stream=0xffff8d5d6488 result=PASS
+G8A_POP_CONFIG depth=0 grid=(64,1,1) block=(128,1,1) shared=0 stream=0xffff8d5d6488 result=PASS
+G6A_PTR_RESOLVE ptr=0xffef8d640000 allocation_id=11 offset=0 bytes=1
+G6D_LAUNCH_ARG arg=0 kind=REMOTE_PTR allocation_id=11 offset=0
+G6A_PTR_RESOLVE ptr=0xffef8d6a0000 allocation_id=14 offset=0 bytes=1
+G6D_LAUNCH_ARG arg=1 kind=REMOTE_PTR allocation_id=14 offset=0
+G6A_PTR_RESOLVE ptr=0xffef8d6c0000 allocation_id=15 offset=0 bytes=1
+G6D_LAUNCH_ARG arg=2 kind=REMOTE_PTR allocation_id=15 offset=0
+G6A_PTR_RESOLVE ptr=0xffef8d6e0000 allocation_id=16 offset=0 bytes=1
+G6D_LAUNCH_ARG arg=3 kind=REMOTE_PTR allocation_id=16 offset=0
+G6D_LAUNCH_ARG arg=4 kind=RAW_VALUE bytes=4
+G6D_LAUNCH_ARG arg=5 kind=RAW_VALUE bytes=4
+G6D_LAUNCH_ARG arg=6 kind=RAW_VALUE bytes=4
+G6E_CUDA_STREAM_SYNC handle=0xffff8d5d6488 stream_id=1 host_visible=YES result=PASS
+G6A_PTR_RESOLVE ptr=0xffef8d6e0000 allocation_id=16 offset=0 bytes=65536
+G6A_CUDA_MEMCPY kind=D2H allocation_id=16 offset=0 bytes=65536 result=PASS
+G8A_PUSH_CONFIG depth=1 grid=(64,1,1) block=(128,1,1) shared=0 stream=0xffff8d5d6488 result=PASS
+G8A_POP_CONFIG depth=0 grid=(64,1,1) block=(128,1,1) shared=0 stream=0xffff8d5d6488 result=PASS
+G6A_PTR_RESOLVE ptr=0xffef8d660000 allocation_id=12 offset=0 bytes=1
+G6D_LAUNCH_ARG arg=0 kind=REMOTE_PTR allocation_id=12 offset=0
+G6A_PTR_RESOLVE ptr=0xffef8d6a0000 allocation_id=14 offset=0 bytes=1
+G6D_LAUNCH_ARG arg=1 kind=REMOTE_PTR allocation_id=14 offset=0
+G6A_PTR_RESOLVE ptr=0xffef8d6c0000 allocation_id=15 offset=0 bytes=1
+G6D_LAUNCH_ARG arg=2 kind=REMOTE_PTR allocation_id=15 offset=0
+G6A_PTR_RESOLVE ptr=0xffef8d700000 allocation_id=17 offset=0 bytes=1
+G6D_LAUNCH_ARG arg=3 kind=REMOTE_PTR allocation_id=17 offset=0
+G6D_LAUNCH_ARG arg=4 kind=RAW_VALUE bytes=4
+G6D_LAUNCH_ARG arg=5 kind=RAW_VALUE bytes=4
+G6D_LAUNCH_ARG arg=6 kind=RAW_VALUE bytes=4
+G6E_CUDA_STREAM_SYNC handle=0xffff8d5d6488 stream_id=1 host_visible=YES result=PASS
+G6A_PTR_RESOLVE ptr=0xffef8d700000 allocation_id=17 offset=0 bytes=65536
+G6A_CUDA_MEMCPY kind=D2H allocation_id=17 offset=0 bytes=65536 result=PASS
+STAGE=RoPE_Q ELEMENTS=16384 MAX_ABS_ERROR=1.1920929e-07 MISMATCH=0
+STAGE=RoPE_K ELEMENTS=16384 MAX_ABS_ERROR=1.1920929e-07 MISMATCH=0
+G8A_PUSH_CONFIG depth=1 grid=(512,1,1) block=(128,1,1) shared=0 stream=0xffff8d5d6488 result=PASS
+G8A_POP_CONFIG depth=0 grid=(512,1,1) block=(128,1,1) shared=0 stream=0xffff8d5d6488 result=PASS
+G6A_PTR_RESOLVE ptr=0xffef8d6e0000 allocation_id=16 offset=0 bytes=1
+G6D_LAUNCH_ARG arg=0 kind=REMOTE_PTR allocation_id=16 offset=0
+G6A_PTR_RESOLVE ptr=0xffef8d700000 allocation_id=17 offset=0 bytes=1
+G6D_LAUNCH_ARG arg=1 kind=REMOTE_PTR allocation_id=17 offset=0
+G6A_PTR_RESOLVE ptr=0xffef8d720000 allocation_id=18 offset=0 bytes=1
+G6D_LAUNCH_ARG arg=2 kind=REMOTE_PTR allocation_id=18 offset=0
+G6D_LAUNCH_ARG arg=3 kind=RAW_VALUE bytes=4
+G6D_LAUNCH_ARG arg=4 kind=RAW_VALUE bytes=4
+G6D_LAUNCH_ARG arg=5 kind=RAW_VALUE bytes=4
+G6D_LAUNCH_ARG arg=6 kind=RAW_VALUE bytes=4
+G6E_CUDA_STREAM_SYNC handle=0xffff8d5d6488 stream_id=1 host_visible=YES result=PASS
+G6A_PTR_RESOLVE ptr=0xffef8d720000 allocation_id=18 offset=0 bytes=262144
+G6A_CUDA_MEMCPY kind=D2H allocation_id=18 offset=0 bytes=262144 result=PASS
+STAGE=QK_transpose_scaled_causal ELEMENTS=65536 MAX_ABS_ERROR=2.98023224e-07 MISMATCH=0
+G8A_PUSH_CONFIG depth=1 grid=(4,1,1) block=(128,1,1) shared=0 stream=0xffff8d5d6488 result=PASS
+G8A_POP_CONFIG depth=0 grid=(4,1,1) block=(128,1,1) shared=0 stream=0xffff8d5d6488 result=PASS
+G6A_PTR_RESOLVE ptr=0xffef8d720000 allocation_id=18 offset=0 bytes=1
+G6D_LAUNCH_ARG arg=0 kind=REMOTE_PTR allocation_id=18 offset=0
+G6A_PTR_RESOLVE ptr=0xffef8d770000 allocation_id=19 offset=0 bytes=1
+G6D_LAUNCH_ARG arg=1 kind=REMOTE_PTR allocation_id=19 offset=0
+G6D_LAUNCH_ARG arg=2 kind=RAW_VALUE bytes=4
+G6D_LAUNCH_ARG arg=3 kind=RAW_VALUE bytes=4
+G6E_CUDA_STREAM_SYNC handle=0xffff8d5d6488 stream_id=1 host_visible=YES result=PASS
+G6A_PTR_RESOLVE ptr=0xffef8d770000 allocation_id=19 offset=0 bytes=262144
+G6A_CUDA_MEMCPY kind=D2H allocation_id=19 offset=0 bytes=262144 result=PASS
+STAGE=Softmax_attention ELEMENTS=65536 MAX_ABS_ERROR=5.96046448e-08 MISMATCH=0
+G8A_PUSH_CONFIG depth=1 grid=(128,1,1) block=(128,1,1) shared=0 stream=0xffff8d5d6488 result=PASS
+G8A_POP_CONFIG depth=0 grid=(128,1,1) block=(128,1,1) shared=0 stream=0xffff8d5d6488 result=PASS
+G6A_PTR_RESOLVE ptr=0xffef8d770000 allocation_id=19 offset=0 bytes=1
+G6D_LAUNCH_ARG arg=0 kind=REMOTE_PTR allocation_id=19 offset=0
+G6A_PTR_RESOLVE ptr=0xffef8d680000 allocation_id=13 offset=0 bytes=1
+G6D_LAUNCH_ARG arg=1 kind=REMOTE_PTR allocation_id=13 offset=0
+G6A_PTR_RESOLVE ptr=0xffef8d7c0000 allocation_id=20 offset=0 bytes=1
+G6D_LAUNCH_ARG arg=2 kind=REMOTE_PTR allocation_id=20 offset=0
+G6D_LAUNCH_ARG arg=3 kind=RAW_VALUE bytes=4
+G6D_LAUNCH_ARG arg=4 kind=RAW_VALUE bytes=4
+G6D_LAUNCH_ARG arg=5 kind=RAW_VALUE bytes=4
+G6E_CUDA_STREAM_SYNC handle=0xffff8d5d6488 stream_id=1 host_visible=YES result=PASS
+G6A_PTR_RESOLVE ptr=0xffef8d7c0000 allocation_id=20 offset=0 bytes=65536
+G6A_CUDA_MEMCPY kind=D2H allocation_id=20 offset=0 bytes=65536 result=PASS
+STAGE=Attention_PV ELEMENTS=16384 MAX_ABS_ERROR=1.1920929e-07 MISMATCH=0
+G6A_CUDA_MALLOC ptr=0xffef8d7e0000 allocation_id=21 bytes=67716 span=196608 result=PASS
+G6A_PTR_RESOLVE ptr=0xffef8d7e0000 allocation_id=21 offset=0 bytes=67716
+G6A_CUDA_MEMCPY kind=H2D allocation_id=21 offset=0 bytes=67716 result=PASS
+G6A_CUDA_MALLOC ptr=0xffef8d810000 allocation_id=22 bytes=67716 span=196608 result=PASS
+G6A_PTR_RESOLVE ptr=0xffef8d810000 allocation_id=22 offset=0 bytes=67716
+G6A_CUDA_MEMCPY kind=H2D allocation_id=22 offset=0 bytes=67716 result=PASS
+G8A_PUSH_CONFIG depth=1 grid=(1,1,1) block=(128,1,1) shared=0 stream=0xffff8d5d6488 result=PASS
+G8A_POP_CONFIG depth=0 grid=(1,1,1) block=(128,1,1) shared=0 stream=0xffff8d5d6488 result=PASS
+G6A_PTR_RESOLVE ptr=0xffef8d7e0000 allocation_id=21 offset=0 bytes=1
+G6D_LAUNCH_ARG arg=0 kind=REMOTE_PTR allocation_id=21 offset=0
+G6A_PTR_RESOLVE ptr=0xffef8d810000 allocation_id=22 offset=0 bytes=1
+G6D_LAUNCH_ARG arg=1 kind=REMOTE_PTR allocation_id=22 offset=0
+G6D_LAUNCH_ARG arg=2 kind=RAW_VALUE bytes=4
+G6D_LAUNCH_ARG arg=3 kind=RAW_VALUE bytes=4
+G6E_CUDA_STREAM_SYNC handle=0xffff8d5d6488 stream_id=1 host_visible=YES result=PASS
+G6A_PTR_RESOLVE ptr=0xffef8d810000 allocation_id=22 offset=0 bytes=67716
+G6A_CUDA_MEMCPY kind=D2H allocation_id=22 offset=0 bytes=67716 result=PASS
+STAGE=Softmax_extreme_logits ELEMENTS=16929 MAX_ABS_ERROR=1.1920929e-07 MISMATCH=0
+G6E_CUDA_STREAM_SYNC handle=0xffff8d5d6488 stream_id=1 host_visible=YES result=PASS
+G6A_CUDA_FREE ptr=0xffef8d810000 allocation_id=22 result=PASS tombstone=YES
+G6A_CUDA_FREE ptr=0xffef8d7e0000 allocation_id=21 result=PASS tombstone=YES
+G6A_CUDA_FREE ptr=0xffef8d7c0000 allocation_id=20 result=PASS tombstone=YES
+G6A_CUDA_FREE ptr=0xffef8d770000 allocation_id=19 result=PASS tombstone=YES
+G6A_CUDA_FREE ptr=0xffef8d720000 allocation_id=18 result=PASS tombstone=YES
+G6A_CUDA_FREE ptr=0xffef8d700000 allocation_id=17 result=PASS tombstone=YES
+G6A_CUDA_FREE ptr=0xffef8d6e0000 allocation_id=16 result=PASS tombstone=YES
+G6A_CUDA_FREE ptr=0xffef8d6c0000 allocation_id=15 result=PASS tombstone=YES
+G6A_CUDA_FREE ptr=0xffef8d6a0000 allocation_id=14 result=PASS tombstone=YES
+G6A_CUDA_FREE ptr=0xffef8d680000 allocation_id=13 result=PASS tombstone=YES
+G6A_CUDA_FREE ptr=0xffef8d660000 allocation_id=12 result=PASS tombstone=YES
+G6A_CUDA_FREE ptr=0xffef8d640000 allocation_id=11 result=PASS tombstone=YES
+G6A_CUDA_FREE ptr=0xffef8d620000 allocation_id=10 result=PASS tombstone=YES
+G6A_CUDA_FREE ptr=0xffef8d5f0000 allocation_id=9 result=PASS tombstone=YES
+G6A_CUDA_FREE ptr=0xffef8d5a0000 allocation_id=8 result=PASS tombstone=YES
+G6A_CUDA_FREE ptr=0xffef8d570000 allocation_id=7 result=PASS tombstone=YES
+G6A_CUDA_FREE ptr=0xffef8d520000 allocation_id=6 result=PASS tombstone=YES
+G6A_CUDA_FREE ptr=0xffef8d500000 allocation_id=5 result=PASS tombstone=YES
+G6A_CUDA_FREE ptr=0xffef8d2f0000 allocation_id=4 result=PASS tombstone=YES
+G6A_CUDA_FREE ptr=0xffef8d2d0000 allocation_id=3 result=PASS tombstone=YES
+G6A_CUDA_FREE ptr=0xffef8d2b0000 allocation_id=2 result=PASS tombstone=YES
+G6A_CUDA_FREE ptr=0xffef8d0a0000 allocation_id=1 result=PASS tombstone=YES
+G6C_CUDA_STREAM_DESTROY handle=0xffff8d5d6488 stream_id=1 hidden_transfers_drained=YES result=PASS tombstone=YES
+STAGE=Probability_row_sum ELEMENTS=512 MAX_ABS_ERROR=4.76837158e-07 MISMATCH=0
+STAGE=Causal_mask_zero ELEMENTS=512 MAX_ABS_ERROR=0 MISMATCH=0
+WORKLOAD=llm_operator_suite
+BACKEND=COREX
+DIMENSIONS=medium norm=1024x512 attention=1x4x128x32
+CHECKED_ELEMENTS=1885729
+MISMATCH=0
+MAX_ABS_ERROR=2.14576721e-06
+KERNELS=12
+RESULT=PASS
+G7C_UNREGISTER_FATBINARY handle=0xffff8d9c86f0 generation=1 module_id=1 state=LIVE
+G6D_KERNEL_TOKEN_INVALIDATE token=0xffff8d97e6f0 host_fun=0xaaaade752854 kernel_id=1 module_id=1 name=_Z12op_normalizePKfS0_S0_Pfiii origin=COMPILER
+G6D_KERNEL_TOKEN_INVALIDATE token=0xffff8d97e940 host_fun=0xaaaade752928 kernel_id=2 module_id=1 name=_Z7op_siluPKfPfi origin=COMPILER
+G6D_KERNEL_TOKEN_INVALIDATE token=0xffff8d97eb90 host_fun=0xaaaade7529cc kernel_id=3 module_id=1 name=_Z7op_gemmPKfS0_Pfiii origin=COMPILER
+G6D_KERNEL_TOKEN_INVALIDATE token=0xffff8d97ede0 host_fun=0xaaaade752a94 kernel_id=4 module_id=1 name=_Z9op_swigluPKfPfii origin=COMPILER
+G6D_KERNEL_TOKEN_INVALIDATE token=0xffff8d97f030 host_fun=0xaaaade752b44 kernel_id=5 module_id=1 name=_Z7op_ropePKfS0_S0_Pfiii origin=COMPILER
+G6D_KERNEL_TOKEN_INVALIDATE token=0xffff8d97f280 host_fun=0xaaaade752c18 kernel_id=6 module_id=1 name=_Z19op_attention_scoresPKfS0_Pfiiif origin=COMPILER
+G6D_KERNEL_TOKEN_INVALIDATE token=0xffff8d97f4d0 host_fun=0xaaaade752cec kernel_id=7 module_id=1 name=_Z10op_softmaxPKfPfii origin=COMPILER
+G6D_KERNEL_TOKEN_INVALIDATE token=0xffff8d97f720 host_fun=0xaaaade752d9c kernel_id=8 module_id=1 name=_Z19op_attention_valuesPKfS0_Pfiii origin=COMPILER
+G6D_MODULE_UNLOAD handle=0xffff8d97cef0 module_id=1 result=PASS tombstone=YES
+G7C_MODULE_AUTO_UNLOAD handle=0xffff8d9c86f0 generation=1 module_id=1 result=PASS
+G7C_REGISTRATION_TOMBSTONE handle=0xffff8d9c86f0 generation=1 state=DEAD
+M1_S2_RUNTIME_SHUTDOWN generation=1 state=DISCONNECTED result=PASS

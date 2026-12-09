@@ -1,0 +1,1 @@
+{"profile":"smoke","dtype":"float32 little endian","normalization":[17,64],"GEMM_gate_up":[17,32,128],"SwiGLU":[17,64],"attention_QKV":[1,2,17,16],"attention_probabilities":[1,2,17,17]}

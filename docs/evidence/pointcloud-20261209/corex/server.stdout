@@ -1,0 +1,351 @@
+===== CoreX Remote Runtime Server =====
+SERVER_MODEL=PROCESS_PER_SESSION_BROKERED
+startup_modules=0
+startup_kernels=0
+protocol=CRX9 version=3 default_stream=LEGACY
+listen=127.0.0.1:55501
+SERVER_READY
+SESSION_ACCEPTED pid=239760
+WORKER_GPU=Iluvatar MR-V100 pid=239760
+SESSION_START
+SESSION_IDS next_allocation_id=1 next_stream_id=1
+UPLOAD_METADATA version=1.0 kernel_count=3
+UPLOAD_MODULE request=2 module_id=1 name=g7c-auto-1.cubin size=7080 magic=7f454c46
+GET_KERNEL_METADATA name=_Z24pointcloud_exact_nearestPKfS0_PfPiii argc=6 kernarg_size=40 kernarg_align=8
+GET_KERNEL request=3 module_id=1 kernel_id=1 name=_Z24pointcloud_exact_nearestPKfS0_PfPiii
+GET_KERNEL_METADATA name=_Z29pointcloud_classify_clearancePKfPiif argc=4 kernarg_size=24 kernarg_align=8
+GET_KERNEL request=4 module_id=1 kernel_id=2 name=_Z29pointcloud_classify_clearancePKfPiif
+GET_KERNEL_METADATA name=_Z30pointcloud_summarize_clearancePKiPii argc=3 kernarg_size=20 kernarg_align=8
+GET_KERNEL request=5 module_id=1 kernel_id=3 name=_Z30pointcloud_summarize_clearancePKiPii
+ALLOC request=6 allocation_id=1 size=48
+ALLOC request=7 allocation_id=2 size=48
+ALLOC request=8 allocation_id=3 size=16
+ALLOC request=9 allocation_id=4 size=16
+ALLOC request=10 allocation_id=5 size=16
+ALLOC request=11 allocation_id=6 size=12
+H2D request=12 allocation_id=1 offset=0 bytes=48
+H2D request=13 allocation_id=2 offset=0 bytes=48
+H2D request=14 allocation_id=3 offset=0 bytes=16
+H2D request=15 allocation_id=4 offset=0 bytes=16
+H2D request=16 allocation_id=5 offset=0 bytes=16
+H2D request=17 allocation_id=6 offset=0 bytes=12
+CREATE_STREAM request=18 stream_id=1 flags=1
+  ABI_VALIDATE arg[0] client=REMOTE_PTR wire_payload=16 abi_size=8 metadata_kind=global_buffer metadata_offset=0 metadata_size=8 result=PASS
+  arg[0] REMOTE_PTR allocation_id=1 offset=0
+  ABI_VALIDATE arg[1] client=REMOTE_PTR wire_payload=16 abi_size=8 metadata_kind=global_buffer metadata_offset=8 metadata_size=8 result=PASS
+  arg[1] REMOTE_PTR allocation_id=2 offset=0
+  ABI_VALIDATE arg[2] client=REMOTE_PTR wire_payload=16 abi_size=8 metadata_kind=global_buffer metadata_offset=16 metadata_size=8 result=PASS
+  arg[2] REMOTE_PTR allocation_id=3 offset=0
+  ABI_VALIDATE arg[3] client=REMOTE_PTR wire_payload=16 abi_size=8 metadata_kind=global_buffer metadata_offset=24 metadata_size=8 result=PASS
+  arg[3] REMOTE_PTR allocation_id=4 offset=0
+  ABI_VALIDATE arg[4] client=RAW_VALUE wire_payload=4 abi_size=4 metadata_kind=by_value metadata_offset=32 metadata_size=4 result=PASS
+  arg[4] RAW_VALUE bytes=4
+  ABI_VALIDATE arg[5] client=RAW_VALUE wire_payload=4 abi_size=4 metadata_kind=by_value metadata_offset=36 metadata_size=4 result=PASS
+  arg[5] RAW_VALUE bytes=4
+ABI_VALIDATE kernel=_Z24pointcloud_exact_nearestPKfS0_PfPiii argc=6 result=PASS
+LAUNCH_GENERIC request=19 kernel_id=1 kernel=_Z24pointcloud_exact_nearestPKfS0_PfPiii stream_id=1
+  ABI_VALIDATE arg[0] client=REMOTE_PTR wire_payload=16 abi_size=8 metadata_kind=global_buffer metadata_offset=0 metadata_size=8 result=PASS
+  arg[0] REMOTE_PTR allocation_id=3 offset=0
+  ABI_VALIDATE arg[1] client=REMOTE_PTR wire_payload=16 abi_size=8 metadata_kind=global_buffer metadata_offset=8 metadata_size=8 result=PASS
+  arg[1] REMOTE_PTR allocation_id=5 offset=0
+  ABI_VALIDATE arg[2] client=RAW_VALUE wire_payload=4 abi_size=4 metadata_kind=by_value metadata_offset=16 metadata_size=4 result=PASS
+  arg[2] RAW_VALUE bytes=4
+  ABI_VALIDATE arg[3] client=RAW_VALUE wire_payload=4 abi_size=4 metadata_kind=by_value metadata_offset=20 metadata_size=4 result=PASS
+  arg[3] RAW_VALUE bytes=4
+ABI_VALIDATE kernel=_Z29pointcloud_classify_clearancePKfPiif argc=4 result=PASS
+LAUNCH_GENERIC request=20 kernel_id=2 kernel=_Z29pointcloud_classify_clearancePKfPiif stream_id=1
+  ABI_VALIDATE arg[0] client=REMOTE_PTR wire_payload=16 abi_size=8 metadata_kind=global_buffer metadata_offset=0 metadata_size=8 result=PASS
+  arg[0] REMOTE_PTR allocation_id=5 offset=0
+  ABI_VALIDATE arg[1] client=REMOTE_PTR wire_payload=16 abi_size=8 metadata_kind=global_buffer metadata_offset=8 metadata_size=8 result=PASS
+  arg[1] REMOTE_PTR allocation_id=6 offset=0
+  ABI_VALIDATE arg[2] client=RAW_VALUE wire_payload=4 abi_size=4 metadata_kind=by_value metadata_offset=16 metadata_size=4 result=PASS
+  arg[2] RAW_VALUE bytes=4
+ABI_VALIDATE kernel=_Z30pointcloud_summarize_clearancePKiPii argc=3 result=PASS
+LAUNCH_GENERIC request=21 kernel_id=3 kernel=_Z30pointcloud_summarize_clearancePKiPii stream_id=1
+STREAM_SYNC request=22 stream_id=1 result=PASS
+D2H request=23 allocation_id=3 offset=0 bytes=16
+D2H request=24 allocation_id=4 offset=0 bytes=16
+D2H request=25 allocation_id=5 offset=0 bytes=16
+D2H request=26 allocation_id=6 offset=0 bytes=12
+LIFETIME_BARRIER op=FREE resource=ALLOCATION id=6 scope=CONTEXT rc=0 result=PASS
+FREE request=27 allocation_id=6
+LIFETIME_BARRIER op=FREE resource=ALLOCATION id=5 scope=CONTEXT rc=0 result=PASS
+FREE request=28 allocation_id=5
+LIFETIME_BARRIER op=FREE resource=ALLOCATION id=4 scope=CONTEXT rc=0 result=PASS
+FREE request=29 allocation_id=4
+LIFETIME_BARRIER op=FREE resource=ALLOCATION id=3 scope=CONTEXT rc=0 result=PASS
+FREE request=30 allocation_id=3
+LIFETIME_BARRIER op=FREE resource=ALLOCATION id=2 scope=CONTEXT rc=0 result=PASS
+FREE request=31 allocation_id=2
+LIFETIME_BARRIER op=FREE resource=ALLOCATION id=1 scope=CONTEXT rc=0 result=PASS
+FREE request=32 allocation_id=1
+STREAM_SYNC request=33 stream_id=1 result=PASS
+LIFETIME_BARRIER op=DESTROY_STREAM resource=STREAM id=1 scope=STREAM rc=0 result=PASS
+DESTROY_STREAM request=34 stream_id=1 result=PASS
+LIFETIME_BARRIER op=UNLOAD_MODULE resource=MODULE id=1 scope=CONTEXT rc=0 result=PASS
+invalidate kernel_id=1 module_id=1 name=_Z24pointcloud_exact_nearestPKfS0_PfPiii
+invalidate kernel_id=2 module_id=1 name=_Z29pointcloud_classify_clearancePKfPiif
+invalidate kernel_id=3 module_id=1 name=_Z30pointcloud_summarize_clearancePKiPii
+UNLOAD_MODULE request=35 module_id=1 name=g7c-auto-1.cubin
+SESSION_CLOSE
+cleanup_sync rc=0
+SESSION_CLEANUP_EMPTY=YES
+SESSION_CONTEXT_DESTROY rc=0 pid=239760
+SESSION_ACCEPTED pid=239793
+WORKER_GPU=Iluvatar MR-V100 pid=239793
+SESSION_START
+SESSION_IDS next_allocation_id=1 next_stream_id=1
+UPLOAD_METADATA version=1.0 kernel_count=3
+UPLOAD_MODULE request=2 module_id=1 name=g7c-auto-1.cubin size=7080 magic=7f454c46
+GET_KERNEL_METADATA name=_Z24pointcloud_exact_nearestPKfS0_PfPiii argc=6 kernarg_size=40 kernarg_align=8
+GET_KERNEL request=3 module_id=1 kernel_id=1 name=_Z24pointcloud_exact_nearestPKfS0_PfPiii
+GET_KERNEL_METADATA name=_Z29pointcloud_classify_clearancePKfPiif argc=4 kernarg_size=24 kernarg_align=8
+GET_KERNEL request=4 module_id=1 kernel_id=2 name=_Z29pointcloud_classify_clearancePKfPiif
+GET_KERNEL_METADATA name=_Z30pointcloud_summarize_clearancePKiPii argc=3 kernarg_size=20 kernarg_align=8
+GET_KERNEL request=5 module_id=1 kernel_id=3 name=_Z30pointcloud_summarize_clearancePKiPii
+ALLOC request=6 allocation_id=1 size=12288
+ALLOC request=7 allocation_id=2 size=3084
+ALLOC request=8 allocation_id=3 size=1028
+ALLOC request=9 allocation_id=4 size=1028
+ALLOC request=10 allocation_id=5 size=1028
+ALLOC request=11 allocation_id=6 size=12
+H2D request=12 allocation_id=1 offset=0 bytes=12288
+H2D request=13 allocation_id=2 offset=0 bytes=3084
+H2D request=14 allocation_id=3 offset=0 bytes=1028
+H2D request=15 allocation_id=4 offset=0 bytes=1028
+H2D request=16 allocation_id=5 offset=0 bytes=1028
+H2D request=17 allocation_id=6 offset=0 bytes=12
+CREATE_STREAM request=18 stream_id=1 flags=1
+  ABI_VALIDATE arg[0] client=REMOTE_PTR wire_payload=16 abi_size=8 metadata_kind=global_buffer metadata_offset=0 metadata_size=8 result=PASS
+  arg[0] REMOTE_PTR allocation_id=1 offset=0
+  ABI_VALIDATE arg[1] client=REMOTE_PTR wire_payload=16 abi_size=8 metadata_kind=global_buffer metadata_offset=8 metadata_size=8 result=PASS
+  arg[1] REMOTE_PTR allocation_id=2 offset=0
+  ABI_VALIDATE arg[2] client=REMOTE_PTR wire_payload=16 abi_size=8 metadata_kind=global_buffer metadata_offset=16 metadata_size=8 result=PASS
+  arg[2] REMOTE_PTR allocation_id=3 offset=0
+  ABI_VALIDATE arg[3] client=REMOTE_PTR wire_payload=16 abi_size=8 metadata_kind=global_buffer metadata_offset=24 metadata_size=8 result=PASS
+  arg[3] REMOTE_PTR allocation_id=4 offset=0
+  ABI_VALIDATE arg[4] client=RAW_VALUE wire_payload=4 abi_size=4 metadata_kind=by_value metadata_offset=32 metadata_size=4 result=PASS
+  arg[4] RAW_VALUE bytes=4
+  ABI_VALIDATE arg[5] client=RAW_VALUE wire_payload=4 abi_size=4 metadata_kind=by_value metadata_offset=36 metadata_size=4 result=PASS
+  arg[5] RAW_VALUE bytes=4
+ABI_VALIDATE kernel=_Z24pointcloud_exact_nearestPKfS0_PfPiii argc=6 result=PASS
+LAUNCH_GENERIC request=19 kernel_id=1 kernel=_Z24pointcloud_exact_nearestPKfS0_PfPiii stream_id=1
+  ABI_VALIDATE arg[0] client=REMOTE_PTR wire_payload=16 abi_size=8 metadata_kind=global_buffer metadata_offset=0 metadata_size=8 result=PASS
+  arg[0] REMOTE_PTR allocation_id=3 offset=0
+  ABI_VALIDATE arg[1] client=REMOTE_PTR wire_payload=16 abi_size=8 metadata_kind=global_buffer metadata_offset=8 metadata_size=8 result=PASS
+  arg[1] REMOTE_PTR allocation_id=5 offset=0
+  ABI_VALIDATE arg[2] client=RAW_VALUE wire_payload=4 abi_size=4 metadata_kind=by_value metadata_offset=16 metadata_size=4 result=PASS
+  arg[2] RAW_VALUE bytes=4
+  ABI_VALIDATE arg[3] client=RAW_VALUE wire_payload=4 abi_size=4 metadata_kind=by_value metadata_offset=20 metadata_size=4 result=PASS
+  arg[3] RAW_VALUE bytes=4
+ABI_VALIDATE kernel=_Z29pointcloud_classify_clearancePKfPiif argc=4 result=PASS
+LAUNCH_GENERIC request=20 kernel_id=2 kernel=_Z29pointcloud_classify_clearancePKfPiif stream_id=1
+  ABI_VALIDATE arg[0] client=REMOTE_PTR wire_payload=16 abi_size=8 metadata_kind=global_buffer metadata_offset=0 metadata_size=8 result=PASS
+  arg[0] REMOTE_PTR allocation_id=5 offset=0
+  ABI_VALIDATE arg[1] client=REMOTE_PTR wire_payload=16 abi_size=8 metadata_kind=global_buffer metadata_offset=8 metadata_size=8 result=PASS
+  arg[1] REMOTE_PTR allocation_id=6 offset=0
+  ABI_VALIDATE arg[2] client=RAW_VALUE wire_payload=4 abi_size=4 metadata_kind=by_value metadata_offset=16 metadata_size=4 result=PASS
+  arg[2] RAW_VALUE bytes=4
+ABI_VALIDATE kernel=_Z30pointcloud_summarize_clearancePKiPii argc=3 result=PASS
+LAUNCH_GENERIC request=21 kernel_id=3 kernel=_Z30pointcloud_summarize_clearancePKiPii stream_id=1
+STREAM_SYNC request=22 stream_id=1 result=PASS
+D2H request=23 allocation_id=3 offset=0 bytes=1028
+D2H request=24 allocation_id=4 offset=0 bytes=1028
+D2H request=25 allocation_id=5 offset=0 bytes=1028
+D2H request=26 allocation_id=6 offset=0 bytes=12
+LIFETIME_BARRIER op=FREE resource=ALLOCATION id=6 scope=CONTEXT rc=0 result=PASS
+FREE request=27 allocation_id=6
+LIFETIME_BARRIER op=FREE resource=ALLOCATION id=5 scope=CONTEXT rc=0 result=PASS
+FREE request=28 allocation_id=5
+LIFETIME_BARRIER op=FREE resource=ALLOCATION id=4 scope=CONTEXT rc=0 result=PASS
+FREE request=29 allocation_id=4
+LIFETIME_BARRIER op=FREE resource=ALLOCATION id=3 scope=CONTEXT rc=0 result=PASS
+FREE request=30 allocation_id=3
+LIFETIME_BARRIER op=FREE resource=ALLOCATION id=2 scope=CONTEXT rc=0 result=PASS
+FREE request=31 allocation_id=2
+LIFETIME_BARRIER op=FREE resource=ALLOCATION id=1 scope=CONTEXT rc=0 result=PASS
+FREE request=32 allocation_id=1
+STREAM_SYNC request=33 stream_id=1 result=PASS
+LIFETIME_BARRIER op=DESTROY_STREAM resource=STREAM id=1 scope=STREAM rc=0 result=PASS
+DESTROY_STREAM request=34 stream_id=1 result=PASS
+LIFETIME_BARRIER op=UNLOAD_MODULE resource=MODULE id=1 scope=CONTEXT rc=0 result=PASS
+invalidate kernel_id=1 module_id=1 name=_Z24pointcloud_exact_nearestPKfS0_PfPiii
+invalidate kernel_id=2 module_id=1 name=_Z29pointcloud_classify_clearancePKfPiif
+invalidate kernel_id=3 module_id=1 name=_Z30pointcloud_summarize_clearancePKiPii
+UNLOAD_MODULE request=35 module_id=1 name=g7c-auto-1.cubin
+SESSION_CLOSE
+cleanup_sync rc=0
+SESSION_CLEANUP_EMPTY=YES
+SESSION_CONTEXT_DESTROY rc=0 pid=239793
+SESSION_ACCEPTED pid=239804
+WORKER_GPU=Iluvatar MR-V100 pid=239804
+SESSION_START
+SESSION_IDS next_allocation_id=1 next_stream_id=1
+UPLOAD_METADATA version=1.0 kernel_count=3
+UPLOAD_MODULE request=2 module_id=1 name=g7c-auto-1.cubin size=7080 magic=7f454c46
+GET_KERNEL_METADATA name=_Z24pointcloud_exact_nearestPKfS0_PfPiii argc=6 kernarg_size=40 kernarg_align=8
+GET_KERNEL request=3 module_id=1 kernel_id=1 name=_Z24pointcloud_exact_nearestPKfS0_PfPiii
+GET_KERNEL_METADATA name=_Z29pointcloud_classify_clearancePKfPiif argc=4 kernarg_size=24 kernarg_align=8
+GET_KERNEL request=4 module_id=1 kernel_id=2 name=_Z29pointcloud_classify_clearancePKfPiif
+GET_KERNEL_METADATA name=_Z30pointcloud_summarize_clearancePKiPii argc=3 kernarg_size=20 kernarg_align=8
+GET_KERNEL request=5 module_id=1 kernel_id=3 name=_Z30pointcloud_summarize_clearancePKiPii
+ALLOC request=6 allocation_id=1 size=24576
+ALLOC request=7 allocation_id=2 size=6156
+ALLOC request=8 allocation_id=3 size=2052
+ALLOC request=9 allocation_id=4 size=2052
+ALLOC request=10 allocation_id=5 size=2052
+ALLOC request=11 allocation_id=6 size=12
+H2D request=12 allocation_id=1 offset=0 bytes=24576
+H2D request=13 allocation_id=2 offset=0 bytes=6156
+H2D request=14 allocation_id=3 offset=0 bytes=2052
+H2D request=15 allocation_id=4 offset=0 bytes=2052
+H2D request=16 allocation_id=5 offset=0 bytes=2052
+H2D request=17 allocation_id=6 offset=0 bytes=12
+CREATE_STREAM request=18 stream_id=1 flags=1
+  ABI_VALIDATE arg[0] client=REMOTE_PTR wire_payload=16 abi_size=8 metadata_kind=global_buffer metadata_offset=0 metadata_size=8 result=PASS
+  arg[0] REMOTE_PTR allocation_id=1 offset=0
+  ABI_VALIDATE arg[1] client=REMOTE_PTR wire_payload=16 abi_size=8 metadata_kind=global_buffer metadata_offset=8 metadata_size=8 result=PASS
+  arg[1] REMOTE_PTR allocation_id=2 offset=0
+  ABI_VALIDATE arg[2] client=REMOTE_PTR wire_payload=16 abi_size=8 metadata_kind=global_buffer metadata_offset=16 metadata_size=8 result=PASS
+  arg[2] REMOTE_PTR allocation_id=3 offset=0
+  ABI_VALIDATE arg[3] client=REMOTE_PTR wire_payload=16 abi_size=8 metadata_kind=global_buffer metadata_offset=24 metadata_size=8 result=PASS
+  arg[3] REMOTE_PTR allocation_id=4 offset=0
+  ABI_VALIDATE arg[4] client=RAW_VALUE wire_payload=4 abi_size=4 metadata_kind=by_value metadata_offset=32 metadata_size=4 result=PASS
+  arg[4] RAW_VALUE bytes=4
+  ABI_VALIDATE arg[5] client=RAW_VALUE wire_payload=4 abi_size=4 metadata_kind=by_value metadata_offset=36 metadata_size=4 result=PASS
+  arg[5] RAW_VALUE bytes=4
+ABI_VALIDATE kernel=_Z24pointcloud_exact_nearestPKfS0_PfPiii argc=6 result=PASS
+LAUNCH_GENERIC request=19 kernel_id=1 kernel=_Z24pointcloud_exact_nearestPKfS0_PfPiii stream_id=1
+  ABI_VALIDATE arg[0] client=REMOTE_PTR wire_payload=16 abi_size=8 metadata_kind=global_buffer metadata_offset=0 metadata_size=8 result=PASS
+  arg[0] REMOTE_PTR allocation_id=3 offset=0
+  ABI_VALIDATE arg[1] client=REMOTE_PTR wire_payload=16 abi_size=8 metadata_kind=global_buffer metadata_offset=8 metadata_size=8 result=PASS
+  arg[1] REMOTE_PTR allocation_id=5 offset=0
+  ABI_VALIDATE arg[2] client=RAW_VALUE wire_payload=4 abi_size=4 metadata_kind=by_value metadata_offset=16 metadata_size=4 result=PASS
+  arg[2] RAW_VALUE bytes=4
+  ABI_VALIDATE arg[3] client=RAW_VALUE wire_payload=4 abi_size=4 metadata_kind=by_value metadata_offset=20 metadata_size=4 result=PASS
+  arg[3] RAW_VALUE bytes=4
+ABI_VALIDATE kernel=_Z29pointcloud_classify_clearancePKfPiif argc=4 result=PASS
+LAUNCH_GENERIC request=20 kernel_id=2 kernel=_Z29pointcloud_classify_clearancePKfPiif stream_id=1
+  ABI_VALIDATE arg[0] client=REMOTE_PTR wire_payload=16 abi_size=8 metadata_kind=global_buffer metadata_offset=0 metadata_size=8 result=PASS
+  arg[0] REMOTE_PTR allocation_id=5 offset=0
+  ABI_VALIDATE arg[1] client=REMOTE_PTR wire_payload=16 abi_size=8 metadata_kind=global_buffer metadata_offset=8 metadata_size=8 result=PASS
+  arg[1] REMOTE_PTR allocation_id=6 offset=0
+  ABI_VALIDATE arg[2] client=RAW_VALUE wire_payload=4 abi_size=4 metadata_kind=by_value metadata_offset=16 metadata_size=4 result=PASS
+  arg[2] RAW_VALUE bytes=4
+ABI_VALIDATE kernel=_Z30pointcloud_summarize_clearancePKiPii argc=3 result=PASS
+LAUNCH_GENERIC request=21 kernel_id=3 kernel=_Z30pointcloud_summarize_clearancePKiPii stream_id=1
+STREAM_SYNC request=22 stream_id=1 result=PASS
+D2H request=23 allocation_id=3 offset=0 bytes=2052
+D2H request=24 allocation_id=4 offset=0 bytes=2052
+D2H request=25 allocation_id=5 offset=0 bytes=2052
+D2H request=26 allocation_id=6 offset=0 bytes=12
+LIFETIME_BARRIER op=FREE resource=ALLOCATION id=6 scope=CONTEXT rc=0 result=PASS
+FREE request=27 allocation_id=6
+LIFETIME_BARRIER op=FREE resource=ALLOCATION id=5 scope=CONTEXT rc=0 result=PASS
+FREE request=28 allocation_id=5
+LIFETIME_BARRIER op=FREE resource=ALLOCATION id=4 scope=CONTEXT rc=0 result=PASS
+FREE request=29 allocation_id=4
+LIFETIME_BARRIER op=FREE resource=ALLOCATION id=3 scope=CONTEXT rc=0 result=PASS
+FREE request=30 allocation_id=3
+LIFETIME_BARRIER op=FREE resource=ALLOCATION id=2 scope=CONTEXT rc=0 result=PASS
+FREE request=31 allocation_id=2
+LIFETIME_BARRIER op=FREE resource=ALLOCATION id=1 scope=CONTEXT rc=0 result=PASS
+FREE request=32 allocation_id=1
+STREAM_SYNC request=33 stream_id=1 result=PASS
+LIFETIME_BARRIER op=DESTROY_STREAM resource=STREAM id=1 scope=STREAM rc=0 result=PASS
+DESTROY_STREAM request=34 stream_id=1 result=PASS
+LIFETIME_BARRIER op=UNLOAD_MODULE resource=MODULE id=1 scope=CONTEXT rc=0 result=PASS
+invalidate kernel_id=1 module_id=1 name=_Z24pointcloud_exact_nearestPKfS0_PfPiii
+invalidate kernel_id=2 module_id=1 name=_Z29pointcloud_classify_clearancePKfPiif
+invalidate kernel_id=3 module_id=1 name=_Z30pointcloud_summarize_clearancePKiPii
+UNLOAD_MODULE request=35 module_id=1 name=g7c-auto-1.cubin
+SESSION_CLOSE
+cleanup_sync rc=0
+SESSION_CLEANUP_EMPTY=YES
+SESSION_CONTEXT_DESTROY rc=0 pid=239804
+SESSION_ACCEPTED pid=239828
+WORKER_GPU=Iluvatar MR-V100 pid=239828
+SESSION_START
+SESSION_IDS next_allocation_id=1 next_stream_id=1
+UPLOAD_METADATA version=1.0 kernel_count=3
+UPLOAD_MODULE request=2 module_id=1 name=g7c-auto-1.cubin size=7080 magic=7f454c46
+GET_KERNEL_METADATA name=_Z24pointcloud_exact_nearestPKfS0_PfPiii argc=6 kernarg_size=40 kernarg_align=8
+GET_KERNEL request=3 module_id=1 kernel_id=1 name=_Z24pointcloud_exact_nearestPKfS0_PfPiii
+GET_KERNEL_METADATA name=_Z29pointcloud_classify_clearancePKfPiif argc=4 kernarg_size=24 kernarg_align=8
+GET_KERNEL request=4 module_id=1 kernel_id=2 name=_Z29pointcloud_classify_clearancePKfPiif
+GET_KERNEL_METADATA name=_Z30pointcloud_summarize_clearancePKiPii argc=3 kernarg_size=20 kernarg_align=8
+GET_KERNEL request=5 module_id=1 kernel_id=3 name=_Z30pointcloud_summarize_clearancePKiPii
+ALLOC request=6 allocation_id=1 size=204
+ALLOC request=7 allocation_id=2 size=12
+ALLOC request=8 allocation_id=3 size=4
+ALLOC request=9 allocation_id=4 size=4
+ALLOC request=10 allocation_id=5 size=4
+ALLOC request=11 allocation_id=6 size=12
+H2D request=12 allocation_id=1 offset=0 bytes=204
+H2D request=13 allocation_id=2 offset=0 bytes=12
+H2D request=14 allocation_id=3 offset=0 bytes=4
+H2D request=15 allocation_id=4 offset=0 bytes=4
+H2D request=16 allocation_id=5 offset=0 bytes=4
+H2D request=17 allocation_id=6 offset=0 bytes=12
+CREATE_STREAM request=18 stream_id=1 flags=1
+  ABI_VALIDATE arg[0] client=REMOTE_PTR wire_payload=16 abi_size=8 metadata_kind=global_buffer metadata_offset=0 metadata_size=8 result=PASS
+  arg[0] REMOTE_PTR allocation_id=1 offset=0
+  ABI_VALIDATE arg[1] client=REMOTE_PTR wire_payload=16 abi_size=8 metadata_kind=global_buffer metadata_offset=8 metadata_size=8 result=PASS
+  arg[1] REMOTE_PTR allocation_id=2 offset=0
+  ABI_VALIDATE arg[2] client=REMOTE_PTR wire_payload=16 abi_size=8 metadata_kind=global_buffer metadata_offset=16 metadata_size=8 result=PASS
+  arg[2] REMOTE_PTR allocation_id=3 offset=0
+  ABI_VALIDATE arg[3] client=REMOTE_PTR wire_payload=16 abi_size=8 metadata_kind=global_buffer metadata_offset=24 metadata_size=8 result=PASS
+  arg[3] REMOTE_PTR allocation_id=4 offset=0
+  ABI_VALIDATE arg[4] client=RAW_VALUE wire_payload=4 abi_size=4 metadata_kind=by_value metadata_offset=32 metadata_size=4 result=PASS
+  arg[4] RAW_VALUE bytes=4
+  ABI_VALIDATE arg[5] client=RAW_VALUE wire_payload=4 abi_size=4 metadata_kind=by_value metadata_offset=36 metadata_size=4 result=PASS
+  arg[5] RAW_VALUE bytes=4
+ABI_VALIDATE kernel=_Z24pointcloud_exact_nearestPKfS0_PfPiii argc=6 result=PASS
+LAUNCH_GENERIC request=19 kernel_id=1 kernel=_Z24pointcloud_exact_nearestPKfS0_PfPiii stream_id=1
+  ABI_VALIDATE arg[0] client=REMOTE_PTR wire_payload=16 abi_size=8 metadata_kind=global_buffer metadata_offset=0 metadata_size=8 result=PASS
+  arg[0] REMOTE_PTR allocation_id=3 offset=0
+  ABI_VALIDATE arg[1] client=REMOTE_PTR wire_payload=16 abi_size=8 metadata_kind=global_buffer metadata_offset=8 metadata_size=8 result=PASS
+  arg[1] REMOTE_PTR allocation_id=5 offset=0
+  ABI_VALIDATE arg[2] client=RAW_VALUE wire_payload=4 abi_size=4 metadata_kind=by_value metadata_offset=16 metadata_size=4 result=PASS
+  arg[2] RAW_VALUE bytes=4
+  ABI_VALIDATE arg[3] client=RAW_VALUE wire_payload=4 abi_size=4 metadata_kind=by_value metadata_offset=20 metadata_size=4 result=PASS
+  arg[3] RAW_VALUE bytes=4
+ABI_VALIDATE kernel=_Z29pointcloud_classify_clearancePKfPiif argc=4 result=PASS
+LAUNCH_GENERIC request=20 kernel_id=2 kernel=_Z29pointcloud_classify_clearancePKfPiif stream_id=1
+  ABI_VALIDATE arg[0] client=REMOTE_PTR wire_payload=16 abi_size=8 metadata_kind=global_buffer metadata_offset=0 metadata_size=8 result=PASS
+  arg[0] REMOTE_PTR allocation_id=5 offset=0
+  ABI_VALIDATE arg[1] client=REMOTE_PTR wire_payload=16 abi_size=8 metadata_kind=global_buffer metadata_offset=8 metadata_size=8 result=PASS
+  arg[1] REMOTE_PTR allocation_id=6 offset=0
+  ABI_VALIDATE arg[2] client=RAW_VALUE wire_payload=4 abi_size=4 metadata_kind=by_value metadata_offset=16 metadata_size=4 result=PASS
+  arg[2] RAW_VALUE bytes=4
+ABI_VALIDATE kernel=_Z30pointcloud_summarize_clearancePKiPii argc=3 result=PASS
+LAUNCH_GENERIC request=21 kernel_id=3 kernel=_Z30pointcloud_summarize_clearancePKiPii stream_id=1
+STREAM_SYNC request=22 stream_id=1 result=PASS
+D2H request=23 allocation_id=3 offset=0 bytes=4
+D2H request=24 allocation_id=4 offset=0 bytes=4
+D2H request=25 allocation_id=5 offset=0 bytes=4
+D2H request=26 allocation_id=6 offset=0 bytes=12
+LIFETIME_BARRIER op=FREE resource=ALLOCATION id=6 scope=CONTEXT rc=0 result=PASS
+FREE request=27 allocation_id=6
+LIFETIME_BARRIER op=FREE resource=ALLOCATION id=5 scope=CONTEXT rc=0 result=PASS
+FREE request=28 allocation_id=5
+LIFETIME_BARRIER op=FREE resource=ALLOCATION id=4 scope=CONTEXT rc=0 result=PASS
+FREE request=29 allocation_id=4
+LIFETIME_BARRIER op=FREE resource=ALLOCATION id=3 scope=CONTEXT rc=0 result=PASS
+FREE request=30 allocation_id=3
+LIFETIME_BARRIER op=FREE resource=ALLOCATION id=2 scope=CONTEXT rc=0 result=PASS
+FREE request=31 allocation_id=2
+LIFETIME_BARRIER op=FREE resource=ALLOCATION id=1 scope=CONTEXT rc=0 result=PASS
+FREE request=32 allocation_id=1
+STREAM_SYNC request=33 stream_id=1 result=PASS
+LIFETIME_BARRIER op=DESTROY_STREAM resource=STREAM id=1 scope=STREAM rc=0 result=PASS
+DESTROY_STREAM request=34 stream_id=1 result=PASS
+LIFETIME_BARRIER op=UNLOAD_MODULE resource=MODULE id=1 scope=CONTEXT rc=0 result=PASS
+invalidate kernel_id=1 module_id=1 name=_Z24pointcloud_exact_nearestPKfS0_PfPiii
+invalidate kernel_id=2 module_id=1 name=_Z29pointcloud_classify_clearancePKfPiif
+invalidate kernel_id=3 module_id=1 name=_Z30pointcloud_summarize_clearancePKiPii
+UNLOAD_MODULE request=35 module_id=1 name=g7c-auto-1.cubin
+SESSION_CLOSE
+cleanup_sync rc=0
+SESSION_CLEANUP_EMPTY=YES
+SESSION_CONTEXT_DESTROY rc=0 pid=239828

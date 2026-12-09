@@ -1,0 +1,25 @@
+{
+  "workload": "llm_operator_suite",
+  "backend": "MLU",
+  "checkedElements": 7787041,
+  "mismatch": 0,
+  "maxAbsError": 0,
+  "kernelLaunches": 12,
+  "dimensions": "large norm=2048x1024 attention=2x4x256x32",
+  "result": "PASS",
+  "artifacts": [
+    "attention_head0.csv",
+    "attention_head0.png",
+    "attention_output.f32",
+    "attention_probabilities.f32",
+    "ffn_output.f32",
+    "gemm_gate_up.f32",
+    "layernorm.f32",
+    "rmsnorm.f32",
+    "rope_q.f32",
+    "silu.f32",
+    "stage_checks.csv",
+    "swiglu.f32",
+    "tensor_shapes.json"
+  ]
+}

@@ -1,0 +1,984 @@
+{
+  "result": "PASS",
+  "oracle": "separate system-G++ executable; independent float64 reductions",
+  "tensorTolerance": "abs <= 1e-4 + 1e-4*abs(reference)",
+  "scope": "same physical ARM host; independent TCP; remote client /dev and vendor SDKs hidden; no k3s validation",
+  "cases": [
+    {
+      "backend": "corex",
+      "mode": "native",
+      "name": "image-smoke",
+      "files": {
+        "input.pgm": {
+          "cpuByteIdentical": true
+        },
+        "reference.pgm": {
+          "cpuByteIdentical": true
+        },
+        "difference.pgm": {
+          "cpuByteIdentical": true
+        },
+        "edges.pgm": {
+          "cpuByteIdentical": true
+        },
+        "mask.pgm": {
+          "cpuByteIdentical": true
+        },
+        "overlay.ppm": {
+          "cpuByteIdentical": true
+        },
+        "regions.csv": {
+          "cpuByteIdentical": true
+        }
+      }
+    },
+    {
+      "backend": "corex",
+      "mode": "native",
+      "name": "operators-smoke",
+      "files": {
+        "rmsnorm.f32": {
+          "elements": 1088,
+          "maxAbsError": 7.152557373046875e-07,
+          "mismatch": 0
+        },
+        "layernorm.f32": {
+          "elements": 1088,
+          "maxAbsError": 4.76837158203125e-07,
+          "mismatch": 0
+        },
+        "silu.f32": {
+          "elements": 1088,
+          "maxAbsError": 5.960464477539063e-08,
+          "mismatch": 0
+        },
+        "gemm_gate_up.f32": {
+          "elements": 2176,
+          "maxAbsError": 0.0,
+          "mismatch": 0
+        },
+        "swiglu.f32": {
+          "elements": 1088,
+          "maxAbsError": 1.4901161193847656e-08,
+          "mismatch": 0
+        },
+        "ffn_output.f32": {
+          "elements": 544,
+          "maxAbsError": 1.1175870895385742e-08,
+          "mismatch": 0
+        },
+        "rope_q.f32": {
+          "elements": 544,
+          "maxAbsError": 5.960464477539063e-08,
+          "mismatch": 0
+        },
+        "attention_probabilities.f32": {
+          "elements": 578,
+          "maxAbsError": 4.470348358154297e-08,
+          "mismatch": 0
+        },
+        "attention_output.f32": {
+          "elements": 544,
+          "maxAbsError": 8.940696716308594e-08,
+          "mismatch": 0
+        }
+      }
+    },
+    {
+      "backend": "corex",
+      "mode": "native",
+      "name": "image-medium",
+      "files": {
+        "input.pgm": {
+          "cpuByteIdentical": true
+        },
+        "reference.pgm": {
+          "cpuByteIdentical": true
+        },
+        "difference.pgm": {
+          "cpuByteIdentical": true
+        },
+        "edges.pgm": {
+          "cpuByteIdentical": true
+        },
+        "mask.pgm": {
+          "cpuByteIdentical": true
+        },
+        "overlay.ppm": {
+          "cpuByteIdentical": true
+        },
+        "regions.csv": {
+          "cpuByteIdentical": true
+        }
+      }
+    },
+    {
+      "backend": "corex",
+      "mode": "native",
+      "name": "operators-medium",
+      "files": {
+        "rmsnorm.f32": {
+          "elements": 524288,
+          "maxAbsError": 2.1457672119140625e-06,
+          "mismatch": 0
+        },
+        "layernorm.f32": {
+          "elements": 524288,
+          "maxAbsError": 2.1457672119140625e-06,
+          "mismatch": 0
+        },
+        "silu.f32": {
+          "elements": 524288,
+          "maxAbsError": 5.960464477539063e-08,
+          "mismatch": 0
+        },
+        "gemm_gate_up.f32": {
+          "elements": 65536,
+          "maxAbsError": 1.1920928955078125e-07,
+          "mismatch": 0
+        },
+        "swiglu.f32": {
+          "elements": 32768,
+          "maxAbsError": 1.1920928955078125e-07,
+          "mismatch": 0
+        },
+        "ffn_output.f32": {
+          "elements": 16384,
+          "maxAbsError": 3.5762786865234375e-07,
+          "mismatch": 0
+        },
+        "rope_q.f32": {
+          "elements": 16384,
+          "maxAbsError": 1.1920928955078125e-07,
+          "mismatch": 0
+        },
+        "attention_probabilities.f32": {
+          "elements": 65536,
+          "maxAbsError": 5.960464477539063e-08,
+          "mismatch": 0
+        },
+        "attention_output.f32": {
+          "elements": 16384,
+          "maxAbsError": 1.1920928955078125e-07,
+          "mismatch": 0
+        }
+      }
+    },
+    {
+      "backend": "corex",
+      "mode": "native",
+      "name": "image-large",
+      "files": {
+        "input.pgm": {
+          "cpuByteIdentical": true
+        },
+        "reference.pgm": {
+          "cpuByteIdentical": true
+        },
+        "difference.pgm": {
+          "cpuByteIdentical": true
+        },
+        "edges.pgm": {
+          "cpuByteIdentical": true
+        },
+        "mask.pgm": {
+          "cpuByteIdentical": true
+        },
+        "overlay.ppm": {
+          "cpuByteIdentical": true
+        },
+        "regions.csv": {
+          "cpuByteIdentical": true
+        }
+      }
+    },
+    {
+      "backend": "corex",
+      "mode": "native",
+      "name": "operators-large",
+      "files": {
+        "rmsnorm.f32": {
+          "elements": 2097152,
+          "maxAbsError": 2.384185791015625e-06,
+          "mismatch": 0
+        },
+        "layernorm.f32": {
+          "elements": 2097152,
+          "maxAbsError": 2.6226043701171875e-06,
+          "mismatch": 0
+        },
+        "silu.f32": {
+          "elements": 2097152,
+          "maxAbsError": 5.960464477539063e-08,
+          "mismatch": 0
+        },
+        "gemm_gate_up.f32": {
+          "elements": 131072,
+          "maxAbsError": 3.5762786865234375e-07,
+          "mismatch": 0
+        },
+        "swiglu.f32": {
+          "elements": 65536,
+          "maxAbsError": 1.1920928955078125e-07,
+          "mismatch": 0
+        },
+        "ffn_output.f32": {
+          "elements": 32768,
+          "maxAbsError": 3.5762786865234375e-07,
+          "mismatch": 0
+        },
+        "rope_q.f32": {
+          "elements": 65536,
+          "maxAbsError": 1.1920928955078125e-07,
+          "mismatch": 0
+        },
+        "attention_probabilities.f32": {
+          "elements": 524288,
+          "maxAbsError": 5.960464477539063e-08,
+          "mismatch": 0
+        },
+        "attention_output.f32": {
+          "elements": 65536,
+          "maxAbsError": 1.1920928955078125e-07,
+          "mismatch": 0
+        }
+      }
+    },
+    {
+      "backend": "corex",
+      "mode": "remote",
+      "name": "image-smoke",
+      "files": {
+        "input.pgm": {
+          "cpuByteIdentical": true
+        },
+        "reference.pgm": {
+          "cpuByteIdentical": true
+        },
+        "difference.pgm": {
+          "cpuByteIdentical": true
+        },
+        "edges.pgm": {
+          "cpuByteIdentical": true
+        },
+        "mask.pgm": {
+          "cpuByteIdentical": true
+        },
+        "overlay.ppm": {
+          "cpuByteIdentical": true
+        },
+        "regions.csv": {
+          "cpuByteIdentical": true
+        }
+      },
+      "nativeRemoteByteIdentical": true
+    },
+    {
+      "backend": "corex",
+      "mode": "remote",
+      "name": "operators-smoke",
+      "files": {
+        "rmsnorm.f32": {
+          "elements": 1088,
+          "maxAbsError": 7.152557373046875e-07,
+          "mismatch": 0
+        },
+        "layernorm.f32": {
+          "elements": 1088,
+          "maxAbsError": 4.76837158203125e-07,
+          "mismatch": 0
+        },
+        "silu.f32": {
+          "elements": 1088,
+          "maxAbsError": 5.960464477539063e-08,
+          "mismatch": 0
+        },
+        "gemm_gate_up.f32": {
+          "elements": 2176,
+          "maxAbsError": 0.0,
+          "mismatch": 0
+        },
+        "swiglu.f32": {
+          "elements": 1088,
+          "maxAbsError": 1.4901161193847656e-08,
+          "mismatch": 0
+        },
+        "ffn_output.f32": {
+          "elements": 544,
+          "maxAbsError": 1.1175870895385742e-08,
+          "mismatch": 0
+        },
+        "rope_q.f32": {
+          "elements": 544,
+          "maxAbsError": 5.960464477539063e-08,
+          "mismatch": 0
+        },
+        "attention_probabilities.f32": {
+          "elements": 578,
+          "maxAbsError": 4.470348358154297e-08,
+          "mismatch": 0
+        },
+        "attention_output.f32": {
+          "elements": 544,
+          "maxAbsError": 8.940696716308594e-08,
+          "mismatch": 0
+        }
+      },
+      "nativeRemoteByteIdentical": true
+    },
+    {
+      "backend": "corex",
+      "mode": "remote",
+      "name": "image-medium",
+      "files": {
+        "input.pgm": {
+          "cpuByteIdentical": true
+        },
+        "reference.pgm": {
+          "cpuByteIdentical": true
+        },
+        "difference.pgm": {
+          "cpuByteIdentical": true
+        },
+        "edges.pgm": {
+          "cpuByteIdentical": true
+        },
+        "mask.pgm": {
+          "cpuByteIdentical": true
+        },
+        "overlay.ppm": {
+          "cpuByteIdentical": true
+        },
+        "regions.csv": {
+          "cpuByteIdentical": true
+        }
+      },
+      "nativeRemoteByteIdentical": true
+    },
+    {
+      "backend": "corex",
+      "mode": "remote",
+      "name": "operators-medium",
+      "files": {
+        "rmsnorm.f32": {
+          "elements": 524288,
+          "maxAbsError": 2.1457672119140625e-06,
+          "mismatch": 0
+        },
+        "layernorm.f32": {
+          "elements": 524288,
+          "maxAbsError": 2.1457672119140625e-06,
+          "mismatch": 0
+        },
+        "silu.f32": {
+          "elements": 524288,
+          "maxAbsError": 5.960464477539063e-08,
+          "mismatch": 0
+        },
+        "gemm_gate_up.f32": {
+          "elements": 65536,
+          "maxAbsError": 1.1920928955078125e-07,
+          "mismatch": 0
+        },
+        "swiglu.f32": {
+          "elements": 32768,
+          "maxAbsError": 1.1920928955078125e-07,
+          "mismatch": 0
+        },
+        "ffn_output.f32": {
+          "elements": 16384,
+          "maxAbsError": 3.5762786865234375e-07,
+          "mismatch": 0
+        },
+        "rope_q.f32": {
+          "elements": 16384,
+          "maxAbsError": 1.1920928955078125e-07,
+          "mismatch": 0
+        },
+        "attention_probabilities.f32": {
+          "elements": 65536,
+          "maxAbsError": 5.960464477539063e-08,
+          "mismatch": 0
+        },
+        "attention_output.f32": {
+          "elements": 16384,
+          "maxAbsError": 1.1920928955078125e-07,
+          "mismatch": 0
+        }
+      },
+      "nativeRemoteByteIdentical": true
+    },
+    {
+      "backend": "corex",
+      "mode": "remote",
+      "name": "image-large",
+      "files": {
+        "input.pgm": {
+          "cpuByteIdentical": true
+        },
+        "reference.pgm": {
+          "cpuByteIdentical": true
+        },
+        "difference.pgm": {
+          "cpuByteIdentical": true
+        },
+        "edges.pgm": {
+          "cpuByteIdentical": true
+        },
+        "mask.pgm": {
+          "cpuByteIdentical": true
+        },
+        "overlay.ppm": {
+          "cpuByteIdentical": true
+        },
+        "regions.csv": {
+          "cpuByteIdentical": true
+        }
+      },
+      "nativeRemoteByteIdentical": true
+    },
+    {
+      "backend": "corex",
+      "mode": "remote",
+      "name": "operators-large",
+      "files": {
+        "rmsnorm.f32": {
+          "elements": 2097152,
+          "maxAbsError": 2.384185791015625e-06,
+          "mismatch": 0
+        },
+        "layernorm.f32": {
+          "elements": 2097152,
+          "maxAbsError": 2.6226043701171875e-06,
+          "mismatch": 0
+        },
+        "silu.f32": {
+          "elements": 2097152,
+          "maxAbsError": 5.960464477539063e-08,
+          "mismatch": 0
+        },
+        "gemm_gate_up.f32": {
+          "elements": 131072,
+          "maxAbsError": 3.5762786865234375e-07,
+          "mismatch": 0
+        },
+        "swiglu.f32": {
+          "elements": 65536,
+          "maxAbsError": 1.1920928955078125e-07,
+          "mismatch": 0
+        },
+        "ffn_output.f32": {
+          "elements": 32768,
+          "maxAbsError": 3.5762786865234375e-07,
+          "mismatch": 0
+        },
+        "rope_q.f32": {
+          "elements": 65536,
+          "maxAbsError": 1.1920928955078125e-07,
+          "mismatch": 0
+        },
+        "attention_probabilities.f32": {
+          "elements": 524288,
+          "maxAbsError": 5.960464477539063e-08,
+          "mismatch": 0
+        },
+        "attention_output.f32": {
+          "elements": 65536,
+          "maxAbsError": 1.1920928955078125e-07,
+          "mismatch": 0
+        }
+      },
+      "nativeRemoteByteIdentical": true
+    },
+    {
+      "backend": "mlu",
+      "mode": "native",
+      "name": "image-smoke",
+      "files": {
+        "input.pgm": {
+          "cpuByteIdentical": true
+        },
+        "reference.pgm": {
+          "cpuByteIdentical": true
+        },
+        "difference.pgm": {
+          "cpuByteIdentical": true
+        },
+        "edges.pgm": {
+          "cpuByteIdentical": true
+        },
+        "mask.pgm": {
+          "cpuByteIdentical": true
+        },
+        "overlay.ppm": {
+          "cpuByteIdentical": true
+        },
+        "regions.csv": {
+          "cpuByteIdentical": true
+        }
+      }
+    },
+    {
+      "backend": "mlu",
+      "mode": "native",
+      "name": "operators-smoke",
+      "files": {
+        "rmsnorm.f32": {
+          "elements": 1088,
+          "maxAbsError": 4.76837158203125e-07,
+          "mismatch": 0
+        },
+        "layernorm.f32": {
+          "elements": 1088,
+          "maxAbsError": 4.76837158203125e-07,
+          "mismatch": 0
+        },
+        "silu.f32": {
+          "elements": 1088,
+          "maxAbsError": 5.960464477539063e-08,
+          "mismatch": 0
+        },
+        "gemm_gate_up.f32": {
+          "elements": 2176,
+          "maxAbsError": 0.0,
+          "mismatch": 0
+        },
+        "swiglu.f32": {
+          "elements": 1088,
+          "maxAbsError": 1.4901161193847656e-08,
+          "mismatch": 0
+        },
+        "ffn_output.f32": {
+          "elements": 544,
+          "maxAbsError": 1.1175870895385742e-08,
+          "mismatch": 0
+        },
+        "rope_q.f32": {
+          "elements": 544,
+          "maxAbsError": 5.960464477539063e-08,
+          "mismatch": 0
+        },
+        "attention_probabilities.f32": {
+          "elements": 578,
+          "maxAbsError": 5.960464477539063e-08,
+          "mismatch": 0
+        },
+        "attention_output.f32": {
+          "elements": 544,
+          "maxAbsError": 8.940696716308594e-08,
+          "mismatch": 0
+        }
+      }
+    },
+    {
+      "backend": "mlu",
+      "mode": "native",
+      "name": "image-medium",
+      "files": {
+        "input.pgm": {
+          "cpuByteIdentical": true
+        },
+        "reference.pgm": {
+          "cpuByteIdentical": true
+        },
+        "difference.pgm": {
+          "cpuByteIdentical": true
+        },
+        "edges.pgm": {
+          "cpuByteIdentical": true
+        },
+        "mask.pgm": {
+          "cpuByteIdentical": true
+        },
+        "overlay.ppm": {
+          "cpuByteIdentical": true
+        },
+        "regions.csv": {
+          "cpuByteIdentical": true
+        }
+      }
+    },
+    {
+      "backend": "mlu",
+      "mode": "native",
+      "name": "operators-medium",
+      "files": {
+        "rmsnorm.f32": {
+          "elements": 524288,
+          "maxAbsError": 2.1457672119140625e-06,
+          "mismatch": 0
+        },
+        "layernorm.f32": {
+          "elements": 524288,
+          "maxAbsError": 2.1457672119140625e-06,
+          "mismatch": 0
+        },
+        "silu.f32": {
+          "elements": 524288,
+          "maxAbsError": 5.960464477539063e-08,
+          "mismatch": 0
+        },
+        "gemm_gate_up.f32": {
+          "elements": 65536,
+          "maxAbsError": 1.1920928955078125e-07,
+          "mismatch": 0
+        },
+        "swiglu.f32": {
+          "elements": 32768,
+          "maxAbsError": 1.1920928955078125e-07,
+          "mismatch": 0
+        },
+        "ffn_output.f32": {
+          "elements": 16384,
+          "maxAbsError": 3.2782554626464844e-07,
+          "mismatch": 0
+        },
+        "rope_q.f32": {
+          "elements": 16384,
+          "maxAbsError": 1.1920928955078125e-07,
+          "mismatch": 0
+        },
+        "attention_probabilities.f32": {
+          "elements": 65536,
+          "maxAbsError": 5.960464477539063e-08,
+          "mismatch": 0
+        },
+        "attention_output.f32": {
+          "elements": 16384,
+          "maxAbsError": 1.1920928955078125e-07,
+          "mismatch": 0
+        }
+      }
+    },
+    {
+      "backend": "mlu",
+      "mode": "native",
+      "name": "image-large",
+      "files": {
+        "input.pgm": {
+          "cpuByteIdentical": true
+        },
+        "reference.pgm": {
+          "cpuByteIdentical": true
+        },
+        "difference.pgm": {
+          "cpuByteIdentical": true
+        },
+        "edges.pgm": {
+          "cpuByteIdentical": true
+        },
+        "mask.pgm": {
+          "cpuByteIdentical": true
+        },
+        "overlay.ppm": {
+          "cpuByteIdentical": true
+        },
+        "regions.csv": {
+          "cpuByteIdentical": true
+        }
+      }
+    },
+    {
+      "backend": "mlu",
+      "mode": "native",
+      "name": "operators-large",
+      "files": {
+        "rmsnorm.f32": {
+          "elements": 2097152,
+          "maxAbsError": 2.384185791015625e-06,
+          "mismatch": 0
+        },
+        "layernorm.f32": {
+          "elements": 2097152,
+          "maxAbsError": 2.6226043701171875e-06,
+          "mismatch": 0
+        },
+        "silu.f32": {
+          "elements": 2097152,
+          "maxAbsError": 5.960464477539063e-08,
+          "mismatch": 0
+        },
+        "gemm_gate_up.f32": {
+          "elements": 131072,
+          "maxAbsError": 3.5762786865234375e-07,
+          "mismatch": 0
+        },
+        "swiglu.f32": {
+          "elements": 65536,
+          "maxAbsError": 1.1920928955078125e-07,
+          "mismatch": 0
+        },
+        "ffn_output.f32": {
+          "elements": 32768,
+          "maxAbsError": 3.2782554626464844e-07,
+          "mismatch": 0
+        },
+        "rope_q.f32": {
+          "elements": 65536,
+          "maxAbsError": 1.1920928955078125e-07,
+          "mismatch": 0
+        },
+        "attention_probabilities.f32": {
+          "elements": 524288,
+          "maxAbsError": 4.470348358154297e-08,
+          "mismatch": 0
+        },
+        "attention_output.f32": {
+          "elements": 65536,
+          "maxAbsError": 1.1920928955078125e-07,
+          "mismatch": 0
+        }
+      }
+    },
+    {
+      "backend": "mlu",
+      "mode": "remote",
+      "name": "image-smoke",
+      "files": {
+        "input.pgm": {
+          "cpuByteIdentical": true
+        },
+        "reference.pgm": {
+          "cpuByteIdentical": true
+        },
+        "difference.pgm": {
+          "cpuByteIdentical": true
+        },
+        "edges.pgm": {
+          "cpuByteIdentical": true
+        },
+        "mask.pgm": {
+          "cpuByteIdentical": true
+        },
+        "overlay.ppm": {
+          "cpuByteIdentical": true
+        },
+        "regions.csv": {
+          "cpuByteIdentical": true
+        }
+      },
+      "nativeRemoteByteIdentical": true
+    },
+    {
+      "backend": "mlu",
+      "mode": "remote",
+      "name": "operators-smoke",
+      "files": {
+        "rmsnorm.f32": {
+          "elements": 1088,
+          "maxAbsError": 4.76837158203125e-07,
+          "mismatch": 0
+        },
+        "layernorm.f32": {
+          "elements": 1088,
+          "maxAbsError": 4.76837158203125e-07,
+          "mismatch": 0
+        },
+        "silu.f32": {
+          "elements": 1088,
+          "maxAbsError": 5.960464477539063e-08,
+          "mismatch": 0
+        },
+        "gemm_gate_up.f32": {
+          "elements": 2176,
+          "maxAbsError": 0.0,
+          "mismatch": 0
+        },
+        "swiglu.f32": {
+          "elements": 1088,
+          "maxAbsError": 1.4901161193847656e-08,
+          "mismatch": 0
+        },
+        "ffn_output.f32": {
+          "elements": 544,
+          "maxAbsError": 1.1175870895385742e-08,
+          "mismatch": 0
+        },
+        "rope_q.f32": {
+          "elements": 544,
+          "maxAbsError": 5.960464477539063e-08,
+          "mismatch": 0
+        },
+        "attention_probabilities.f32": {
+          "elements": 578,
+          "maxAbsError": 5.960464477539063e-08,
+          "mismatch": 0
+        },
+        "attention_output.f32": {
+          "elements": 544,
+          "maxAbsError": 8.940696716308594e-08,
+          "mismatch": 0
+        }
+      },
+      "nativeRemoteByteIdentical": true
+    },
+    {
+      "backend": "mlu",
+      "mode": "remote",
+      "name": "image-medium",
+      "files": {
+        "input.pgm": {
+          "cpuByteIdentical": true
+        },
+        "reference.pgm": {
+          "cpuByteIdentical": true
+        },
+        "difference.pgm": {
+          "cpuByteIdentical": true
+        },
+        "edges.pgm": {
+          "cpuByteIdentical": true
+        },
+        "mask.pgm": {
+          "cpuByteIdentical": true
+        },
+        "overlay.ppm": {
+          "cpuByteIdentical": true
+        },
+        "regions.csv": {
+          "cpuByteIdentical": true
+        }
+      },
+      "nativeRemoteByteIdentical": true
+    },
+    {
+      "backend": "mlu",
+      "mode": "remote",
+      "name": "operators-medium",
+      "files": {
+        "rmsnorm.f32": {
+          "elements": 524288,
+          "maxAbsError": 2.1457672119140625e-06,
+          "mismatch": 0
+        },
+        "layernorm.f32": {
+          "elements": 524288,
+          "maxAbsError": 2.1457672119140625e-06,
+          "mismatch": 0
+        },
+        "silu.f32": {
+          "elements": 524288,
+          "maxAbsError": 5.960464477539063e-08,
+          "mismatch": 0
+        },
+        "gemm_gate_up.f32": {
+          "elements": 65536,
+          "maxAbsError": 1.1920928955078125e-07,
+          "mismatch": 0
+        },
+        "swiglu.f32": {
+          "elements": 32768,
+          "maxAbsError": 1.1920928955078125e-07,
+          "mismatch": 0
+        },
+        "ffn_output.f32": {
+          "elements": 16384,
+          "maxAbsError": 3.2782554626464844e-07,
+          "mismatch": 0
+        },
+        "rope_q.f32": {
+          "elements": 16384,
+          "maxAbsError": 1.1920928955078125e-07,
+          "mismatch": 0
+        },
+        "attention_probabilities.f32": {
+          "elements": 65536,
+          "maxAbsError": 5.960464477539063e-08,
+          "mismatch": 0
+        },
+        "attention_output.f32": {
+          "elements": 16384,
+          "maxAbsError": 1.1920928955078125e-07,
+          "mismatch": 0
+        }
+      },
+      "nativeRemoteByteIdentical": true
+    },
+    {
+      "backend": "mlu",
+      "mode": "remote",
+      "name": "image-large",
+      "files": {
+        "input.pgm": {
+          "cpuByteIdentical": true
+        },
+        "reference.pgm": {
+          "cpuByteIdentical": true
+        },
+        "difference.pgm": {
+          "cpuByteIdentical": true
+        },
+        "edges.pgm": {
+          "cpuByteIdentical": true
+        },
+        "mask.pgm": {
+          "cpuByteIdentical": true
+        },
+        "overlay.ppm": {
+          "cpuByteIdentical": true
+        },
+        "regions.csv": {
+          "cpuByteIdentical": true
+        }
+      },
+      "nativeRemoteByteIdentical": true
+    },
+    {
+      "backend": "mlu",
+      "mode": "remote",
+      "name": "operators-large",
+      "files": {
+        "rmsnorm.f32": {
+          "elements": 2097152,
+          "maxAbsError": 2.384185791015625e-06,
+          "mismatch": 0
+        },
+        "layernorm.f32": {
+          "elements": 2097152,
+          "maxAbsError": 2.6226043701171875e-06,
+          "mismatch": 0
+        },
+        "silu.f32": {
+          "elements": 2097152,
+          "maxAbsError": 5.960464477539063e-08,
+          "mismatch": 0
+        },
+        "gemm_gate_up.f32": {
+          "elements": 131072,
+          "maxAbsError": 3.5762786865234375e-07,
+          "mismatch": 0
+        },
+        "swiglu.f32": {
+          "elements": 65536,
+          "maxAbsError": 1.1920928955078125e-07,
+          "mismatch": 0
+        },
+        "ffn_output.f32": {
+          "elements": 32768,
+          "maxAbsError": 3.2782554626464844e-07,
+          "mismatch": 0
+        },
+        "rope_q.f32": {
+          "elements": 65536,
+          "maxAbsError": 1.1920928955078125e-07,
+          "mismatch": 0
+        },
+        "attention_probabilities.f32": {
+          "elements": 524288,
+          "maxAbsError": 4.470348358154297e-08,
+          "mismatch": 0
+        },
+        "attention_output.f32": {
+          "elements": 65536,
+          "maxAbsError": 1.1920928955078125e-07,
+          "mismatch": 0
+        }
+      },
+      "nativeRemoteByteIdentical": true
+    }
+  ],
+  "deviceExecutions": 24,
+  "independentTensorElements": 35883144,
+  "maxIndependentAbsError": 2.6226043701171875e-06,
+  "sourceSha256": "74296ee2237d324918f70b87bccd081392bdddc5e9cd2fd2ebec98bb4cd84267"
+}

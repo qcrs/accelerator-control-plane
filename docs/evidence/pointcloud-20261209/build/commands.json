@@ -1,0 +1,106 @@
+[
+  {
+    "label": "cpu-build",
+    "command": [
+      "g++",
+      "-std=c++11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "/home/lvtong/vGPU/vGPU/accelerator-control-plane/examples/pointcloud/reference.cpp",
+      "-o",
+      "/tmp/pointcloud-demo-20261209/pointcloud-cpu"
+    ]
+  },
+  {
+    "label": "mlu-build",
+    "command": [
+      "/usr/local/neuware/bin/cncc",
+      "-std=c++11",
+      "-isystem",
+      "/usr/include/c++/11",
+      "-isystem",
+      "/usr/include/aarch64-linux-gnu/c++/11",
+      "-isystem",
+      "/usr/include/c++/11/backward",
+      "--bang-mlu-arch=mtp_372",
+      "/home/lvtong/vGPU/vGPU/accelerator-control-plane/examples/pointcloud/pointcloud.mlu",
+      "-L/usr/lib/gcc/aarch64-linux-gnu/11",
+      "-lstdc++",
+      "-o",
+      "/tmp/pointcloud-demo-20261209/pointcloud-mlu"
+    ]
+  },
+  {
+    "label": "mlu-dependencies",
+    "command": [
+      "readelf",
+      "-dW",
+      "/tmp/pointcloud-demo-20261209/pointcloud-mlu"
+    ]
+  },
+  {
+    "label": "corex-compile",
+    "command": [
+      "/usr/local/corex-4.4.0/bin/clang++",
+      "-std=c++11",
+      "-x",
+      "ivcore",
+      "--cuda-path=/usr/local/corex-4.4.0",
+      "-I/usr/local/corex-4.4.0/include",
+      "-isystem",
+      "/usr/include/c++/11",
+      "-isystem",
+      "/usr/include/aarch64-linux-gnu/c++/11",
+      "-isystem",
+      "/usr/include/c++/11/backward",
+      "-c",
+      "/home/lvtong/vGPU/vGPU/accelerator-control-plane/examples/pointcloud/pointcloud.cu",
+      "-o",
+      "/tmp/pointcloud-demo-20261209/pointcloud-corex.o"
+    ]
+  },
+  {
+    "label": "corex-native-link",
+    "command": [
+      "g++",
+      "/tmp/pointcloud-demo-20261209/pointcloud-corex.o",
+      "-L/usr/local/corex-4.4.0/lib64",
+      "-lcudart",
+      "-pthread",
+      "-Wl,-rpath,/usr/local/corex-4.4.0/lib64",
+      "-o",
+      "/tmp/pointcloud-demo-20261209/pointcloud-corex-native"
+    ]
+  },
+  {
+    "label": "corex-native-dependencies",
+    "command": [
+      "readelf",
+      "-dW",
+      "/tmp/pointcloud-demo-20261209/pointcloud-corex-native"
+    ]
+  },
+  {
+    "label": "corex-remote-link",
+    "command": [
+      "g++",
+      "/tmp/pointcloud-demo-20261209/pointcloud-corex.o",
+      "-L/tmp/pointcloud-demo-20261209/runtime/corex-lib",
+      "-lcorex_remote_cudart",
+      "-pthread",
+      "-Wl,-rpath,/tmp/pointcloud-demo-20261209/runtime/corex-lib",
+      "-o",
+      "/tmp/pointcloud-demo-20261209/pointcloud-corex-remote"
+    ]
+  },
+  {
+    "label": "corex-remote-dependencies",
+    "command": [
+      "readelf",
+      "-dW",
+      "/tmp/pointcloud-demo-20261209/pointcloud-corex-remote"
+    ]
+  }
+]

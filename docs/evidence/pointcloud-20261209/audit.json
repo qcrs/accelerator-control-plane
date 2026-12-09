@@ -1,0 +1,36 @@
+{
+  "result": "PASS",
+  "auditedAt": "2026-12-09T02:18:21.352556+00:00",
+  "checks": [
+    {
+      "backend": "cpu",
+      "result": "PASS",
+      "cases": 4,
+      "maxAbsError": 0.0,
+      "nativeRemoteCSVMatch": false,
+      "independentCPUCSVMatch": false
+    },
+    {
+      "backend": "mlu",
+      "result": "PASS",
+      "cases": 8,
+      "maxAbsError": 0.0,
+      "nativeRemoteCSVMatch": true,
+      "independentCPUCSVMatch": true
+    },
+    {
+      "backend": "corex",
+      "result": "PASS",
+      "cases": 8,
+      "maxAbsError": 0.0,
+      "nativeRemoteCSVMatch": true,
+      "independentCPUCSVMatch": true
+    }
+  ],
+  "scope": "same physical ARM host; independent TCP processes; remote client SDKs and /dev hidden; no k3s or physical two-host validation",
+  "serverApplicationKernelAbsent": true,
+  "nativeAndRemoteCSVMatch": true,
+  "independentCPUCSVMatch": true,
+  "runtimeBusinessCodeModified": false,
+  "shutdown": "owned CoreX listener terminated by SIGTERM after zero active sessions and worker cleanup; owned MLU server drained and exited 0"
+}

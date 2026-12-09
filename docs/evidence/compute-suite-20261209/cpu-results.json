@@ -1,0 +1,169 @@
+{
+  "result": "PASS",
+  "scope": "same physical ARM host; independent TCP; remote client /dev and vendor SDKs hidden; no k3s validation",
+  "sources": {
+    "operators_cpu.cpp": "c4eb39ddb90d629344c85adcd67adec2c7593f4d2fd3e86002838dd77408976b",
+    "build.py": "f83edaeede2d59ea849285b0cc564cf230bb41932eb728d8cfa3a9eb95d04a3f",
+    "operators.cu": "4979b137b9e08f042609eeccdec1483f0bfda4130c8b5cd273d1c8a2dab597cc",
+    "operators_app.h": "f491cce53d5c10b57944f4b80e1e1b88448bf2f693698fa9d876dee82a83faee",
+    "verify.py": "e4151722f0a15e00822a88c37ab75f8b343ffc46bc820a702122ff30ac9d6515",
+    "operators.mlu": "d6e05fb31fa7134d0ca917ae0a69a1759f3fe496e2d6eb40259e306fd7c82ffe",
+    "render.py": "2ea9f81213050835d94b0285f5424bbffa214ae3123fe056ba3e87dc09f63f41",
+    "image.mlu": "7e6e740ba7bad2983cd9cc83c2cb29a01945bf9233dadc48004575705c75f496",
+    "common.h": "4715b402c3f8523a07f0d0efe15b3f14898cb4003051dd01c78418e2e021028b",
+    "image_cpu.cpp": "27b9ba2b9dcb41ec521c8a69fd1ac8559d2ab4a36cdb2513dbc325fa79813711",
+    "image_app.h": "fce704ea1c339ceb526a2f81abf136338032250cf480157c106b3b6e948d97ac",
+    "image.cu": "ac650d928e3528efdff6e5bd6103763b2c889355b03d81a332cc0f3025665340"
+  },
+  "backends": {
+    "cpu": {
+      "result": "PASS",
+      "cases": [
+        {
+          "name": "image-smoke",
+          "mode": "reference",
+          "command": [
+            "/tmp/compute-demo-20261209/build/image-cpu",
+            "--size",
+            "64",
+            "--out",
+            "/tmp/compute-demo-20261209/cpu-v2/cpu/reference-image-smoke"
+          ],
+          "binarySha256": "862dbb0b8aef08ee3dd3311cdbc9f9a01c7a4ca3be0f2ec684e4585dfe4bc267",
+          "result": "PASS",
+          "returncode": 0,
+          "metrics": {
+            "workload": "reference_image_inspection",
+            "backend": "CPU_REFERENCE_ONLY",
+            "checkedElements": 24580,
+            "mismatch": 0,
+            "maxAbsError": 0,
+            "kernelLaunches": 0,
+            "dimensions": "64x64",
+            "result": "PASS"
+          }
+        },
+        {
+          "name": "operators-smoke",
+          "mode": "reference",
+          "command": [
+            "/tmp/compute-demo-20261209/build/operators-cpu",
+            "--profile",
+            "smoke",
+            "--out",
+            "/tmp/compute-demo-20261209/cpu-v2/cpu/reference-operators-smoke"
+          ],
+          "binarySha256": "d0392930b58ab3e1ecf8b3d4fdc32b3fa08f44cc7b4465ae4296bf9fcff4ab67",
+          "result": "PASS",
+          "returncode": 0,
+          "metrics": {
+            "workload": "llm_operator_suite",
+            "backend": "CPU_REFERENCE_ONLY",
+            "checkedElements": 26857,
+            "mismatch": 0,
+            "maxAbsError": 1.19209e-07,
+            "kernelLaunches": 0,
+            "dimensions": "smoke norm=17x64 attention=1x2x17x16",
+            "result": "PASS"
+          }
+        },
+        {
+          "name": "image-medium",
+          "mode": "reference",
+          "command": [
+            "/tmp/compute-demo-20261209/build/image-cpu",
+            "--size",
+            "512",
+            "--out",
+            "/tmp/compute-demo-20261209/cpu-v2/cpu/reference-image-medium"
+          ],
+          "binarySha256": "862dbb0b8aef08ee3dd3311cdbc9f9a01c7a4ca3be0f2ec684e4585dfe4bc267",
+          "result": "PASS",
+          "returncode": 0,
+          "metrics": {
+            "workload": "reference_image_inspection",
+            "backend": "CPU_REFERENCE_ONLY",
+            "checkedElements": 1573120,
+            "mismatch": 0,
+            "maxAbsError": 0,
+            "kernelLaunches": 0,
+            "dimensions": "512x512",
+            "result": "PASS"
+          }
+        },
+        {
+          "name": "operators-medium",
+          "mode": "reference",
+          "command": [
+            "/tmp/compute-demo-20261209/build/operators-cpu",
+            "--profile",
+            "medium",
+            "--out",
+            "/tmp/compute-demo-20261209/cpu-v2/cpu/reference-operators-medium"
+          ],
+          "binarySha256": "d0392930b58ab3e1ecf8b3d4fdc32b3fa08f44cc7b4465ae4296bf9fcff4ab67",
+          "result": "PASS",
+          "returncode": 0,
+          "metrics": {
+            "workload": "llm_operator_suite",
+            "backend": "CPU_REFERENCE_ONLY",
+            "checkedElements": 1885729,
+            "mismatch": 0,
+            "maxAbsError": 3.57628e-07,
+            "kernelLaunches": 0,
+            "dimensions": "medium norm=1024x512 attention=1x4x128x32",
+            "result": "PASS"
+          }
+        },
+        {
+          "name": "image-large",
+          "mode": "reference",
+          "command": [
+            "/tmp/compute-demo-20261209/build/image-cpu",
+            "--size",
+            "1024",
+            "--out",
+            "/tmp/compute-demo-20261209/cpu-v2/cpu/reference-image-large"
+          ],
+          "binarySha256": "862dbb0b8aef08ee3dd3311cdbc9f9a01c7a4ca3be0f2ec684e4585dfe4bc267",
+          "result": "PASS",
+          "returncode": 0,
+          "metrics": {
+            "workload": "reference_image_inspection",
+            "backend": "CPU_REFERENCE_ONLY",
+            "checkedElements": 6292480,
+            "mismatch": 0,
+            "maxAbsError": 0,
+            "kernelLaunches": 0,
+            "dimensions": "1024x1024",
+            "result": "PASS"
+          }
+        },
+        {
+          "name": "operators-large",
+          "mode": "reference",
+          "command": [
+            "/tmp/compute-demo-20261209/build/operators-cpu",
+            "--profile",
+            "large",
+            "--out",
+            "/tmp/compute-demo-20261209/cpu-v2/cpu/reference-operators-large"
+          ],
+          "binarySha256": "d0392930b58ab3e1ecf8b3d4fdc32b3fa08f44cc7b4465ae4296bf9fcff4ab67",
+          "result": "PASS",
+          "returncode": 0,
+          "metrics": {
+            "workload": "llm_operator_suite",
+            "backend": "CPU_REFERENCE_ONLY",
+            "checkedElements": 7787041,
+            "mismatch": 0,
+            "maxAbsError": 5.96046e-07,
+            "kernelLaunches": 0,
+            "dimensions": "large norm=2048x1024 attention=2x4x256x32",
+            "result": "PASS"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,8 @@
+stage,elements,max_abs_error,mismatch
+gaussian,262144,0,0
+difference,262144,0,0
+sobel,262144,0,0
+threshold,262144,0,0
+erosion,262144,0,0
+opening,262144,0,0
+tile_counts,256,0,0

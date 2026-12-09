@@ -1,0 +1,23 @@
+{
+  "workload": "reference_image_inspection",
+  "backend": "MLU",
+  "checkedElements": 24580,
+  "mismatch": 0,
+  "maxAbsError": 0,
+  "kernelLaunches": 6,
+  "dimensions": "64x64",
+  "result": "PASS",
+  "artifacts": [
+    "detection.json",
+    "difference.png",
+    "edges.png",
+    "input.png",
+    "inspection_overview.png",
+    "mask.png",
+    "overlay.png",
+    "reference.png",
+    "regions.csv",
+    "stage_checks.csv",
+    "truth.png"
+  ]
+}
