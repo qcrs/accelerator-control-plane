@@ -16,6 +16,7 @@ def attach_runtime_logs(system,output):
     """Host-only, read-only kubectl/Docker subscriptions; CLI mounts no socket."""
     output=Path(output).resolve();output.mkdir(parents=True,exist_ok=True)
     for backend,cfg in system.config['backends'].items():
+        if cfg.get('runtimeExternal') and not cfg.get('runtimeKubeconfig'):continue
         if cfg.get('serverLogFile') and not cfg.get('runtimeLogPid'):continue
         pid=cfg.get('runtimeLogPid')
         # K3s's kubectl can rewrite /proc/cmdline to just "kubectl".
@@ -26,9 +27,8 @@ def attach_runtime_logs(system,output):
         since=dt.datetime.now(dt.timezone.utc).isoformat().replace('+00:00','Z')
         if cfg.get('serverContainer'):argv=['docker','logs','--follow','--timestamps','--since',since,cfg['serverContainer']]
         else:
-            argv=['kubectl']
-            if system.context:argv += ['--context',system.context]
-            argv += ['logs','--follow','--timestamps','--since-time='+since,cfg['serverResource'],'-n',system.config['systemNamespace']]
+            argv=system.runtime_command(backend,'0')
+            argv += ['logs','--follow','--timestamps','--since-time='+since,cfg['serverResource'],'-n',cfg.get('runtimeNamespace',system.config['systemNamespace'])]
         with path.open('w') as log:process=subprocess.Popen(argv,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
         cfg.update(serverLogFile=str(path),runtimeLogPid=process.pid)
     return system.config

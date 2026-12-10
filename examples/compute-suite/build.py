@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import shlex
 import subprocess
 
 SOURCE = Path(__file__).resolve().parent
@@ -33,6 +34,7 @@ def main():
         command = [str(x) for x in command]
         commands.append({'label':label,'command':command})
         (out/'commands.json').write_text(json.dumps(commands,indent=2)+'\n')
+        print('COMPILE_COMMAND '+shlex.join(command),flush=True)
         with (out/(label+'.stdout')).open('w') as stdout, (out/(label+'.stderr')).open('w') as stderr:
             subprocess.run(command,cwd=out,env=env,stdout=stdout,stderr=stderr,check=True,timeout=180)
         print(label+'=PASS',flush=True)

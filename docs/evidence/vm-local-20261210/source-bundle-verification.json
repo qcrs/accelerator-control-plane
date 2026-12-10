@@ -1,0 +1,12 @@
+{
+  "result": "PASS",
+  "archive": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/dist/ubuntu-client-vm-20261210/local-platform/release/accelerator-platform-arm64-ubuntu22.04-sdk-source.tar.gz",
+  "bytes": 3978599998,
+  "sha256": "0a10c7f9d3213d4d02c826b715c5aaf81c48b91e839cd3b18b353d0709246c9d",
+  "filesChecked": 16139,
+  "members": 16143,
+  "credentialsIncluded": false,
+  "businessTagsMatchConfiguration": true,
+  "sourceTaskWorkflowIncluded": true,
+  "freshMachineInstallTested": false
+}

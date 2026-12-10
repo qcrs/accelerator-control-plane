@@ -81,6 +81,9 @@ def snapshot(system, args):
         w['_podPhase']=pod.get('status',{}).get('phase','Unknown' if ref else 'Pod not created')
         w['_podUID']=pod.get('metadata',{}).get('uid')
         w['_leasePhase']=leases.get(status.get('allocationRef'),{}).get('status',{}).get('phase','Unknown')
+        w['_lease']=leases.get(status.get('allocationRef'),{})
+        worker=next((c for c in pod.get('status',{}).get('containerStatuses',[]) if c['name']==w.get('spec',{}).get('accelerator',{}).get('containerName','worker')), {})
+        w['_workerState']=worker.get('state',{})
     workloads=sorted(workloads,key=lambda w:w['metadata']['creationTimestamp'],reverse=True)
     workloads=[w for w in workloads if w.get('status',{}).get('phase') not in {'Succeeded','Failed'}]+[w for w in workloads if w.get('status',{}).get('phase') in {'Succeeded','Failed'}][:8]
     return server_inventory(system,endpoints,topology), workloads

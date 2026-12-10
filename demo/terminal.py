@@ -57,7 +57,7 @@ def events(lines, prefix='DEMO_EVENT '):
     result = []
     for line in lines:
         if prefix in line:
-            try:result.append(json.loads(line.split(prefix, 1)[1]))
+            try:result.append(json.loads(line.split(prefix, 1)[1] if prefix else line))
             except json.JSONDecodeError:continue
     return result
 
@@ -127,7 +127,9 @@ class TerminalApp:
         self.custom_request=None
         self.confirmation=None
         self.opened_at=time.time()
-        self.flow_details=False
+        self.flow_details=self.console.size.height>=34
+        self.card_views={backend:{} for backend in self.backends}
+        self.view_revision=0
         if getattr(args,'out',None):
             path=Path(args.out);path.mkdir(parents=True,exist_ok=True)
             self.archive=(path/('terminal-v3-'+str(time.time_ns())+'.jsonl')).open('w')
@@ -143,6 +145,55 @@ class TerminalApp:
     def selected_resource(self):
         backend=self.backends[self.device%len(self.backends)]
         return next((r for r in self.resources if r.get('backend')==backend),{})
+
+    def run_backend(self,name):
+        w=next((w for w in self.workloads if w['metadata']['name']==name),{})
+        vendor=w.get('spec',{}).get('accelerator',{}).get('vendor')
+        backend={'iluvatar':'corex','cambricon':'mlu'}.get(vendor)
+        if backend:return backend
+        child=next((c for c in self.children if c.get('id')==name or name in c.get('runIds',[])),{})
+        if child.get('backend'):return child['backend']
+        request=self.root()/str(name)/'request.json'
+        if request.is_file():
+            try:return load(request).get('backend')
+            except (OSError,ValueError):pass
+        match=re.search(r'(?:^|-)(corex|mlu)(?:-|$)',str(name))
+        return match.group(1) if match else None
+
+    def clear_log_view(self):
+        self.log_text='';self.log_title='';self.log_key=None
+        self.log_error=''
+        self.paused_logs=None;self.log_scroll=0;self.next_refresh=0
+        self.view_revision+=1
+
+    def select_run(self,name,backend=None):
+        backend=backend or self.backends[self.device]
+        self.card_views[backend]['selected_id']=name
+        if backend==self.backends[self.device] and name!=self.selected_id:
+            self.selected_id=name;self.clear_log_view()
+
+    def switch_device(self,direction):
+        old=self.backends[self.device]
+        fields=('selected_id','task','profile','mode','log_source','log_filter','log_tail','follow','flow_details')
+        self.card_views[old].update({key:getattr(self,key) for key in fields})
+        self.device=(self.device+direction)%len(self.backends)
+        backend=self.backends[self.device];view=self.card_views[backend]
+        defaults=dict(selected_id=None,task=0,profile='demo',mode=self.mode,
+                      log_source='application',log_filter='',log_tail=500,follow=True,flow_details=self.flow_details)
+        for key,value in defaults.items():setattr(self,key,view.get(key,value))
+        if not self.selected_id:
+            candidates=[w for w in self.workloads if self.run_backend(w['metadata']['name'])==backend]
+            if candidates:self.selected_id=candidates[0]['metadata']['name']
+        view['selected_id']=self.selected_id
+        if self.role=='client':self.args.source='direct' if self.mode=='standalone' else 'platform'
+        self.clear_log_view();self.notice=''
+
+    def matches_log_context(self,request):
+        request=request or {}
+        current=self.context()
+        for key in ('name','uid','device','page','source','viewRevision','modeSource'):
+            if request.get(key)!=current.get(key):return False
+        return True
 
     def selected_workload(self):
         return next((w for w in self.workloads if w['metadata']['name']==self.selected_id),{})
@@ -165,7 +216,7 @@ class TerminalApp:
         w=self.selected_workload()
         return dict(name=self.selected_id,uid=w.get('metadata',{}).get('uid'),page=self.page,
                     source=self.log_source,tail=self.log_tail,device=self.backends[self.device],
-                    cancel=self.cancel_request,custom=self.custom_request)
+                    cancel=self.cancel_request,custom=self.custom_request,viewRevision=self.view_revision,modeSource=self.args.source)
 
     def collect(self,context=None):
         from .jobs import read_logs,cancel,submit
@@ -186,6 +237,9 @@ class TerminalApp:
         if context and context.get('custom'):
             try:action=submit(self.system,Path(context['custom']).expanduser())
             except Exception as error:action={'error':str(error)}
+        if action is not None:
+            action['_context']=context
+            action['_kind']='submit' if context.get('custom') else 'cancel'
         if context and context.get('name') and self.args.source=='platform':
             w=next((w for w in workloads if w['metadata']['name']==context['name']),None)
             if not w and context.get('uid'):
@@ -195,9 +249,11 @@ class TerminalApp:
                 except Exception as error:log_error=str(error)
             if w:
                 try:
+                    if context.get('uid') and w['metadata']['uid']!=context['uid']:
+                        raise ValueError('Workload replaced; UID mismatch')
                     source=context['source'] if context['page']=='logs' else 'application'
                     title,raw=read_logs(self.system,w['metadata']['name'],w['metadata']['uid'],source,context['tail'])
-                    logs=dict(key=(w['metadata']['name'],source),title=title,text=raw)
+                    logs=dict(key=(w['metadata']['name'],source),title=title,text=raw,context=context)
                 except Exception as error:log_error=str(error)
         elif self.role!='client' and context and context.get('page')=='logs':
             cfg=self.system.config['backends'][context['device']]
@@ -205,34 +261,40 @@ class TerminalApp:
                 if self.args.source=='platform':raw=self.system.logs(context['device'],tail=context['tail'])
                 elif cfg.get('serverLogFile'):raw='\n'.join(tail(cfg['serverLogFile'],context['tail']))
                 else:raise ValueError('Direct Runtime log source not configured; set serverLogFile')
-                logs=dict(key=(context['device'],'runtime'),title='Runtime · aggregate source window',text=raw)
+                logs=dict(key=(context['device'],'runtime'),title='Runtime · aggregate source window',text=raw,context=context)
             except Exception as error:log_error=str(error)
         cached=getattr(self.args,'topology_cache',None)
         controller='N/A' if self.args.source=='direct' else 'Unknown'
         if cached:
             managers=[p for p in cached[1]['pods'] if p['metadata']['name'].startswith('accelerator-manager-')]
             if managers:controller='Ready' if any(any(c.get('ready') for c in p.get('status',{}).get('containerStatuses',[])) for p in managers) else 'Not ready'
-        return resources,workloads,log_error,logs,controller,action
+        return resources,workloads,log_error,logs,controller,action,context
 
     def apply(self,data,error=None):
         if error:self.error=error;self.failures+=1
         else:
-            self.resources,self.workloads,self.log_error=data[:3]
+            origin=data[6] if len(data)>6 else None
+            if origin and origin.get('modeSource')!=self.args.source:return False
+            self.resources,self.workloads=data[:2]
+            self.log_error=data[2] if len(data)<7 or self.matches_log_context(origin) else ''
             if len(data)>3:
-                logs,self.controller,action=data[3:]
-                if logs:
+                logs,self.controller,action=data[3:6]
+                if logs and self.matches_log_context(logs.get('context',{})):
                     self.log_key,self.log_title,self.log_text=tuple(logs['key']),logs['title'],logs['text']
                     if self.log_key[1]=='application':self.last_application[self.log_key[0]]=events(self.log_text.splitlines())
                 if action:
-                    self.notice=action.get('error') or self.tr('已请求取消，控制面正在回收','Cancellation requested; controller cleanup pending')
-                    self.cancel_request=None
-                    self.custom_request=None
-                    if action.get('name'):self.selected_id=action['name']
+                    origin=action.get('_context',{})
+                    backend=origin.get('device',self.backends[self.device])
+                    if backend==self.backends[self.device]:
+                        self.notice=action.get('error') or (self.tr('任务已提交，等待控制面处理','Task submitted; waiting for the controller') if action.get('_kind')=='submit' else self.tr('已请求取消，控制面正在回收','Cancellation requested; controller cleanup pending'))
+                    if self.cancel_request==origin.get('cancel'):self.cancel_request=None
+                    if self.custom_request==origin.get('custom'):self.custom_request=None
+                    if action.get('name') and action.get('_kind')=='submit':self.select_run(action['name'],backend)
             self.error=None;self.failures=0;self.updated=time.time()
             if not self.selected_id:
-                active=[w for w in self.workloads if w.get('status',{}).get('phase') not in {'Succeeded','Failed'}]
-                recent=[w for w in self.workloads if w['metadata'].get('creationTimestamp') and dt.datetime.fromisoformat(w['metadata']['creationTimestamp'].replace('Z','+00:00')).timestamp()>=self.opened_at-1]
-                if active or recent:self.selected_id=(active or recent)[0]['metadata']['name']
+                own=[w for w in self.workloads if self.run_backend(w['metadata']['name']) in {None,self.backends[self.device]}]
+                active=[w for w in own if w.get('status',{}).get('phase') not in {'Succeeded','Failed'}]
+                if active or own:self.select_run((active or own)[0]['metadata']['name'])
         if self.archive:
             self.archive.write(json.dumps({'at':time.time(),'role':self.role,'selected':self.selected_id,'resources':self.resources,'workloads':self.workloads,'error':self.error},ensure_ascii=False)+'\n');self.archive.flush()
         return True
@@ -247,7 +309,12 @@ class TerminalApp:
         for child in self.children:
             lines=tail(child['log'],150);raw='\n'.join(lines)
             ids=list(dict.fromkeys(child.get('runIds',[])+re.findall(r'(?:Run ID|Final Result): (demo-[\w-]+)',raw)))
-            if self.selected_id==child.get('id') and ids:self.selected_id=ids[0]
+            backend=child.get('backend',self.backends[self.device])
+            if ids:
+                if self.card_views[backend].get('selected_id')==child.get('id'):
+                    self.card_views[backend]['selected_id']=ids[0]
+                if backend==self.backends[self.device] and self.selected_id==child.get('id'):
+                    self.select_run(ids[0],backend)
             code=child['process'].poll() if child.get('process') else child.get('exitCode')
             if ids!=child.get('runIds') or code!=child.get('exitCode') or lines!=child.get('lines'):changed=True
             child.update(runIds=ids,exitCode=code,lines=lines)
@@ -289,11 +356,12 @@ class TerminalApp:
 
     def start_process(self,argv,label,backend):
         folder=self.root()/('console-'+str(time.time_ns()));folder.mkdir(parents=True)
-        write(folder/'request.json',{'argv':argv,'createdAt':time.time()})
+        write(folder/'request.json',{'argv':argv,'createdAt':time.time(),'backend':backend,
+                                     'experiment':label,'profile':self.profile,'mode':self.mode})
         with (folder/'launcher.log').open('w') as log:
             process=subprocess.Popen(argv,cwd=ROOT,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
         self.children.append(dict(id=folder.name,process=process,log=folder/'launcher.log',app=label,backend=backend,runIds=[],exitCode=None,lines=[]))
-        self.selected_id=folder.name;self.next_refresh=0
+        self.select_run(folder.name,backend);self.next_refresh=0
         self.notice=self.tr('正在提交；按 2 查看运行记录','Submitting; press 2 for run records')
 
     def prefix(self):
@@ -361,13 +429,13 @@ class TerminalApp:
         names=[w['metadata']['name'] for w in self.workloads]
         for child in self.children:names.extend(child.get('runIds') or [child['id']])
         names.extend(reversed(list(self.summaries)))
-        return list(dict.fromkeys(names))
+        return [name for name in dict.fromkeys(names) if self.run_backend(name) in {None,self.backends[self.device]}]
 
     def choose_job(self,direction):
         names=self.job_ids()
         if names:
             current=names.index(self.selected_id) if self.selected_id in names else 0
-            self.selected_id=names[(current+direction)%len(names)];self.log_scroll=0;self.next_refresh=0;self.paused_logs=None
+            self.select_run(names[(current+direction)%len(names)]);self.log_scroll=0;self.next_refresh=0;self.paused_logs=None
 
     def summary(self):
         if self.selected_id in self.summaries:return self.summaries[self.selected_id]
@@ -494,8 +562,8 @@ class TerminalApp:
         from .jobs import pipeline
         if self.role=='client' and not self.selected_id:
             return self.panel(Text(self.tr('等待提交；提交后显示真实分配、计算、校验与回收进度。','Awaiting submission; actual allocation, computation, verification and release appear here.'),style=DIM),self.tr('平台执行流程','EXECUTION PIPELINE'))
-        labels={'Submitted':'接收任务','Inspection / decision':'检测与决策','Selected / waiting':'选择或等待','Reserved':'资源预留',
-                'Runtime injected / Pod created':'注入与启动','Lease':'资源凭据','Device computation':'设备计算','Execution':'执行状态','Verification':'数值验证','Release':'资源回收',
+        labels={'Task preparation':'任务与镜像','Remote observation':'远端检测 HTTP','Submitted':'平台接收任务','Inspection / decision':'容量与分配策略','Selected / waiting':'选择设备或排队','Reserved':'资源预留',
+                'Runtime injected / Pod created':'注入运行库并启动 Pod','Lease':'租约归属与目标','Device computation':'TCP 计算与同步','Execution':'应用结束与输出','Verification':'独立数值校验','Release':'回收 Lease / Claim','Result export':'导出任务产物',
                 'Explicit target':'显式目标','Scheduler / Lease':'调度与凭据','Client':'客户端','TCP / computation':'连接与计算','Cleanup':'会话回收'}
         w=self.selected_workload();summary=self.summary();progress=self.last_application.get(self.selected_id,[])
         if self.mode=='standalone' and not w:
@@ -503,23 +571,34 @@ class TerminalApp:
             rows=[('Explicit target',cfg.get('computeEndpoint','Not configured'),'',''),('Scheduler / Lease','N/A','',''),
                   ('Client', 'Launched' if child else 'Not observed','',''),('TCP / computation','Sync observed' if any(e.get('stage')=='compute_sync_completed' for e in progress) else 'Not observed','',''),
                   ('Verification',str(summary.get('verification','Pending')),'',''),('Cleanup',str(summary.get('release','Pending')),'','')]
-        else:rows=pipeline(w,w.get('_leasePhase','Unknown'),progress,summary)
-        text=Text()
-        limit=6 if self.console.size.height<30 else 10
-        if self.console.size.height<30 and self.console.size.width<100:
-            rows=[(r[0],r[1],'','') for i,r in enumerate(rows) if i in (2 if w.get('status',{}).get('phase')=='Pending' else 6,7)]
-        elif limit<10:rows=[rows[i] for i in (0,1,3,4,6,8) if i<len(rows)]
-        for title,state,at,detail in rows[:limit]:
-            confirmed=state in {'Confirmed','Sync observed','Succeeded','Released','PASS','Bound'}
+        else:
+            folder=self.folder();request=load(folder/'request.json') if folder and (folder/'request.json').is_file() else {}
+            steps=events(tail(folder/'execution/steps.jsonl',100),prefix='') if folder else []
+            rows=pipeline(w,w.get('_leasePhase','Unknown'),progress,summary,self.selected_resource(),steps,request)
+        text=Text(no_wrap=True,overflow='ellipsis')
+        states={'Confirmed':'已确认','Sync observed':'已同步','Succeeded':'已完成','Released':'已释放','PASS':'通过','Bound':'占用中',
+                'Waiting':'等待','Pending':'等待','Unknown':'未知','Not observed':'未观测','Running':'进行中','Submitted':'已提交计算','Exported':'已导出','Failed':'失败'}
+        for title,state,at,detail in rows:
+            confirmed=state in {'Confirmed','Sync observed','Succeeded','Released','PASS','Bound','Exported'}
             color=GREEN if confirmed else RED if state=='Failed' else AMBER if state in {'Waiting','Pending','Unknown'} else DIM
-            text.append(('✓ ' if confirmed else '● ' if state in {'Waiting','Running','Pending'} else '○ ')+self.tr(labels.get(title,title),title)+': '+state,style=color)
+            text.append(('✓ ' if confirmed else '● ' if state in {'Waiting','Running','Pending'} else '○ ')+self.tr(labels.get(title,title),title)+': '+self.tr(states.get(state,state),state),style=color)
             if at:text.append(' '+at[11:19],style=DIM)
-            if detail:text.append(' · '+detail,style=DIM)
+            if detail:
+                if title=='Remote observation':detail=self.tr('Controller 读取 /v1/observation → Endpoint.status；健康与会话检测',detail)
+                elif title=='Task preparation':detail=self.tr('使用已构建任务镜像；B 查看本地构建与部署记录',detail)
+                elif title=='Runtime injected / Pod created':detail=self.tr('Pod='+w.get('status',{}).get('podRef',{}).get('name','尚未创建')+'；目标='+str(self.selected_resource().get('address','尚未选择')),detail)
+                elif title=='Execution':detail=self.tr('Pod='+w.get('_podPhase','Unknown')+'；按 3 查看本任务应用输出',detail)
+                elif title=='Release':detail=self.tr('控制面释放本任务资源，可早于产物校验',detail)
+                elif title=='Result export' and state!='Failed':detail=self.tr('只读 Collector → 本机任务结果目录',detail)
+                elif title=='Verification':detail=self.tr('与独立 CPU 参考比较；只在实际校验后显示通过',detail)
+                available=max(12,self.console.size.width-len(title)-18)
+                text.append(' · '+str(detail)[:available],style=DIM)
             text.append('\n')
-        return self.panel(text,self.tr('平台执行流程 · 仅真实证据','EXECUTION PIPELINE · observed evidence'))
+        title=self.backends[self.device].upper()+' · '+str(self.selected_id or '')
+        return self.panel(text,self.tr('任务流程 · ','TASK FLOW · ')+title)
 
     def flow_summary(self):
-        if not self.selected_id:return Text(self.tr('流程：等待提交。Enter 查看运行说明，Y 确认后开始。','Flow: awaiting submission. Enter reviews; Y confirms.'),style=DIM)
+        if not self.selected_id:return Text(self.tr('流程：任务镜像 → HTTP 检测 → 调度与租约 → Pod / TCP 计算 → 回收 → 导出与校验。\nEnter 查看运行说明，Y 提交；B 查看本地构建与部署。','Flow: image → HTTP health → allocation/Lease → Pod/TCP computation → release → export/verify.\nEnter reviews; Y submits; B shows build/deployment evidence.'),style=DIM)
         folder=self.folder();request=load(folder/'request.json') if folder and (folder/'request.json').is_file() else {}
         summary=self.summary()
         if request.get('mode',summary.get('mode',self.mode))=='standalone':
@@ -527,7 +606,8 @@ class TerminalApp:
         from .jobs import pipeline
         observed=self.last_application.get(self.selected_id,[])
         if not observed and folder:observed=events(tail(folder/'stdout.log',500))
-        w=self.selected_workload();rows=pipeline(w,w.get('_leasePhase','Unknown'),observed,self.summary())
+        w=self.selected_workload();steps=events(tail(folder/'execution/steps.jsonl',100),prefix='') if folder else []
+        rows=pipeline(w,w.get('_leasePhase','Unknown'),observed,self.summary(),self.selected_resource(),steps,request)
         names={'Submitted':('接收','Submit'),'Selected / waiting':('选择','Select'),'Reserved':('预留','Lease'),
                'Runtime injected / Pod created':('启动','Start'),'Device computation':('同步','Sync'),'Verification':('校验','Verify'),'Release':('回收','Release')}
         text=Text(self.tr('流程：','Flow: '))
@@ -535,12 +615,38 @@ class TerminalApp:
             if title not in names:continue
             done=state in {'Confirmed','Sync observed','PASS','Released','Bound'}
             text.append(('✓ ' if done else '○ ')+self.tr(*names[title])+'  ',style=GREEN if done else DIM)
-        text.append(self.tr(' D 展开细节',' D details'),style=DIM)
+        phase=w.get('status',{}).get('phase')
+        last=steps[-1].get('stage') if steps else None
+        if summary.get('result')=='PASS':next_action=self.tr('已完成；5 查看结果，3 查看输出。','Complete; 5 results, 3 output.')
+        elif summary.get('result')=='FAIL' or phase=='Failed':next_action=self.tr('本次失败；3 查看本任务错误。','Failed; 3 opens this task’s errors.')
+        elif last=='numerical_validation_started':next_action=self.tr('产物已导出，正在执行本机独立数值校验。','Outputs exported; independent local verification is running.')
+        elif phase=='Succeeded':next_action=self.tr('计算已结束，正在导出或校验；尚不能判定最终通过。','Computation ended; exporting/verifying before final PASS.')
+        elif phase=='Pending':next_action=self.tr('等待分配；D 查看检测与排队原因。','Waiting for allocation; D shows health and scheduling reasons.')
+        elif phase=='Running':next_action=self.tr('应用正在运行；3 查看实时输出。','Application running; 3 opens live output.')
+        else:next_action=self.tr('正在准备任务或启动 Pod；3 查看输出，D 查看阶段证据。','Preparing/submitting or starting the Pod; 3 output, D stage evidence.')
+        text.append('\n'+next_action+self.tr('  D 展开流程','  D expands flow'),style=DIM)
         return text
+
+    def environment_panel(self):
+        path=self.system.config.get('deploymentEvidence');value={}
+        if path and Path(path).is_file():
+            try:value=load(path)
+            except (OSError,ValueError):pass
+        text=Text(self.tr('环境构建与部署记录独立于每次任务；这里展示实际执行记录。\n','Build/deployment records are separate from each task; only actual recorded actions appear here.\n'),style=DIM)
+        stages=value.get('stages',[])
+        if not stages:text.append(self.tr('尚未提供本地构建记录。任务运行使用配置中的现有镜像。','No local build evidence supplied; tasks use the configured images.'))
+        latest={stage.get('name'):stage for stage in stages}
+        for stage in sorted(latest.values(),key=lambda v:v.get('at',''),reverse=True):
+            text.append('\n'+str(stage.get('name'))+' · '+str(stage.get('status'))+' · '+str(stage.get('at',''))+'\n',style=GREEN if stage.get('status')=='Succeeded' else AMBER)
+            text.append(str(stage.get('detail',''))+'\n',style=DIM)
+        if value.get('host'):text.append('\nHost: '+str(value['host']))
+        if value.get('sourceSha256'):text.append('\nSource SHA256: '+str(value['sourceSha256']))
+        text.append('\n\n'+self.tr('1 返回任务；3 查看所选任务输出。','1 returns to tasks; 3 opens selected task output.'))
+        return self.panel(text,self.tr('本地构建 / 镜像 / 控制面部署','LOCAL BUILD / IMAGES / CONTROL PLANE'))
 
     def jobs_panel(self,results=False):
         from .jobs import reason
-        names=list(reversed(list(self.summaries))) if results else self.job_ids()
+        names=[name for name in reversed(self.summaries) if self.run_backend(name) in {None,self.backends[self.device]}] if results else self.job_ids()
         if not names:return self.panel(Text(self.tr('暂无任务','No jobs'),style=DIM),self.tr('任务','JOBS'))
         selected=names.index(self.selected_id) if self.selected_id in names else 0
         capacity=max(2,self.console.size.height-13);start=max(0,selected-capacity//2)
@@ -553,7 +659,7 @@ class TerminalApp:
         w=self.selected_workload()
         if w:text.append('\n'+reason(w),style=AMBER)
         text.append('\n↑↓ Select · Enter Home · C cancel selected UID · R resume/export',style=DIM)
-        return self.panel(text,self.tr('结果历史' if results else '任务列表','RESULTS' if results else 'JOBS'))
+        return self.panel(text,self.backends[self.device].upper()+' · '+self.tr('结果历史' if results else '任务列表','RESULTS' if results else 'JOBS'))
 
     def remote(self):
         content=[*self.resource_lines()]
@@ -579,7 +685,8 @@ class TerminalApp:
         if self.log_filter:lines=[line for line in lines if self.log_filter.casefold() in line.casefold()]
         count=max(3,self.console.size.height-10);end=max(0,len(lines)-self.log_scroll)
         visible=lines[max(0,end-count):end]
-        return self.panel(Group(Text(path,style=CYAN),Text(self.log_error,style=AMBER),Text('\n'.join(visible) or self.tr('尚无日志','No logs yet'),style=WHITE,no_wrap=True,overflow='crop')),
+        identity=self.backends[self.device].upper()+' · '+str(self.selected_id or self.tr('未选择任务','No selected run'))+' · '+self.log_source
+        return self.panel(Group(Text(identity,style=CYAN),Text(path,style=DIM),Text(self.log_error,style=AMBER),Text('\n'.join(visible) or self.tr('尚无日志','No logs yet'),style=WHITE,no_wrap=True,overflow='crop')),
                           self.tr('日志','LOGS')+' · S source · F follow/pause · ↑↓ scroll · / filter · E export · +/- tail')
 
     def render(self):
@@ -590,7 +697,7 @@ class TerminalApp:
         if self.error:head.append(' · STALE',style=AMBER)
         totals=resource_totals(self.resources)
         pending=sum(w.get('status',{}).get('phase')=='Pending' for w in self.workloads)
-        head.append('\n '+self.tr('设备可用','Free')+' '+str('Unknown' if self.error else totals['available'])+' · '+self.tr('已预留','Reserved')+' '+str('Unknown' if self.error else totals['reserved'])+' · '+self.tr('排队','Pending')+' '+str('N/A' if self.args.source=='direct' else 'Unknown' if self.error else pending),style=DIM)
+        head.append('\n '+self.backends[self.device].upper()+' ◀▶ · '+self.tr('设备可用','Free')+' '+str('Unknown' if self.error else totals['available'])+' · '+self.tr('已预留','Reserved')+' '+str('Unknown' if self.error else totals['reserved'])+' · '+self.tr('排队','Pending')+' '+str('N/A' if self.args.source=='direct' else 'Unknown' if self.error else pending),style=DIM)
         layout['header'].update(head)
         if self.confirmation:layout['body'].update(self.confirmation_panel())
         elif self.page=='home':
@@ -598,21 +705,25 @@ class TerminalApp:
             if self.role!='client':
                 body.split_column(Layout(self.platform_panel(),size=min(7,max(4,len(self.resources)+3))),Layout(self.activity()))
             else:
-                parts=[self.selector(),self.activity(),self.platform_panel()]
-                if height>=30:parts.append(self.pipeline_panel() if self.flow_details else self.flow_summary())
+                parts=[self.selector()]
+                if self.flow_details:
+                    parts=parts+[self.pipeline_panel()] if height>=30 else [self.pipeline_panel()]
+                else:parts.extend([self.activity(),self.flow_summary()])
+                if height>=30 or not self.flow_details:parts.append(self.platform_panel())
                 body.update(Group(*parts))
         elif self.page=='jobs':layout['body'].update(self.jobs_panel())
         elif self.page=='results':layout['body'].split_column(Layout(self.jobs_panel(True)),Layout(self.activity(),size=10))
         elif self.page=='logs':layout['body'].update(self.log_panel())
+        elif self.page=='environment':layout['body'].update(self.environment_panel())
         elif self.page=='help':
-            layout['body'].update(self.panel(Text(self.tr('两端都运行 ./start-demo.sh，打开相同工作台，共用平台运行记录与已导出的结果。\n\n↑↓ 选择应用，←→ 选择设备，P 规模，M 执行模式。\nEnter 查看设备、任务和规模；Y 明确确认后才提交。Esc 返回。\n2 运行记录：选择既有任务，Enter 查看；C 取消，Y 再确认；R 获取结果。\n3 详细日志：S 来源，F 暂停/跟随，↑↓ 滚动，/ 筛选，E 导出。\n1 工作台：当前运行、真实进度、结果和设备状态。\nQ 退出界面，已提交任务继续运行。','Run ./start-demo.sh on either host for the same workbench and shared run records/exported results.\n\n↑↓ application · ←→ device · P scale · M execution mode\nEnter reviews device/task/scale; only Y submits. Esc returns.\n2 Runs: select existing run; Enter opens; C then Y cancels; R collects results.\n3 Detailed logs: S source, F follow/pause, ↑↓ scroll, / filter, E export.\n1 Workbench: current run, real progress, results and device state.\nQ exits the interface; submitted jobs continue.'),style=WHITE),self.tr('操作说明','HELP')))
+            layout['body'].update(self.panel(Text(self.tr('←→ 在各页面切换卡；每张卡分别保留任务、参数与日志来源。\n\n↑↓ 选择应用，P 规模，M 执行模式；Enter 查看说明，Y 确认提交。\n1 工作台：D 展开真实检测、租约、执行、回收和校验流程。\n2 运行记录：当前卡的独立任务，Enter 查看，C 后 Y 取消。\n3 详细日志：随当前卡和任务切换；S 来源，F 跟随，/ 筛选。\n4 设备：实际地址与数据来源；5 结果：当前卡的导出与校验。\nB 本地构建、镜像和控制层部署记录。\nQ 退出界面，已提交的受管任务继续运行。','←→ switches cards on every page; each card keeps its own run, plan and log source.\n\n↑↓ application · P scale · M mode · Enter review · Y submit.\n1 Home: D expands HTTP health, Lease, Pod execution, release and verification.\n2 Runs: independent card history; Enter open; C then Y cancel.\n3 Logs: selected card/run; S source, F follow, / filter.\n4 Devices: addresses/sources; 5 Results: exported outputs and checks.\nB Local source/image/control-plane build records.\nQ exits; submitted Managed workloads continue.'),style=WHITE),self.tr('操作说明','HELP')))
         else:layout['body'].update(self.remote())
         nav=[('1','工作台','Home','home'),('2','运行记录','Runs','jobs'),('3','详细日志','Logs','logs'),('4','设备','Devices','resources'),('5','结果','Results','results')] if self.role=='client' else [('1','主页','Home','home'),('2','日志','Logs','logs'),('3','资源','Resources','resources')]
         navigation=Text()
         for key,zh,en,page in nav:
             label=(en if self.args.lang=='en' else zh) if self.console.size.width<110 else self.tr(zh,en)
             navigation.append(' '+key+' '+label+' ',style='bold black on '+CYAN if self.page==page else DIM)
-        navigation.append(' H Help · Q Quit',style=DIM)
+        navigation.append(' B '+self.tr('环境','Build')+' · H Help · Q Quit',style=DIM)
         hints={'home':self.tr('↑↓ 选应用 · ←→ 选设备 · Enter 查看运行说明 · Q 退出','↑↓ application · ←→ device · Enter review run · Q quit'),
                'jobs':self.tr('↑↓ 选已有运行 · Enter 查看 · C 取消 · R 获取结果','↑↓ existing runs · Enter open · C cancel · R collect'),
                'results':self.tr('↑↓ 选结果 · Enter 查看 · R 获取结果','↑↓ results · Enter open · R collect'),
@@ -655,17 +766,19 @@ class TerminalApp:
             if len(key)==1 and key.isprintable():self.prompt_text+=key
             return True
         if key in ('q','Q','\x03'):return False
+        if key in ('b','B'):self.page='environment';return True
+        if key in ('left','right'):
+            self.switch_device(-1 if key=='left' else 1);return True
         pages={'1':'home','2':'jobs','3':'logs','4':'resources','5':'results'} if self.role=='client' else {'1':'home','2':'logs','3':'resources'}
         if key in pages:
             self.page=pages[key];self.next_refresh=0
             if self.page in {'jobs','results'} and not self.selected_id:
                 names=self.job_ids()
-                if names:self.selected_id=names[0]
+                if names:self.select_run(names[0])
         elif key=='escape':self.page='home'
         elif key in ('h','H'):self.page='help'
         elif self.page=='home':
             if key in ('d','D'):self.flow_details=not self.flow_details
-            elif key in ('left','right'):self.device=(self.device+(-1 if key=='left' else 1))%len(self.backends);self.next_refresh=0
             elif key in ('up','down') and self.role=='client':self.task=(self.task+(-1 if key=='up' else 1))%len(TASKS)
             elif key in ('m','M') and self.role=='client':self.mode='standalone' if self.mode=='managed' else 'managed';self.args.source='direct' if self.mode=='standalone' else 'platform';self.next_refresh=0
             elif key in ('p','P') and self.role=='client':
@@ -693,7 +806,7 @@ class TerminalApp:
                 self.follow=not self.follow;self.log_scroll=0
             elif key=='/':self.prompt='filter';self.prompt_text=self.log_filter
             elif key in ('s','S') and self.role=='client':
-                sources=['application','runtime','controller','events','launcher'];self.log_source=sources[(sources.index(self.log_source)+1)%len(sources)];self.log_scroll=0;self.next_refresh=0;self.paused_logs=None
+                sources=['application','runtime','controller','events','launcher'];self.log_source=sources[(sources.index(self.log_source)+1)%len(sources)];self.clear_log_view()
             elif key in ('+','-'):self.log_tail=max(50,min(5000,self.log_tail+(100 if key=='+' else -100)));self.next_refresh=0
             elif key in ('e','E'):
                 folder=self.root()/('logs-'+str(time.time_ns()));folder.mkdir(parents=True)

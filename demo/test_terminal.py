@@ -1,5 +1,6 @@
 """Software fixtures for the shared console, identity and responsiveness."""
 import io
+import json
 import threading
 import time
 import unittest
@@ -8,8 +9,8 @@ from pathlib import Path
 from unittest.mock import Mock,patch
 from rich.console import Console
 from .cli import parser
-from .system import server_inventory
-from .terminal import TerminalApp,Reader,Keyboard,stage_event
+from .system import server_inventory,System
+from .terminal import TerminalApp,Reader,Keyboard,stage_event,events
 from .ui import snapshot
 
 class TerminalTests(unittest.TestCase):
@@ -17,6 +18,19 @@ class TerminalTests(unittest.TestCase):
         args=parser().parse_args(['interactive']);system=Mock();system.namespace='demo';system.context=None
         system.config={'backends':{'corex':{},'mlu':{}},'systemNamespace':'system','results':'/tmp/unused-terminal-test'}
         return TerminalApp(system,args,role,Console(file=io.StringIO(),width=width,height=24))
+
+    def test_recent_source_build_is_visible_before_old_deployment_records(self):
+        app=self.app()
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/'environment.json'
+            path.write_text(json.dumps({'stages':[
+                {'name':'Old deployment','status':'Succeeded','at':'2026-12-10T06:00:00Z'},
+                {'name':'Source compile','status':'Running','at':'2026-12-10T07:00:00Z'},
+                {'name':'Source compile','status':'Succeeded','at':'2026-12-10T07:01:00Z'}]}))
+            app.system.config['deploymentEvidence']=str(path)
+            text=app.environment_panel().renderable.plain
+        self.assertLess(text.index('Source compile'),text.index('Old deployment'))
+        self.assertNotIn('Running',text)
 
     def test_five_pages_and_explicit_confirmation_to_start(self):
         app=self.app();app.key('right');self.assertEqual(app.backends[app.device],'mlu')
@@ -56,9 +70,92 @@ class TerminalTests(unittest.TestCase):
         self.assertIsNone(stage_event(['progress 100% PASS']))
         self.assertEqual(stage_event(['DEMO_EVENT {"stage":"iteration","completed":4,"total":50}'])['completed'],4)
 
+    def test_plain_launcher_step_json_can_drive_the_flow(self):
+        self.assertEqual(events(['{"stage":"artifacts_exported"}','invalid'],prefix=''),[{'stage':'artifacts_exported'}])
+
+    def test_switching_a_direct_observer_keeps_its_source(self):
+        app=self.app('observer');app.args.source='direct';app.key('right')
+        self.assertEqual(app.args.source,'direct')
+
+    def test_remote_logs_use_the_runtime_context_not_the_vm_context(self):
+        system=System.__new__(System);system.context='vm-primary'
+        system.config={'backends':{'corex':{'runtimeExternal':True,'runtimeKubeconfig':'/readonly-runtime.json'}}}
+        argv=system.runtime_command('corex')
+        self.assertIn('/readonly-runtime.json',argv);self.assertNotIn('vm-primary',argv)
+        system.config['backends']['corex'].pop('runtimeKubeconfig')
+        with self.assertRaisesRegex(ValueError,'External Runtime'):system.runtime_command('corex')
+
+    def test_out_and_back_rejects_the_previous_log_request(self):
+        app=self.app();app.workloads=self.card_jobs();app.selected_id='corex-job';app.page='logs'
+        request=app.context();app.key('right');app.key('left')
+        self.assertFalse(app.matches_log_context(request))
+
+    def test_cancel_result_does_not_steal_another_cards_selection(self):
+        app=self.app();app.workloads=self.card_jobs();app.selected_id='corex-job'
+        request=app.context();request['cancel']={'name':'corex-job','uid':'corex-uid'}
+        app.key('right')
+        action={'name':'corex-job','_kind':'cancel','_context':request}
+        app.apply(([],self.card_jobs(),None,None,'Ready',action))
+        self.assertEqual(app.selected_id,'mlu-job')
+
     def test_no_task_means_no_historical_worker_logs(self):
         app=self.app();app.workloads=[{'metadata':{'name':'another-users-job'}}]
         source,lines=app.local_logs();self.assertEqual(lines,[]);self.assertNotIn('another-users-job',source)
+
+    def card_jobs(self):
+        return [{'metadata':{'name':b+'-job','uid':b+'-uid','creationTimestamp':'2026-12-10T00:00:00Z'},
+                 'spec':{'accelerator':{'vendor':vendor}},'status':{'phase':'Running'}}
+                for b,vendor in [('corex','iluvatar'),('mlu','cambricon')]]
+
+    def test_cards_retain_separate_run_plan_and_log_selection(self):
+        app=self.app();app.workloads=self.card_jobs();app.selected_id='corex-job'
+        app.task=1;app.profile='medium';app.log_source='controller'
+        app.key('right')
+        self.assertEqual(app.selected_id,'mlu-job')
+        app.task=2;app.profile='smoke';app.log_source='application'
+        app.key('left')
+        self.assertEqual((app.selected_id,app.task,app.profile,app.log_source),('corex-job',1,'medium','controller'))
+        app.key('right')
+        self.assertEqual((app.selected_id,app.task,app.profile,app.log_source),('mlu-job',2,'smoke','application'))
+
+    def test_late_log_response_cannot_replace_another_cards_logs(self):
+        app=self.app();app.workloads=self.card_jobs();app.selected_id='corex-job';app.page='logs'
+        request=app.context()
+        app.key('right')
+        app.apply(([],self.card_jobs(),None,{'key':('corex-job','application'),
+                  'title':'old CoreX log','text':'corex-only-output','context':request},'Ready',None))
+        self.assertEqual(app.selected_id,'mlu-job')
+        self.assertNotIn('corex-only-output',app.log_text)
+        self.assertNotIn('corex-job',app.last_application)
+
+    def test_late_log_error_is_not_shown_under_another_card(self):
+        app=self.app();app.workloads=self.card_jobs();app.selected_id='corex-job';app.page='logs'
+        request=app.context();app.key('right')
+        app.apply(([],self.card_jobs(),'old CoreX log failure',None,'Ready',None,request))
+        self.assertEqual(app.log_error,'')
+
+    def test_small_expanded_home_keeps_the_final_verification_stage_visible(self):
+        app=self.app();app.workloads=self.card_jobs();app.selected_id='corex-job';app.key('d')
+        with app.console.capture() as stream:app.console.print(app.render())
+        self.assertIn('Verification',stream.get())
+
+    def test_log_page_switches_card_and_restores_its_log_source(self):
+        app=self.app();app.workloads=self.card_jobs();app.selected_id='corex-job'
+        app.page='logs';app.log_source='controller';app.log_filter='corex-filter'
+        app.key('right');self.assertEqual(app.selected_id,'mlu-job')
+        app.log_source='events';app.log_filter='mlu-filter'
+        app.key('left')
+        self.assertEqual((app.selected_id,app.log_source,app.log_filter),('corex-job','controller','corex-filter'))
+
+    def test_background_launcher_updates_its_card_without_stealing_other_card(self):
+        app=self.app();app.workloads=self.card_jobs();app.selected_id='console-corex'
+        with tempfile.TemporaryDirectory() as directory:
+            app.system.config['results']=directory
+            log=Path(directory)/'launcher.log';log.write_text('[INFO] Run ID: demo-example-corex-123456\n')
+            app.children=[dict(id='console-corex',backend='corex',log=log,runIds=[],exitCode=None,lines=[])]
+            app.key('right');app.poll_local()
+            self.assertEqual(app.selected_id,'mlu-job')
+            app.key('left');self.assertEqual(app.selected_id,'demo-example-corex-123456')
 
     def test_pipeline_requires_observed_events(self):
         app=self.app()

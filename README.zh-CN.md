@@ -1,4 +1,6 @@
-> 当前入口是统一工作台：客户端和服务端都运行 `./start-demo.sh`，查看同一平台的运行、结果和设备执行摘要。Enter 查看运行说明，Y 明确确认后才提交，详细日志按需展开。两端配置见 [DEMO_RUNBOOK.md](DEMO_RUNBOOK.md)。本轮为 Same-host isolated TCP，多窗口模拟两端；V3 完整计算验收见 [DEMO_VALIDATION_REPORT.md](DEMO_VALIDATION_REPORT.md)。
+> Ubuntu VM 本地控制面模式：宿主机两个终端分别运行 `./start-vm-demo.sh client` 与 `./start-vm-demo.sh server`。VM 自己运行 K3s、Controller、镜像构建和任务 Pod，宿主机两张卡通过原有 Runtime 提供计算。VM 内的 `bash deploy/vm-local/platform.sh run-source image --backend corex --size medium` 可按任务编译后运行。详见 [VM 部署与测试说明](docs/Ubuntu_VM_Local_Platform_Demo_20261210.md) 和 [精简验收记录](docs/evidence/vm-local-20261210/README.md)。
+>
+> 原有单机多窗口入口仍为 `./start-demo.sh`。Enter 查看运行说明，Y 明确确认后才提交。两端配置见 [DEMO_RUNBOOK.md](DEMO_RUNBOOK.md)，V3 计算验收见 [DEMO_VALIDATION_REPORT.md](DEMO_VALIDATION_REPORT.md)。
 
 # 单机多窗口真实演示 / Same-host multi-window demonstration
 

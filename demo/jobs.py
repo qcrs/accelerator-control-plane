@@ -132,23 +132,47 @@ def collect_custom(system, folder):
     return result
 
 
-def pipeline(workload, lease_phase='Unknown', application_events=(), summary=None):
+def pipeline(workload, lease_phase='Unknown', application_events=(), summary=None, endpoint=None, steps=(), request=None):
     """Only label stages supported by observed conditions or application events."""
     meta=workload.get('metadata',{});status=workload.get('status',{})
     conditions={c['type']:c for c in status.get('conditions',[])}
-    rows=[('Submitted', 'Confirmed' if meta.get('uid') else 'Not observed',meta.get('creationTimestamp',''),meta.get('uid',''))]
+    observed={s['stage']:s for s in steps};summary=summary or {};request=request or {}
+    prepared=observed.get('task_prepared',{})
+    image=prepared.get('image') or request.get('image')
+    rows=[('Task preparation','Confirmed' if prepared or request else 'Not observed',prepared.get('at',''),
+           'Use built image '+str(image or workload.get('spec',{}).get('podTemplate',{}).get('spec',{}).get('containers',[{}])[0].get('image','not recorded')))]
+    endpoint=endpoint or {};remote=observed.get('remote_status_read',{})
+    health=endpoint.get('health',remote.get('health','Unknown'))
+    rows.append(('Remote observation','Confirmed' if health=='Healthy' else 'Unknown',
+                 endpoint.get('observedAt',remote.get('observedAt','')),
+                 'Controller HTTP GET /v1/observation → Endpoint.status; '+str(health)))
+    rows.append(('Submitted', 'Confirmed' if meta.get('uid') else 'Not observed',meta.get('creationTimestamp',''),meta.get('uid','')))
     decision=status.get('decision',{})
     rows.append(('Inspection / decision','Confirmed' if decision else 'Not observed',decision.get('decidedAt',''),decision.get('reason','No candidate detail observed')))
-    for label,kind in [('Selected / waiting','Selected'),('Reserved','Reserved'),('Runtime injected / Pod created','RuntimeReady')]:
+    for label,kind in [('Selected / waiting','Selected')]:
         cond=conditions.get(kind,{})
-        rows.append((label,'Confirmed' if cond.get('status')=='True' else 'Waiting' if cond.get('status')=='False' else 'Not observed',cond.get('lastTransitionTime',''),cond.get('reason','')))
-    rows.append(('Lease',lease_phase,'',status.get('allocationRef','Not allocated')))
+        rows.append((label,'Confirmed' if cond.get('status')=='True' else 'Waiting' if cond.get('status')=='False' else 'Not observed',cond.get('lastTransitionTime',''),cond.get('reason','')+': '+cond.get('message','')))
+    lease=workload.get('_lease',{});targets=status.get('decision',{}).get('targets',[])
+    target=', '.join(t.get('endpointName','') for t in targets) or 'Not selected'
+    rows.append(('Lease',lease_phase,'',status.get('allocationRef','Not allocated')+' → '+target+
+                 ('; owner='+str(lease.get('spec',{}).get('owner',{}).get('uid','Unknown')) if lease else '')))
+    cond=conditions.get('RuntimeReady',{});ref=status.get('podRef',{})
+    waiting=workload.get('_workerState',{}).get('waiting',{})
+    detail='Pod '+ref.get('name','not created')+'; injected client Runtime and selected TCP target'
+    if waiting:detail+='; '+waiting.get('reason','')+': '+waiting.get('message','')
+    rows.append(('Runtime injected / Pod created','Confirmed' if cond.get('status')=='True' else 'Waiting' if ref else 'Not observed',
+                 cond.get('lastTransitionTime',''),detail))
     complete=[e for e in application_events if e.get('stage') in {'compute_sync_completed','step_sync_completed','iteration','batch_completed'}]
     submitted=any(e.get('stage') in {'compute_started','prefill_layer_submitted','decode_layer_submitted'} for e in application_events)
     rows.append(('Device computation','Sync observed' if complete else 'Submitted' if submitted else 'Not observed','',complete[-1].get('stage','') if complete else ''))
-    rows.append(('Execution',status.get('phase','Unknown'),'','Pod '+workload.get('_podPhase','Unknown')))
-    rows.append(('Verification',str((summary or {}).get('verification',(summary or {}).get('numerical','Pending'))),'',''))
-    rows.append(('Release','Released' if lease_phase=='Released' else 'Pending','',''))
+    rows.append(('Execution',status.get('phase','Unknown'),'','Pod '+workload.get('_podPhase','Unknown')+'; 3 opens Application logs'))
+    rows.append(('Release','Released' if lease_phase=='Released' else 'Pending',observed.get('lease_released',{}).get('at',''),'Controller releases own Lease/Claim; can precede result verification'))
+    exported=observed.get('artifacts_exported',{});export_error=observed.get('artifact_export_failed',{})
+    rows.append(('Result export','Failed' if export_error else 'Exported' if exported or summary.get('export')=='Exported' else 'Running' if observed.get('artifact_export_started') else 'Pending',
+                 exported.get('at',''),export_error.get('reason') or exported.get('destination') or 'Read-only collector Pod → client result directory'))
+    verified=observed.get('numerical_verified',{})
+    rows.append(('Verification',str(summary.get('verification',summary.get('numerical','PASS' if verified else 'Running' if observed.get('numerical_validation_started') else 'Pending'))),
+                 verified.get('at',''),'Independent CPU reference / invariants; '+('mismatch='+str(verified['mismatch']) if verified else 'await actual output')))
     return rows
 
 

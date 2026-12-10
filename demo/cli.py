@@ -107,7 +107,10 @@ def logs(system,args):
             states=[v.get('state',{}) for v in pod.get('status',{}).get('containerStatuses',[]) if v['name']==container_name]
             if not states or 'waiting' in states[0]:raise ValueError("容器等待 / Container waiting: "+json.dumps(states))
             target=ref["name"];container=["-c",container_name]
-        elif args.kind=="runtime":target=system.config["backends"][args.name]["serverResource"];ns=system.config["systemNamespace"];container=[]
+        elif args.kind=="runtime":
+            cfg=system.config['backends'][args.name]
+            argv=system.runtime_command(args.name)
+            target=cfg['serverResource'];ns=cfg.get('runtimeNamespace',system.config['systemNamespace']);container=[]
         else:target="deployment/accelerator-manager";ns=system.config["systemNamespace"];container=["--all-pods=true"]
         argv += ["logs",target,"-n",ns,*container,"--timestamps","--tail="+str(args.tail)]
         if args.follow:argv.append("--follow")

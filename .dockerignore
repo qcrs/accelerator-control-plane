@@ -3,3 +3,6 @@
 bin
 dist
 cover.out
+results
+credentials
+**/__pycache__

@@ -75,9 +75,17 @@ class Execution:
               backend=backend, profile=args.size, mode=args.mode, verification='job' if self.is_job else 'isolated',
               output=system.result_location(self.folder), computation=computation,containerOutput='/results',export='Pending export' if args.mode=='managed' else 'bind mount'))
         print(f'[INFO] 运行标识 / Run ID: {self.id}; 执行模式 / Execution Mode: {args.mode}\n日志 / Logs: ./demo.sh logs file {self.folder}/stdout.log --follow',flush=True)
+        self.step('task_prepared',image=self.config['image'],backend=backend,application=args.experiment,
+                  profile=args.size,mode=args.mode,host=os.uname().nodename)
 
     def save(self, name, value):
         write(self.folder / name, value)
+
+    def step(self,stage,**details):
+        value=dict(stage=stage,at=dt.datetime.now(dt.timezone.utc).isoformat(),**details)
+        with (self.folder/'execution/steps.jsonl').open('a') as stream:
+            stream.write(json.dumps(value,ensure_ascii=False)+'\n')
+        print('PLATFORM_STEP '+json.dumps(value,ensure_ascii=False),flush=True)
 
     def observer(self):
         with (self.folder / "execution/observations.jsonl").open("w") as log:
@@ -130,6 +138,10 @@ class Execution:
         endpoint = s.endpoint(self.backend)
         self.endpoint_uid = endpoint["metadata"]["uid"]
         self.save("platform/endpoint-before.json", endpoint)
+        self.step('remote_status_read',endpoint=endpoint['metadata']['name'],
+                  method='Controller HTTP GET /v1/observation -> Endpoint.status',
+                  observedAt=endpoint.get('status',{}).get('observedAt'),
+                  health=endpoint.get('status',{}).get('health','Unknown'))
         try:
             s.get("namespace", s.namespace)
         except RuntimeError as error:
@@ -146,6 +158,7 @@ class Execution:
         else:
             created=load(self.folder/'platform/submitted.json')
         uid=created['metadata']['uid']
+        self.step('workload_submitted',name=self.id,uid=uid)
         self.save('execution/state.json', {'runId':self.id,'workloadUID':uid,'phase':'Submitted','export':'Pending export','output':s.result_location(self.folder)})
         history = []
 
@@ -170,6 +183,7 @@ class Execution:
         pod = s.get("pod", w["status"]["podRef"]["name"], s.namespace)
         if pod['metadata']['uid'] != w['status']['podRef']['uid']:raise ValueError('Pod replaced; UID mismatch')
         self.save("platform/pod.json", pod)
+        self.step('worker_finished',pod=pod['metadata']['name'],podUID=pod['metadata']['uid'],phase=pod.get('status',{}).get('phase'))
         leases = s.get("acceleratorleases", namespace=s.namespace)["items"]
         owned = [lease for lease in leases if lease["spec"]["owner"]["uid"] == w["metadata"]["uid"]]
         if len(owned) != 1:
@@ -181,6 +195,7 @@ class Execution:
         own_claims=[c for c in claim_snapshot(s,self.config['endpointName'])['items'] if c.get('metadata',{}).get('annotations',{}).get('accelerator.qcrs.io/lease-name') == lease_name and c['metadata']['annotations'].get('accelerator.qcrs.io/lease-namespace') == s.namespace]
         self.save('platform/own-claims-after.json',{'items':own_claims})
         if own_claims:raise ValueError('own claim remains after Lease release')
+        self.step('lease_released',lease=lease_name,ownerUID=uid,ownClaimsRemaining=0)
         stdout = s.kube("logs", pod["metadata"]["name"], "-n", s.namespace, "-c", "worker", "--timestamps")
         (self.folder / "stdout.log").write_text(stdout)
         (self.folder / "stderr.log").write_text("Application stderr is merged into the Kubernetes worker log.\n")
@@ -205,11 +220,14 @@ class Execution:
             if not any(p['metadata']['name']==self.id+'-collect' for p in json.loads(old)['items']):s.kube('create','-f','-',obj=collector)
         else:s.kube("create", "-f", "-", obj=collector)
         s.kube("wait", "--for=condition=Ready", "pod/"+self.id+"-collect", "-n", s.namespace, "--timeout=90s", timeout=100)
+        self.step('artifact_export_started',destination=str(self.artifacts),source='read-only collector Pod')
         try:s.kube("cp", s.namespace+"/"+self.id+"-collect:/results/.", str(self.artifacts), "-c", "collector", timeout=600)
         except Exception as error:
+            self.step('artifact_export_failed',reason=str(error))
             self.save('execution/state.json',{'runId':self.id,'phase':'Export failed','export':str(error),'recovery':'./demo.sh resume '+self.id});raise
         s.kube("delete", "pod", self.id+"-collect", "-n", s.namespace, "--wait=false")
         self.save('execution/state.json', {'runId':self.id,'workloadUID':uid,'phase':w['status']['phase'],'export':'Exported','output':s.result_location(self.folder),'release':'Released'})
+        self.step('artifacts_exported',destination=str(self.artifacts))
         return next(c["state"]["terminated"]["exitCode"] for c in pod["status"]["containerStatuses"] if c["name"] == "worker")
 
     def server_log(self):
@@ -227,12 +245,13 @@ class Execution:
             info=json.loads(command(['docker','inspect',self.config['serverContainer']]).stdout)[0]
             return {'source':'Docker inspect on accelerator host','host':os.uname().nodename,'containerId':info['Id'],'imageId':info['Image'],'state':info['State'],'devices':info['HostConfig'].get('Devices'),'networkMode':info['HostConfig']['NetworkMode']}
         kind,name=self.config['serverResource'].split('/')
-        server=self.system.get(kind,name,self.system.config['systemNamespace'])
+        namespace=self.config.get('runtimeNamespace',self.system.config['systemNamespace'])
+        server=json.loads(self.system.runtime_kube(self.backend,'get',kind,name,'-n',namespace,'-o','json'))
         selector=','.join(k+'='+v for k,v in server['spec']['selector']['matchLabels'].items())
-        pods=json.loads(self.system.kube('get','pods','-n',self.system.config['systemNamespace'],'-l',selector,'-o','json'))['items']
+        pods=json.loads(self.system.runtime_kube(self.backend,'get','pods','-n',namespace,'-l',selector,'-o','json'))['items']
         pods=[p for p in pods if p.get('status',{}).get('phase')=='Running']
         if len(pods)!=1:raise ValueError('single actual server Pod identity not confirmed')
-        pod=pods[0];node=self.system.get('node',pod['spec']['nodeName'])
+        pod=pods[0];node=json.loads(self.system.runtime_kube(self.backend,'get','node',pod['spec']['nodeName'],'-o','json'))
         return {'source':'Kubernetes Pod/Node API','podName':pod['metadata']['name'],'podUID':pod['metadata']['uid'],'nodeName':node['metadata']['name'],'nodeUID':node['metadata']['uid'],'imageIDs':[c['imageID'] for c in pod['status']['containerStatuses']]}
 
     def start_log(self):
@@ -240,9 +259,8 @@ class Execution:
         if self.config.get('serverContainer'):
             argv=['docker','logs','--timestamps','--since',self.started,'--follow',self.config['serverContainer']]
         else:
-            argv=['kubectl','--request-timeout=0']
-            if self.system.context:argv += ['--context',self.system.context]
-            argv += ['logs',self.config['serverResource'],'-n',self.system.config['systemNamespace'],'--timestamps','--tail=-1','--since-time='+self.started,'--follow']
+            argv=self.system.runtime_command(self.backend,'0')
+            argv += ['logs',self.config['serverResource'],'-n',self.config.get('runtimeNamespace',self.system.config['systemNamespace']),'--timestamps','--tail=-1','--since-time='+self.started,'--follow']
         self.log_handle=(self.folder/'execution/server.log').open('w')
         self.log_process=subprocess.Popen(argv,stdout=self.log_handle,stderr=subprocess.STDOUT)
         self.save('execution/log-channel.json',{'source':argv,'pid':self.log_process.pid,'startedAt':time.time()})
@@ -308,7 +326,9 @@ class Execution:
             raise ValueError(f"application failed exit={code}; see {self.folder}")
         if self.args.experiment=='api':
             m=load(self.artifacts/'metrics.json');m['kernelLaunches']=sum(e.get('event')=='native_launch' and e.get('accepted') is True for e in events);write(self.artifacts/'metrics.json',m)
+        self.step('numerical_validation_started',method='independent CPU reference / output invariants')
         numerical=verify_numerical(self.artifacts, self.reference, self.args.experiment, self.args.size)
+        self.step('numerical_verified',checkedElements=numerical['checkedElements'],mismatch=numerical['mismatch'])
         print(f"[PASS] 独立数值验证 / Independent Numerical Validation: elements={numerical['checkedElements']} mismatch={numerical['mismatch']} maxAbsError={max((r['maxAbsError'] or 0) for r in numerical['rows'])}",flush=True)
         from .render import render
         render(self.artifacts, self.reference, self.args.experiment, self.args.size)
@@ -352,7 +372,9 @@ class Execution:
             if after['data']['cleanupErrors'] or code:raise ValueError('Standalone exit/cleanup failed')
             report={'result':'PASS','execution':'Succeeded','exitCode':code,'release':'Session cleanup observed','scope':'Standalone job; idle precheck, no atomic platform Lease'}
         if code:raise ValueError('worker exit='+str(code))
+        self.step('numerical_validation_started',method='independent CPU reference / output invariants')
         numerical=verify_numerical(self.artifacts,self.reference,self.args.experiment,self.args.size)
+        self.step('numerical_verified',checkedElements=numerical['checkedElements'],mismatch=numerical['mismatch'])
         from .render import render
         render(self.artifacts,self.reference,self.args.experiment,self.args.size)
         report.update(verification=numerical['result'],numerical=numerical,runId=self.id,mode=self.args.mode,

@@ -27,12 +27,14 @@ class System:
         self.config = json.loads(self.config_path.read_text())
         workspace = Path(os.environ.get('DEMO_WORKSPACE_ROOT', self.config.get('workspaceRoot', ROOT)))
         self.workspace = (self.config_path.parent/workspace).resolve() if not workspace.is_absolute() else workspace
-        for name in ('results', 'build', 'references'):
+        for name in ('results', 'build', 'references', 'deploymentEvidence'):
             if name in self.config:
                 self.config[name] = str(self.path(self.config[name]))
         for cfg in self.config['backends'].values():
             if cfg.get('serverLogFile'):
                 cfg['serverLogFile'] = str(self.path(cfg['serverLogFile']))
+            if cfg.get('runtimeKubeconfig'):
+                cfg['runtimeKubeconfig'] = str(self.path(cfg['runtimeKubeconfig']))
         self.context = context
         self.namespace = namespace or self.config["namespace"]
 
@@ -51,10 +53,11 @@ class System:
         def relative(path):
             p=Path(path).resolve()
             return str(p.relative_to(self.workspace)) if p.is_relative_to(self.workspace) else str(p)
-        for key in ('results','build','references'):
+        for key in ('results','build','references','deploymentEvidence'):
             if key in value:value[key]=relative(value[key])
         for cfg in value['backends'].values():
             if cfg.get('serverLogFile'):cfg['serverLogFile']=relative(cfg['serverLogFile'])
+            if cfg.get('runtimeKubeconfig'):cfg['runtimeKubeconfig']=relative(cfg['runtimeKubeconfig'])
         return value
 
     def kube(self, *args, obj=None, timeout=35):
@@ -75,10 +78,24 @@ class System:
         return self.get("acceleratorendpoint", self.config["backends"][backend]["endpointName"])
 
     def logs(self, backend, since=None, tail=200):
-        args = ["logs", self.config["backends"][backend]["serverResource"], "-n", self.config["systemNamespace"], "--timestamps", "--tail="+str(tail)]
+        cfg=self.config['backends'][backend]
+        args = ["logs", cfg["serverResource"], "-n", cfg.get('runtimeNamespace',self.config["systemNamespace"]), "--timestamps", "--tail="+str(tail)]
         if since:
             args += ["--since-time="+since]
-        return self.kube(*args)
+        return self.runtime_kube(backend,*args)
+
+    def runtime_command(self,backend,request_timeout='25s'):
+        cfg=self.config['backends'][backend]
+        if cfg.get('runtimeExternal') and not cfg.get('runtimeKubeconfig'):
+            raise ValueError('External Runtime log access is not configured; provide its read-only kubeconfig. Application and Controller logs use the local platform.')
+        argv=['kubectl','--request-timeout='+request_timeout]
+        if cfg.get('runtimeKubeconfig'):argv+=['--kubeconfig',cfg['runtimeKubeconfig']]
+        context=cfg.get('runtimeContext') if cfg.get('runtimeKubeconfig') else self.context
+        if context:argv+=['--context',context]
+        return argv
+
+    def runtime_kube(self,backend,*args):
+        return command([*self.runtime_command(backend),*args],timeout=35).stdout
 
 
 def observe(url):
@@ -125,7 +142,8 @@ def endpoint_row(endpoint, now=None):
             # Available/Reserved are omitempty integers in the existing CRD;
             # ActiveSessions is a pointer and an absent value remains Unknown.
             "available": status.get("available", 0 if status.get('health') else 'Unknown') if ok else "Unknown", "observedAt": status.get("observedAt", "Unknown"),
-            "reason": status.get("reason", "Reason unconfirmed"), "address": endpoint["spec"].get("address", "Unknown"), "source": "platform"}
+            "reason": status.get("reason", "Reason unconfirmed"), "observationSource":status.get('observationSource','Unknown'),
+            "address": endpoint["spec"].get("address", "Unknown"), "source": "platform"}
 
 
 def server_inventory(system, endpoints=None, topology=None):
@@ -138,13 +156,31 @@ def server_inventory(system, endpoints=None, topology=None):
     rows = []
     for endpoint in endpoints:
         row = endpoint_row(endpoint)
+        backend=row['backend'];cfg=system.config.get('backends',{}).get(backend,{})
+        runtime_pods,runtime_services,runtime_nodes=pods,services,nodes
+        if cfg.get('runtimeKubeconfig'):
+            try:
+                cache=getattr(system,'_external_runtime_inventory',{})
+                key=(cfg['runtimeKubeconfig'],cfg.get('runtimeNamespace',namespace))
+                if key not in cache or time.monotonic()-cache[key][0]>=30:
+                    items=json.loads(system.runtime_kube(backend,'get','pods,services','-n',key[1],'-o','json'))['items']
+                    remote_nodes=json.loads(system.runtime_kube(backend,'get','nodes','-o','json'))['items']
+                    cache[key]=(time.monotonic(),items,remote_nodes)
+                    system._external_runtime_inventory=cache
+                _,items,remote_nodes=cache[key]
+                runtime_pods=[v for v in items if v['kind']=='Pod']
+                runtime_services={v['metadata']['name']:v for v in items if v['kind']=='Service'}
+                runtime_nodes={v['metadata']['name']:v for v in remote_nodes}
+            except Exception as error:
+                runtime_pods=[];runtime_services={};runtime_nodes={}
+                row['runtimeInventoryError']=str(error)
         host, port = endpoint['spec']['address'].rsplit(':', 1)
-        name = host.split('.')[0]
-        selector = services.get(name, {}).get('spec', {}).get('selector', {})
-        matches = [p for p in pods if p.get('status', {}).get('phase') == 'Running' and
+        name = cfg.get('serverResource','').split('/')[-1] if cfg.get('runtimeKubeconfig') else host.split('.')[0]
+        selector = runtime_services.get(name, {}).get('spec', {}).get('selector', {})
+        matches = [p for p in runtime_pods if p.get('status', {}).get('phase') == 'Running' and
                    (p['metadata']['name'] == name or selector and all(p['metadata'].get('labels', {}).get(k) == v for k, v in selector.items()))]
         node_names = sorted({p['spec']['nodeName'] for p in matches})
-        addresses = [a['address'] for n in node_names for a in nodes[n]['status'].get('addresses', []) if a['type'] == 'InternalIP']
+        addresses = [a['address'] for n in node_names for a in runtime_nodes.get(n,{}).get('status',{}).get('addresses', []) if a['type'] == 'InternalIP']
         row.update(node=', '.join(node_names) or 'Unknown', nodeIP=', '.join(addresses) or 'Unknown',
                    serverPods=[{'name': p['metadata']['name'], 'uid': p['metadata']['uid'], 'ip':p.get('status',{}).get('podIP')} for p in matches],
                    rpcPort=port, observationPort=endpoint['spec'].get('parameters', {}).get('observationPort', 'Unknown'),

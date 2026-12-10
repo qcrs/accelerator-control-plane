@@ -4,3 +4,18 @@
 /cover.out
 /examples/cricket-e2e/runtime/bin/
 __pycache__/
+
+# Machine credentials and VM/container build products stay local.
+/credentials/
+*.qcow2
+*.raw
+*.iso
+*.tar
+*.tar.gz
+*.tar.zst
+*.partial
+
+# Keep curated reports; raw captures and numerical datasets remain local.
+/docs/evidence/*
+!/docs/evidence/vm-local-20261210/
+/docs/Accelerator_Control_Plane.pdf

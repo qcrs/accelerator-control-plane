@@ -1,0 +1,115 @@
+{
+  "result": "PASS",
+  "cases": [
+    {
+      "backend": "corex",
+      "app": "image",
+      "runId": "demo-1210073901-corex-ce13ce",
+      "result": "PASS",
+      "compilerCommands": [
+        [
+          "/usr/local/corex-4.4.0/bin/clang++",
+          "-std=c++11",
+          "-O2",
+          "-x",
+          "ivcore",
+          "--cuda-path=/usr/local/corex-4.4.0",
+          "-I/usr/local/corex-4.4.0/include",
+          "-isystem",
+          "/usr/include/c++/11",
+          "-isystem",
+          "/usr/include/aarch64-linux-gnu/c++/11",
+          "-isystem",
+          "/usr/include/c++/11/backward",
+          "-c",
+          "/src/examples/compute-suite/image.cu",
+          "-o",
+          "/out/image-corex.o"
+        ],
+        [
+          "g++",
+          "/out/image-corex.o",
+          "-L/usr/local/corex-4.4.0/lib64",
+          "-lcudart",
+          "-pthread",
+          "-lm",
+          "-Wl,-rpath,/usr/local/corex-4.4.0/lib64",
+          "-o",
+          "/out/image-corex-native"
+        ],
+        [
+          "g++",
+          "/out/image-corex.o",
+          "-L/client-libs",
+          "-lcorex_remote_cudart",
+          "-pthread",
+          "-lm",
+          "-Wl,-rpath,/client-libs",
+          "-o",
+          "/out/image-corex-remote"
+        ]
+      ],
+      "onlySelectedAppCompiled": true,
+      "applicationSha256": "fafdfbb33c39dd79acca5ed05ad2e1bdd9a155f07d8c076942bad99188683573",
+      "image": "corex-demo-workloads:vm-compiled-087bed8328ac",
+      "allFiveRuntimeBinaryHashesMatchConfig": true,
+      "otherAppsPreserved": true,
+      "lease": "Released",
+      "checkedElements": 24580,
+      "mismatch": 0,
+      "devices": [],
+      "buildEvidence": "/home/ubuntu/accelerator-platform-local/evidence/workload-build-20261210T073828.524564Z/corex"
+    },
+    {
+      "backend": "mlu",
+      "app": "kmeans",
+      "runId": "demo-1210073948-mlu-4ae0bf",
+      "result": "PASS",
+      "compilerCommands": [
+        [
+          "/usr/local/neuware/bin/cncc",
+          "-std=c++11",
+          "-O2",
+          "-isystem",
+          "/usr/include/c++/11",
+          "-isystem",
+          "/usr/include/aarch64-linux-gnu/c++/11",
+          "-isystem",
+          "/usr/include/c++/11/backward",
+          "--bang-mlu-arch=mtp_372",
+          "/src/demo/kmeans.mlu",
+          "-L/usr/lib/gcc/aarch64-linux-gnu/11",
+          "-lstdc++",
+          "-lm",
+          "-o",
+          "/out/kmeans-mlu"
+        ]
+      ],
+      "onlySelectedAppCompiled": true,
+      "applicationSha256": "cc65341cb1a771a400677a9e531fdef0413ecdeb81fcb6c4ef8b6957bd57e376",
+      "image": "mlu-demo-workloads:vm-compiled-6973d11daf65",
+      "allFiveRuntimeBinaryHashesMatchConfig": true,
+      "otherAppsPreserved": true,
+      "lease": "Released",
+      "checkedElements": 20080,
+      "mismatch": 0,
+      "devices": [],
+      "buildEvidence": "/home/ubuntu/accelerator-platform-local/evidence/workload-build-20261210T073915.996521Z/mlu"
+    }
+  ],
+  "terminalTestsPassed": 33,
+  "sourceSubmissionSafetyTestsPassed": 2,
+  "originalHostControllerAndRuntimeUnchanged": true,
+  "offlineBundle": {
+    "result": "PASS",
+    "archive": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/dist/ubuntu-client-vm-20261210/local-platform/release/accelerator-platform-arm64-ubuntu22.04-sdk-source.tar.gz",
+    "bytes": 3978599998,
+    "sha256": "0a10c7f9d3213d4d02c826b715c5aaf81c48b91e839cd3b18b353d0709246c9d",
+    "filesChecked": 16139,
+    "members": 16143,
+    "credentialsIncluded": false,
+    "businessTagsMatchConfiguration": true,
+    "sourceTaskWorkflowIncluded": true,
+    "freshMachineInstallTested": false
+  }
+}
