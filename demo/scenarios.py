@@ -219,13 +219,24 @@ class Scheduling:
 
 
 def run(system,args):
-    folder=Path(args.out or system.config['results']).resolve()/('acceptance-'+args.scenario+'-'+dt.datetime.now(dt.timezone.utc).strftime('%Y%m%dT%H%M%S')+'-'+uuid.uuid4().hex[:4])
-    folder.mkdir(parents=True,exist_ok=False)
+    name=getattr(args,'run_id',None) or (('scene-' if args.scenario=='scheduling-demo' else 'acceptance-')+args.scenario+'-'+dt.datetime.now(dt.timezone.utc).strftime('%Y%m%dt%H%M%S')+'-'+uuid.uuid4().hex[:4])
+    if not re.fullmatch(r'[a-z0-9][a-z0-9-]{0,62}',name):raise ValueError('Invalid scenario run ID')
+    folder=Path(args.out or system.config['results']).resolve()/name
+    folder.mkdir(parents=True,exist_ok=bool(getattr(args,'run_id',None)))
     print('验收证据 / Acceptance evidence: '+str(folder),flush=True)
     if args.scenario=='matrix':return matrix(system,args,folder)
     if args.scenario=='scheduling-demo':
         from .scheduling_demo import run as real_competition
-        return real_competition(system,args,folder)
+        from .retention import process_identity,clean
+        write(folder/'scenario.json',dict(demoManaged=True,process=process_identity(),members={},backend=args.backend))
+        try:return real_competition(system,args,folder)
+        except Exception as error:
+            if not (folder/'summary.json').is_file():write(folder/'summary.json',dict(result='FAIL',error=str(error),complete=True))
+            raise
+        finally:
+            if load(folder/'summary.json').get('complete'):
+                write(folder/'completed.json',dict(readyForCleanup=True,at=time.time()))
+            clean(system,execute=True)
     if args.scenario=='standalone':
         from .standalone_window import run as independent_window
         return independent_window(system,args,folder)

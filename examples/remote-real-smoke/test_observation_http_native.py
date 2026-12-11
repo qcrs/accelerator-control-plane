@@ -27,6 +27,7 @@ class ObservationHttpNativeTest(unittest.TestCase):
             probe.bind(('127.0.0.1', 0))
             port = probe.getsockname()[1]
         process = subprocess.Popen([str(self.binary), str(port)], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        self.process=process
         def cleanup():
             if process.poll() is None:
                 process.terminate()
@@ -68,6 +69,20 @@ class ObservationHttpNativeTest(unittest.TestCase):
         connection = self.server()
         connection.sendall(b'POST /v1/observation HTTP/1.1\r\nHost: localhost\r\n\r\n')
         self.assertEqual(connection.recv(1), b'')
+
+    def test_observation_logs_actual_request_source_and_response_separately(self):
+        connection=self.server()
+        connection.sendall(b'GET /v1/observation HTTP/1.1\r\nHost: localhost\r\nx-accelerator-observer: controller\r\n\r\n')
+        self.reply(connection)
+        _,stderr=self.process.communicate(timeout=3)
+        events=[json.loads(line.split(b'DEMO_SERVER_EVENT ',1)[1]) for line in stderr.splitlines()]
+        self.assertEqual(events[0]['event'],'observation_request')
+        self.assertEqual(events[0]['source'],'controller')
+        self.assertEqual(events[0]['peerIP'],'127.0.0.1')
+        self.assertEqual(events[1]['event'],'observation_response')
+        self.assertEqual(events[1]['httpStatus'],200)
+        self.assertTrue(events[1]['complete'])
+        self.assertGreaterEqual(events[1]['timestamp'],events[0]['timestamp'])
 
 
 if __name__ == '__main__':

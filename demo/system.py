@@ -98,13 +98,15 @@ class System:
         return command([*self.runtime_command(backend),*args],timeout=35).stdout
 
 
-def observe(url):
+def observe(url, source='client'):
     requested = time.time()
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
     attempts=[]
     for attempt in range(5):
         try:
-            with opener.open(url.rstrip("/") + ("" if url.endswith("/v1/observation") else "/v1/observation"), timeout=4) as response:
+            request=urllib.request.Request(url.rstrip("/") + ("" if url.endswith("/v1/observation") else "/v1/observation"),
+                                           headers={'X-Accelerator-Observer':source})
+            with opener.open(request, timeout=4) as response:
                 data = json.load(response)
             break
         except urllib.error.HTTPError as error:
@@ -118,6 +120,18 @@ def observe(url):
     if not isinstance(data.get("activeSessions"), int) or not isinstance(data.get("cleanupErrors"), int) or not isinstance(data.get("healthy"), bool):
         raise ValueError("incomplete observation; resource state Unknown")
     return {"requestedAt": requested, "collectedAt": time.time(), "url": url, "source": "direct", "data": data,'attempts':attempts}
+
+
+def observe_target(target, observer=None):
+    """Keep an offline target visible without hiding other healthy services."""
+    try:
+        if not target.get('observationURL'):raise ValueError('observationURL is not configured')
+        row = direct_row(target['backend'], (observer or observe)(target['observationURL']))
+    except Exception as error:
+        row = dict(backend=target['backend'], source='direct', health='Unknown', sessions='Unknown',
+                   capacity='Unknown', reserved='N/A', available='N/A', reason=str(error))
+    row.update(name=target['id'], address=target.get('computeEndpoint', 'Not configured'))
+    return row
 
 
 def fresh(endpoint, now=None):

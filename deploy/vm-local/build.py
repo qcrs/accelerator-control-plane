@@ -2,14 +2,14 @@
 """Build the controller and CLI inside this VM, using only imported inputs."""
 import datetime as dt
 import hashlib
+import fcntl
 import json
 import os
 from pathlib import Path
 import subprocess
 import sys
 
-ROOT=Path(__file__).resolve().parents[2]
-PLATFORM=ROOT.parent
+from installation import ROOT, PLATFORM, settings
 EVIDENCE=PLATFORM/'evidence'
 sys.path.insert(0,str(ROOT))
 from demo.verification import write
@@ -18,7 +18,7 @@ from demo.verification import write
 def environment():
     env=dict(os.environ)
     env.update(PATH=str(PLATFORM/'tools/bin')+':'+str(PLATFORM/'tools/go/bin')+':'+env['PATH'],
-               LD_LIBRARY_PATH=str(PLATFORM/'tools/lib'),DOCKER_HOST='unix:///run/accelerator-build-docker.sock',
+               LD_LIBRARY_PATH=str(PLATFORM/'tools/lib'),DOCKER_HOST='unix://'+settings()['dockerSocket'],
                DOCKER_BUILDKIT='0',OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='2')
     return env
 
@@ -29,9 +29,12 @@ def command(argv,**kwargs):
 
 def record(name,status,detail):
     path=ROOT/'bin/demo/environment.json'
-    value=json.loads(path.read_text()) if path.exists() else {'host':os.uname().nodename,'stages':[]}
-    value['stages'].append(dict(name=name,status=status,at=dt.datetime.now(dt.timezone.utc).isoformat(),detail=detail))
-    write(path,value)
+    path.parent.mkdir(parents=True,exist_ok=True)
+    with (path.parent/'.environment.lock').open('w') as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        value=json.loads(path.read_text()) if path.exists() else {'host':os.uname().nodename,'stages':[]}
+        value['stages'].append(dict(name=name,status=status,at=dt.datetime.now(dt.timezone.utc).isoformat(),detail=detail))
+        write(path,value)
     print(name,status,detail,flush=True)
 
 
@@ -39,10 +42,6 @@ def main():
     EVIDENCE.mkdir(parents=True,exist_ok=True)
     cfg_path=ROOT/'bin/demo/config.vm-local.json'
     cfg=json.loads(cfg_path.read_text())
-    for path in (ROOT/'demo/jobs').glob('*.json'):
-        value=json.loads(path.read_text())
-        if value.get('kind')=='AcceleratorWorkload':
-            value['metadata']['namespace']=cfg['namespace'];write(path,value)
     digest=hashlib.sha256()
     for name in ['go.mod','go.sum','Dockerfile.offline','.dockerignore']:
         path=ROOT/name;digest.update(name.encode()+b'\0'+path.read_bytes())
@@ -73,6 +72,11 @@ def main():
     command(['docker','save','-o',archive,manager,cfg['cliImage']])
     command(['sudo',PLATFORM/'tools/bin/k3s','ctr','--namespace','k8s.io','images','import','--platform','linux/arm64',archive],
             stdout=(EVIDENCE/'built-image-import.log').open('w'),stderr=subprocess.STDOUT)
+    from build_workloads import ensure_import,image_info
+    for role,tag in [('controller',manager),('cli',cfg['cliImage'])]:
+        folder=EVIDENCE/('current-'+role+'-image');folder.mkdir(exist_ok=True)
+        identity=image_info(tag);ensure_import(identity,folder,pin=True)
+        write(folder/'identity.json',identity)
     record('镜像导入 VM containerd','Succeeded','Controller and CLI imported; workload/client images imported by bootstrap')
     build=dict(sourceSha256=source,managerImage=manager,managerImageID=image['Id'],cliImage=cfg['cliImage'],cliImageID=cli['Id'],
                binarySha256=hashlib.sha256((ROOT/'bin/manager').read_bytes()).hexdigest(),host=os.uname().nodename)

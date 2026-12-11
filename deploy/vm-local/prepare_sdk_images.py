@@ -10,7 +10,9 @@ import subprocess
 import sys
 
 ROOT=Path(__file__).resolve().parents[2]
-OUT=ROOT/'dist/ubuntu-client-vm-20261210/sdk-build/minimal-builders-v3'
+sys.path.insert(0,str(ROOT/'deploy/vm-lab'))
+from settings import LAB
+OUT=Path(os.environ.get('ACCELERATOR_SDK_OUT',LAB/'sdk-build/minimal-builders'))
 PACKAGES=['gcc-11','g++-11','cpp-11','libgcc-11-dev','libstdc++-11-dev',
           'libc6-dev','linux-libc-dev','binutils','binutils-aarch64-linux-gnu','libbinutils','make']
 

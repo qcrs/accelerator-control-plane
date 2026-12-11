@@ -1,0 +1,23 @@
+{
+  "name": "accelerator-client-vm",
+  "architecture": "aarch64",
+  "vcpus": 4,
+  "memoryMiB": 8192,
+  "disk": "system.qcow2",
+  "qemu": "qemu-system-aarch64",
+  "qemuImg": "qemu-img",
+  "firmwareCode": "firmware-code.fd",
+  "firmwareVars": "firmware-vars.fd",
+  "seed": "seed.iso",
+  "sshHost": "127.0.0.1",
+  "sshPort": 2222,
+  "sshUser": "ubuntu",
+  "sshKey": "keys/client-key",
+  "knownHosts": "ssh-known-hosts",
+  "mac": "52:54:00:ac:10:01",
+  "platformRoot": "/home/ubuntu/accelerator-platform-local",
+  "apiForwardPort": 7443,
+  "guestAPIPort": 6443,
+  "devicePassthrough": false,
+  "hostFilesystemSharing": false
+}

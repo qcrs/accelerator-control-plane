@@ -1,12 +1,19 @@
 /bin/
 /dist/
 /results/
+/exports/
+/archives/
 /cover.out
 /examples/cricket-e2e/runtime/bin/
 __pycache__/
 
 # Machine credentials and VM/container build products stay local.
 /credentials/
+targets.local.json
+vm-config.local.json
+config.server.local.json
+pci-bindings.local.json
+maintenance.local.json
 *.qcow2
 *.raw
 *.iso

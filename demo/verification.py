@@ -42,13 +42,14 @@ def compare(name, ref, actual, atol, rtol):
             "maxAbsError": float(error.max()) if np.all(finite) else None, "atol": atol, "rtol": rtol}
 
 
-def verify_numerical(folder, reference, app, size, image_size=None, scale=None):
+def verify_numerical(folder, reference, app, size, image_size=None, scale=None, expected_plan=None):
     import numpy as np
     folder, reference = Path(folder), Path(reference)
     if size == 'demo' and app != 'api':
         from .profiles import plan, reference_name,batch_seed
         batch_manifest = load(folder/'batches.json')
-        cfg = plan(app, size, batch_manifest['backend'])
+        keys={'profile','referenceProfile','samples','dimensions','clusters','iterations','datasets','size','batches','seed'}
+        cfg = {k:v for k,v in expected_plan.items() if k in keys} if expected_plan else plan(app, size, batch_manifest['backend'])
         batches = batch_manifest['batches']
         if batch_manifest.get('config') != cfg or len(batches) != cfg['batches']:
             raise ValueError('incomplete/different actual batch plan')

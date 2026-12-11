@@ -3,17 +3,18 @@
 import json
 from pathlib import Path
 import re
+import shlex
 import shutil
 import subprocess
 import sys
 import tarfile
 
 ROOT = Path(__file__).resolve().parents[1]
-LAB = ROOT / 'dist/ubuntu-client-vm-20261210'
+sys.path.insert(0, str(ROOT/'deploy/vm-lab'))
+from settings import LAB, guest_root
+from vmctl import config, ssh_args
 ASSETS = LAB / 'local-platform-assets'
 PAYLOAD = ASSETS / 'payload'
-sys.path.insert(0, str(ROOT/'deploy/vm-lab'))
-from vmctl import config, ssh_args
 
 
 def main():
@@ -56,11 +57,11 @@ def main():
     with tarfile.open(package, 'w:gz', compresslevel=1) as tar:
         for p in PAYLOAD.iterdir():
             tar.add(p, arcname=p.name)
-    target = '/home/ubuntu/accelerator-platform-local'
-    subprocess.run(ssh_args(config()) + ['mkdir -p ' + target], check=True)
+    target = guest_root()
+    subprocess.run(ssh_args(config()) + ['mkdir -p ' + shlex.quote(target)], check=True)
     print('Copying assets into the VM', package.stat().st_size, 'bytes', flush=True)
     with package.open('rb') as data:
-        subprocess.run(ssh_args(config()) + ['tar -xzf - -C ' + target], stdin=data, check=True, timeout=600)
+        subprocess.run(ssh_args(config()) + ['tar -xzf - -C ' + shlex.quote(target)], stdin=data, check=True, timeout=600)
     print('VM offline tools, source dependencies and images ready', flush=True)
 
 

@@ -6,7 +6,8 @@ import sys
 import time
 from pathlib import Path
 
-from .system import direct_row, endpoint_row, observe,physical_observation,server_inventory
+from .system import direct_row, endpoint_row, observe,physical_observation,server_inventory,observe_target
+from .deployment import target_records
 from .event_log import EventLog
 
 WORDS = {
@@ -40,26 +41,32 @@ def resource_totals(resources):
 
 def snapshot(system, args):
     if args.source == "direct":
-        targets = list(system.config["backends"]) if args.target in {"all", "both"} else [args.target]
+        targets = target_records(system.config, None if args.target in {'all', 'both'} else args.target)
         resources = []
-        for backend in targets:
-            url = args.observer_url or system.config["backends"][backend].get("observationURL")
-            if not url:
-                raise ValueError(backend+": observationURL is not configured")
-            resources.append(direct_row(backend, observe(url)))
+        for target in targets:
+            backend = target['backend']
+            if args.observer_url:target=dict(target,observationURL=args.observer_url)
+            resources.append(observe_target(target, lambda url:observe(url,source='server-console')))
             cfg=system.config['backends'][backend]
-            resources[-1].update(model=cfg.get('model','Unknown'),address=cfg.get('computeEndpoint','Not configured'),node=cfg.get('node','Unknown'))
+            resources[-1].update(model=cfg.get('model','Unknown'),node=cfg.get('node','Unknown'))
             resources[-1]['physicalDevice']=physical_observation(backend)
             events=getattr(args,'event_log',EventLog()).read(system.config['backends'][backend].get('serverLogFile'))
             resources[-1]['nativeEvents']=events
-            for field in ('launchAccepted','syncCompleted'):resources[-1][field]=events.get(field,'Unknown')
+            states=getattr(system,'native_log_states',{})
+            if isinstance(states,dict) and backend in states:
+                resources[-1]['nativeLogChannel']=states[backend]
+                if states[backend].get('state')=='Unknown':events=dict(events,state='Unknown',reason=states[backend].get('reason',''))
+            resources[-1]['nativeEvents']=events
+            for field in ('launchAccepted','syncCompleted'):
+                resources[-1][field]=events.get('window'+field[0].upper()+field[1:],'Unknown') if events.get('state')=='Observed' else 'Unknown'
         return resources, []
     endpoints = system.get("acceleratorendpoints")["items"]
     if getattr(args,'endpoint_name',None):
         endpoints=[e for e in endpoints if e['metadata']['name']==args.endpoint_name]
         if not endpoints:raise ValueError('Endpoint not found: '+args.endpoint_name)
     elif args.target not in {"all", "both"}:
-        endpoints = [e for e in endpoints if e["metadata"]["name"] == system.config["backends"][args.target]["endpointName"]]
+        cfg=system.config['backends'][args.target]
+        endpoints = [e for e in endpoints if e['metadata']['name'] in cfg.get('endpointNames',[cfg['endpointName']])]
     topology=None
     if getattr(args,'lightweight',False):
         items=json.loads(system.kube('get','acceleratorworkloads,acceleratorleases,pods','-n',system.namespace,'-o','json'))['items']
@@ -131,7 +138,7 @@ def draw(resources, workloads, args, error=None):
 
 def monitor(system,args,log_callback=None):
     last=([],[]);failures=0
-    args.event_log=EventLog()
+    args.event_log=EventLog(window_only=isinstance(getattr(system,'native_log_states',None),dict))
     archive=None
     if getattr(args,'out',None):
         output=Path(args.out);output.mkdir(parents=True,exist_ok=True)

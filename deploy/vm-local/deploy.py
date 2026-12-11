@@ -12,9 +12,11 @@ import time
 from build import ROOT,PLATFORM,EVIDENCE,environment,record
 sys.path.insert(0,str(ROOT))
 from demo.verification import write
+from demo.system import fresh
 
 PREFIX=['sudo',str(PLATFORM/'tools/bin/k3s'),'kubectl','--kubeconfig',str(PLATFORM/'credentials/admin.yaml')]
-NS='accelerator-vm-demo'
+CONFIG=ROOT/'bin/demo/config.vm-local.json'
+NS=json.loads(CONFIG.read_text())['namespace'] if CONFIG.is_file() else 'accelerator-vm-demo'
 
 
 def kube(*args,body=None,timeout=60):
@@ -53,33 +55,37 @@ def main():
     kube('create','namespace',NS,'--dry-run=client','-o','json')
     namespace={'apiVersion':'v1','kind':'Namespace','metadata':{'name':NS,'labels':{'accelerator.qcrs.io/vm-local':'true'}}}
     kube('apply','-f','-',body=json.dumps(namespace))
-    rbac=(ROOT/'demo/rbac-v3.yaml').read_text().replace('accelerator-demo-v3','accelerator-vm-demo')
+    rbac=(ROOT/'demo/rbac-v3.yaml').read_text().replace('accelerator-demo-v3',NS)
     kube('apply','-f','-',body=rbac)
     target_file=PLATFORM/'targets.json.active'
     registry=json.loads((target_file if target_file.exists() else PLATFORM/'targets.json').read_text())
-    kube('apply','--server-side','--field-manager=vm-local-bootstrap','-f','-',body=json.dumps(registry))
+    from configure import apply_registry
+    previous_path=PLATFORM/'deployment-summary.json'
+    previous=json.loads(previous_path.read_text()) if previous_path.is_file() else {}
+    prior={'items':[{'kind':'AcceleratorEndpoint','metadata':{'name':e['name']}} for e in previous.get('endpoints',[])]}
+    print(apply_registry(registry,prior,kube),flush=True)
     credentials()
-    for path in (ROOT/'demo/jobs').glob('*.json'):
-        value=json.loads(path.read_text())
-        if value.get('kind')=='AcceleratorWorkload':
-            value['metadata']['namespace']=NS;write(path,value)
-    record('部署 VM 本地控制层','Succeeded','2 manager replicas Ready; independent K3s API, CRDs and namespace '+NS)
-    deadline=time.monotonic()+120
+    record('部署 VM 本地控制层','Succeeded','Controller rollout Ready; independent K3s API, CRDs and namespace '+NS)
+    configured={v['metadata']['name'] for v in registry['items'] if v['kind']=='AcceleratorEndpoint'}
+    deadline=time.monotonic()+float(os.environ.get('ACCELERATOR_ENDPOINT_WAIT_SECONDS','30'))
     while True:
-        endpoints=json.loads(kube('get','acceleratorendpoints','-o','json'))['items']
-        if len(endpoints)==2 and all(e.get('status',{}).get('health')=='Healthy' for e in endpoints):break
-        if time.monotonic()>deadline:raise RuntimeError('Remote Endpoints not Healthy; retain actual status and VM controller logs')
+        endpoints=[e for e in json.loads(kube('get','acceleratorendpoints','-o','json'))['items'] if e['metadata']['name'] in configured]
+        if len(endpoints)==len(configured) and all(e.get('status',{}).get('observedGeneration')==e['metadata'].get('generation') and e.get('status',{}).get('health') for e in endpoints):break
+        if time.monotonic()>deadline:break
         time.sleep(1)
-    record('远端 Runtime 健康检测','Succeeded','VM Controller HTTP GET /v1/observation; CoreX and MLU Healthy')
+    healthy=[e['metadata']['name'] for e in endpoints if fresh(e) and e.get('status',{}).get('health')=='Healthy']
+    record('远端 Runtime 健康检测','Succeeded' if len(healthy)==len(configured) else 'Degraded',
+           'Configured='+str(len(configured))+'; Healthy='+','.join(healthy)+'; offline targets remain unavailable')
     os.environ.update(environment());os.environ['KUBECONFIG']=str(PLATFORM/'credentials/demo-operator.json')
     from demo.system import System
     from demo.lifecycle import attach_runtime_logs
     path=ROOT/'bin/demo/config.vm-local.json';system=System(path)
     attach_runtime_logs(system,ROOT/'bin/demo/observer')
     write(path,system.portable_config(path))
-    write(PLATFORM/'deployment-summary.json',{'result':'READY','host':os.uname().nodename,'namespace':NS,
-          'controllerImage':build['managerImage'],'endpoints':[{'name':e['metadata']['name'],'status':e['status']} for e in endpoints]})
-    print('VM_LOCAL_DEPLOY READY',flush=True)
+    from installation import settings
+    write(PLATFORM/'deployment-summary.json',{'result':'READY' if len(healthy)==len(configured) else 'DEGRADED','host':os.uname().nodename,'nodeName':settings()['nodeName'],'namespace':NS,
+          'controllerImage':build['managerImage'],'endpoints':[{'name':e['metadata']['name'],'status':e.get('status',{})} for e in endpoints]})
+    print('VM_LOCAL_DEPLOY '+('READY' if len(healthy)==len(configured) else 'DEGRADED'),flush=True)
 
 
 if __name__=='__main__':main()

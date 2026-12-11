@@ -44,8 +44,13 @@ def main():
         if 'cpu' in a.backends and app in {'image','operators'}:
             run(['g++','-std=c++11','-O2','-Wall','-Wextra','-Wno-unused-function',SOURCE/(app+'_cpu.cpp'),'-o',out/(app+'-cpu')],app+'-cpu-build')
         if 'mlu' in a.backends:
-            run([mlu/'bin/cncc','-std=c++11','-O2',*includes,'--bang-mlu-arch=mtp_372',source/(app+'.mlu'),
+            run([mlu/'bin/cncc','-std=c++11','-O2','-save-temps=obj',*includes,'--bang-mlu-arch=mtp_372',source/(app+'.mlu'),
                  '-L'+str(libstdcpp),'-lstdc++','-lm','-o',out/(app+'-mlu')],app+'-mlu-build')
+            # Stable compiler intermediate names also stabilize file symbols
+            # embedded inside the device fatbin. Retain commands and diagnostics.
+            for pattern in (app+'-bang-*',app+'-host-*'):
+                for path in out.glob(pattern):
+                    if path.is_file() and path.suffix in {'.bc','.mlui','.o','.s','.cnfatbin','.c'}:path.unlink()
         if 'corex' in a.backends:
             obj=out/(app+'-corex.o')
             run([corex/'bin/clang++','-std=c++11','-O2','-x','ivcore','--cuda-path='+str(corex),'-I'+str(corex/'include'),

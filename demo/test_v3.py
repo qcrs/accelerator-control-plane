@@ -177,7 +177,7 @@ class ConsoleTests(unittest.TestCase):
 
     def test_observer_has_no_submit_cancel_or_mode_change(self):
         app=self.app(role='observer');app.key('2');self.assertEqual(app.page,'logs')
-        app.key('3');self.assertEqual(app.page,'resources');app.key('1');app.key('m');self.assertEqual(app.mode,'managed')
+        app.key('3');self.assertEqual(app.page,'environment');app.key('1');app.key('m');self.assertEqual(app.mode,'managed')
         with patch.object(app,'start_process') as start:app.key('enter');start.assert_not_called()
 
     def test_paused_logs_preserve_visible_window_until_follow(self):

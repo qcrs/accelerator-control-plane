@@ -9,7 +9,7 @@
     "smoke": {"samples":10000,"dimensions":8,"clusters":8,"iterations":20},
     "medium": {"samples":1000000,"dimensions":16,"clusters":16,"iterations":30},
     "large": {"samples":5000000,"dimensions":32,"clusters":32,"iterations":50},
-    "demo": {"profile":"large","referenceProfile":"demo","samples":5000000,"dimensions":32,"clusters":256,"iterations":50,"datasets":8,"batches":{"corex":48,"mlu":3}}
+    "demo": {"profile":"large","referenceProfile":"demo","samples":5000000,"dimensions":32,"clusters":256,"iterations":50,"datasets":8,"batches":{"corex":8,"mlu":3}}
   },
-  "image": {"smoke":{"size":64},"medium":{"size":512},"large":{"size":1024},"demo":{"profile":"large","size":{"corex":2048,"mlu":1024},"batches":{"corex":48,"mlu":24}}}
+  "image": {"smoke":{"size":64},"medium":{"size":512},"large":{"size":1024},"demo":{"profile":"large","size":{"corex":2048,"mlu":1024},"batches":{"corex":24,"mlu":16}}}
 }

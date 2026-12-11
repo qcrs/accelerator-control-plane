@@ -21,6 +21,7 @@ class TerminalTests(unittest.TestCase):
 
     def test_recent_source_build_is_visible_before_old_deployment_records(self):
         app=self.app()
+        app.console=Console(file=io.StringIO(),width=132,height=44)
         with tempfile.TemporaryDirectory() as folder:
             path=Path(folder)/'environment.json'
             path.write_text(json.dumps({'stages':[
@@ -32,26 +33,47 @@ class TerminalTests(unittest.TestCase):
         self.assertLess(text.index('Source compile'),text.index('Old deployment'))
         self.assertNotIn('Running',text)
 
-    def test_five_pages_and_explicit_confirmation_to_start(self):
+    def test_four_pages_and_explicit_confirmation_to_start(self):
         app=self.app();app.key('right');self.assertEqual(app.backends[app.device],'mlu')
         app.key('down');self.assertEqual(app.task,1)
         with patch.object(app,'submit') as submit:
             app.key('enter');submit.assert_not_called()
             for _ in range(8):app.key('enter')
             submit.assert_not_called();app.key('y');submit.assert_called_once()
-        self.assertEqual(app.page,'home');app.key('2');self.assertEqual(app.page,'jobs')
-        app.key('3');self.assertEqual(app.page,'logs');app.key('4');self.assertEqual(app.page,'resources')
-        app.key('5');self.assertEqual(app.page,'results');app.key('escape');self.assertEqual(app.page,'home')
+        self.assertEqual(app.page,'home');app.key('2');self.assertEqual(app.page,'logs')
+        app.key('3');self.assertEqual(app.page,'jobs');app.key('4');self.assertEqual(app.page,'environment')
+        app.key('5');self.assertEqual(app.page,'environment');app.key('escape');self.assertEqual(app.page,'home')
 
     def test_read_only_monitor_cannot_submit(self):
         app=self.app('monitor')
         with patch('demo.terminal.subprocess.Popen') as start:app.key('enter');start.assert_not_called()
 
+    def test_log_controls_are_visible_for_client_and_server_and_independent(self):
+        for role in ('client','observer'):
+            app=self.app(role);app.args.lang='en';app.key('2')
+            with app.console.capture() as stream:app.console.print(app.render())
+            expected=('Build','Platform','Application','Runtime') if role=='client' else ('Observation','Session','Execution','Cleanup')
+            for category in expected:self.assertIn(category,stream.get())
+            self.assertIn('Key',stream.get());self.assertIn('Raw',stream.get());self.assertIn('Language',stream.get())
+            source=app.log_source;app.key('r');self.assertEqual(app.log_style,'raw');self.assertEqual(app.log_source,source)
+            app.key('l');self.assertEqual(app.args.lang,'both');self.assertEqual(app.log_style,'raw')
+            app.key('s');self.assertNotEqual(app.log_source,source)
+
+    def test_submission_forces_the_shared_fresh_source_entry(self):
+        app=self.app();app.task=2
+        with patch.object(app,'start_process') as start:app.submit()
+        self.assertIn('run-source',start.call_args.args[0]);self.assertNotIn('--reuse-image',start.call_args.args[0])
+
+    def test_completed_history_is_not_selected_as_a_new_current_run(self):
+        app=self.app();w=self.card_jobs()[0];w['status']['phase']='Succeeded'
+        app.apply(([],[w],None,None,'Ready',None,None))
+        self.assertIsNone(app.selected_id)
+
     def test_network_read_does_not_block_navigation(self):
         entered=threading.Event();release=threading.Event()
         def slow(_):entered.set();release.wait(2);return []
         reader=Reader(slow);reader.request(None);self.assertTrue(entered.wait(1))
-        app=self.app();start=time.monotonic();app.key('2');app.key('3');app.key('q')
+        app=self.app();start=time.monotonic();app.key('3');app.key('2');app.key('q')
         self.assertLess(time.monotonic()-start,.1);self.assertEqual(app.page,'logs')
         release.set();reader.close();reader.thread.join(timeout=1)
 
@@ -160,7 +182,7 @@ class TerminalTests(unittest.TestCase):
     def test_pipeline_requires_observed_events(self):
         app=self.app()
         with app.console.capture() as stream:app.console.print(app.pipeline_panel())
-        self.assertIn('Awaiting submission',stream.get());self.assertNotIn('Sync observed',stream.get())
+        self.assertIn('No run submitted',stream.get());self.assertNotIn('Sync observed',stream.get())
 
     def test_keyboard_accepts_application_arrows_and_one_crlf_enter(self):
         keyboard=Keyboard();keyboard.fd=0
@@ -169,8 +191,7 @@ class TerminalTests(unittest.TestCase):
 
     def test_home_has_no_task_sidebar_or_raw_runtime_json(self):
         app=self.app(width=132)
-        with patch.object(app,'task_panel',side_effect=AssertionError('old sidebar used')):
-            with app.console.capture() as stream:app.console.print(app.render())
+        with app.console.capture() as stream:app.console.print(app.render())
         self.assertIn('No run submitted',stream.get());self.assertNotIn('DEMO_SERVER_EVENT',stream.get())
 
     def test_flow_details_are_explicitly_expanded(self):
@@ -180,7 +201,7 @@ class TerminalTests(unittest.TestCase):
 
     def test_run_records_select_a_visible_existing_run(self):
         app=self.app();app.workloads=[{'metadata':{'name':'newest'}},{'metadata':{'name':'older'}}]
-        app.key('2');self.assertEqual(app.selected_id,'newest')
+        app.key('3');self.assertEqual(app.selected_id,'newest')
         app.key('enter');self.assertEqual(app.page,'home');self.assertEqual(app.selected_id,'newest')
 
     def test_compact_flow_reads_own_persisted_sync_event(self):
@@ -188,12 +209,12 @@ class TerminalTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             app.system.config['results']=directory;folder=Path(directory)/'finished';folder.mkdir()
             (folder/'stdout.log').write_text('DEMO_EVENT {"stage":"compute_sync_completed"}\n')
-            self.assertIn('✓ Sync',app.flow_summary().plain)
+            self.assertEqual(next(r[1] for r in app.pipeline_rows() if r[0]=='Device computation'),'Sync observed')
 
     def test_completed_run_does_not_keep_submitted_notice(self):
         app=self.app();app.args.lang='zh';app.selected_id='done';app.summaries={'done':{'result':'PASS','verification':'PASS'}};app.notice='Submitted; press 2 for all jobs'
         with app.console.capture() as stream:app.console.print(app.render())
-        self.assertIn('执行和数值校验已通过',stream.get());self.assertNotIn('press 2 for all jobs',stream.get())
+        self.assertIn('执行与独立数值校验通过',stream.get());self.assertNotIn('press 2 for all jobs',stream.get())
 
     def test_confirmation_can_be_cancelled_and_does_not_change_selection(self):
         app=self.app();app.key('enter');device=app.device
@@ -205,12 +226,109 @@ class TerminalTests(unittest.TestCase):
         app=self.app();app.resources=[dict(backend='corex',model='MR-V100',sessions=1,reserved=1)]
         app.key('enter')
         with app.console.capture() as stream:app.console.print(app.confirmation_panel())
-        self.assertIn('5,000,000',stream.get());self.assertIn('256',stream.get());self.assertIn('48',stream.get())
+        self.assertIn('5,000,000',stream.get());self.assertIn('256',stream.get());self.assertIn('Real batches: 8',stream.get())
         self.assertIn('Device busy',stream.get())
 
     def test_isolated_scheduling_cannot_be_confirmed_while_busy(self):
         app=self.app();app.task=4;app.resources=[dict(backend='corex',sessions=1,reserved=1)]
         with patch.object(app,'submit') as submit:app.key('enter');app.key('y');submit.assert_not_called()
+
+    def scene_fixture(self,app,root,name='scene-corex-current'):
+        from .verification import write
+        folder=root/name;folder.mkdir(exist_ok=True)
+        members={label:'demo-'+name.removeprefix('scene-')+'-'+label.lower() for label in ('A','B','C')}
+        write(folder/'scenario.json',{'primaryBackend':'corex','members':members,
+              'planned':{label:{'runId':run,'backend':'mlu' if label=='C' else 'corex'} for label,run in members.items()}})
+        for label,run in members.items():
+            (root/run/'platform').mkdir(parents=True,exist_ok=True)
+            write(root/run/'request.json',{'runId':run,'scenario':name,'backend':'mlu' if label=='C' else 'corex'})
+            write(root/run/'platform/submitted.json',{'metadata':{'name':run,'uid':run+'-uid'}})
+        app.workloads=[{'metadata':{'name':run,'uid':run+'-uid','generation':1},'status':{
+            'phase':'Pending' if label=='B' else 'Running',
+            **({'conditions':[{'type':'Selected','status':'False','reason':'Unschedulable','observedGeneration':1,'message':'exclusive endpoint already reserved'}]} if label=='B' else {'podRef':{'name':run+'-pod'},'allocationRef':run+'-lease'})},
+            '_leasePhase':'Unknown' if label=='B' else 'Active'} for label,run in members.items()]
+        return folder,members
+
+    def test_scene_keeps_A_B_C_visible_and_does_not_follow_only_A(self):
+        app=self.app();app.args.lang='en'
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);app.system.config['results']=directory
+            folder,members=self.scene_fixture(app,root)
+            log=folder/'launcher.log';log.write_text('Run ID: '+members['A']+'\nRun ID: '+members['B']+'\n')
+            app.children=[dict(id=folder.name,app='platform',backend='corex',log=log,runIds=[],exitCode=None,lines=[])]
+            app.select_run(folder.name);app.poll_local()
+            self.assertEqual(app.selected_id,folder.name)
+            with app.console.capture() as stream:app.console.print(app.render())
+            screen=stream.get()
+            self.assertIn('A · COREX',screen);self.assertIn('B · COREX',screen);self.assertIn('C · MLU',screen)
+            self.assertIn('Queued Pending',screen);self.assertIn('No Pod/Allocation',screen)
+            self.assertNotIn('Preparing a fresh source run',screen)
+            app.workloads[1]['status']['conditions']=[]
+            self.assertFalse(app.scene()['queued'])
+
+    def test_second_scene_starts_fresh_in_the_same_console(self):
+        from .verification import write
+        app=self.app()
+        with tempfile.TemporaryDirectory() as directory,patch('demo.terminal.subprocess.Popen') as start:
+            root=Path(directory);app.system.config['results']=directory
+            first=Mock(pid=1);first.poll.return_value=None;second=Mock(pid=2);second.poll.return_value=None
+            start.side_effect=[first,second]
+            app.start_process(['test-launcher'],'platform','corex');old=app.selected_id
+            folder,members=self.scene_fixture(app,root,old)
+            (folder/'launcher.log').write_text('Run ID: '+members['A']+'\n')
+            write(folder/'summary.json',{'result':'PASS','complete':True,'rows':[{'label':'A','result':'PASS'}]})
+            first.poll.return_value=0;app.poll_local()
+            self.assertEqual(app.summary()['result'],'PASS')
+            app.start_process(['test-launcher'],'platform','corex');current=app.selected_id
+            self.assertNotEqual(current,old);app.poll_local()
+            self.assertEqual(app.selected_id,current)
+            self.assertIsNone(app.scene()['result']);self.assertEqual(app.summary(),{})
+            folder,members=self.scene_fixture(app,root,current)
+            (folder/'launcher.log').write_text('Run ID: '+members['A']+'\nRun ID: '+members['B']+'\n')
+            self.assertTrue(app.poll_local());self.assertEqual(app.selected_id,current)
+            self.assertTrue(app.scene()['queued']);self.assertNotIn(old,app.scene()['signature'])
+
+    def test_scene_changes_to_handoff_and_verification_and_rejects_replaced_UID(self):
+        from .verification import write
+        app=self.app();app.args.lang='en'
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);app.system.config['results']=directory;folder,members=self.scene_fixture(app,root)
+            app.select_run(folder.name);before=app.scene()['signature']
+            app.workloads[0]['status']['phase']='Succeeded';app.workloads[0]['_leasePhase']='Released'
+            app.workloads[1]['status'].update(phase='Running',podRef={'name':'B-pod'},allocationRef='B-lease')
+            write(folder/'handoff.json',{'ownerFinishedAt':'2026-12-10T12:00:00Z','waiterStartedAt':'2026-12-10T12:00:04Z'})
+            self.assertNotEqual(app.scene()['signature'],before);self.assertFalse(app.scene()['queued'])
+            with app.console.capture() as stream:app.console.print(app.scene_panel(app.scene()))
+            self.assertIn('B started',stream.get());self.assertIn('12:00:04',stream.get())
+            write(root/members['B']/'summary.json',{'result':'PASS','verification':'PASS','release':'Released'})
+            self.assertEqual(app.scene()['members'][1]['verification'],'PASS')
+            app.workloads[1]['metadata']['uid']='replaced-UID'
+            self.assertEqual(app.scene()['members'][1]['phase'],'Unknown')
+            self.assertIsNone(app.scene()['members'][1]['verification'])
+
+    def test_reopening_during_a_scene_recovers_the_whole_group(self):
+        app=self.app()
+        with tempfile.TemporaryDirectory() as directory:
+            app.system.config['results']=directory;folder,_=self.scene_fixture(app,Path(directory))
+            app.apply(([],app.workloads,None,None,'Ready',None,None))
+            self.assertEqual(app.selected_id,folder.name)
+            self.assertTrue(app.scene()['queued'])
+
+    def test_reopening_while_compiling_recovers_a_scene_before_any_Workload_exists(self):
+        from .verification import write
+        app=self.app()
+        with tempfile.TemporaryDirectory() as directory:
+            app.system.config['results']=directory;root=Path(directory);folder,members=self.scene_fixture(app,root)
+            app.workloads=[]
+            write(root/'latest-index.json',{'active':[members['A']],'latest':{},'scenarios':[folder.name]})
+            app.poll_local();self.assertEqual(app.selected_id,folder.name)
+            self.assertEqual(app.scene()['members'][0]['phase'],'Preparing')
+
+    def test_scheduling_uses_the_selected_backend_for_A_B(self):
+        app=self.app();app.key('right');app.task=4
+        with patch.object(app,'start_process') as start:app.submit()
+        argv=start.call_args.args[0]
+        self.assertEqual(argv[argv.index('--primary-backend')+1],'mlu')
 
     def test_custom_file_requires_confirmation_after_typing(self):
         app=self.app();app.task=5;app.key('enter')
@@ -226,7 +344,7 @@ class TerminalTests(unittest.TestCase):
             for name in ('old-matrix','actual-job'):(Path(directory)/name).mkdir()
             write(Path(directory)/'old-matrix/summary.json',[{'result':'PASS'}])
             write(Path(directory)/'actual-job/summary.json',{'result':'PASS'})
-            app.poll_local();app.page='results'
+            app.poll_local();app.page='jobs'
             with app.console.capture() as stream:app.console.print(app.render())
             self.assertNotIn('old-matrix',app.summaries);self.assertIn('actual-job',stream.get())
 

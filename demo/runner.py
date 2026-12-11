@@ -10,7 +10,9 @@ import time
 import uuid
 
 from .system import ROOT, command, fresh, host_inspect, observe, wait_for
+from .deployment import split_address
 from .verification import load, sha, verify_numerical, verify_run, write
+from .event_log import append_event
 
 
 def claim_snapshot(system, endpoint):
@@ -20,12 +22,10 @@ def claim_snapshot(system, endpoint):
 
 
 def runtime_env(backend, address):
-    host, port = address.rsplit(":", 1)
-    if not host or not port.isdigit() or not 0 < int(port) <= 65535:
-        raise ValueError("endpoint must be explicit host:port")
+    host, port = split_address(address)
     prefix = backend.upper()+"_REMOTE_"
     path = "/opt/"+backend+"-remote/lib"
-    env = {prefix+"HOST": host, prefix+"PORT": port, "LD_LIBRARY_PATH": path+":"+path+"/shim:"+path+"/driver-shim"}
+    env = {prefix+"HOST": host, prefix+"PORT": str(port), "LD_LIBRARY_PATH": path+":"+path+"/shim:"+path+"/driver-shim"}
     if backend == "mlu":
         env["LD_PRELOAD"] = path+"/shim/libcnrt.so:"+path+"/driver-shim/libcndrv.so"
     return env
@@ -33,7 +33,7 @@ def runtime_env(backend, address):
 
 def workload(system, backend, app, size, name, pvc):
     config = system.config["backends"][backend]
-    return {"apiVersion": "accelerator.qcrs.io/v1alpha1", "kind": "AcceleratorWorkload",
+    result = {"apiVersion": "accelerator.qcrs.io/v1alpha1", "kind": "AcceleratorWorkload",
             "metadata": {"name": name, "namespace": system.namespace, "labels": {"accelerator.qcrs.io/demo-run": name}},
             "spec": {"accelerator": {"deviceType": "GPU" if backend == "corex" else "NPU", "vendor": "iluvatar" if backend == "corex" else "cambricon", "count": 1, "containerName": "worker"},
                      "placement": {"mode": "Auto", "order": ["Local", "Remote"], "reservationTTL": "30m"},
@@ -45,21 +45,28 @@ def workload(system, backend, app, size, name, pvc):
                              "env": [{"name": "DEMO_RUN_ID", "value": name}], "volumeMounts": [{"name": "results", "mountPath": "/results"}],
                              "securityContext": {"runAsNonRoot": True, "runAsUser": 65532, "allowPrivilegeEscalation": False, "capabilities": {"drop": ["ALL"]}},
                              "resources": {"requests": {"cpu": "100m", "memory": "128Mi"}, "limits": {"memory": "4Gi"}}}]}}}}
+    if config.get('poolSelector'):
+        result['spec']['placement']['poolSelector'] = config['poolSelector']
+    return result
 
 
 class Execution:
     def __init__(self, system, args, backend):
         self.system, self.args, self.backend = system, args, backend
-        self.config = system.config["backends"][backend]
+        self.config = dict(system.config["backends"][backend])
         self.is_job = getattr(args, 'verification', 'isolated') == 'job'
         self.resuming = getattr(args, 'resume', None)
-        self.id = self.resuming or "demo-"+dt.datetime.now(dt.timezone.utc).strftime("%m%d%H%M%S")+"-"+backend+"-"+uuid.uuid4().hex[:6]
+        self.id = self.resuming or self.config.get('sourceRunId') or getattr(args,'run_id',None) or "demo-"+dt.datetime.now(dt.timezone.utc).strftime("%m%d%H%M%S")+"-"+backend+"-"+uuid.uuid4().hex[:6]
         self.folder = Path(args.out or system.config["results"]).resolve() / self.id
         self.artifacts = self.folder / "artifacts"
-        self.folder.mkdir(parents=True, exist_ok=bool(self.resuming))
+        previous=load(self.folder/'request.json') if (self.folder/'request.json').is_file() else {}
+        prepared=previous.get('demoManaged') is True and previous.get('runId')==self.id and previous.get('backend')==backend and previous.get('experiment')==args.experiment
+        if self.folder.exists() and not self.resuming and (not prepared or (self.folder/'completed.json').exists() or (self.folder/'platform/submitted.json').exists()):
+            raise ValueError('Run ID already exists or belongs to another task')
+        self.folder.mkdir(parents=True, exist_ok=bool(self.resuming or prepared))
         for name in ("execution", "platform", "artifacts"):
             (self.folder / name).mkdir(exist_ok=True)
-        request=load(self.folder/'request.json') if self.resuming else {}
+        request=previous
         self.started = request.get('startedAt', dt.datetime.now(dt.timezone.utc).isoformat().replace("+00:00", "Z"))
         self.stop = threading.Event()
         self.active = None
@@ -71,8 +78,14 @@ class Execution:
         from .profiles import plan,PROFILES
         requested=plan(args.experiment,args.size,backend)
         computation=dict(PROFILES.get(args.experiment,{}).get(requested['profile'],{}),**requested)
-        write(self.folder/'request.json', dict(runId=self.id, startedAt=self.started, experiment=args.experiment,
+        if self.resuming and request.get('computation'):computation=request['computation']
+        self.computation=computation
+        from .retention import process_identity
+        write(self.folder/'request.json', dict(request,runId=self.id, startedAt=self.started, experiment=args.experiment,
               backend=backend, profile=args.size, mode=args.mode, verification='job' if self.is_job else 'isolated',
+              namespace=system.namespace,demoManaged=True,process=process_identity(),image=self.config['image'],
+              scenario=getattr(args,'scenario_group',None) or request.get('scenario'),
+              sourceCompilation=request.get('sourceCompilation','Prebuilt API probes' if args.experiment=='api' else 'Reused (--reuse-image)'),
               output=system.result_location(self.folder), computation=computation,containerOutput='/results',export='Pending export' if args.mode=='managed' else 'bind mount'))
         print(f'[INFO] 运行标识 / Run ID: {self.id}; 执行模式 / Execution Mode: {args.mode}\n日志 / Logs: ./demo.sh logs file {self.folder}/stdout.log --follow',flush=True)
         self.step('task_prepared',image=self.config['image'],backend=backend,application=args.experiment,
@@ -82,10 +95,9 @@ class Execution:
         write(self.folder / name, value)
 
     def step(self,stage,**details):
-        value=dict(stage=stage,at=dt.datetime.now(dt.timezone.utc).isoformat(),**details)
-        with (self.folder/'execution/steps.jsonl').open('a') as stream:
-            stream.write(json.dumps(value,ensure_ascii=False)+'\n')
-        print('PLATFORM_STEP '+json.dumps(value,ensure_ascii=False),flush=True)
+        details.pop('backend',None)
+        if 'source' in details:details['evidenceSource']=details.pop('source')
+        append_event(self.folder,stage,backend=self.backend,**details)
 
     def observer(self):
         with (self.folder / "execution/observations.jsonl").open("w") as log:
@@ -99,7 +111,7 @@ class Execution:
                             physical=physical_observation(self.backend)
                             (self.folder/'execution/device-observation.log').write_text(json.dumps(physical,ensure_ascii=False)+'\n')
                         if self.active is None and self.args.mode=='managed':
-                            self.save('platform/endpoint-active.json',self.system.endpoint(self.backend))
+                            self.save('platform/endpoint-active.json',self.system.get('acceleratorendpoint',self.config['endpointName']))
                         self.active = snapshot
                         self.save("execution/remote-active.json", snapshot)
                 except Exception as error:
@@ -113,6 +125,7 @@ class Execution:
             raise ValueError("Standalone requires an explicit configured computeEndpoint / --endpoint")
         env = runtime_env(self.backend, address)
         argv = ["docker", "run", "--name", self.id, "--network", "host", "--cap-drop=ALL", "--security-opt=no-new-privileges", "--user", f"{os.getuid()}:{os.getgid()}",
+                '--label','accelerator.qcrs.io/demo-run='+self.id,
                 "--mount", f"type=bind,src={self.artifacts},dst=/results"]
         for key, value in dict(env, DEMO_RUN_ID=self.id).items():
             argv += ["--env", key+"="+value]
@@ -135,7 +148,7 @@ class Execution:
 
     def managed(self):
         s = self.system
-        endpoint = s.endpoint(self.backend)
+        endpoint = s.get('acceleratorendpoint',self.config['endpointName'])
         self.endpoint_uid = endpoint["metadata"]["uid"]
         self.save("platform/endpoint-before.json", endpoint)
         self.step('remote_status_read',endpoint=endpoint['metadata']['name'],
@@ -172,9 +185,22 @@ class Execution:
             if w['metadata']['uid'] != uid:raise ValueError('Workload replaced; UID mismatch')
             status = w.get("status", {})
             phase = status.get("phase", "Unknown")
+            # Observation and release evidence must follow the actual allocated
+            # endpoint, which can differ from the preflight's first candidate.
+            targets = status.get('decision', {}).get('targets', [])
+            selected = next((t.get('endpointName') for t in targets if t.get('endpointName')), None)
+            if selected and selected != self.config.get('endpointName'):
+                target = next((t for t in self.config.get('targets', []) if t['id'] == selected), None)
+                if not target:raise ValueError('Controller selected an endpoint outside the configured ABI group: '+selected)
+                self.config.update(endpointName=selected, computeEndpoint=target['computeEndpoint'], observationURL=target['observationURL'])
+                self.url = target['observationURL']
+                actual = s.get('acceleratorendpoint',selected)
+                self.endpoint_uid = actual['metadata']['uid']
+                self.save('platform/endpoint-selected.json', actual)
             if not history or history[-1]["status"] != status:
                 history.append({"at": time.time(), "status": status});self.save("platform/transitions.json", history)
                 print(f"[INFO] 任务状态 / Workload: {self.id} {phase} selectedMode={status.get('selectedMode','Unknown')}", flush=True)
+                self.step('workload_state',phase=phase,uid=uid,decision=status.get('decision'),conditions=status.get('conditions',[]))
                 self.save('execution/state.json', {'runId':self.id,'workloadUID':uid,'phase':phase,'export':'Pending export','output':s.result_location(self.folder)})
             if phase in {"Succeeded", "Failed"}:
                 return w
@@ -196,7 +222,11 @@ class Execution:
         self.save('platform/own-claims-after.json',{'items':own_claims})
         if own_claims:raise ValueError('own claim remains after Lease release')
         self.step('lease_released',lease=lease_name,ownerUID=uid,ownClaimsRemaining=0)
-        stdout = s.kube("logs", pod["metadata"]["name"], "-n", s.namespace, "-c", "worker", "--timestamps")
+        try:stdout = s.kube("logs", pod["metadata"]["name"], "-n", s.namespace, "-c", "worker", "--timestamps")
+        except RuntimeError as error:
+            if pod.get('status',{}).get('phase')!='Failed':raise
+            self.save('execution/worker-log-error.json',dict(error=str(error),podUID=pod['metadata']['uid'],status=pod['status']))
+            stdout=''
         (self.folder / "stdout.log").write_text(stdout)
         (self.folder / "stderr.log").write_text("Application stderr is merged into the Kubernetes worker log.\n")
         event_data=s.get("events", namespace=s.namespace)
@@ -204,13 +234,18 @@ class Execution:
             own_ids={uid,pod['metadata']['uid'],lease['metadata']['uid']}
             event_data['items']=[e for e in event_data['items'] if e.get('involvedObject',{}).get('uid') in own_ids]
         self.save("platform/events.json", event_data)
-        controller_log=s.kube("logs", "deployment/accelerator-manager", "-n", s.config["systemNamespace"], "--all-pods=true", "--since-time="+self.started, "--tail=-1")
+        try:controller_log=s.kube("logs", "deployment/accelerator-manager", "-n", s.config["systemNamespace"], "--all-pods=true", "--since-time="+self.started, "--tail=-1")
+        except RuntimeError as error:
+            self.save('platform/controller-log-error.json',dict(error=str(error),source='Kubernetes logs; CRD/Lease/Pod evidence retained'))
+            self.step('controller_log_unavailable',error=str(error))
+            controller_log=''
         if self.is_job:controller_log='\n'.join(line for line in controller_log.splitlines() if self.id in line or uid in line)
         (self.folder / "platform/controller.log").write_text(controller_log)
         self.image_id = next(c["imageID"] for c in pod["status"]["containerStatuses"] if c["name"] == "worker")
-        self.worker_finished_at=max(dt.datetime.fromisoformat(c['state']['terminated']['finishedAt'].replace('Z','+00:00')).timestamp() for c in pod['status']['containerStatuses'])
+        ended=[c.get('state',{}).get('terminated',{}).get('finishedAt') for c in pod['status'].get('containerStatuses',[])]
+        self.worker_finished_at=max((dt.datetime.fromisoformat(at.replace('Z','+00:00')).timestamp() for at in ended if at),default=0)
         collector = {"apiVersion": "v1", "kind": "Pod", "metadata": {"name": self.id+"-collect", "namespace": s.namespace, "labels": {"accelerator.qcrs.io/demo-run": self.id}},
-                     "spec": {"restartPolicy": "Never", "automountServiceAccountToken": False,
+                     "spec": {"restartPolicy": "Never", "automountServiceAccountToken": False,"terminationGracePeriodSeconds":1,
                               "volumes": [{"name": "results", "persistentVolumeClaim": {"claimName": self.id, "readOnly": True}}],
                               "containers": [{"name": "collector", "image": self.config["image"], "imagePullPolicy": "Never", "command": ["/bin/sleep", "600"],
                                   "volumeMounts": [{"name": "results", "mountPath": "/results", "readOnly": True}],
@@ -220,12 +255,20 @@ class Execution:
             if not any(p['metadata']['name']==self.id+'-collect' for p in json.loads(old)['items']):s.kube('create','-f','-',obj=collector)
         else:s.kube("create", "-f", "-", obj=collector)
         s.kube("wait", "--for=condition=Ready", "pod/"+self.id+"-collect", "-n", s.namespace, "--timeout=90s", timeout=100)
+        collected=s.get('pod',self.id+'-collect',s.namespace)
+        if collected['metadata'].get('labels',{}).get('accelerator.qcrs.io/demo-run')!=self.id:
+            raise ValueError('Collector ownership changed')
+        self.save('platform/collector.json',collected)
         self.step('artifact_export_started',destination=str(self.artifacts),source='read-only collector Pod')
         try:s.kube("cp", s.namespace+"/"+self.id+"-collect:/results/.", str(self.artifacts), "-c", "collector", timeout=600)
         except Exception as error:
             self.step('artifact_export_failed',reason=str(error))
             self.save('execution/state.json',{'runId':self.id,'phase':'Export failed','export':str(error),'recovery':'./demo.sh resume '+self.id});raise
-        s.kube("delete", "pod", self.id+"-collect", "-n", s.namespace, "--wait=false")
+        from .retention import delete_object
+        delete_object(s,collected)
+        s.kube('wait','--for=delete','pod/'+self.id+'-collect','-n',s.namespace,'--timeout=45s',timeout=55)
+        self.save('execution/export.json',dict(completed=True,collectorUID=collected['metadata']['uid'],
+                  destination=str(self.artifacts),files=[str(p.relative_to(self.artifacts)) for p in self.artifacts.rglob('*') if p.is_file()]))
         self.save('execution/state.json', {'runId':self.id,'workloadUID':uid,'phase':w['status']['phase'],'export':'Exported','output':s.result_location(self.folder),'release':'Released'})
         self.step('artifacts_exported',destination=str(self.artifacts))
         return next(c["state"]["terminated"]["exitCode"] for c in pod["status"]["containerStatuses"] if c["name"] == "worker")
@@ -276,6 +319,15 @@ class Execution:
         self.save('execution/log-channel.json',{'source':'live Runtime log subscription','complete':True,'endedAt':time.time(),'stoppedByCollector':True})
 
     def run(self):
+        error=None
+        try:return self._run()
+        except BaseException as e:error=e;raise
+        finally:
+            from .retention import complete_run
+            try:complete_run(self.system,self.folder,error)
+            except Exception as e:print('[CLEANUP] '+str(e),flush=True)
+
+    def _run(self):
         if self.is_job:return self.run_job()
         self.log_offset = len(Path(self.config["serverLogFile"]).read_text()) if self.config.get("serverLogFile") else 0
         self.save("execution/client-host.json", host_inspect())
@@ -319,7 +371,7 @@ class Execution:
         self.save("execution/local-inspection.json", inspection)
         self.save("execution/topology.json", {"scope": self.system.config["topology"], "clientHost": os.uname().nodename, "clientContainer": inspection["host"],
                    'serverIdentity':self.server_identity(),
-                   "observationURL": self.url, "computeEndpoint": self.args.endpoint or self.config.get("computeEndpoint") if self.args.mode == "standalone" else self.system.endpoint(self.backend)["spec"]["address"],
+                   "observationURL": self.url, "computeEndpoint": self.args.endpoint or self.config.get("computeEndpoint") if self.args.mode == "standalone" else self.system.get('acceleratorendpoint',self.config['endpointName'])["spec"]["address"],
                    "serverResource": self.config.get("serverContainer") or self.config.get("serverResource"), "physicalTwoHostValidated": False})
         self.save("execution/device-observation.json", host_inspect())
         if code != 0:
@@ -327,13 +379,13 @@ class Execution:
         if self.args.experiment=='api':
             m=load(self.artifacts/'metrics.json');m['kernelLaunches']=sum(e.get('event')=='native_launch' and e.get('accepted') is True for e in events);write(self.artifacts/'metrics.json',m)
         self.step('numerical_validation_started',method='independent CPU reference / output invariants')
-        numerical=verify_numerical(self.artifacts, self.reference, self.args.experiment, self.args.size)
+        numerical=verify_numerical(self.artifacts, self.reference, self.args.experiment, self.args.size,expected_plan=self.computation)
         self.step('numerical_verified',checkedElements=numerical['checkedElements'],mismatch=numerical['mismatch'])
         print(f"[PASS] 独立数值验证 / Independent Numerical Validation: elements={numerical['checkedElements']} mismatch={numerical['mismatch']} maxAbsError={max((r['maxAbsError'] or 0) for r in numerical['rows'])}",flush=True)
         from .render import render
         render(self.artifacts, self.reference, self.args.experiment, self.args.size)
         if self.args.mode == "managed":
-            endpoint = wait_for("fresh endpoint capacity restored", lambda: (lambda value: value if fresh(value) and dt.datetime.fromisoformat(value['status']['observedAt'].replace('Z','+00:00')).timestamp()>=self.worker_finished_at and value["status"].get("activeSessions") == 0 and value["status"].get("reserved", 0) == 0 and value["status"].get("available") == len(value["spec"]["devices"]) else None)(self.system.endpoint(self.backend)), 120)
+            endpoint = wait_for("fresh endpoint capacity restored", lambda: (lambda value: value if fresh(value) and dt.datetime.fromisoformat(value['status']['observedAt'].replace('Z','+00:00')).timestamp()>=self.worker_finished_at and value["status"].get("activeSessions") == 0 and value["status"].get("reserved", 0) == 0 and value["status"].get("available") == len(value["spec"]["devices"]) else None)(self.system.get('acceleratorendpoint',self.config['endpointName'])), 120)
             self.save("platform/endpoint-after.json", endpoint)
             self.save("platform/claims-after.json", claim_snapshot(self.system, self.config["endpointName"]))
         manifest = {"schemaVersion": 1, "runId": self.id, "experiment": self.args.experiment, "backend": self.backend, "profile": self.args.size,
@@ -341,7 +393,7 @@ class Execution:
                     "seed": 42, "endpointUID": getattr(self, "endpoint_uid", None), "reference": load(self.reference / "manifest.json") if self.reference.is_dir() else "in-application independent system C++ reference",
                     'applicationSha256':inspection.get('applicationSha256'),
                     "sourceHashes": {str(p.relative_to(ROOT)): sha(p) for p in (ROOT/"demo").iterdir() if p.suffix in {".py", ".h", ".cu", ".mlu", ".json"}},
-                    "files": {str(p.relative_to(self.folder)): sha(p) for p in self.folder.rglob("*") if p.is_file() and p.name not in {"manifest.json", "summary.json", "summary.txt"}}}
+                    "files": {str(p.relative_to(self.folder)): sha(p) for p in self.folder.rglob("*") if p.is_file() and p.name not in {"manifest.json", "summary.json", "summary.txt", "launcher.log", "completed.json"}}}
         self.save("manifest.json", manifest)
         report = verify_run(self.folder)
         report.update(runId=self.id,execution='Succeeded',exitCode=code,verification='PASS',
@@ -372,8 +424,16 @@ class Execution:
             if after['data']['cleanupErrors'] or code:raise ValueError('Standalone exit/cleanup failed')
             report={'result':'PASS','execution':'Succeeded','exitCode':code,'release':'Session cleanup observed','scope':'Standalone job; idle precheck, no atomic platform Lease'}
         if code:raise ValueError('worker exit='+str(code))
+        if self.config.get('applicationHashes',{}).get(self.args.experiment):
+            inspection=load(self.artifacts/'local-inspection.json')
+            expected=self.config.get('applicationHashes',{}).get(self.args.experiment)
+            if not expected or inspection.get('applicationSha256')!=expected:
+                raise ValueError('Actual application differs from this source task compilation')
+            if inspection.get('devices') or inspection.get('nativeSdkPresent') or inspection.get('nativeProbeExitCode')==0:
+                raise ValueError('Source task client isolation check failed')
+            report['applicationSha256']=expected
         self.step('numerical_validation_started',method='independent CPU reference / output invariants')
-        numerical=verify_numerical(self.artifacts,self.reference,self.args.experiment,self.args.size)
+        numerical=verify_numerical(self.artifacts,self.reference,self.args.experiment,self.args.size,expected_plan=self.computation)
         self.step('numerical_verified',checkedElements=numerical['checkedElements'],mismatch=numerical['mismatch'])
         from .render import render
         render(self.artifacts,self.reference,self.args.experiment,self.args.size)
@@ -383,7 +443,7 @@ class Execution:
         self.save('manifest.json',{'schemaVersion':1,'verification':'job','runId':self.id,'experiment':self.args.experiment,
                   'backend':self.backend,'profile':self.args.size,'mode':self.args.mode,'startedAt':self.started,
                   'exitCode':code,'imageID':self.image_id,'scope':report['scope'],
-                  'files':{str(p.relative_to(self.folder)):sha(p) for p in self.folder.rglob('*') if p.is_file() and p.name not in {'manifest.json','summary.json','summary.txt'}}})
+                  'files':{str(p.relative_to(self.folder)):sha(p) for p in self.folder.rglob('*') if p.is_file() and p.name not in {'manifest.json','summary.json','summary.txt','launcher.log','completed.json'}}})
         (self.folder/'summary.txt').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
         print(f'[PASS] Final Result: {self.id}\nNumerical verification: PASS; own resource released\nOutput: {report["output"]}\nEvidence scope: {report["scope"]}',flush=True)
         return self.folder

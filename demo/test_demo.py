@@ -199,6 +199,17 @@ class EvidenceTests(unittest.TestCase):
 
 
 class NativeEventTests(unittest.TestCase):
+    def test_existing_native_lifecycle_text_preserves_fact_scope(self):
+        from .event_log import decode_event,server_category,key_lines
+        line='2026-12-10T11:15:42Z [server] session fd=11 disconnected; cleaning native resources'
+        event=decode_event(line)
+        self.assertEqual(server_category(event),'cleanup');self.assertEqual(event['fd'],11)
+        self.assertNotIn('accepted',event)
+        self.assertIn('cleanup started',key_lines([line],'cleanup','en',server=True)[0])
+        accepted=decode_event('2026-12-10T11:15:40Z SESSION_ACCEPTED pid=42')
+        self.assertEqual(server_category(accepted),'session');self.assertEqual(accepted['pid'],42)
+        self.assertEqual(decode_event('2026-12-10T11:15:42Z SESSION_CONTEXT_DESTROY rc=0 pid=42')['status'],0)
+
     def test_missing_log_is_unknown(self):self.assertEqual(EventLog().read('/nonexistent-demo-native-source')['state'],'Unknown')
     def test_partial_lines_and_no_double_count(self):
         with tempfile.TemporaryDirectory() as temp:

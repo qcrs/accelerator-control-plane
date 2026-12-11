@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 source_root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
-platform_root=$(cd -- "$source_root/.." && pwd)
+platform_root=${ACCELERATOR_PLATFORM_ROOT:-$(cd -- "$source_root/.." && pwd)}
+export ACCELERATOR_PLATFORM_ROOT="$platform_root"
 tools="$platform_root/tools"
 if [[ $(uname -m) != aarch64 ]]; then
   printf 'This offline tool bundle requires Linux ARM64.\n' >&2
@@ -13,12 +14,33 @@ if [[ -e /etc/systemd/system/k3s.service ]]; then
 fi
 export PATH="$tools/bin:$tools/go/bin:$PATH"
 export LD_LIBRARY_PATH="$tools/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-export DOCKER_HOST=unix:///run/accelerator-build-docker.sock
+docker_socket=$(python3 "$source_root/deploy/vm-local/installation.py" --value dockerSocket)
+docker_data=$(python3 "$source_root/deploy/vm-local/installation.py" --value dockerData)
+k3s_data=$(python3 "$source_root/deploy/vm-local/installation.py" --value k3sData)
+cluster_cidr=$(python3 "$source_root/deploy/vm-local/installation.py" --value clusterCIDR)
+service_cidr=$(python3 "$source_root/deploy/vm-local/installation.py" --value serviceCIDR)
+cluster_dns=$(python3 "$source_root/deploy/vm-local/installation.py" --value clusterDNS)
+node_name=$(python3 "$source_root/deploy/vm-local/installation.py" --value nodeName)
+export DOCKER_HOST="unix://$docker_socket"
 mkdir -p "$source_root/bin/demo" "$platform_root/credentials" "$platform_root/evidence"
 chmod 700 "$platform_root/credentials"
 operator_group=$(id -gn)
-node_name=${ACCELERATOR_NODE_NAME:-$(hostname -s)}
+for unit in accelerator-build-docker accelerator-vm-k3s; do
+  unit_path="/etc/systemd/system/$unit.service"
+  if [[ -e "$unit_path" ]] && ! python3 - "$unit_path" "$tools" <<'PY'
+import sys
+from pathlib import Path
+text=Path(sys.argv[1]).read_text()
+raise SystemExit(0 if 'ExecStart='+sys.argv[2]+'/bin/' in text or 'ExecStart="'+sys.argv[2]+'/bin/' in text else 1)
+PY
+  then
+    printf 'Service %s belongs to a different installation. Retaining it.\n' "$unit_path" >&2
+    exit 1
+  fi
+done
+python3 "$source_root/deploy/vm-local/installation.py" --record >/dev/null
 sudo tee /etc/systemd/system/accelerator-build-docker.service >/dev/null <<EOF
+# Accelerator installation: $platform_root
 [Unit]
 Description=Accelerator VM image build engine
 After=network.target
@@ -26,7 +48,7 @@ After=network.target
 Type=notify
 Environment="PATH=$tools/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 Environment="LD_LIBRARY_PATH=$tools/lib"
-ExecStart=$tools/bin/dockerd --host=unix:///run/accelerator-build-docker.sock --data-root=/var/lib/accelerator-build-docker --exec-root=/run/accelerator-build-docker --pidfile=/run/accelerator-build-docker.pid --group=$operator_group --iptables=false --bridge=none --ip-forward=false --ip-masq=false
+ExecStart="$tools/bin/dockerd" "--host=unix://$docker_socket" "--data-root=$docker_data" --exec-root=/run/accelerator-build-docker --pidfile=/run/accelerator-build-docker.pid --group=$operator_group --iptables=false --bridge=none --ip-forward=false --ip-masq=false
 Delegate=yes
 KillMode=process
 LimitNOFILE=1048576
@@ -34,16 +56,17 @@ Restart=on-failure
 [Install]
 WantedBy=multi-user.target
 EOF
-sudo mkdir -p /var/lib/accelerator-vm-k3s/agent/images
-sudo ln -sfn "$platform_root/images/k3s-system-images.tar" /var/lib/accelerator-vm-k3s/agent/images/vm-system-images.tar
+sudo mkdir -p "$k3s_data/agent/images"
+sudo cp --reflink=auto "$platform_root/images/k3s-system-images.tar" "$k3s_data/agent/images/vm-system-images.tar"
 sudo tee /etc/systemd/system/accelerator-vm-k3s.service >/dev/null <<EOF
+# Accelerator installation: $platform_root
 [Unit]
 Description=Accelerator VM local Kubernetes control plane
 After=network-online.target
 Wants=network-online.target
 [Service]
 Type=notify
-ExecStart=$tools/bin/k3s server --data-dir=/var/lib/accelerator-vm-k3s --node-name=$node_name --write-kubeconfig=$platform_root/credentials/admin.yaml --write-kubeconfig-mode=600 --cluster-cidr=10.52.0.0/16 --service-cidr=10.53.0.0/16 --cluster-dns=10.53.0.10 --flannel-backend=host-gw --prefer-bundled-bin --disable=traefik --disable=servicelb --disable=metrics-server
+ExecStart="$tools/bin/k3s" server "--data-dir=$k3s_data" "--node-name=$node_name" "--write-kubeconfig=$platform_root/credentials/admin.yaml" --write-kubeconfig-mode=600 "--cluster-cidr=$cluster_cidr" "--service-cidr=$service_cidr" "--cluster-dns=$cluster_dns" --flannel-backend=host-gw --prefer-bundled-bin --disable=traefik --disable=servicelb --disable=metrics-server
 Delegate=yes
 KillMode=process
 LimitNOFILE=1048576

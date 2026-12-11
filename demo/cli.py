@@ -10,7 +10,8 @@ import shutil
 import subprocess
 import sys
 
-from .system import ROOT, System, command, direct_row, endpoint_row, host_inspect, observe, platform_inspect
+from .system import ROOT, System, command, direct_row, endpoint_row, host_inspect, observe, platform_inspect, observe_target
+from .deployment import target_records
 from .verification import load, verify_run, write
 from .profiles import SIZES
 
@@ -42,7 +43,14 @@ def parser():
     s=sub("interactive");s.add_argument('--mode',choices=['managed','standalone'],default='managed')
     s=sub('client');s.add_argument('--mode',choices=['managed','standalone'],default='managed')
     sub('servers')
-    s=sub("run");s.add_argument("experiment",choices=["api","transformer","image","kmeans"]);s.add_argument("--backend",choices=["corex","mlu","both"],required=True);s.add_argument("--mode",choices=["managed","standalone"],default="managed");s.add_argument("--size",choices=SIZES,default="smoke");s.add_argument("--endpoint");s.add_argument("--observer-url");s.add_argument('--verification',choices=['isolated','job'],default='isolated')
+    for name in ('run','run-source'):
+        s=sub(name);s.add_argument('experiment',choices=['api','transformer','image','kmeans']);s.add_argument('--backend',choices=['corex','mlu','both'],required=True);s.add_argument('--mode',choices=['managed','standalone'],default='managed');s.add_argument('--size',choices=SIZES,default='smoke');s.add_argument('--endpoint');s.add_argument('--observer-url');s.add_argument('--verification',choices=['isolated','job'],default='job' if name=='run-source' else 'isolated')
+        s.add_argument('--reuse-image',action='store_true',help='Explicitly execute the existing application image')
+        s.add_argument('--wait-for-target',action='store_true',help='Allow compilation while Managed targets are unavailable')
+        s.add_argument('--run-id',help=argparse.SUPPRESS)
+    s=sub('clean');s.add_argument('--execute',action='store_true');s.add_argument('--dry-run',action='store_true')
+    s=sub('archive');s.add_argument('run_ids',nargs='+');s.add_argument('--destination',type=Path)
+    s=sub('export-latest');s.add_argument('--backend',choices=['corex','mlu','all'],default='all');s.add_argument('--destination',type=Path,required=True)
     s=sub('submit');s.add_argument('file',type=Path)
     sub('jobs')
     s=sub('template');s.add_argument('--backend',choices=['corex','mlu'],required=True);s.add_argument('--image',required=True);s.add_argument('--name',default='custom-compute');s.add_argument('--file',type=Path)
@@ -55,7 +63,7 @@ def parser():
         s=sub(name);s.add_argument("run_id");s.add_argument("--export",type=Path)
     s=sub("build");s.add_argument("--export",action="store_true");s.add_argument("--import-k3s",action="store_true")
     s=sub("windows");s.add_argument("--session")
-    s=sub("test");s.add_argument("scenario",choices=["scheduling","scheduling-demo","occupation","standalone","local","recovery","matrix","platform"]);s.add_argument("--backend",choices=["corex","mlu","both"],default="both");s.add_argument("--allow-disruption",action="store_true")
+    s=sub("test");s.add_argument("scenario",choices=["scheduling","scheduling-demo","occupation","standalone","local","recovery","matrix","platform"]);s.add_argument("--backend",choices=["corex","mlu","both"],default="both");s.add_argument('--primary-backend',choices=['corex','mlu'],help='A/B competition backend for scheduling-demo');s.add_argument("--allow-disruption",action="store_true");s.add_argument('--run-id',help=argparse.SUPPRESS)
     s=sub("stop");s.add_argument("--cleanup-run");s.add_argument("--confirm",action="store_true");s.add_argument('--server',choices=['corex','mlu'])
     return p
 
@@ -138,6 +146,34 @@ def main(argv=None):
     if args.command is None:args.command='interactive';args.mode='managed'
     if args.no_color:os.environ["NO_COLOR"]="1"
     system=System(args.config,args.context,args.namespace)
+    if args.command in {'interactive','client'} and system.config.get('sourceBuildEnabled'):
+        from .retention import clean
+        cleaned=clean(system,execute=True)
+        print('[RETENTION] '+json.dumps(dict(active=cleaned['active'],latest=cleaned['latest'],removed=cleaned['removed'],errors=cleaned['errors']),ensure_ascii=False),flush=True)
+    if args.command in {'clean','archive','export-latest'}:
+        from .retention import clean,archive
+        if args.command=='clean':emit(args,clean(system,execute=args.execute and not args.dry_run))
+        elif args.command=='archive':emit(args,archive(system,args.run_ids,args.destination))
+        else:
+            import tarfile
+            plan=clean(system,execute=True)
+            names=[name for backend,name in plan['latest'].items() if args.backend in {'all',backend}]
+            root=Path(system.config['results'])
+            groups=set()
+            for name in names:
+                request=root/name/'request.json'
+                if request.is_file() and load(request).get('scenario'):groups.add(load(request)['scenario'])
+            for group in groups:
+                metadata=root/group/'scenario.json'
+                if metadata.is_file():names.extend([group,*load(metadata).get('members',{}).values()])
+            names=list(dict.fromkeys(names))
+            args.destination.parent.mkdir(parents=True,exist_ok=True)
+            if any(args.destination.resolve().is_relative_to((root/name).resolve()) for name in names):
+                raise ValueError('Export destination must be outside the selected result directories')
+            with tarfile.open(args.destination,'w:gz') as tar:
+                for name in names:tar.add(root/name,arcname=name)
+            emit(args,dict(archive=str(args.destination),runs=names))
+        return 0
     if args.command in {'submit','jobs','template','cancel'}:
         from . import jobs
         if args.command=='submit':emit(args,jobs.submit(system,args.file))
@@ -155,16 +191,34 @@ def main(argv=None):
             from .jobs import collect_custom
             emit(args,collect_custom(system,folder));return 0
         request=load(folder/'request.json')
+        snapshot=folder/'build/config.json'
+        if snapshot.is_file():
+            args.config=str(snapshot);system=System(snapshot,args.context,args.namespace)
         if request['mode']!='managed':raise ValueError('resume collects existing Managed jobs only')
         args.experiment=request['experiment'];args.size=request['profile'];args.mode='managed';args.verification='job';args.resume=args.run_id;args.out=str(root);args.endpoint=None;args.observer_url=None
+        cfg=system.config['backends'][request['backend']]
+        if cfg.get('sourceRunId')==args.run_id:
+            # Kubelet may evict an unused image while a Workload is Pending.
+            # Restore the exact prepared image for the read-only collector.
+            sys.path.insert(0,str(ROOT/'deploy/vm-local'))
+            from build_workloads import ensure_import,image_info
+            recovery=folder/'build/recovery';recovery.mkdir(parents=True,exist_ok=True)
+            runtime=image_info(cfg['image']);action=ensure_import(runtime,recovery,pin=True)
+            write(recovery/'image.json',dict(action=action,runtime=runtime))
         from .runner import Execution
         Execution(system,args,request['backend']).run();return 0
-    if args.command=="run":
+    if args.command in {'run','run-source'}:
         if args.mode=="managed" and args.endpoint:raise ValueError("Managed 由控制面选择地址 / Managed rejects --endpoint override")
         if args.backend=="both" and (args.endpoint or args.observer_url):raise ValueError("--backend both requires separate backend addresses in config")
+        if (args.command=='run-source' or system.config.get('sourceBuildEnabled')) and not args.reuse_image and args.experiment!='api':
+            sys.path.insert(0,str(ROOT/'deploy/vm-local'))
+            from run_source import execute_source
+            return execute_source(args)
+        prepared=any(c.get('sourceRunId') for c in system.config['backends'].values())
+        print('[IMAGE] '+('Prebuilt API probes' if args.experiment=='api' else 'Prepared source task image; compilation evidence retained' if prepared else 'Reused application image; no fresh compilation'),flush=True)
         from .runner import Execution
         failures=[]
-        for backend in (["corex","mlu"] if args.backend=="both" else [args.backend]):
+        for backend in (list(system.config['backends']) if args.backend=="both" else [args.backend]):
             execution=None
             try:execution=Execution(system,args,backend);execution.run()
             except Exception as e:
@@ -185,12 +239,10 @@ def main(argv=None):
         if args.target in {"local","all"}:result["local"]=host_inspect()
         if args.target in {"remote","all"}:
             result['remote']=[]
-            for backend in (system.config['backends'] if args.backend=='all' else [args.backend]):
-                if args.source=='platform':result['remote'].append(endpoint_row(system.endpoint(backend)))
-                else:
-                    url=args.observer_url or system.config['backends'][backend].get('observationURL')
-                    if not url:raise ValueError(backend+': observationURL required')
-                    result['remote'].append(direct_row(backend,observe(url)))
+            targets=target_records(system.config,None if args.backend=='all' else args.backend)
+            for target in targets:
+                if args.source=='platform':result['remote'].append(endpoint_row(system.get('acceleratorendpoint',target['id'])))
+                else:result['remote'].append(observe_target(dict(target,observationURL=args.observer_url or target.get('observationURL'))))
         if args.target in {"platform","all"}:result["platform"]=platform_inspect(system)
         emit(args,result)
     elif args.command in {"monitor","observe"}:
@@ -211,11 +263,18 @@ def main(argv=None):
             prefix=["--config",args.config,"--namespace",system.namespace]
             if system.context:prefix += ['--context',system.context]
             main([*prefix,*( ["logs","workload",target] if key=='l' else ["describe","workload",target] if key=='d' else ["events",target])])
-        monitor(system,args,callback)
+        streams=None
+        try:
+            if args.command=='observe' and args.source=='direct' and not args.log_file:
+                from .event_log import NativeLogStreams
+                streams=NativeLogStreams(system)
+            monitor(system,args,callback)
+        finally:
+            if streams:streams.close()
     elif args.command=='devices':
         from .ui import draw
         if args.source=='platform':rows=[endpoint_row(e) for e in system.get('acceleratorendpoints')['items']]
-        else:rows=[dict(direct_row(b,observe(c['observationURL'])),backend=b) for b,c in system.config['backends'].items()]
+        else:rows=[observe_target(target) for target in target_records(system.config)]
         display=draw(rows,[],args)
         if display:
             from rich.console import Console

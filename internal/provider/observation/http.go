@@ -53,6 +53,7 @@ func Read(ctx context.Context, host string, endpoint contracts.RemoteEndpoint) (
 	if err != nil {
 		return result, err
 	}
+	req.Header.Set("X-Accelerator-Observer", "controller")
 	var response *http.Response
 	delay := 10 * time.Millisecond
 	for {

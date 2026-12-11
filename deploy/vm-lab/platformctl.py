@@ -13,12 +13,10 @@ import shutil
 import subprocess
 import sys
 import tarfile
-import threading
 
 from vmctl import config, running, ssh_args, state
+from settings import LAB, REPO, server_config
 
-LAB = Path(__file__).resolve().parents[2] / 'dist/ubuntu-client-vm-20261210'
-REPO = LAB.parent.parent
 OUT = LAB / 'platform'
 NAMESPACE = 'accelerator-vm-demo'
 GUEST = '/home/ubuntu/accelerator-platform'
@@ -276,26 +274,12 @@ def client(args):
 
 
 def server(args):
-    require_vm()
-    refresh_credentials()
-    sync_results()
-    stopped = threading.Event()
-    def mirror():
-        while not stopped.wait(3):
-            try:
-                sync_results()
-            except Exception as error:
-                (OUT / 'result-sync-error.log').write_text(str(error) + '\n')
-    thread = threading.Thread(target=mirror, daemon=True)
-    thread.start()
-    env = dict(os.environ, KUBECONFIG=str(OUT / 'credentials/demo-operator.json'),
+    # Local Runtime observation needs neither the VM API nor result mirroring.
+    env = dict(os.environ,
                TERM='xterm-256color' if os.environ.get('TERM') in {None, 'dumb'} else os.environ['TERM'],
                OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='2')
-    try:
-        return subprocess.call([REPO / 'demo.sh', '--config', HOST_CONFIG, '--lang', 'zh',
-                                *(args or ['interactive', '--mode', 'managed'])], cwd=REPO, env=env)
-    finally:
-        stopped.set()
+    return subprocess.call([REPO / 'demo.sh', '--config', server_config(), '--lang', 'zh',
+                            *(args or ['observe', 'all', '--source', 'direct'])], cwd=REPO, env=env)
 
 
 def main():

@@ -139,22 +139,38 @@ def pipeline(workload, lease_phase='Unknown', application_events=(), summary=Non
     observed={s['stage']:s for s in steps};summary=summary or {};request=request or {}
     prepared=observed.get('task_prepared',{})
     image=prepared.get('image') or request.get('image')
-    rows=[('Task preparation','Confirmed' if prepared or request else 'Not observed',prepared.get('at',''),
-           'Use built image '+str(image or workload.get('spec',{}).get('podTemplate',{}).get('spec',{}).get('containers',[{}])[0].get('image','not recorded')))]
+    received=observed.get('task_received',{})
+    rows=[('Task preparation','Confirmed' if received or prepared or request else 'Not observed',received.get('at',prepared.get('at','')),
+           request.get('runId',meta.get('name','')))]
+    local=observed.get('local_resources_read',{})
+    rows.append(('Local resources','Confirmed' if local else 'Not observed',local.get('at',''),
+                 'deviceNodes='+str(local.get('deviceNodes','Unknown'))+'; allocatable='+str(local.get('allocatable','Unknown'))))
+    target=observed.get('target_preselected',{})
+    sdk=observed.get('sdk_ready',{})
+    rows.append(('Target / SDK','Confirmed' if target and sdk else 'Running' if target else 'Not observed',target.get('at',''),
+                 str(target.get('target',{}).get('pool',target.get('target',{}).get('id','Not selected')))+'; '+str(sdk.get('builder','SDK not observed'))+'; preselection does not acquire a Lease'))
+    compiled=observed.get('compile_completed',{});failed=observed.get('compile_failed',{})
+    reused=request.get('sourceCompilation','')
+    rows.append(('Compilation','Failed' if failed else 'Succeeded' if compiled else 'Running' if observed.get('compile_started') else 'N/A' if reused.startswith(('Prebuilt','Reused')) else 'Pending',
+                 compiled.get('at',failed.get('at','')), 'Fresh; exit='+str(compiled.get('exitCode',failed.get('exitCode','Not observed'))) if compiled or failed else reused))
+    img=observed.get('image_prepared',{});imported=observed.get('containerd_ready',{})
+    rows.append(('Image preparation',img.get('action','Reused' if prepared and not compiled else 'Pending'),img.get('at',''),
+                 str(img.get('image',image or 'Not ready'))+'; containerd='+str(imported.get('action','N/A' if request.get('mode')=='standalone' else 'Not observed'))))
     endpoint=endpoint or {};remote=observed.get('remote_status_read',{})
     health=endpoint.get('health',remote.get('health','Unknown'))
     rows.append(('Remote observation','Confirmed' if health=='Healthy' else 'Unknown',
                  endpoint.get('observedAt',remote.get('observedAt','')),
                  'Controller HTTP GET /v1/observation → Endpoint.status; '+str(health)))
-    rows.append(('Submitted', 'Confirmed' if meta.get('uid') else 'Not observed',meta.get('creationTimestamp',''),meta.get('uid','')))
+    standalone=request.get('mode')=='standalone'
+    rows.append(('Submitted', 'N/A' if standalone else 'Confirmed' if meta.get('uid') else 'Not observed',meta.get('creationTimestamp',''),meta.get('uid','Standalone; no Workload' if standalone else '')))
     decision=status.get('decision',{})
-    rows.append(('Inspection / decision','Confirmed' if decision else 'Not observed',decision.get('decidedAt',''),decision.get('reason','No candidate detail observed')))
+    rows.append(('Inspection / decision','N/A' if standalone else 'Confirmed' if decision else 'Not observed',decision.get('decidedAt',''),decision.get('reason','No candidate detail observed')))
     for label,kind in [('Selected / waiting','Selected')]:
         cond=conditions.get(kind,{})
         rows.append((label,'Confirmed' if cond.get('status')=='True' else 'Waiting' if cond.get('status')=='False' else 'Not observed',cond.get('lastTransitionTime',''),cond.get('reason','')+': '+cond.get('message','')))
     lease=workload.get('_lease',{});targets=status.get('decision',{}).get('targets',[])
     target=', '.join(t.get('endpointName','') for t in targets) or 'Not selected'
-    rows.append(('Lease',lease_phase,'',status.get('allocationRef','Not allocated')+' → '+target+
+    rows.append(('Lease','N/A' if standalone else lease_phase,'',status.get('allocationRef','Not allocated')+' → '+target+
                  ('; owner='+str(lease.get('spec',{}).get('owner',{}).get('uid','Unknown')) if lease else '')))
     cond=conditions.get('RuntimeReady',{});ref=status.get('podRef',{})
     waiting=workload.get('_workerState',{}).get('waiting',{})
@@ -165,8 +181,8 @@ def pipeline(workload, lease_phase='Unknown', application_events=(), summary=Non
     complete=[e for e in application_events if e.get('stage') in {'compute_sync_completed','step_sync_completed','iteration','batch_completed'}]
     submitted=any(e.get('stage') in {'compute_started','prefill_layer_submitted','decode_layer_submitted'} for e in application_events)
     rows.append(('Device computation','Sync observed' if complete else 'Submitted' if submitted else 'Not observed','',complete[-1].get('stage','') if complete else ''))
-    rows.append(('Execution',status.get('phase','Unknown'),'','Pod '+workload.get('_podPhase','Unknown')+'; 3 opens Application logs'))
-    rows.append(('Release','Released' if lease_phase=='Released' else 'Pending',observed.get('lease_released',{}).get('at',''),'Controller releases own Lease/Claim; can precede result verification'))
+    rows.append(('Execution',status.get('phase','Unknown'),'','Pod '+workload.get('_podPhase','Unknown')+'; 2 opens Logs'))
+    rows.append(('Release',str(summary.get('release','Pending')) if standalone else 'Released' if lease_phase=='Released' or observed.get('lease_released') else 'Pending',observed.get('lease_released',{}).get('at',''),'Own cleanup; can precede result verification'))
     exported=observed.get('artifacts_exported',{});export_error=observed.get('artifact_export_failed',{})
     rows.append(('Result export','Failed' if export_error else 'Exported' if exported or summary.get('export')=='Exported' else 'Running' if observed.get('artifact_export_started') else 'Pending',
                  exported.get('at',''),export_error.get('reason') or exported.get('destination') or 'Read-only collector Pod → client result directory'))
@@ -181,6 +197,14 @@ def read_logs(system, name, uid, source='application', tail=250):
     if uid and w['metadata']['uid'] != uid:
         raise ValueError('Workload replaced; UID mismatch')
     status=w.get('status',{});ref=status.get('podRef')
+    if source=='platform':
+        pod,lease=identities(system,w)
+        evidence=dict(workload=w,lease=lease,podState=pod.get('status',{}))
+        events=system.get('events',namespace=system.namespace)['items']
+        ids={uid or w['metadata']['uid']}|({ref['uid']} if ref else set())
+        evidence['events']=[e for e in events if e.get('involvedObject',{}).get('uid') in ids]
+        raw=system.kube('logs','deployment/accelerator-manager','-n',system.config['systemNamespace'],'--all-pods=true','--since-time='+w['metadata']['creationTimestamp'],'--tail='+str(tail))
+        return 'Platform · exact Workload/Pod/Lease UID + filtered Controller',json.dumps(evidence,ensure_ascii=False,indent=2)+'\n'+'\n'.join(line for line in raw.splitlines() if name in line or w['metadata']['uid'] in line)
     if source=='events':
         data=system.get('events',namespace=system.namespace)['items']
         ids={w['metadata']['uid']} | ({ref['uid']} if ref else set())
@@ -200,7 +224,7 @@ def read_logs(system, name, uid, source='application', tail=250):
         return 'Controller · name/UID filter', '\n'.join(line for line in raw.splitlines() if name in line or w['metadata']['uid'] in line)
     targets=status.get('decision',{}).get('targets',[])
     endpoint_names={v.get('endpointName') for v in targets}
-    backend=next((b for b,c in system.config['backends'].items() if c.get('endpointName') in endpoint_names),None)
+    backend=next((b for b,c in system.config['backends'].items() if endpoint_names & set(c.get('endpointNames',[c.get('endpointName')]))),None)
     if not backend:return 'Runtime · no remote target selected','N/A; '+reason(w)
     # The Runtime has no client run-ID handshake. These are explicitly aggregate
     # source-window logs, never evidence that a different session belongs to w.

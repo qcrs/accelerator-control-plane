@@ -10,6 +10,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>
 #include <sys/socket.h>
 #include <sys/time.h>
 #include <time.h>
@@ -29,6 +30,16 @@ static int observation_listen(const char *env_name, const char *bind_host) {
         bind(fd, (struct sockaddr *)&addr, sizeof(addr)) || listen(fd, 8) ||
         fcntl(fd, F_SETFL, O_NONBLOCK)) { close(fd); return -2; }
     return fd;
+}
+
+static void observation_event(int fd, const char *event, const char *source, int status, int complete) {
+    struct timespec at; clock_gettime(CLOCK_REALTIME, &at);
+    struct sockaddr_in peer; socklen_t size=sizeof(peer); char address[INET_ADDRSTRLEN]="unknown";
+    if (!getpeername(fd, (struct sockaddr *)&peer, &size) && peer.sin_family==AF_INET)
+        inet_ntop(AF_INET, &peer.sin_addr, address, sizeof(address));
+    fprintf(stderr, "DEMO_SERVER_EVENT {\"timestamp\":%lld.%09ld,\"event\":\"%s\",\"source\":\"%s\",\"peerIP\":\"%s\",\"fd\":%d,\"httpStatus\":%d,\"complete\":%s}\n",
+            (long long)at.tv_sec, at.tv_nsec, event, source, address, fd, status, complete ? "true" : "false");
+    fflush(stderr);
 }
 
 static int observation_request(int listener) {
@@ -51,10 +62,28 @@ static int observation_request(int listener) {
         /* Consume all headers before replying and closing. Leaving header
          * bytes unread can reset a fragmented TCP request after the reply. */
         if (strstr(request, "\r\n\r\n")) {
-            if (strncmp(request, "GET /v1/observation HTTP/1.", 27) == 0) return fd;
+            if (strncmp(request, "GET /v1/observation HTTP/1.", 27) == 0) {
+                const char *source="unknown", *line=strstr(request,"\r\n");
+                while (line && line[2]) {
+                    line+=2;
+                    const char *end=strstr(line,"\r\n");
+                    if (!end) break;
+                    if (!strncasecmp(line,"X-Accelerator-Observer:",23)) {
+                        const char *value=line+23;
+                        while (value<end && (*value==' ' || *value=='\t')) ++value;
+                        if (end-value==10 && !strncmp(value,"controller",10)) source="controller";
+                        else if (end-value==14 && !strncmp(value,"server-console",14)) source="server-console";
+                        else if (end-value==6 && !strncmp(value,"client",6)) source="client";
+                    }
+                    line=end;
+                }
+                observation_event(fd,"observation_request",source,0,1);
+                return fd;
+            }
             break;
         }
     }
+    observation_event(fd,"observation_rejected","unknown",0,0);
     close(fd); return -1;
 }
 
@@ -66,6 +95,8 @@ static void observation_send_close(int fd, const char *reply, size_t length) {
         if (sent <= 0) break;
         offset += (size_t)sent;
     }
+    int status=0; sscanf(reply,"HTTP/1.1 %d",&status);
+    observation_event(fd,"observation_response","unknown",status,offset==length);
     close(fd);
 }
 
