@@ -1,17 +1,31 @@
-# V3 终端操作
+# V4 终端操作
 
-客户端和服务端都运行 `./start-demo.sh`，打开同一个工作台。当前同机模拟环境中，两个窗口读取同一控制面的运行记录和同一结果目录；不是一个窗口操作、另一个窗口只能看日志。默认中文，CLI 容器继续保持无设备、无 SDK、无 Docker Socket。
+在宿主机分别运行 `bash start-vm-demo.sh client` 和 `bash start-vm-demo.sh server`。Client 经 SSH 在无卡 VM 内执行，Server 在持卡端本机执行。页首显示真实主机、执行入口和设备节点数。进入 VM 后也可以直接运行 `bash deploy/vm-local/platform.sh`，不需要宿主机终端代开。
 
-启动后：↑↓ 选择上方应用，←→ 选择设备，P 切换规模。Enter 打开运行说明，核对设备、实际规模、批数及是否需要排队；只有按 Y 才提交一次。Esc 返回修改，连续回车不会重复创建任务。取消已有运行也需要 C 后按 Y 确认。
+| 角色 | 页面 |
+| --- | --- |
+| Client | 1 主页 Home、2 日志 Logs、3 任务 Jobs、4 环境 Environment |
+| Server | 1 主页 Home、2 日志 Logs、3 环境 Environment |
 
-`./start-demo.sh standalone` 使用同一个工作台走直接 TCP 执行模式。`DEMO_CONFIG` 指定配置，`DEMO_KUBECONFIG` 指定受限 kubeconfig；默认使用本轮配置。原 client/server/observer 参数兼容为统一工作台。底层独立 Direct 只读观察命令 `demo.sh observe` 保留作高级诊断，不是日常运行必需的第二套界面。
+Home 中 ←→ 切换后端；Client 的 ↑↓ 选择下一次运行的应用，P 选择规模，M 选择 Managed/Standalone。Enter 查看说明，Y 提交一次，Esc 返回。页面将下一次提交配置与当前 Run ID 分开，切换应用不会替换当前结果。D 在空间允许时展开阶段证据。每次源码任务重新编译和计算；镜像是否复用显示真实 Built/Reused 结果。API 探针明示为 Prebuilt。
 
-页面是 1 工作台、2 运行记录、3 详细日志、4 设备、5 结果。主页没有任务侧栏：上方选择下一次要运行的应用，下方集中展示当前运行、真实进度、排队原因、校验结果、输出位置和服务端执行摘要。默认 Demo 为大任务，Smoke 可用于快速体验；API 不人为延长。
+主页流程来自本次编译事件、Workload/Pod/Lease、应用同步与独立校验。未捕获的阶段显示 Not observed；Pod Succeeded 不表示数值验证 PASS。宽屏同时显示资源与结果，窄屏保留阶段及结果路径。
 
-执行流程默认只显示一行真实状态；D 展开或收起具体证据。主页不显示原始日志或完整调度对象。
+Logs 中显示所有可选分类：
 
-2 运行记录用来切换已提交或历史运行，不是再次选择计算应用；Enter 打开所选运行，R 恢复产物采集。只改变上方待提交的应用不会清空当前结果。Q 关闭窗口不删除已提交任务。
+| Client | Server |
+| --- | --- |
+| Build 编译 | Observation 观察 |
+| Platform 平台 | Session 会话 |
+| Application 应用 | Execution 执行 |
+| Runtime 运行时 | Cleanup 回收 |
 
-Logs 按当前选择追踪应用 Pod UID、Runtime 时间窗口、Controller 或调度事件。S 切换来源，F 跟随/暂停，↑↓ 滚动，/ 筛选，+/- tail，E 导出。Runtime 无任务身份 handshake，显示 aggregate 范围；Observer 的日志历史与本窗口增量分列，Direct 账本为 N/A。
+S 循环切换分类；R 切 Key/Raw；L 循环切换 ZH/EN/BI。这三个选择相互独立，Raw 保持真实原文。F 跟随/暂停，↑↓ 滚动，`/` 筛选，`+/-` 调整读取行数，E 导出本窗口的原文、关键日志和来源。←→ 切后端会恢复各自的任务、日志分类、视图和滚动位置。
 
-普通 TTY、Docker TTY、中英文 `--lang zh|en|both` 和 `--plain` 均可使用；窄屏折叠任务菜单。实际地址、三窗口隔离、两模式、YAML 提交及产物说明见 [DEMO_RUNBOOK.md](DEMO_RUNBOOK.md)，验收记录见 [DEMO_VALIDATION_REPORT.md](DEMO_VALIDATION_REPORT.md)。
+Application 按 Workload/Pod UID 读取。Client Runtime 没有配置远端原生日志访问时明确显示不可用。Server 的计数和原生日志属于服务实例与本次观察窗口；Launch Accepted 与 Sync Completed 分开，不声称已关联到某一个 Workload。
+
+Jobs 只显示活动 Demo、每后端最近结果及保留场景组；通用自定义业务不自动清理。↑↓ 选择已有任务，Enter 回主页，C 后 Y 取消指定 UID，R 恢复尚未完成的产物采集。Environment 显示当前执行系统和配置地址，可 ↑↓ 滚动。
+
+Q 退出界面，已经提交的 Managed 任务继续执行。重新打开会恢复活动任务；旧完成记录放在最近结果区，不自动当成本次新运行。启动工作台、新源码任务和任务完成都会检查保留规则，等待 Lease/Claim、Collector 和导出结束后才清理。正式验收须显式 archive，与日常 Demo 分开。
+
+启动 VM、启动服务、CLI 测试与配置见 [V4 现场手册](docs/V4_RUNTIME_GUIDE.zh-CN.md)，验证范围见 [V4 实测报告](docs/v4-validation.zh-CN.md)。

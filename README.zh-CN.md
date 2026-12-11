@@ -1,4 +1,32 @@
-> Ubuntu VM 本地控制面模式：宿主机两个终端分别运行 `./start-vm-demo.sh client` 与 `./start-vm-demo.sh server`。VM 自己运行 K3s、Controller、镜像构建和任务 Pod，宿主机两张卡通过原有 Runtime 提供计算。VM 内的 `bash deploy/vm-local/platform.sh run-source image --backend corex --size medium` 可按任务编译后运行。详见 [VM 部署与测试说明](docs/Ubuntu_VM_Local_Platform_Demo_20261210.md) 和 [精简验收记录](docs/evidence/vm-local-20261210/README.md)。
+# 异构加速器控制面
+
+2026-12-11 维护状态：客户端任务已排空，宿主机两个 Runtime 副本数为 0，三台 VM 已正常关机。当前等待管理员重启宿主机并开启 BIOS `Support Smmu`；显卡仍由宿主机原生驱动持有，物理直通尚未验收。完整状态见 [维护回执](docs/bios-maintenance-preparation.json)。以下启动命令供维护完成后使用。
+
+当前 KVM 演示在无卡 VM 内运行客户端、编译容器、Docker、K3s 和 Controller，通过配置的 TCP / HTTP 地址使用持卡机器的 Runtime。`start-vm-demo.sh client` 通过 SSH 在 VM 中执行；宿主机终端负责显示。`server` 在持卡机器直接只读观察，不访问 VM 任务或同步结果。
+
+```bash
+bash start-vm-demo.sh client
+bash start-vm-demo.sh server
+```
+
+Client：1 Home、2 Logs、3 Jobs、4 Environment；Server：1 Home、2 Logs、3 Environment。Logs 中 S 切分类，R 切 Key/Raw，L 切中文/英文/双语。应用源码任务每次重新编译、重新执行，内容相同才复用运行镜像。默认保留活动 Demo 和各后端最近一份结果，调度场景成组保留；正式验收显式归档。
+
+当前启动、服务、测试和清理命令见 [V4 现场手册](docs/V4_RUNTIME_GUIDE.zh-CN.md)，按键见 [终端指南](TERMINAL_GUIDE.md)，实际验收范围见 [V4 验收报告](docs/v4-validation.zh-CN.md)。配置、迁移和重装见 [部署与迁移手册](deploy/vm-local/README.md)，前一轮迁移专项记录见 [迁移重构验收](docs/portable-deployment-validation.zh-CN.md)。
+
+| 重要内容 | 入口 |
+| --- | --- |
+| V4 重构要求与界面、编译、保留规则 | [V4 规范](docs/Accelerator_Platform_Refactor_V4.md)、[调度刷新验收](docs/scheduling-refresh-validation.zh-CN.md) |
+| 地址配置、排空、重装与 VM 冷迁移 | [客户端部署手册](deploy/vm-local/README.md)、[宿主机操作说明](deploy/vm-lab/README.md) |
+| CoreX / MLU 服务 VM 的驱动、SDK、算法和 Docker | [服务端操作说明](deploy/remote-server/README.md)、[准备验收](docs/remote-server-vms-preparation.zh-CN.md) |
+| SMMU、显卡分组与重启交接 | [GPU 直通评估](docs/gpu-passthrough-assessment.json)、[当前维护回执](docs/bios-maintenance-preparation.json) |
+
+Git 仅保存源码、测试、配置示例和整理后的验收记录。VM 磁盘、Docker 镜像归档、SDK、凭据以及本机地址和 PCI 绑定配置保留在本地，不随提交发布。
+
+以下内容保留 V2/V3 原有单机演示和数值验收背景；当前 KVM 操作以上述 V4 手册为准。
+
+<!-- Historical V2/V3 acceptance background follows. -->
+
+> 目标地址统一从 `targets.local.json` 生成，支持单后端及多个兼容 Endpoint；KVM / SSH 与平台运行分开配置。现有 VM 的历史部署记录见 [VM 部署与测试说明](docs/Ubuntu_VM_Local_Platform_Demo_20261210.md)。
 >
 > 原有单机多窗口入口仍为 `./start-demo.sh`。Enter 查看运行说明，Y 明确确认后才提交。两端配置见 [DEMO_RUNBOOK.md](DEMO_RUNBOOK.md)，V3 计算验收见 [DEMO_VALIDATION_REPORT.md](DEMO_VALIDATION_REPORT.md)。
 
@@ -10,7 +38,7 @@
 
 完整现场步骤见 [DEMO_RUNBOOK.md](DEMO_RUNBOOK.md)。本轮结果及范围以 [DEMO_VALIDATION_REPORT.md](DEMO_VALIDATION_REPORT.md) 和 `DEMO_VALIDATION_SUMMARY.json` 为准；失败尝试也保留在 `results/`，不计入最终通过数。
 
-**直接启动：`./start-demo.sh`。** 两端使用相同入口和界面。方向键选择应用与设备，Enter 查看规模和排队说明，Y 确认提交，1–5 切页，Q 退出。脚本接好已有配置和受限凭据，底层复用 `demo.sh` / `demo-docker.sh`。完整按键见 [TERMINAL_GUIDE.md](TERMINAL_GUIDE.md)。
+`./start-demo.sh` 保留原单机入口。方向键选择应用与设备，Enter 查看规模和排队说明，Y 确认提交，Q 退出。当前页面和按键见 [TERMINAL_GUIDE.md](TERMINAL_GUIDE.md)。
 
 ## 已配置主机直接使用
 

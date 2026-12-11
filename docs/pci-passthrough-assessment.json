@@ -1,0 +1,705 @@
+{
+  "currentGoalUpdate": {
+    "date": "2026-12-11",
+    "scope": "Physical GPU passthrough only; physical NIC passthrough is not required",
+    "latestAssessment": "docs/gpu-passthrough-assessment.json",
+    "historicalNICDriverGapIsNotAGPUBlocker": true
+  },
+  "collectedAt": "2026-12-10T15:32:32.960956+00:00",
+  "scope": "Read-only feasibility assessment of physical HNS3 NIC PF/VF assignment to the prepared ARM64 VMs; accelerator-specific observations included separately",
+  "conclusion": {
+    "SMMUIsTheOnlyOutstandingRequirement": false,
+    "physicalPassthroughValidated": false,
+    "feasibility": "Hardware and software provide a plausible PF/VF passthrough path. Enabling host SMMU is necessary but guest NIC modules and explicit VFIO VM assignment are also missing.",
+    "confirmedConfigurationGaps": [
+      "No SMMU exposed by firmware IORT and no registered IOMMU devices/groups on this boot",
+      "Both server VMs lack HNS3/hclge/hclgevf kernel modules",
+      "vmctl.py does not generate a vfio-pci device assignment or resolve physical PCI devices from installation configuration"
+    ],
+    "BIOSMenuStateDirectlyRead": false
+  },
+  "host": {
+    "hardware": {
+      "sys_vendor": "Huawei",
+      "product_name": "TaiShan 200 (Model 2280)",
+      "board_name": "BC82AMDGA",
+      "bios_vendor": "Huawei Corp.",
+      "bios_version": "1.68",
+      "bios_date": "11/10/2020"
+    },
+    "kernel": "5.15.0-185-generic",
+    "commandLine": "BOOT_IMAGE=/vmlinuz-5.15.0-185-generic root=/dev/mapper/ubuntu--vg-ubuntu--lv ro quiet splash cma=512M vt.handoff=7",
+    "kernelConfig": [
+      "CONFIG_KVM=y",
+      "CONFIG_KVM_MMIO=y",
+      "CONFIG_KVM_VFIO=y",
+      "CONFIG_KVM_GENERIC_DIRTYLOG_READ_PROTECT=y",
+      "CONFIG_KVM_XFER_TO_GUEST_WORK=y",
+      "CONFIG_PCI_MSI=y",
+      "CONFIG_PCI_MSI_IRQ_DOMAIN=y",
+      "CONFIG_PCI_IOV=y",
+      "CONFIG_VFIO=m",
+      "CONFIG_VFIO_IOMMU_TYPE1=m",
+      "CONFIG_VFIO_VIRQFD=m",
+      "CONFIG_VFIO_NOIOMMU=y",
+      "CONFIG_VFIO_PCI_CORE=m",
+      "CONFIG_VFIO_PCI_MMAP=y",
+      "CONFIG_VFIO_PCI_INTX=y",
+      "CONFIG_VFIO_PCI=m",
+      "CONFIG_VFIO_PLATFORM=m",
+      "CONFIG_VFIO_AMBA=m",
+      "CONFIG_VFIO_PLATFORM_CALXEDAXGMAC_RESET=m",
+      "CONFIG_VFIO_PLATFORM_AMDXGBE_RESET=m",
+      "CONFIG_VFIO_PLATFORM_BCMFLEXRM_RESET=m",
+      "CONFIG_VFIO_MDEV=m",
+      "CONFIG_VFIO_FSL_MC=m",
+      "CONFIG_IOMMU_IOVA=y",
+      "CONFIG_IOMMU_API=y",
+      "CONFIG_IOMMU_SUPPORT=y",
+      "CONFIG_IOMMU_IO_PGTABLE=y",
+      "CONFIG_IOMMU_IO_PGTABLE_LPAE=y",
+      "CONFIG_IOMMU_DEFAULT_DMA_STRICT=y",
+      "CONFIG_IOMMU_DMA=y",
+      "CONFIG_IOMMU_SVA_LIB=y",
+      "CONFIG_ARM_SMMU=y",
+      "CONFIG_ARM_SMMU_QCOM=y",
+      "CONFIG_ARM_SMMU_V3=y",
+      "CONFIG_ARM_SMMU_V3_SVA=y",
+      "CONFIG_ARM_GIC_V3=y",
+      "CONFIG_ARM_GIC_V3_ITS=y",
+      "CONFIG_ARM_GIC_V3_ITS_PCI=y",
+      "CONFIG_ARM_GIC_V3_ITS_FSL_MC=y",
+      "CONFIG_ARM_SMMU_V3_PMU=m"
+    ],
+    "IOMMU": {
+      "registeredDevices": [],
+      "groups": {}
+    },
+    "IORT": {
+      "checksumValid": true,
+      "revision": 0,
+      "nodeCount": 62,
+      "nodeTypes": {
+        "ITS_GROUP": 2,
+        "PCI_ROOT_COMPLEX": 1,
+        "NAMED_COMPONENT": 59
+      },
+      "smmuNodeCount": 0
+    },
+    "firmwareWarnings": [
+      "[    0.210952] ACPI: IORT: [Firmware Bug]: [map (____ptrval____)] conflicting mapping for input ID 0x7c00",
+      "[    0.210957] ACPI: IORT: [Firmware Bug]: applying workaround.",
+      "[    0.218374] ACPI: IORT: [Firmware Bug]: [map (____ptrval____)] conflicting mapping for input ID 0xbc00",
+      "[    0.218379] ACPI: IORT: [Firmware Bug]: applying workaround.",
+      "[    0.293933] ACPI: IORT: [Firmware Bug]: [map (____ptrval____)] conflicting mapping for input ID 0x7c00",
+      "[    0.293939] ACPI: IORT: [Firmware Bug]: applying workaround.",
+      "[    0.297070] ACPI: IORT: [Firmware Bug]: [map (____ptrval____)] conflicting mapping for input ID 0xbc00",
+      "[    0.297074] ACPI: IORT: [Firmware Bug]: applying workaround."
+    ],
+    "kernelPolicyIsNotHardwareProof": [
+      "[    0.227778] iommu: Default domain type: Translated ",
+      "[    0.227781] iommu: DMA domain TLB invalidation policy: strict mode "
+    ],
+    "acceleratorInternalSMMUIsNotHostSMMU": [
+      "[   18.026385] INFO: [Card0][mlu370_smmu_init][185][CPU 26]: pcie smmu cau cnt = 45",
+      "[   18.026389] INFO: [Card0][mlu370_smmu_init][223][CPU 26]: PCIE SMMU: to set all_cau as bypass mode except bar0",
+      "[   18.026397] INFO: [Card0][mlu370_smmu_init][241][CPU 26]: update and enable smmu..."
+    ],
+    "VFIOModules": {
+      "vfio": {
+        "command": [
+          "modinfo",
+          "-F",
+          "filename",
+          "vfio"
+        ],
+        "exitCode": 0,
+        "stdout": "/lib/modules/5.15.0-185-generic/kernel/drivers/vfio/vfio.ko\n",
+        "stderr": ""
+      },
+      "vfio_pci": {
+        "command": [
+          "modinfo",
+          "-F",
+          "filename",
+          "vfio_pci"
+        ],
+        "exitCode": 0,
+        "stdout": "/lib/modules/5.15.0-185-generic/kernel/drivers/vfio/pci/vfio-pci.ko\n",
+        "stderr": ""
+      },
+      "vfio_iommu_type1": {
+        "command": [
+          "modinfo",
+          "-F",
+          "filename",
+          "vfio_iommu_type1"
+        ],
+        "exitCode": 0,
+        "stdout": "/lib/modules/5.15.0-185-generic/kernel/drivers/vfio/vfio_iommu_type1.ko\n",
+        "stderr": ""
+      }
+    },
+    "VFIOParameters": {
+      "unsafeNoIOMMU": "N",
+      "unsafeInterrupts": "N",
+      "lockdown": "[none] integrity confidentiality"
+    }
+  },
+  "network": {
+    "activeHostUplink": {
+      "BDF": "0000:7d:00.0",
+      "interface": "enp125s0f0",
+      "speedMbps": 1000,
+      "address": "192.168.31.244",
+      "defaultGateway": "192.168.31.1"
+    },
+    "spareFunctionsHaveCarrier": false,
+    "currentVFsPerPF": 0,
+    "reportedMaximumVFsPerPF": 3,
+    "PFDevices": [
+      {
+        "BDF": "0000:7d:00.0",
+        "present": true,
+        "sysfsPath": "/sys/devices/pci0000:7c/0000:7c:00.0/0000:7d:00.0",
+        "vendor": "0x19e5",
+        "device": "0xa222",
+        "class": "0x020000",
+        "dma_mask_bits": "64",
+        "sriov_totalvfs": "3",
+        "sriov_numvfs": "0",
+        "sriov_vf_device": "a22f",
+        "reset_method": "flr pm bus",
+        "driver": "hns3",
+        "iommuGroup": null,
+        "groupMembers": [],
+        "resetAvailable": true,
+        "MSIVectors": 130,
+        "BARs": [
+          {
+            "index": 0,
+            "start": "0x121000000",
+            "end": "0x12100ffff",
+            "bytes": 65536,
+            "flags": "0x14220c"
+          },
+          {
+            "index": 2,
+            "start": "0x120000000",
+            "end": "0x1200fffff",
+            "bytes": 1048576,
+            "flags": "0x14220c"
+          }
+        ],
+        "networkInterfaces": [
+          {
+            "name": "enp125s0f0",
+            "operstate": "up",
+            "carrier": "1",
+            "driver": {
+              "command": [
+                "ethtool",
+                "-i",
+                "enp125s0f0"
+              ],
+              "exitCode": 0,
+              "stdout": "driver: hns3\nversion: 5.15.0-185-generic\nfirmware-version: 1.9.40.6\nexpansion-rom-version: \nbus-info: 0000:7d:00.0\nsupports-statistics: yes\nsupports-test: yes\nsupports-eeprom-access: no\nsupports-register-dump: yes\nsupports-priv-flags: yes\n",
+              "stderr": ""
+            }
+          }
+        ],
+        "PCIConfiguration": {
+          "command": [
+            "lspci",
+            "-Dvvnn",
+            "-s",
+            "0000:7d:00.0"
+          ],
+          "exitCode": 0,
+          "stdout": "0000:7d:00.0 Ethernet controller [0200]: Huawei Technologies Co., Ltd. HNS GE/10GE/25GE RDMA Network Controller [19e5:a222] (rev 21)\n\tSubsystem: Huawei Technologies Co., Ltd. HNS GE/10GE/25GE RDMA Network Controller [19e5:04cc]\n\tControl: I/O- Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx-\n\tStatus: Cap+ 66MHz- UDF- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-\n\tLatency: 0\n\tRegion 0: Memory at 121000000 (64-bit, prefetchable) [size=64K]\n\tRegion 2: Memory at 120000000 (64-bit, prefetchable) [size=1M]\n\tCapabilities: [40] Express (v2) Endpoint, MSI 00\n\t\tDevCap:\tMaxPayload 128 bytes, PhantFunc 0, Latency L0s <64ns, L1 <1us\n\t\t\tExtTag+ AttnBtn- AttnInd- PwrInd- RBE+ FLReset+ SlotPowerLimit 0.000W\n\t\tDevCtl:\tCorrErr- NonFatalErr- FatalErr- UnsupReq-\n\t\t\tRlxdOrd+ ExtTag+ PhantFunc- AuxPwr- NoSnoop- FLReset-\n\t\t\tMaxPayload 128 bytes, MaxReadReq 512 bytes\n\t\tDevSta:\tCorrErr- NonFatalErr- FatalErr- UnsupReq- AuxPwr- TransPend-\n\t\tLnkCap:\tPort #0, Speed 2.5GT/s, Width x1, ASPM not supported\n\t\t\tClockPM- Surprise- LLActRep- BwNot- ASPMOptComp+\n\t\tLnkCtl:\tASPM Disabled; RCB 64 bytes, Disabled- CommClk-\n\t\t\tExtSynch- ClockPM- AutWidDis- BWInt- AutBWInt-\n\t\tLnkSta:\tSpeed 2.5GT/s (ok), Width x1 (ok)\n\t\t\tTrErr- Train- SlotClk- DLActive- BWMgmt- ABWMgmt-\n\t\tDevCap2: Completion Timeout: Not Supported, TimeoutDis+ NROPrPrP- LTR-\n\t\t\t 10BitTagComp- 10BitTagReq- OBFF Not Supported, ExtFmt- EETLPPrefix-\n\t\t\t EmergencyPowerReduction Not Supported, EmergencyPowerReductionInit-\n\t\t\t FRS- TPHComp- ExtTPHComp-\n\t\t\t AtomicOpsCap: 32bit- 64bit- 128bitCAS-\n\t\tDevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis- LTR- OBFF Disabled,\n\t\t\t AtomicOpsCtl: ReqEn-\n\t\tLnkCap2: Supported Link Speeds: 2.5GT/s, Crosslink- Retimer- 2Retimers- DRS-\n\t\tLnkCtl2: Target Link Speed: 2.5GT/s, EnterCompliance- SpeedDis-\n\t\t\t Transmit Margin: Normal Operating Range, EnterModifiedCompliance- ComplianceSOS-\n\t\t\t Compliance De-emphasis: -6dB\n\t\tLnkSta2: Current De-emphasis Level: -6dB, EqualizationComplete- EqualizationPhase1-\n\t\t\t EqualizationPhase2- EqualizationPhase3- LinkEqualizationRequest-\n\t\t\t Retimer- 2Retimers- CrosslinkRes: unsupported\n\tCapabilities: [a0] MSI-X: Enable+ Count=131 Masked-\n\t\tVector table: BAR=0 offset=00000000\n\t\tPBA: BAR=0 offset=00008000\n\tCapabilities: [b0] Power Management version 3\n\t\tFlags: PMEClk- DSI- D1- D2- AuxCurrent=0mA PME(D0-,D1-,D2-,D3hot-,D3cold-)\n\t\tStatus: D0 NoSoftRst- PME-Enable- DSel=0 DScale=0 PME-\n\tCapabilities: [100 v1] Access Control Services\n\t\tACSCap:\tSrcValid- TransBlk- ReqRedir- CmpltRedir- UpstreamFwd- EgressCtrl- DirectTrans-\n\t\tACSCtl:\tSrcValid- TransBlk- ReqRedir- CmpltRedir- UpstreamFwd- EgressCtrl- DirectTrans-\n\tCapabilities: [200 v1] Single Root I/O Virtualization (SR-IOV)\n\t\tIOVCap:\tMigration-, Interrupt Message Number: 000\n\t\tIOVCtl:\tEnable- Migration- Interrupt- MSE- ARIHierarchy+\n\t\tIOVSta:\tMigration-\n\t\tInitial VFs: 3, Total VFs: 3, Number of VFs: 0, Function Dependency Link: 00\n\t\tVF offset: 8, stride: 1, Device ID: a22f\n\t\tSupported Page Size: 00000553, System Page Size: 00000001\n\t\tRegion 0: Memory at 0000000121010000 (64-bit, prefetchable)\n\t\tRegion 2: Memory at 0000000120100000 (64-bit, prefetchable)\n\t\tVF Migration: offset: 00000000, BIR: 0\n\tCapabilities: [300 v1] Transaction Processing Hints\n\t\tDevice specific mode supported\n\t\tNo steering table available\n\tCapabilities: [450 v1] Alternative Routing-ID Interpretation (ARI)\n\t\tARICap:\tMFVC- ACS-, Next Function: 1\n\t\tARICtl:\tMFVC- ACS-, Function Group: 0\n\tKernel driver in use: hns3\n\tKernel modules: hns3, hclge, hns_roce_hw_v2\n\n",
+          "stderr": ""
+        }
+      },
+      {
+        "BDF": "0000:7d:00.1",
+        "present": true,
+        "sysfsPath": "/sys/devices/pci0000:7c/0000:7c:00.0/0000:7d:00.1",
+        "vendor": "0x19e5",
+        "device": "0xa221",
+        "class": "0x020000",
+        "dma_mask_bits": "64",
+        "sriov_totalvfs": "3",
+        "sriov_numvfs": "0",
+        "sriov_vf_device": "a22e",
+        "reset_method": "flr pm",
+        "driver": "hns3",
+        "iommuGroup": null,
+        "groupMembers": [],
+        "resetAvailable": true,
+        "MSIVectors": 65,
+        "BARs": [
+          {
+            "index": 0,
+            "start": "0x121040000",
+            "end": "0x12104ffff",
+            "bytes": 65536,
+            "flags": "0x14220c"
+          },
+          {
+            "index": 2,
+            "start": "0x120400000",
+            "end": "0x1204fffff",
+            "bytes": 1048576,
+            "flags": "0x14220c"
+          }
+        ],
+        "networkInterfaces": [
+          {
+            "name": "enp125s0f1",
+            "operstate": "down",
+            "carrier": {
+              "error": "[Errno 22] Invalid argument"
+            },
+            "driver": {
+              "command": [
+                "ethtool",
+                "-i",
+                "enp125s0f1"
+              ],
+              "exitCode": 0,
+              "stdout": "driver: hns3\nversion: 5.15.0-185-generic\nfirmware-version: 1.9.40.6\nexpansion-rom-version: \nbus-info: 0000:7d:00.1\nsupports-statistics: yes\nsupports-test: yes\nsupports-eeprom-access: no\nsupports-register-dump: yes\nsupports-priv-flags: yes\n",
+              "stderr": ""
+            }
+          }
+        ],
+        "PCIConfiguration": {
+          "command": [
+            "lspci",
+            "-Dvvnn",
+            "-s",
+            "0000:7d:00.1"
+          ],
+          "exitCode": 0,
+          "stdout": "0000:7d:00.1 Ethernet controller [0200]: Huawei Technologies Co., Ltd. HNS GE/10GE/25GE Network Controller [19e5:a221] (rev 21)\n\tSubsystem: Huawei Technologies Co., Ltd. TM210 [19e5:04cc]\n\tControl: I/O- Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx-\n\tStatus: Cap+ 66MHz- UDF- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-\n\tLatency: 0\n\tRegion 0: Memory at 121040000 (64-bit, prefetchable) [size=64K]\n\tRegion 2: Memory at 120400000 (64-bit, prefetchable) [size=1M]\n\tCapabilities: [40] Express (v2) Endpoint, MSI 00\n\t\tDevCap:\tMaxPayload 128 bytes, PhantFunc 0, Latency L0s <64ns, L1 <1us\n\t\t\tExtTag+ AttnBtn- AttnInd- PwrInd- RBE+ FLReset+ SlotPowerLimit 0.000W\n\t\tDevCtl:\tCorrErr- NonFatalErr- FatalErr- UnsupReq-\n\t\t\tRlxdOrd+ ExtTag+ PhantFunc- AuxPwr- NoSnoop- FLReset-\n\t\t\tMaxPayload 128 bytes, MaxReadReq 512 bytes\n\t\tDevSta:\tCorrErr- NonFatalErr- FatalErr- UnsupReq- AuxPwr- TransPend-\n\t\tLnkCap:\tPort #0, Speed 2.5GT/s, Width x1, ASPM not supported\n\t\t\tClockPM- Surprise- LLActRep- BwNot- ASPMOptComp+\n\t\tLnkCtl:\tASPM Disabled; RCB 64 bytes, Disabled- CommClk-\n\t\t\tExtSynch- ClockPM- AutWidDis- BWInt- AutBWInt-\n\t\tLnkSta:\tSpeed 2.5GT/s (ok), Width x1 (ok)\n\t\t\tTrErr- Train- SlotClk- DLActive- BWMgmt- ABWMgmt-\n\t\tDevCap2: Completion Timeout: Not Supported, TimeoutDis+ NROPrPrP- LTR-\n\t\t\t 10BitTagComp- 10BitTagReq- OBFF Not Supported, ExtFmt- EETLPPrefix-\n\t\t\t EmergencyPowerReduction Not Supported, EmergencyPowerReductionInit-\n\t\t\t FRS- TPHComp- ExtTPHComp-\n\t\t\t AtomicOpsCap: 32bit- 64bit- 128bitCAS-\n\t\tDevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis- LTR- OBFF Disabled,\n\t\t\t AtomicOpsCtl: ReqEn-\n\t\tLnkSta2: Current De-emphasis Level: -6dB, EqualizationComplete- EqualizationPhase1-\n\t\t\t EqualizationPhase2- EqualizationPhase3- LinkEqualizationRequest-\n\t\t\t Retimer- 2Retimers- CrosslinkRes: unsupported\n\tCapabilities: [a0] MSI-X: Enable+ Count=131 Masked-\n\t\tVector table: BAR=0 offset=00000000\n\t\tPBA: BAR=0 offset=00008000\n\tCapabilities: [b0] Power Management version 3\n\t\tFlags: PMEClk- DSI- D1- D2- AuxCurrent=0mA PME(D0-,D1-,D2-,D3hot-,D3cold-)\n\t\tStatus: D0 NoSoftRst- PME-Enable- DSel=0 DScale=0 PME-\n\tCapabilities: [100 v1] Access Control Services\n\t\tACSCap:\tSrcValid- TransBlk- ReqRedir- CmpltRedir- UpstreamFwd- EgressCtrl- DirectTrans-\n\t\tACSCtl:\tSrcValid- TransBlk- ReqRedir- CmpltRedir- UpstreamFwd- EgressCtrl- DirectTrans-\n\tCapabilities: [200 v1] Single Root I/O Virtualization (SR-IOV)\n\t\tIOVCap:\tMigration-, Interrupt Message Number: 000\n\t\tIOVCtl:\tEnable- Migration- Interrupt- MSE- ARIHierarchy-\n\t\tIOVSta:\tMigration-\n\t\tInitial VFs: 3, Total VFs: 3, Number of VFs: 0, Function Dependency Link: 01\n\t\tVF offset: 10, stride: 1, Device ID: a22e\n\t\tSupported Page Size: 00000553, System Page Size: 00000001\n\t\tRegion 0: Memory at 0000000121050000 (64-bit, prefetchable)\n\t\tRegion 2: Memory at 0000000120500000 (64-bit, prefetchable)\n\t\tVF Migration: offset: 00000000, BIR: 0\n\tCapabilities: [300 v1] Transaction Processing Hints\n\t\tDevice specific mode supported\n\t\tNo steering table available\n\tCapabilities: [450 v1] Alternative Routing-ID Interpretation (ARI)\n\t\tARICap:\tMFVC- ACS-, Next Function: 2\n\t\tARICtl:\tMFVC- ACS-, Function Group: 0\n\tKernel driver in use: hns3\n\tKernel modules: hns3, hclge\n\n",
+          "stderr": ""
+        }
+      },
+      {
+        "BDF": "0000:7d:00.2",
+        "present": true,
+        "sysfsPath": "/sys/devices/pci0000:7c/0000:7c:00.0/0000:7d:00.2",
+        "vendor": "0x19e5",
+        "device": "0xa222",
+        "class": "0x020000",
+        "dma_mask_bits": "64",
+        "sriov_totalvfs": "3",
+        "sriov_numvfs": "0",
+        "sriov_vf_device": "a22f",
+        "reset_method": "flr pm",
+        "driver": "hns3",
+        "iommuGroup": null,
+        "groupMembers": [],
+        "resetAvailable": true,
+        "MSIVectors": 130,
+        "BARs": [
+          {
+            "index": 0,
+            "start": "0x121080000",
+            "end": "0x12108ffff",
+            "bytes": 65536,
+            "flags": "0x14220c"
+          },
+          {
+            "index": 2,
+            "start": "0x120800000",
+            "end": "0x1208fffff",
+            "bytes": 1048576,
+            "flags": "0x14220c"
+          }
+        ],
+        "networkInterfaces": [
+          {
+            "name": "enp125s0f2",
+            "operstate": "down",
+            "carrier": {
+              "error": "[Errno 22] Invalid argument"
+            },
+            "driver": {
+              "command": [
+                "ethtool",
+                "-i",
+                "enp125s0f2"
+              ],
+              "exitCode": 0,
+              "stdout": "driver: hns3\nversion: 5.15.0-185-generic\nfirmware-version: 1.9.40.6\nexpansion-rom-version: \nbus-info: 0000:7d:00.2\nsupports-statistics: yes\nsupports-test: yes\nsupports-eeprom-access: no\nsupports-register-dump: yes\nsupports-priv-flags: yes\n",
+              "stderr": ""
+            }
+          }
+        ],
+        "PCIConfiguration": {
+          "command": [
+            "lspci",
+            "-Dvvnn",
+            "-s",
+            "0000:7d:00.2"
+          ],
+          "exitCode": 0,
+          "stdout": "0000:7d:00.2 Ethernet controller [0200]: Huawei Technologies Co., Ltd. HNS GE/10GE/25GE RDMA Network Controller [19e5:a222] (rev 21)\n\tSubsystem: Huawei Technologies Co., Ltd. HNS GE/10GE/25GE RDMA Network Controller [19e5:04cc]\n\tControl: I/O- Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx-\n\tStatus: Cap+ 66MHz- UDF- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-\n\tLatency: 0\n\tRegion 0: Memory at 121080000 (64-bit, prefetchable) [size=64K]\n\tRegion 2: Memory at 120800000 (64-bit, prefetchable) [size=1M]\n\tCapabilities: [40] Express (v2) Endpoint, MSI 00\n\t\tDevCap:\tMaxPayload 128 bytes, PhantFunc 0, Latency L0s <64ns, L1 <1us\n\t\t\tExtTag+ AttnBtn- AttnInd- PwrInd- RBE+ FLReset+ SlotPowerLimit 0.000W\n\t\tDevCtl:\tCorrErr- NonFatalErr- FatalErr- UnsupReq-\n\t\t\tRlxdOrd+ ExtTag+ PhantFunc- AuxPwr- NoSnoop- FLReset-\n\t\t\tMaxPayload 128 bytes, MaxReadReq 512 bytes\n\t\tDevSta:\tCorrErr- NonFatalErr- FatalErr- UnsupReq- AuxPwr- TransPend-\n\t\tLnkCap:\tPort #0, Speed 2.5GT/s, Width x1, ASPM not supported\n\t\t\tClockPM- Surprise- LLActRep- BwNot- ASPMOptComp+\n\t\tLnkCtl:\tASPM Disabled; RCB 64 bytes, Disabled- CommClk-\n\t\t\tExtSynch- ClockPM- AutWidDis- BWInt- AutBWInt-\n\t\tLnkSta:\tSpeed 2.5GT/s (ok), Width x1 (ok)\n\t\t\tTrErr- Train- SlotClk- DLActive- BWMgmt- ABWMgmt-\n\t\tDevCap2: Completion Timeout: Not Supported, TimeoutDis+ NROPrPrP- LTR-\n\t\t\t 10BitTagComp- 10BitTagReq- OBFF Not Supported, ExtFmt- EETLPPrefix-\n\t\t\t EmergencyPowerReduction Not Supported, EmergencyPowerReductionInit-\n\t\t\t FRS- TPHComp- ExtTPHComp-\n\t\t\t AtomicOpsCap: 32bit- 64bit- 128bitCAS-\n\t\tDevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis- LTR- OBFF Disabled,\n\t\t\t AtomicOpsCtl: ReqEn-\n\t\tLnkSta2: Current De-emphasis Level: -6dB, EqualizationComplete- EqualizationPhase1-\n\t\t\t EqualizationPhase2- EqualizationPhase3- LinkEqualizationRequest-\n\t\t\t Retimer- 2Retimers- CrosslinkRes: unsupported\n\tCapabilities: [a0] MSI-X: Enable+ Count=131 Masked-\n\t\tVector table: BAR=0 offset=00000000\n\t\tPBA: BAR=0 offset=00008000\n\tCapabilities: [b0] Power Management version 3\n\t\tFlags: PMEClk- DSI- D1- D2- AuxCurrent=0mA PME(D0-,D1-,D2-,D3hot-,D3cold-)\n\t\tStatus: D0 NoSoftRst- PME-Enable- DSel=0 DScale=0 PME-\n\tCapabilities: [100 v1] Access Control Services\n\t\tACSCap:\tSrcValid- TransBlk- ReqRedir- CmpltRedir- UpstreamFwd- EgressCtrl- DirectTrans-\n\t\tACSCtl:\tSrcValid- TransBlk- ReqRedir- CmpltRedir- UpstreamFwd- EgressCtrl- DirectTrans-\n\tCapabilities: [200 v1] Single Root I/O Virtualization (SR-IOV)\n\t\tIOVCap:\tMigration-, Interrupt Message Number: 000\n\t\tIOVCtl:\tEnable- Migration- Interrupt- MSE- ARIHierarchy-\n\t\tIOVSta:\tMigration-\n\t\tInitial VFs: 3, Total VFs: 3, Number of VFs: 0, Function Dependency Link: 02\n\t\tVF offset: 12, stride: 1, Device ID: a22f\n\t\tSupported Page Size: 00000553, System Page Size: 00000001\n\t\tRegion 0: Memory at 0000000121090000 (64-bit, prefetchable)\n\t\tRegion 2: Memory at 0000000120900000 (64-bit, prefetchable)\n\t\tVF Migration: offset: 00000000, BIR: 0\n\tCapabilities: [300 v1] Transaction Processing Hints\n\t\tDevice specific mode supported\n\t\tNo steering table available\n\tCapabilities: [450 v1] Alternative Routing-ID Interpretation (ARI)\n\t\tARICap:\tMFVC- ACS-, Next Function: 3\n\t\tARICtl:\tMFVC- ACS-, Function Group: 0\n\tKernel driver in use: hns3\n\tKernel modules: hns3, hclge, hns_roce_hw_v2\n\n",
+          "stderr": ""
+        }
+      },
+      {
+        "BDF": "0000:7d:00.3",
+        "present": true,
+        "sysfsPath": "/sys/devices/pci0000:7c/0000:7c:00.0/0000:7d:00.3",
+        "vendor": "0x19e5",
+        "device": "0xa221",
+        "class": "0x020000",
+        "dma_mask_bits": "64",
+        "sriov_totalvfs": "3",
+        "sriov_numvfs": "0",
+        "sriov_vf_device": "a22e",
+        "reset_method": "flr pm",
+        "driver": "hns3",
+        "iommuGroup": null,
+        "groupMembers": [],
+        "resetAvailable": true,
+        "MSIVectors": 65,
+        "BARs": [
+          {
+            "index": 0,
+            "start": "0x1210c0000",
+            "end": "0x1210cffff",
+            "bytes": 65536,
+            "flags": "0x14220c"
+          },
+          {
+            "index": 2,
+            "start": "0x120c00000",
+            "end": "0x120cfffff",
+            "bytes": 1048576,
+            "flags": "0x14220c"
+          }
+        ],
+        "networkInterfaces": [
+          {
+            "name": "enp125s0f3",
+            "operstate": "down",
+            "carrier": {
+              "error": "[Errno 22] Invalid argument"
+            },
+            "driver": {
+              "command": [
+                "ethtool",
+                "-i",
+                "enp125s0f3"
+              ],
+              "exitCode": 0,
+              "stdout": "driver: hns3\nversion: 5.15.0-185-generic\nfirmware-version: 1.9.40.6\nexpansion-rom-version: \nbus-info: 0000:7d:00.3\nsupports-statistics: yes\nsupports-test: yes\nsupports-eeprom-access: no\nsupports-register-dump: yes\nsupports-priv-flags: yes\n",
+              "stderr": ""
+            }
+          }
+        ],
+        "PCIConfiguration": {
+          "command": [
+            "lspci",
+            "-Dvvnn",
+            "-s",
+            "0000:7d:00.3"
+          ],
+          "exitCode": 0,
+          "stdout": "0000:7d:00.3 Ethernet controller [0200]: Huawei Technologies Co., Ltd. HNS GE/10GE/25GE Network Controller [19e5:a221] (rev 21)\n\tSubsystem: Huawei Technologies Co., Ltd. TM210 [19e5:04cc]\n\tControl: I/O- Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx-\n\tStatus: Cap+ 66MHz- UDF- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-\n\tLatency: 0\n\tRegion 0: Memory at 1210c0000 (64-bit, prefetchable) [size=64K]\n\tRegion 2: Memory at 120c00000 (64-bit, prefetchable) [size=1M]\n\tCapabilities: [40] Express (v2) Endpoint, MSI 00\n\t\tDevCap:\tMaxPayload 128 bytes, PhantFunc 0, Latency L0s <64ns, L1 <1us\n\t\t\tExtTag+ AttnBtn- AttnInd- PwrInd- RBE+ FLReset+ SlotPowerLimit 0.000W\n\t\tDevCtl:\tCorrErr- NonFatalErr- FatalErr- UnsupReq-\n\t\t\tRlxdOrd+ ExtTag+ PhantFunc- AuxPwr- NoSnoop- FLReset-\n\t\t\tMaxPayload 128 bytes, MaxReadReq 512 bytes\n\t\tDevSta:\tCorrErr- NonFatalErr- FatalErr- UnsupReq- AuxPwr- TransPend-\n\t\tLnkCap:\tPort #0, Speed 2.5GT/s, Width x1, ASPM not supported\n\t\t\tClockPM- Surprise- LLActRep- BwNot- ASPMOptComp+\n\t\tLnkCtl:\tASPM Disabled; RCB 64 bytes, Disabled- CommClk-\n\t\t\tExtSynch- ClockPM- AutWidDis- BWInt- AutBWInt-\n\t\tLnkSta:\tSpeed 2.5GT/s (ok), Width x1 (ok)\n\t\t\tTrErr- Train- SlotClk- DLActive- BWMgmt- ABWMgmt-\n\t\tDevCap2: Completion Timeout: Not Supported, TimeoutDis+ NROPrPrP- LTR-\n\t\t\t 10BitTagComp- 10BitTagReq- OBFF Not Supported, ExtFmt- EETLPPrefix-\n\t\t\t EmergencyPowerReduction Not Supported, EmergencyPowerReductionInit-\n\t\t\t FRS- TPHComp- ExtTPHComp-\n\t\t\t AtomicOpsCap: 32bit- 64bit- 128bitCAS-\n\t\tDevCtl2: Completion Timeout: 50us to 50ms, TimeoutDis- LTR- OBFF Disabled,\n\t\t\t AtomicOpsCtl: ReqEn-\n\t\tLnkSta2: Current De-emphasis Level: -6dB, EqualizationComplete- EqualizationPhase1-\n\t\t\t EqualizationPhase2- EqualizationPhase3- LinkEqualizationRequest-\n\t\t\t Retimer- 2Retimers- CrosslinkRes: unsupported\n\tCapabilities: [a0] MSI-X: Enable+ Count=131 Masked-\n\t\tVector table: BAR=0 offset=00000000\n\t\tPBA: BAR=0 offset=00008000\n\tCapabilities: [b0] Power Management version 3\n\t\tFlags: PMEClk- DSI- D1- D2- AuxCurrent=0mA PME(D0-,D1-,D2-,D3hot-,D3cold-)\n\t\tStatus: D0 NoSoftRst- PME-Enable- DSel=0 DScale=0 PME-\n\tCapabilities: [100 v1] Access Control Services\n\t\tACSCap:\tSrcValid- TransBlk- ReqRedir- CmpltRedir- UpstreamFwd- EgressCtrl- DirectTrans-\n\t\tACSCtl:\tSrcValid- TransBlk- ReqRedir- CmpltRedir- UpstreamFwd- EgressCtrl- DirectTrans-\n\tCapabilities: [200 v1] Single Root I/O Virtualization (SR-IOV)\n\t\tIOVCap:\tMigration-, Interrupt Message Number: 000\n\t\tIOVCtl:\tEnable- Migration- Interrupt- MSE- ARIHierarchy-\n\t\tIOVSta:\tMigration-\n\t\tInitial VFs: 3, Total VFs: 3, Number of VFs: 0, Function Dependency Link: 03\n\t\tVF offset: 14, stride: 1, Device ID: a22e\n\t\tSupported Page Size: 00000553, System Page Size: 00000001\n\t\tRegion 0: Memory at 00000001210d0000 (64-bit, prefetchable)\n\t\tRegion 2: Memory at 0000000120d00000 (64-bit, prefetchable)\n\t\tVF Migration: offset: 00000000, BIR: 0\n\tCapabilities: [300 v1] Transaction Processing Hints\n\t\tDevice specific mode supported\n\t\tNo steering table available\n\tCapabilities: [450 v1] Alternative Routing-ID Interpretation (ARI)\n\t\tARICap:\tMFVC- ACS-, Next Function: 0\n\t\tARICtl:\tMFVC- ACS-, Function Group: 0\n\tKernel driver in use: hns3\n\tKernel modules: hns3, hclge\n\n",
+          "stderr": ""
+        }
+      }
+    ],
+    "ACSAssessment": {
+      "status": "Not a confirmed blocker; inspect post-enable real IOMMU groups",
+      "observed": "All four functions have an ACS capability with controls/capabilities shown as disabled or not controllable; the upstream port also exposes ACS capabilities.",
+      "kernelInterpretation": "Linux v5.15 pci_acs_flags_enabled masks non-controllable capabilities before comparing enabled bits. An all-negative lspci display alone does not prove failed isolation.",
+      "hostKernelQuirkParityFullyAudited": false,
+      "groupViability": "Every device in a VFIO group must be detached from ordinary host drivers or otherwise permitted by the VFIO group rules. Do not assume one physical port is one group."
+    }
+  },
+  "VMs": [
+    {
+      "backend": "corex",
+      "pid": 1275747,
+      "memoryMiB": 16384,
+      "devicePassthrough": false,
+      "KVM": {
+        "enabled": true,
+        "present": true
+      },
+      "PCI": [
+        {
+          "bus": 0,
+          "devices": [
+            {
+              "irq_pin": 0,
+              "bus": 0,
+              "qdev_id": "",
+              "slot": 0,
+              "class_info": {
+                "class": 1536,
+                "desc": "Host bridge"
+              },
+              "id": {
+                "device": 8,
+                "subsystem-vendor": 6900,
+                "vendor": 6966,
+                "subsystem": 4352
+              },
+              "function": 0,
+              "regions": []
+            }
+          ]
+        }
+      ],
+      "machine": {
+        "gic-version": "3",
+        "its": true,
+        "highmem": true,
+        "iommu": "none"
+      },
+      "memlock": [
+        "Max locked memory         25241710592          25241710592          bytes"
+      ],
+      "guest": {
+        "kernel": "5.15.0-203-generic",
+        "config": [
+          "CONFIG_PCI_MSI=y",
+          "CONFIG_PCI_MSI_IRQ_DOMAIN=y",
+          "CONFIG_HNS3=m",
+          "CONFIG_HNS3_HCLGE=m",
+          "CONFIG_HNS3_DCB=y",
+          "CONFIG_HNS3_HCLGEVF=m",
+          "CONFIG_HNS3_ENET=m",
+          "CONFIG_ARM_GIC_V3_ITS=y",
+          "CONFIG_ARM_GIC_V3_ITS_PCI=y",
+          "CONFIG_ARM_GIC_V3_ITS_FSL_MC=y"
+        ],
+        "hnae3": {
+          "exitCode": 1,
+          "file": "",
+          "error": "modinfo: ERROR: Module hnae3 not found."
+        },
+        "hns3": {
+          "exitCode": 1,
+          "file": "",
+          "error": "modinfo: ERROR: Module hns3 not found."
+        },
+        "hclge": {
+          "exitCode": 1,
+          "file": "",
+          "error": "modinfo: ERROR: Module hclge not found."
+        },
+        "hclgevf": {
+          "exitCode": 1,
+          "file": "",
+          "error": "modinfo: ERROR: Module hclgevf not found."
+        },
+        "HNS3DryRun": {
+          "exitCode": 1,
+          "stdout": "",
+          "stderr": "modprobe: FATAL: Module hns3 not found in directory /lib/modules/5.15.0-203-generic\n"
+        },
+        "kernelModulePackages": "linux-modules-5.15.0-203-generic install ok installed 5.15.0-203.213\nlinux-modules-extra-5.15.0-203-generic unknown ok not-installed",
+        "MADTEntryTypes": {
+          "12": 1,
+          "11": 8,
+          "14": 1,
+          "15": 1
+        }
+      }
+    },
+    {
+      "backend": "mlu",
+      "pid": 1275792,
+      "memoryMiB": 16384,
+      "devicePassthrough": false,
+      "KVM": {
+        "enabled": true,
+        "present": true
+      },
+      "PCI": [
+        {
+          "bus": 0,
+          "devices": [
+            {
+              "irq_pin": 0,
+              "bus": 0,
+              "qdev_id": "",
+              "slot": 0,
+              "class_info": {
+                "class": 1536,
+                "desc": "Host bridge"
+              },
+              "id": {
+                "device": 8,
+                "subsystem-vendor": 6900,
+                "vendor": 6966,
+                "subsystem": 4352
+              },
+              "function": 0,
+              "regions": []
+            }
+          ]
+        }
+      ],
+      "machine": {
+        "gic-version": "3",
+        "its": true,
+        "highmem": true,
+        "iommu": "none"
+      },
+      "memlock": [
+        "Max locked memory         25241710592          25241710592          bytes"
+      ],
+      "guest": {
+        "kernel": "5.15.0-203-generic",
+        "config": [
+          "CONFIG_PCI_MSI=y",
+          "CONFIG_PCI_MSI_IRQ_DOMAIN=y",
+          "CONFIG_HNS3=m",
+          "CONFIG_HNS3_HCLGE=m",
+          "CONFIG_HNS3_DCB=y",
+          "CONFIG_HNS3_HCLGEVF=m",
+          "CONFIG_HNS3_ENET=m",
+          "CONFIG_ARM_GIC_V3_ITS=y",
+          "CONFIG_ARM_GIC_V3_ITS_PCI=y",
+          "CONFIG_ARM_GIC_V3_ITS_FSL_MC=y"
+        ],
+        "hnae3": {
+          "exitCode": 1,
+          "file": "",
+          "error": "modinfo: ERROR: Module hnae3 not found."
+        },
+        "hns3": {
+          "exitCode": 1,
+          "file": "",
+          "error": "modinfo: ERROR: Module hns3 not found."
+        },
+        "hclge": {
+          "exitCode": 1,
+          "file": "",
+          "error": "modinfo: ERROR: Module hclge not found."
+        },
+        "hclgevf": {
+          "exitCode": 1,
+          "file": "",
+          "error": "modinfo: ERROR: Module hclgevf not found."
+        },
+        "HNS3DryRun": {
+          "exitCode": 1,
+          "stdout": "",
+          "stderr": "modprobe: FATAL: Module hns3 not found in directory /lib/modules/5.15.0-203-generic\n"
+        },
+        "kernelModulePackages": "linux-modules-5.15.0-203-generic install ok installed 5.15.0-203.213\nlinux-modules-extra-5.15.0-203-generic unknown ok not-installed",
+        "MADTEntryTypes": {
+          "12": 1,
+          "11": 8,
+          "14": 1,
+          "15": 1
+        }
+      }
+    }
+  ],
+  "guestRemediation": {
+    "currentKernel": "5.15.0-203-generic",
+    "package": "linux-modules-extra-5.15.0-203-generic",
+    "version": "5.15.0-203.213",
+    "architecture": "arm64",
+    "repositoryFilename": "pool/main/l/linux/linux-modules-extra-5.15.0-203-generic_5.15.0-203.213_arm64.deb",
+    "repositoryBytes": 66336604,
+    "repositorySHA256": "b251523320fb2fabdfebb6c9054f851a43ee5fb7afb339f351e5cc6fb5f5e12f",
+    "requiredModules": [
+      "hnae3",
+      "hns3",
+      "hclge for PF",
+      "hclgevf for VF"
+    ],
+    "installedDuringThisAudit": false
+  },
+  "accelerators": {
+    "CoreX": {
+      "BDF": "0000:81:00.0",
+      "resetMethods": "bus",
+      "PF_BAR0Bytes": 34359738368,
+      "physicalDriver": "iluvatar"
+    },
+    "MLU": {
+      "BDF": "0000:84:00.0",
+      "resetMethods": "flr bus",
+      "PFMemoryBARBytes": 805306368,
+      "reportedMaximumVFs": 8,
+      "configuredVFs": 0,
+      "VFDriverCompatibilityValidated": false
+    },
+    "limitations": "SMMU is shared as a host prerequisite, but successful NIC assignment does not validate accelerator reset, vendor driver initialization, Docker access or numerical compute."
+  },
+  "verifiedSupportingConditions": [
+    "Host kernel builds ARM_SMMU, ARM_SMMU_V3, VFIO_PCI, VFIO_IOMMU_TYPE1 and PCI_IOV",
+    "QEMU 6.2 recognizes vfio-pci",
+    "Both VMs run with KVM enabled",
+    "Both VMs expose GICv3 and one ITS node",
+    "Both VM processes have 25241710592 bytes of locked-memory allowance for 16 GiB guest RAM",
+    "Both VM machines have highmem enabled"
+  ],
+  "separateHostAndGuestIOMMU": "Host firmware SMMU provides assignment isolation. The guest machine iommu=none is not itself proof that host assignment is impossible; emulated guest SMMU is a separate feature.",
+  "validationSequence": [
+    "Verify matching guest HNS kernel modules are available and modprobe dry-run resolves the PF/VF driver closure",
+    "Schedule an orderly host restart and enable Support Smmu in the matching BIOS; SRIOV is additionally needed for the VF route",
+    "Re-run the read-only collector; require firmware SMMU nodes, registered IOMMU and target PCI device group membership",
+    "Choose an unused cabled PF with a viable isolated group, or create and inspect one VF; keep host management connectivity available",
+    "Bind only the selected device to vfio-pci and grant its group device to the VM launcher user; configure installation-specific BDF plus vfio-pci assignment",
+    "Cold start one VM, verify guest lspci and physical driver, test DHCP/addressing and bidirectional traffic",
+    "Test DMA/interrupt operation and repeated guest shutdown/start/driver recovery; then extend to the other VM"
+  ],
+  "migration": "Destination firmware, IOMMU groups, PF/VF BDF identifiers and uplink addressing are host installation configuration, not properties carried by a qcow2 disk.",
+  "auditSideEffects": {
+    "PCIRebinding": false,
+    "VFEnablement": false,
+    "DeviceReset": false,
+    "HostRestart": false,
+    "NetworkChanges": false,
+    "GuestPackageInstallation": false,
+    "DockerImageChanges": false
+  },
+  "evidence": {
+    "privilegedHostSnapshot": "dist/vm-servers/passthrough-audit/host-root.json",
+    "VMReadiness": "dist/vm-servers/passthrough-audit/vm-readiness.json",
+    "collector": "deploy/vm-lab/audit_passthrough.py",
+    "parserTestsPassed": 2
+  },
+  "sources": [
+    {
+      "title": "Kunpeng QEMU-KVM BIOS configuration",
+      "url": "https://www.hikunpeng.com/document/detail/zh/kunpengcpfs/ecosystemEnable/QEMU-KVM/kunpengqemukvm_03_0004.html"
+    },
+    {
+      "title": "Kunpeng vKAE feature guide (SMMU Work Around and VF NIC example; openEuler scenario)",
+      "url": "https://www.hikunpeng.com/document/detail/zh/boostvirt/virtioacc/hardwareaccelerator/docs/zh/vkae_feature_guide.md"
+    },
+    {
+      "title": "Linux 5.15 VFIO group ownership",
+      "url": "https://www.kernel.org/doc/html/v5.15/driver-api/vfio.html"
+    },
+    {
+      "title": "Linux 5.15 PCI ACS interpretation",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v5.15/drivers/pci/pci.c"
+    },
+    {
+      "title": "Linux 5.15 IORT mapping boundary workaround",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v5.15/drivers/acpi/arm64/iort.c"
+    },
+    {
+      "title": "QEMU 6.2 virt platform and high MMIO window",
+      "url": "https://raw.githubusercontent.com/qemu/qemu/v6.2.0/hw/arm/virt.c"
+    },
+    {
+      "title": "Linux PCI SR-IOV guide",
+      "url": "https://docs.kernel.org/PCI/pci-iov-howto.html"
+    }
+  ]
+}

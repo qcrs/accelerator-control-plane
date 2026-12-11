@@ -1,5 +1,7 @@
 # V3 双端演示操作手册
 
+> 此页为 V3 历史验收记录。当前 KVM、四页客户端、只读 Server、日志选项和自动清理以 [V4 现场手册](docs/V4_RUNTIME_GUIDE.zh-CN.md) 为准。旧的“两个窗口打开同一工作台”和五页布局已被替换。
+
 本轮环境为 ARM64 主机 `server310p`，同一台机器上的独立无卡 Client Docker/Pod，通过 TCP 使用 CoreX MR-V100 与 MLU370-S4。多个终端模拟客户端和持卡端；拓扑明确为 **Same-host isolated TCP**。控制面沿用现有 K3s Controller，未部署第二套 Controller/Agent。真实跨物理主机与 Device Plugin LocalOnly 不在本轮已验证范围。
 
 以下命令从仓库根目录执行，配置和数据使用相对目录。`bin/demo/config.v3.json` 是本轮配置；`bin/demo/config.local.json` 在交付时指向同一套配置。换机器时重新 `configure`，不要重放记录中的 PID、Node UID 或原主机路径。镜像版本与实际结果以 `DEMO_VALIDATION_SUMMARY.json` 和交付清单为准。

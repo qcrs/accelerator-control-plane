@@ -1,0 +1,240 @@
+{
+  "runs": [
+    {
+      "runId": "source-578c8fcc22cb440498384b1c5058a040-corex",
+      "backend": "corex",
+      "mode": "managed",
+      "result": "PASS",
+      "verification": "PASS",
+      "computation": {
+        "size": 64,
+        "batches": 1,
+        "profile": "smoke",
+        "seed": 42
+      },
+      "checkedElements": 24580,
+      "mismatch": 0,
+      "image": "corex-demo-workloads:vm-compiled-e908d1f1f96e27a7280ba015baa631fb32a1265f9358337d43691f203867c9a3",
+      "dockerImageID": "sha256:42dda0c9641f46b3d01d4759182d474d9e9b516bf57b340f329eda25a0645c42",
+      "containerdImageID": "sha256:72221682cc40b3c450f7fbc386f6e3b9931c12074db76511b48cb54a92a1f3e5",
+      "imageAction": "Built",
+      "containerdAction": "Imported",
+      "parentImage": "corex-demo-workloads:demo-v3-20261209-final",
+      "applicationSha256": "182b892ee2e8961e50fdcaec03effb8d3e35ca96f831cb8aca21e3d51b4ab282",
+      "compiledSha256": "182b892ee2e8961e50fdcaec03effb8d3e35ca96f831cb8aca21e3d51b4ab282",
+      "physicalClientDevices": [],
+      "nativeSdkPresent": false,
+      "nativeProbeExitCode": 127,
+      "targetPlanAt": "2026-12-10T09:10:19.399830+00:00",
+      "compilerStartedAt": null,
+      "compilerExitCode": 0,
+      "sourceEvidence": "/home/ubuntu/accelerator-platform-local/archives/legacy-build-evidence/workload-build-20261210T091019.404973Z/corex",
+      "resultDirectory": "/home/ubuntu/accelerator-platform-local/archives/source-578c8fcc22cb440498384b1c5058a040-corex",
+      "workloadUID": "48ce3e6d-e6db-4106-9ad0-8e9d3dfc9635",
+      "leasePhase": "Released",
+      "ownClaimsAfter": [],
+      "cleanup": {
+        "state": "INFO",
+        "action": "only owned run resources removed; exported evidence retained",
+        "runId": "source-578c8fcc22cb440498384b1c5058a040-corex"
+      },
+      "originalResultDirectory": "/home/ubuntu/accelerator-platform-local/source/results/source-578c8fcc22cb440498384b1c5058a040-corex"
+    },
+    {
+      "runId": "source-69fe1770858542eba23fd04bbd80bd09-mlu",
+      "backend": "mlu",
+      "mode": "managed",
+      "result": "PASS",
+      "verification": "PASS",
+      "computation": {
+        "size": 64,
+        "batches": 1,
+        "profile": "smoke",
+        "seed": 42
+      },
+      "checkedElements": 24580,
+      "mismatch": 0,
+      "image": "mlu-demo-workloads:vm-compiled-7c9b927e33a9bf10d5242478526ce12150ecfb1911c58fcf11ee413be7045c3c",
+      "dockerImageID": "sha256:615b7c16ce3080f599a0b4c15fb38c99296bd937e22043add6fd6c0a6bf9b1ed",
+      "containerdImageID": "sha256:69047f329bb86503cf4a695efea5589332c968cfe1d87b8d763d703bf8d6f3f2",
+      "imageAction": "Built",
+      "containerdAction": "Imported",
+      "parentImage": "mlu-demo-workloads:demo-v3-20261209-final",
+      "applicationSha256": "3dfb9545b847a5a7ac141b0f01bfded4c5e75fb402c0e20410e3712cbe68467f",
+      "compiledSha256": "3dfb9545b847a5a7ac141b0f01bfded4c5e75fb402c0e20410e3712cbe68467f",
+      "physicalClientDevices": [],
+      "nativeSdkPresent": false,
+      "nativeProbeExitCode": 127,
+      "targetPlanAt": "2026-12-10T09:10:19.414307+00:00",
+      "compilerStartedAt": null,
+      "compilerExitCode": 0,
+      "sourceEvidence": "/home/ubuntu/accelerator-platform-local/archives/legacy-build-evidence/workload-build-20261210T091019.418419Z/mlu",
+      "resultDirectory": "/home/ubuntu/accelerator-platform-local/archives/source-69fe1770858542eba23fd04bbd80bd09-mlu",
+      "workloadUID": "f554813b-f470-4f0c-9b20-f130ae50ed77",
+      "leasePhase": "Released",
+      "ownClaimsAfter": [],
+      "cleanup": {
+        "state": "INFO",
+        "action": "only owned run resources removed; exported evidence retained",
+        "runId": "source-69fe1770858542eba23fd04bbd80bd09-mlu"
+      },
+      "originalResultDirectory": "/home/ubuntu/accelerator-platform-local/source/results/source-69fe1770858542eba23fd04bbd80bd09-mlu"
+    },
+    {
+      "runId": "source-dd71ecb767ef4fdb8320970baff9771f-corex",
+      "backend": "corex",
+      "mode": "managed",
+      "result": "PASS",
+      "verification": "PASS",
+      "computation": {
+        "size": 64,
+        "batches": 1,
+        "profile": "smoke",
+        "seed": 42
+      },
+      "checkedElements": 24580,
+      "mismatch": 0,
+      "image": "corex-demo-workloads:vm-compiled-114defbc85a1b811b5d16c46cc05682126ed95fd0de9b1ac24f21d7c68b50944",
+      "dockerImageID": "sha256:2f6bf94b30f833dd67c7b31628daf389b04f329bfdd5d8487495e4963d651cb3",
+      "containerdImageID": "sha256:50777f353bcfbebe423f81c0b5a391d626fa2e1549ab25f6eedf841706d33fea",
+      "imageAction": "Reused",
+      "containerdAction": "Reused",
+      "parentImage": "corex-demo-workloads:demo-v3-20261209-final",
+      "applicationSha256": "ea39e17ce5244b3a50e3dcb488198089e46c87ec6661eb961b61afc66ad97b4d",
+      "compiledSha256": "ea39e17ce5244b3a50e3dcb488198089e46c87ec6661eb961b61afc66ad97b4d",
+      "physicalClientDevices": [],
+      "nativeSdkPresent": false,
+      "nativeProbeExitCode": 127,
+      "targetPlanAt": "2026-12-10T09:11:55.652254+00:00",
+      "compilerStartedAt": null,
+      "compilerExitCode": 0,
+      "sourceEvidence": "/home/ubuntu/accelerator-platform-local/archives/legacy-build-evidence/workload-build-20261210T091155.657381Z/corex",
+      "resultDirectory": "/home/ubuntu/accelerator-platform-local/archives/source-dd71ecb767ef4fdb8320970baff9771f-corex",
+      "workloadUID": "ee99d53f-4237-4a86-84b8-d4dc7aadeb62",
+      "leasePhase": "Released",
+      "ownClaimsAfter": [],
+      "cleanup": {
+        "state": "INFO",
+        "action": "only owned run resources removed; exported evidence retained",
+        "runId": "source-dd71ecb767ef4fdb8320970baff9771f-corex"
+      },
+      "originalResultDirectory": "/home/ubuntu/accelerator-platform-local/source/results/source-dd71ecb767ef4fdb8320970baff9771f-corex"
+    },
+    {
+      "runId": "source-b60dbc869f1f4f86b78cc14e2cb7cfe7-mlu",
+      "backend": "mlu",
+      "mode": "standalone",
+      "result": "PASS",
+      "verification": "PASS",
+      "computation": {
+        "size": 64,
+        "batches": 1,
+        "profile": "smoke",
+        "seed": 42
+      },
+      "checkedElements": 24580,
+      "mismatch": 0,
+      "image": "mlu-demo-workloads:vm-compiled-050faaa8c0f750fea599373eeb9b2d540f7fed2aabf439f9a65de21fd1424692",
+      "dockerImageID": "sha256:179e50df2f8cb582ae24b3d040494623c39f473e2788dd089c3ba9be24580acf",
+      "containerdImageID": null,
+      "imageAction": "Built",
+      "containerdAction": "N/A (Standalone uses Docker)",
+      "parentImage": "mlu-demo-workloads:demo-v3-20261209-final",
+      "applicationSha256": "15a3e87894200c1123b9ceb316bbeb6189c147ac7e6e31a0fba41baf7aeb2c26",
+      "compiledSha256": "15a3e87894200c1123b9ceb316bbeb6189c147ac7e6e31a0fba41baf7aeb2c26",
+      "physicalClientDevices": [],
+      "nativeSdkPresent": false,
+      "nativeProbeExitCode": 127,
+      "targetPlanAt": "2026-12-10T09:17:15.282174+00:00",
+      "compilerStartedAt": "2026-12-10T09:17:15.779355+00:00",
+      "compilerExitCode": 0,
+      "sourceEvidence": "/home/ubuntu/accelerator-platform-local/archives/legacy-build-evidence/workload-build-20261210T091715.286426Z/mlu",
+      "resultDirectory": "/home/ubuntu/accelerator-platform-local/archives/source-b60dbc869f1f4f86b78cc14e2cb7cfe7-mlu",
+      "cleanup": {
+        "state": "INFO",
+        "action": "only owned run resources removed; exported evidence retained",
+        "runId": "source-b60dbc869f1f4f86b78cc14e2cb7cfe7-mlu"
+      },
+      "originalResultDirectory": "/home/ubuntu/accelerator-platform-local/source/results/source-b60dbc869f1f4f86b78cc14e2cb7cfe7-mlu"
+    }
+  ],
+  "finalObservation": {
+    "corex": {
+      "schemaVersion": 1,
+      "driver": "corex-remote",
+      "healthy": true,
+      "capacity": 1,
+      "activeSessions": 0,
+      "cleanupErrors": 0
+    },
+    "mlu": {
+      "schemaVersion": 1,
+      "driver": "mlu-remote",
+      "healthy": true,
+      "capacity": 1,
+      "activeSessions": 0,
+      "cleanupErrors": 0
+    }
+  },
+  "activeAfterCleanup": [],
+  "qcow2Fixture": {
+    "result": "PASS",
+    "dataCompared": true,
+    "sourceBackingDisconnected": true,
+    "exportedBackingFile": null,
+    "guestMemoryBootTested": false,
+    "scope": "real qcow2 backing-chain flattening and checksums; fixture disk, no production VM shutdown"
+  },
+  "rawLogSHA256": {
+    "corex-source-final.log": "5f97eb54abf233a55f685c53755106789211eac17a34dd97d5e779df661a5f1d",
+    "mlu-source-final.log": "041f682fd54e693ed96c6da1b6351038b4df1ced3bf7adcec577e363223b2106",
+    "corex-source-repeat.log": "41d88b875a94d51eeea4e244063b84ab0f908c38488a6316e85bb3cce525dcba",
+    "mlu-standalone.log": "66934efe82b9f494b380efa47767e2339e14c648ce26594b6d7c6c0f0f678d46",
+    "server-independent.log": "d158932eeb992a5b936a8a28c36da961ba375b3fe8328dcb0bfb901ee2845a82"
+  },
+  "date": "2026-12-10",
+  "scope": "V4 deployment portability and source pipeline; same physical host KVM, job-scoped numerical verification",
+  "crossPhysicalHostValidated": false,
+  "softwareVerification": {
+    "pythonTests": 130,
+    "goTest": "go test ./... passed",
+    "shellSyntax": "passed",
+    "scope": "unit/regression and small offline-package fixture; no fresh machine installation"
+  },
+  "serverIndependentOfVM": true,
+  "unvalidated": [
+    "cross-physical-host workload execution",
+    "full production VM cold export/import and destination boot",
+    "fresh target installation and live service uninstall",
+    "driver installation on a new accelerator server",
+    "complete V4 TUI/logging/scheduling/retention acceptance matrix"
+  ],
+  "evidenceArchivedAt": "2026-12-10",
+  "archiveMigration": {
+    "at": 1796898658.428724,
+    "archive": [
+      "/home/ubuntu/accelerator-platform-local/evidence/workload-build-20261210T091715.286426Z",
+      "/home/ubuntu/accelerator-platform-local/evidence/workload-build-20261210T073915.996521Z",
+      "/home/ubuntu/accelerator-platform-local/evidence/workload-build-20261210T091155.657381Z",
+      "/home/ubuntu/accelerator-platform-local/evidence/workload-build-20261210T091019.404973Z",
+      "/home/ubuntu/accelerator-platform-local/evidence/workload-build-20261210T073828.524564Z",
+      "/home/ubuntu/accelerator-platform-local/evidence/workload-build-20261210T091019.418419Z"
+    ],
+    "delete": [
+      "/home/ubuntu/accelerator-platform-local/evidence/workload-build-20261210T071857.043480Z",
+      "/home/ubuntu/accelerator-platform-local/evidence/workload-build-20261210T090549.840715Z",
+      "/home/ubuntu/accelerator-platform-local/evidence/workload-build-20261210T090729.027092Z",
+      "/home/ubuntu/accelerator-platform-local/evidence/workload-build-20261210T072102.378302Z",
+      "/home/ubuntu/accelerator-platform-local/evidence/workload-build-20261210T090729.036169Z",
+      "/home/ubuntu/accelerator-platform-local/evidence/workload-build-20261210T090507.795362Z"
+    ],
+    "mapping": {
+      "/home/ubuntu/accelerator-platform-local/evidence/workload-build-20261210T091715.286426Z": "/home/ubuntu/accelerator-platform-local/archives/legacy-build-evidence/workload-build-20261210T091715.286426Z",
+      "/home/ubuntu/accelerator-platform-local/evidence/workload-build-20261210T073915.996521Z": "/home/ubuntu/accelerator-platform-local/archives/legacy-build-evidence/workload-build-20261210T073915.996521Z",
+      "/home/ubuntu/accelerator-platform-local/evidence/workload-build-20261210T091155.657381Z": "/home/ubuntu/accelerator-platform-local/archives/legacy-build-evidence/workload-build-20261210T091155.657381Z",
+      "/home/ubuntu/accelerator-platform-local/evidence/workload-build-20261210T091019.404973Z": "/home/ubuntu/accelerator-platform-local/archives/legacy-build-evidence/workload-build-20261210T091019.404973Z",
+      "/home/ubuntu/accelerator-platform-local/evidence/workload-build-20261210T073828.524564Z": "/home/ubuntu/accelerator-platform-local/archives/legacy-build-evidence/workload-build-20261210T073828.524564Z",
+      "/home/ubuntu/accelerator-platform-local/evidence/workload-build-20261210T091019.418419Z": "/home/ubuntu/accelerator-platform-local/archives/legacy-build-evidence/workload-build-20261210T091019.418419Z"
+    }
+  }
+}

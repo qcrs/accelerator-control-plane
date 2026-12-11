@@ -1,0 +1,1334 @@
+{
+  "scope": "Two independent KVM Runtime server VMs with SDKs, guest drivers, algorithms and two required Docker images each; currently normally shut down for BIOS SMMU maintenance",
+  "VMs": [
+    {
+      "backend": "corex",
+      "vm": {
+        "name": "accelerator-corex-server-vm",
+        "architecture": "aarch64",
+        "vcpus": 8,
+        "memoryMiB": 16384,
+        "diskGiB": 120,
+        "disk": "system.qcow2",
+        "qemu": "tools/qemu/usr/bin/qemu-system-aarch64",
+        "qemuImg": "tools/host/usr/bin/qemu-img",
+        "qemuData": "tools/qemu/usr/share/qemu",
+        "qemuModules": "tools/qemu/usr/lib/aarch64-linux-gnu/qemu",
+        "libraryPath": "tools/host/usr/lib/aarch64-linux-gnu:tools/host/lib/aarch64-linux-gnu:tools/qemu/usr/lib/aarch64-linux-gnu:tools/qemu/lib/aarch64-linux-gnu",
+        "firmwareCode": "firmware-code.fd",
+        "firmwareVars": "firmware-vars.fd",
+        "seed": "seed.iso",
+        "sshHost": "127.0.0.1",
+        "sshPort": 2223,
+        "sshUser": "ubuntu",
+        "sshKey": "keys/ssh-server-key",
+        "knownHosts": "ssh-known-hosts",
+        "mac": "52:54:00:d8:4c:15",
+        "platformRoot": "/opt/accelerator-server",
+        "serverBackend": "corex",
+        "devicePassthrough": true,
+        "hostFilesystemSharing": false,
+        "topology": "Independent native Runtime server VM; no physical accelerator attached; not registered in the active client cluster",
+        "tcpForwards": [
+          {
+            "hostAddress": "127.0.0.1",
+            "hostPort": 65151,
+            "guestPort": 50051
+          },
+          {
+            "hostAddress": "127.0.0.1",
+            "hostPort": 65152,
+            "guestPort": 50052
+          }
+        ],
+        "pciDevices": [
+          {
+            "id": "accelerator",
+            "vendor": "1e3e",
+            "device": "0002",
+            "pciClass": "120000"
+          }
+        ],
+        "pciBindings": "pci-bindings.local.json",
+        "shutdownTimeoutSeconds": 180
+      },
+      "KVM": {
+        "enabled": true,
+        "present": true
+      },
+      "running": false,
+      "validation": {
+        "status": {
+          "backend": "corex",
+          "hostname": "accelerator-corex-server-vm",
+          "deviceNodes": [],
+          "state": "WAITING_FOR_DEVICE",
+          "nativeComputationValidated": false,
+          "library": "/usr/local/corex-4.4.0/lib64/libcuda.so.1",
+          "libraryLoad": "PASS",
+          "kernel": "5.15.0-203-generic",
+          "docker": "29.1.3",
+          "driverDKMS": "corex/4.4.0, 5.15.0-203-generic, aarch64: installed",
+          "runtimeObservation": {
+            "state": "Not serving",
+            "reason": "<urlopen error [Errno 111] Connection refused>"
+          }
+        },
+        "driver": {
+          "kernel": "5.15.0-203-generic",
+          "package": "corex",
+          "version": "4.4.0",
+          "commands": [
+            [
+              "dkms",
+              "add",
+              "-m",
+              "corex",
+              "-v",
+              "4.4.0"
+            ],
+            [
+              "dkms",
+              "build",
+              "-m",
+              "corex",
+              "-v",
+              "4.4.0",
+              "-k",
+              "5.15.0-203-generic"
+            ],
+            [
+              "dkms",
+              "install",
+              "-m",
+              "corex",
+              "-v",
+              "4.4.0",
+              "-k",
+              "5.15.0-203-generic"
+            ]
+          ],
+          "result": "PASS",
+          "vermagic": "5.15.0-203-generic SMP mod_unload modversions aarch64"
+        },
+        "build": {
+          "sources": {
+            "image.mlu": "7e6e740ba7bad2983cd9cc83c2cb29a01945bf9233dadc48004575705c75f496",
+            "build.py": "7b9358c8bdd928af29b92322972933a467545a9f4fb90f1847864cbbc8494d0a",
+            "image.cu": "ac650d928e3528efdff6e5bd6103763b2c889355b03d81a332cc0f3025665340",
+            "operators_cpu.cpp": "c4eb39ddb90d629344c85adcd67adec2c7593f4d2fd3e86002838dd77408976b",
+            "common.h": "72d40dfdfe4ba14106169706303440f2872ba9566b8fd4dd308a68e708bf13e4",
+            "operators.cu": "4979b137b9e08f042609eeccdec1483f0bfda4130c8b5cd273d1c8a2dab597cc",
+            "verify.py": "e4151722f0a15e00822a88c37ab75f8b343ffc46bc820a702122ff30ac9d6515",
+            "image_cpu.cpp": "27b9ba2b9dcb41ec521c8a69fd1ac8559d2ab4a36cdb2513dbc325fa79813711",
+            "render.py": "2ea9f81213050835d94b0285f5424bbffa214ae3123fe056ba3e87dc09f63f41",
+            "audit.py": "74296ee2237d324918f70b87bccd081392bdddc5e9cd2fd2ebec98bb4cd84267",
+            "image_app.h": "7f7bb30a678139dc04184c3c011cff994b9ca78effcfcaa2cee8e7565559ca3b",
+            "presentation.py": "6d2050f43557792c4d0fc0c55d255c8e1de8a5a90e3441648826d11671a0a945",
+            "operators.mlu": "d6e05fb31fa7134d0ca917ae0a69a1759f3fe496e2d6eb40259e306fd7c82ffe",
+            "operators_app.h": "f491cce53d5c10b57944f4b80e1e1b88448bf2f693698fa9d876dee82a83faee",
+            "demo/prepare_profiles.py": "c75997370f4599666b8d8c7927de98121398af06f66e4a60b4e14094d6aa1beb",
+            "demo/hold.mlu": "4ea7863bd81882f5caaa29b6ef226ff592129eabce4e370a8fabcb9b636fdb65",
+            "demo/test_v3.py": "ccb63e5da1f6e41d92f833d2e22743cafddd2167b04b861df96177216f7ee702",
+            "demo/reference.py": "95e75731d52d58b2caf037b35042009ccb2ab66ad1c475e5596e97adfd6d404f",
+            "demo/lifecycle.py": "27ae0d5dd28d3e26927b23a7289b4b69d4d23a8ba7fa4ea578ef436aae63c84c",
+            "demo/kmeans.mlu": "838a4109079eacbb56639bd90e552528e1693378c7ec74915b36f9eb58bb39c2",
+            "demo/cli.py": "852291c958954544bab29567773face45d1568c766effb5f325924883c48550a",
+            "demo/profiles.py": "c67efbc4ddc846a4b11f716a508d7386023ce9f6ae2aa8fa4341da6ed7242c75",
+            "demo/transformer.h": "9eb124ef9ec16ebb6225490ce2fc8a7ee434c62fce7fc7891ea3b940f4a4d7c8",
+            "demo/deployment.py": "ad757a7ca4e399d62500f34372b25279b8e68ea9cfcbcda28648a2b2fff5848f",
+            "demo/math_kernels.h": "93a56cc3302a052795ffb20c4cd893dfdc9026dde5bca1c3fa0901d00104aedf",
+            "demo/standalone_window.py": "46db13cdfaebc62d5bca6d5387c0b6b4e1e486459aaed948d9e5bdee13bfa5c9",
+            "demo/terminal.py": "c284a81448dc0d597d3d3573491c770f1c6da4f1e772d23bba79af9fccbf44a0",
+            "demo/container_entry.py": "0a129ca47e62070213a9c100e73fc7a950d05efa7ccd69535951c6e83b3f83e6",
+            "demo/jobs.py": "32822a081c2472ca1df2f0519a3a5d8a483391888e95495792475e46839a1154",
+            "demo/api.py": "2a257c7bed21415747a6d4cee8813d61c7c482ee315ab5c91b47072a1be9aa8b",
+            "demo/test_terminal.py": "f7d2a90fa6586de42cf3f8a6868b56b5278dfef378cde859f2a980e3adfb9559",
+            "demo/runner.py": "83caaa9fcbd0055504bde56a84d8cdaa7f4dcefcad29cd0e045dc56e7d95167d",
+            "demo/render.py": "c50875cf4efb2095482faef10b9f1709c27575807e8f987edb56b0eafb5c6175",
+            "demo/kmeans.h": "ba6c48575fb4cd12cc85987e43b00b7bd028402af712683b726f35eec91986ce",
+            "demo/docker_cli.py": "e927d66e82295dbd7a53715a6f901b8d6b93078385ddcfe9372d8e1d8278087b",
+            "demo/device.h": "d7a1c587383fb0ce966c477bbbf050d49ab110b5017bb902d7947f497300d1ae",
+            "demo/hold.h": "af52cbd64cf836433354d63691500227b5a734b0c5e1a36b05409f2311ac944e",
+            "demo/transformer.cu": "16b067379aea1860b1ee6b2db216dd2097d222718170496cd89142ff388e7a24",
+            "demo/retention.py": "008723bdde86ee8a6a736b757c37c8006746e63b3b10efc337ce59c865ee2676",
+            "demo/test_demo.py": "87f3adde824de44c30e7412d7a789f402fd1a5edb85f4883dce25f4cf90d67cb",
+            "demo/hold.cu": "42f335bd11133e7ef87e088cda4155e2c4d485f546d44f5dc7bfd010a0d1bbb5",
+            "demo/profiles.json": "55d95016b53f836980aaf85323e739c3459115191501b40be03bd637eb9ca2ef",
+            "demo/ui.py": "9f0855e6f045ae75199c4ca1d7a18366db85f566c2a99102d5f1c3db31b335d9",
+            "demo/test_deployment.py": "905d7cdd839b8bce9b063ad45623416b543c64ab94224cb8cce0ec1650bac649",
+            "demo/config.example.json": "0169d5cd7731c464a70951e1ee37e9277e2687a6a27477f48921c8ffad3c20b2",
+            "demo/scenarios.py": "0e07c91262721409c1f495c57d14979422a0a6e6b97edafc783e0a4654557626",
+            "demo/kmeans.cu": "dc2ee5d387a2fddd145c6bf8b55cff6bd7519b891796c336e1879b659bd720b6",
+            "demo/package.py": "d2d1a02eab6de51b1136df83116555bbf26af5933c19ca5081667a2dc558fa14",
+            "demo/scheduling_demo.py": "22eeaefc42a695755756734315b566368f102bf5fead231fe356eefb76cc586b",
+            "demo/verification.py": "ad398f781d83630b0df1672bf5cad89c8f84c51b704ff26c7dde5e900e57fdb8",
+            "demo/test_retention.py": "f26f19a15f8c17ee98634892d5728acccd08db447bdb3bacc1c5c17190a25b61",
+            "demo/regress_operators.py": "279f9ca9454384bf96b56b246b7f939e7a905fd039aca9a0ce7c643e67c6c27e",
+            "demo/__init__.py": "c9d767d2f0d4b0193d02650f96ba7e54bb9a9411971027a14771c8f2e034d295",
+            "demo/scheduling_view.py": "d1289b38493549d16e9f848644157b794d4c85150351e9832a207990db6a9d20",
+            "demo/system.py": "a1872b7974000458c0a6c55e952dc3d8375bfdd668e757b68423c221bc880f2c",
+            "demo/mlu-demo-budget.patch.json": "6994eef03000f525b2206ee453178b01d74011d66e4810c14cc46b4940409e0b",
+            "demo/event_log.py": "4cc28694249e6cb129ff67d17ae1f11b717c536f35c8dd20345797ef1dc57013",
+            "demo/transformer.mlu": "69ae77f72386905e50c6167ecbe378d1fe0b766869e0e54eaad3e933b2a2f2f5",
+            "demo/report.py": "4f43ad818c5102e65557e333a422a41333d49ca2d695c3022a5d78a06ae027b3",
+            "demo/test_scheduling_demo.py": "fea1fb86e96377a8fafc3e050b09e44c87270a7e290f7705931573d4624d22a2",
+            "demo/build_images.py": "ec75a45937d2999ba8fbfb28d875e75adbb02f281db2ca21b437435b3277dac5"
+          },
+          "binaries": {
+            "kmeans-corex-native": "9e5ac9b16b35653b5e61a32dc80e55a4e16b860bf1eb9e60890b93f4614278c6",
+            "image-cpu": "2f7afa7c27efd3d46fd980402dc3b3ccf601fd50513e76165ca512bc12aa832b",
+            "hold-corex-remote": "2bc4d1831cf3fcebdbee20621f1570f2189dde648bb6d352b15ca6f2e6a860da",
+            "api-device_identity-corex-remote": "3691309b219b7548e02634f4885e704770cfca7d8868e60d835d63e163fd5cdd",
+            "hold-corex-native": "25d7cf1bce8dc0e37fc1abeeb6738afe40e978517c1f87aa900162c444093606",
+            "image-corex-native": "7ef7a2e39b6478be50dab1c19b202f59a9b56dedf7eb3e1735be6017ab4b5e92",
+            "api-stream_pipeline-corex-remote": "ddce1986cf3edd137141b976872987132405d5b30e8e543f5d830c6f60073f5c",
+            "api-explicit_graph-corex-native": "ff8c63ed338d5c1c230bb749d9aa0a463b53f99c263c0b6cf5d2caf7f71a112b",
+            "api-explicit_graph-corex-remote": "f16bb1d8bd633b3145470cbbbcd46e90f0cfdb769f038e7b0328079356be94b5",
+            "api-driver_smoke-corex-remote": "411b51b66ffe2d04a145c2812c6117b711cc9a18c5d7ee9e9d55458fea01628c",
+            "operators-cpu": "b6cd524c6fe3c80f9729de656b29296d97bb66633523affb13561206dc4b45e5",
+            "kmeans-corex-remote": "e4d63fa2dda6d58eab86b2c8e845b2d9d46a3ccc3d16a76936332c820d12016f",
+            "transformer-corex-native": "83439d27bc9aae5082e826ab5da57b146a2175dc36aa7aa737f0997140342ebd",
+            "api-stream_pipeline-corex-native": "369d4e967793d73f3fc6b5485b68819a29613dd3a5ab9374ed8d0706903bdd5c",
+            "probe-corex": "adaa4adc67bf69551b100a0588d034f54ab502cb6a18607b50b2f6bba5d092f2",
+            "api-numerical_pipeline-corex-native": "82457997af5df0079db0ff1aaf7591b1e0db7f9122ba8ebb68b019d6fb06ba3e",
+            "api-numerical_pipeline-corex-remote": "1f0de8e451f2cc5ba2acdf4698aea091d4163585fa5812825d0dd84b2d2c1318",
+            "driver_kernel.cubin": "ae3d4da72bd58b33a94225662f7104212ca2f7153b4a96dacbc34de21ed21e8a",
+            "operators-corex-remote": "fa62b454701edb4064bb9155896744dd76a423799d0ad786fe04d3c191d837b3",
+            "api-pitched_image-corex-remote": "39cd69d0ced078b5ecd020b3b4641bcf72fa78c1a470c3eae55be638f1f28e24",
+            "api-device_identity-corex-native": "95f7214d98bdc1c2f3af417a4f433adac24bcb16e76c7ef9e0c25e46c7a1c1e1",
+            "operators-corex-native": "6c240d3fc6daeabe07cecf8b65db3e40c55013596ef0c91917f9b79f3579c06d",
+            "api-shared_reduction-corex-remote": "7c701f84e92e4dd03642e7f8abc6854d8314938d0244b6d86081d7c9e8fe314b",
+            "api-driver_smoke-corex-native": "9d7b4c2ed67d70fbe6b02ba09614954bcf8e8c8f315a42ec8f712306468a9972",
+            "transformer-corex-remote": "22a22618c89a0980f382563bd88490e2f08467967f6c57c93b26f53a888106e4",
+            "api-pitched_image-corex-native": "aa7a8cb6d43447a602bf21c40305dd054d2e1cc29e6a5578e53da780f9cca7a9",
+            "api-shared_reduction-corex-native": "1c7ccc394ffd37bc290f70347302dac0c50856f6b942bfee8c0ad25f5de33649",
+            "image-corex-remote": "14724367942360ec5bc18f429bf2ddd161a2387e9cc44f8b7991a493bbf88800"
+          },
+          "commands": [
+            {
+              "label": "image-cpu-build",
+              "command": [
+                "g++",
+                "-std=c++11",
+                "-O2",
+                "-Wall",
+                "-Wextra",
+                "-Wno-unused-function",
+                "/opt/accelerator-server/source/examples/compute-suite/image_cpu.cpp",
+                "-o",
+                "/opt/accelerator-server/algorithms/build/image-cpu"
+              ]
+            },
+            {
+              "label": "image-corex-compile",
+              "command": [
+                "/usr/local/corex-4.4.0/bin/clang++",
+                "-std=c++11",
+                "-O2",
+                "-x",
+                "ivcore",
+                "--cuda-path=/usr/local/corex-4.4.0",
+                "-I/usr/local/corex-4.4.0/include",
+                "-isystem",
+                "/usr/include/c++/11",
+                "-isystem",
+                "/usr/include/aarch64-linux-gnu/c++/11",
+                "-isystem",
+                "/usr/include/c++/11/backward",
+                "-c",
+                "/opt/accelerator-server/source/examples/compute-suite/image.cu",
+                "-o",
+                "/opt/accelerator-server/algorithms/build/image-corex.o"
+              ]
+            },
+            {
+              "label": "image-corex-native-link",
+              "command": [
+                "g++",
+                "/opt/accelerator-server/algorithms/build/image-corex.o",
+                "-L/usr/local/corex-4.4.0/lib64",
+                "-lcudart",
+                "-pthread",
+                "-lm",
+                "-Wl,-rpath,/usr/local/corex-4.4.0/lib64",
+                "-o",
+                "/opt/accelerator-server/algorithms/build/image-corex-native"
+              ]
+            },
+            {
+              "label": "image-corex-remote-link",
+              "command": [
+                "g++",
+                "/opt/accelerator-server/algorithms/build/image-corex.o",
+                "-L/opt/accelerator-server/clients/corex/lib",
+                "-lcorex_remote_cudart",
+                "-pthread",
+                "-lm",
+                "-Wl,-rpath,/opt/accelerator-server/clients/corex/lib",
+                "-o",
+                "/opt/accelerator-server/algorithms/build/image-corex-remote"
+              ]
+            },
+            {
+              "label": "operators-cpu-build",
+              "command": [
+                "g++",
+                "-std=c++11",
+                "-O2",
+                "-Wall",
+                "-Wextra",
+                "-Wno-unused-function",
+                "/opt/accelerator-server/source/examples/compute-suite/operators_cpu.cpp",
+                "-o",
+                "/opt/accelerator-server/algorithms/build/operators-cpu"
+              ]
+            },
+            {
+              "label": "operators-corex-compile",
+              "command": [
+                "/usr/local/corex-4.4.0/bin/clang++",
+                "-std=c++11",
+                "-O2",
+                "-x",
+                "ivcore",
+                "--cuda-path=/usr/local/corex-4.4.0",
+                "-I/usr/local/corex-4.4.0/include",
+                "-isystem",
+                "/usr/include/c++/11",
+                "-isystem",
+                "/usr/include/aarch64-linux-gnu/c++/11",
+                "-isystem",
+                "/usr/include/c++/11/backward",
+                "-c",
+                "/opt/accelerator-server/source/examples/compute-suite/operators.cu",
+                "-o",
+                "/opt/accelerator-server/algorithms/build/operators-corex.o"
+              ]
+            },
+            {
+              "label": "operators-corex-native-link",
+              "command": [
+                "g++",
+                "/opt/accelerator-server/algorithms/build/operators-corex.o",
+                "-L/usr/local/corex-4.4.0/lib64",
+                "-lcudart",
+                "-pthread",
+                "-lm",
+                "-Wl,-rpath,/usr/local/corex-4.4.0/lib64",
+                "-o",
+                "/opt/accelerator-server/algorithms/build/operators-corex-native"
+              ]
+            },
+            {
+              "label": "operators-corex-remote-link",
+              "command": [
+                "g++",
+                "/opt/accelerator-server/algorithms/build/operators-corex.o",
+                "-L/opt/accelerator-server/clients/corex/lib",
+                "-lcorex_remote_cudart",
+                "-pthread",
+                "-lm",
+                "-Wl,-rpath,/opt/accelerator-server/clients/corex/lib",
+                "-o",
+                "/opt/accelerator-server/algorithms/build/operators-corex-remote"
+              ]
+            },
+            {
+              "label": "transformer-corex-compile",
+              "command": [
+                "/usr/local/corex-4.4.0/bin/clang++",
+                "-std=c++11",
+                "-O2",
+                "-x",
+                "ivcore",
+                "--cuda-path=/usr/local/corex-4.4.0",
+                "-I/usr/local/corex-4.4.0/include",
+                "-isystem",
+                "/usr/include/c++/11",
+                "-isystem",
+                "/usr/include/aarch64-linux-gnu/c++/11",
+                "-isystem",
+                "/usr/include/c++/11/backward",
+                "-c",
+                "/opt/accelerator-server/source/demo/transformer.cu",
+                "-o",
+                "/opt/accelerator-server/algorithms/build/transformer-corex.o"
+              ]
+            },
+            {
+              "label": "transformer-corex-native-link",
+              "command": [
+                "g++",
+                "/opt/accelerator-server/algorithms/build/transformer-corex.o",
+                "-L/usr/local/corex-4.4.0/lib64",
+                "-lcudart",
+                "-pthread",
+                "-lm",
+                "-Wl,-rpath,/usr/local/corex-4.4.0/lib64",
+                "-o",
+                "/opt/accelerator-server/algorithms/build/transformer-corex-native"
+              ]
+            },
+            {
+              "label": "transformer-corex-remote-link",
+              "command": [
+                "g++",
+                "/opt/accelerator-server/algorithms/build/transformer-corex.o",
+                "-L/opt/accelerator-server/clients/corex/lib",
+                "-lcorex_remote_cudart",
+                "-pthread",
+                "-lm",
+                "-Wl,-rpath,/opt/accelerator-server/clients/corex/lib",
+                "-o",
+                "/opt/accelerator-server/algorithms/build/transformer-corex-remote"
+              ]
+            },
+            {
+              "label": "kmeans-corex-compile",
+              "command": [
+                "/usr/local/corex-4.4.0/bin/clang++",
+                "-std=c++11",
+                "-O2",
+                "-x",
+                "ivcore",
+                "--cuda-path=/usr/local/corex-4.4.0",
+                "-I/usr/local/corex-4.4.0/include",
+                "-isystem",
+                "/usr/include/c++/11",
+                "-isystem",
+                "/usr/include/aarch64-linux-gnu/c++/11",
+                "-isystem",
+                "/usr/include/c++/11/backward",
+                "-c",
+                "/opt/accelerator-server/source/demo/kmeans.cu",
+                "-o",
+                "/opt/accelerator-server/algorithms/build/kmeans-corex.o"
+              ]
+            },
+            {
+              "label": "kmeans-corex-native-link",
+              "command": [
+                "g++",
+                "/opt/accelerator-server/algorithms/build/kmeans-corex.o",
+                "-L/usr/local/corex-4.4.0/lib64",
+                "-lcudart",
+                "-pthread",
+                "-lm",
+                "-Wl,-rpath,/usr/local/corex-4.4.0/lib64",
+                "-o",
+                "/opt/accelerator-server/algorithms/build/kmeans-corex-native"
+              ]
+            },
+            {
+              "label": "kmeans-corex-remote-link",
+              "command": [
+                "g++",
+                "/opt/accelerator-server/algorithms/build/kmeans-corex.o",
+                "-L/opt/accelerator-server/clients/corex/lib",
+                "-lcorex_remote_cudart",
+                "-pthread",
+                "-lm",
+                "-Wl,-rpath,/opt/accelerator-server/clients/corex/lib",
+                "-o",
+                "/opt/accelerator-server/algorithms/build/kmeans-corex-remote"
+              ]
+            },
+            {
+              "label": "hold-corex-compile",
+              "command": [
+                "/usr/local/corex-4.4.0/bin/clang++",
+                "-std=c++11",
+                "-O2",
+                "-x",
+                "ivcore",
+                "--cuda-path=/usr/local/corex-4.4.0",
+                "-I/usr/local/corex-4.4.0/include",
+                "-isystem",
+                "/usr/include/c++/11",
+                "-isystem",
+                "/usr/include/aarch64-linux-gnu/c++/11",
+                "-isystem",
+                "/usr/include/c++/11/backward",
+                "-c",
+                "/opt/accelerator-server/source/demo/hold.cu",
+                "-o",
+                "/opt/accelerator-server/algorithms/build/hold-corex.o"
+              ]
+            },
+            {
+              "label": "hold-corex-native-link",
+              "command": [
+                "g++",
+                "/opt/accelerator-server/algorithms/build/hold-corex.o",
+                "-L/usr/local/corex-4.4.0/lib64",
+                "-lcudart",
+                "-pthread",
+                "-lm",
+                "-Wl,-rpath,/usr/local/corex-4.4.0/lib64",
+                "-o",
+                "/opt/accelerator-server/algorithms/build/hold-corex-native"
+              ]
+            },
+            {
+              "label": "hold-corex-remote-link",
+              "command": [
+                "g++",
+                "/opt/accelerator-server/algorithms/build/hold-corex.o",
+                "-L/opt/accelerator-server/clients/corex/lib",
+                "-lcorex_remote_cudart",
+                "-pthread",
+                "-lm",
+                "-Wl,-rpath,/opt/accelerator-server/clients/corex/lib",
+                "-o",
+                "/opt/accelerator-server/algorithms/build/hold-corex-remote"
+              ]
+            }
+          ]
+        },
+        "CPU": {
+          "scope": "CPU numerical checks only; native GPU execution awaits hardware",
+          "cases": [
+            {
+              "name": "image-smoke",
+              "mode": "reference",
+              "command": [
+                "/opt/accelerator-server/algorithms/build/image-cpu",
+                "--size",
+                "64",
+                "--out",
+                "/opt/accelerator-server/results/cpu-validation-1796912121990330681/cpu/reference-image-smoke"
+              ],
+              "binarySha256": "2f7afa7c27efd3d46fd980402dc3b3ccf601fd50513e76165ca512bc12aa832b",
+              "result": "PASS",
+              "returncode": 0,
+              "metrics": {
+                "workload": "reference_image_inspection",
+                "backend": "CPU_REFERENCE_ONLY",
+                "checkedElements": 24580,
+                "mismatch": 0,
+                "maxAbsError": 0,
+                "kernelLaunches": 0,
+                "dimensions": "64x64",
+                "result": "PASS"
+              }
+            },
+            {
+              "name": "operators-smoke",
+              "mode": "reference",
+              "command": [
+                "/opt/accelerator-server/algorithms/build/operators-cpu",
+                "--profile",
+                "smoke",
+                "--out",
+                "/opt/accelerator-server/results/cpu-validation-1796912121990330681/cpu/reference-operators-smoke"
+              ],
+              "binarySha256": "b6cd524c6fe3c80f9729de656b29296d97bb66633523affb13561206dc4b45e5",
+              "result": "PASS",
+              "returncode": 0,
+              "metrics": {
+                "workload": "llm_operator_suite",
+                "backend": "CPU_REFERENCE_ONLY",
+                "checkedElements": 26857,
+                "mismatch": 0,
+                "maxAbsError": 1.19209e-07,
+                "kernelLaunches": 0,
+                "dimensions": "smoke norm=17x64 attention=1x2x17x16",
+                "result": "PASS"
+              }
+            }
+          ],
+          "result": "PASS",
+          "directory": "/opt/accelerator-server/results/cpu-validation-1796912121990330681"
+        },
+        "disk": {
+          "total": 124669050880,
+          "used": 20112445440,
+          "free": 104539828224
+        },
+        "machineID": "d4ddfd847fca479a971863626f6a4bd1",
+        "nativeKernelExecutionValidated": false,
+        "versions": {
+          "sdkCompiler": "clang version 18.1.8 (4.4.0 862f87fe94c5eaa2928bda965ed6abb85a25eb7c)\nTarget: aarch64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /usr/local/corex-4.4.0/bin\n",
+          "gcc": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0\nCopyright (C) 2021 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+        },
+        "dockerChecks": [
+          {
+            "image": "corex-sdk-builder:4.4.0-arm64",
+            "command": [
+              "docker",
+              "run",
+              "--rm",
+              "--pull=never",
+              "--network",
+              "none",
+              "--cap-drop=ALL",
+              "corex-sdk-builder:4.4.0-arm64",
+              "g++",
+              "--version"
+            ],
+            "exitCode": 0,
+            "stdout": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0\nCopyright (C) 2021 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+            "stderr": ""
+          },
+          {
+            "image": "corex-sdk-builder:4.4.0-arm64",
+            "command": [
+              "docker",
+              "run",
+              "--rm",
+              "--pull=never",
+              "--network",
+              "none",
+              "--cap-drop=ALL",
+              "corex-sdk-builder:4.4.0-arm64",
+              "/usr/local/corex-4.4.0/bin/clang++",
+              "--version"
+            ],
+            "exitCode": 0,
+            "stdout": "clang version 18.1.8 (4.4.0 862f87fe94c5eaa2928bda965ed6abb85a25eb7c)\nTarget: aarch64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /usr/local/corex-4.4.0/bin\n",
+            "stderr": ""
+          }
+        ],
+        "units": {
+          "accelerator-server-docker.service": {
+            "Result": "success",
+            "ActiveState": "active",
+            "SubState": "running",
+            "UnitFileState": "enabled"
+          },
+          "accelerator-runtime.service": {
+            "Result": "exec-condition",
+            "ActiveState": "inactive",
+            "SubState": "dead",
+            "UnitFileState": "enabled"
+          },
+          "accelerator-runtime.path": {
+            "Result": "success",
+            "ActiveState": "active",
+            "SubState": "waiting",
+            "UnitFileState": "enabled"
+          }
+        },
+        "images": [
+          {
+            "tag": "corex-remote-server:arm64-v4-716b10e45770",
+            "role": "runtime",
+            "imageID": "sha256:38ed698cfc27fa19791ea51963daede5078433c11c584edb120cb01988b382e5",
+            "bytes": 78862052,
+            "architecture": "arm64"
+          },
+          {
+            "tag": "corex-sdk-builder:4.4.0-arm64",
+            "role": "sdk-builder",
+            "imageID": "sha256:7c4cc9dc08491ea3d6bdfb1ffc0ed4beed5b2a7c140c46f194c38158aa4b3313",
+            "bytes": 304020177,
+            "architecture": "arm64"
+          }
+        ],
+        "imagePolicy": {
+          "removedTags": [
+            "corex-custom-compute:demo-v3-20261209",
+            "corex-demo-workloads:demo-v3-20261209-final",
+            "corex-remote-client:arm64-observed-v1",
+            "accelerator-cxx-builder:ubuntu22.04-gcc11",
+            "accelerator-demo-python:v2"
+          ],
+          "dockerSDKAlgorithmBuild": "PASS",
+          "dockerCPUExecution": "PASS",
+          "runtimeDependencies": "PASS",
+          "hostNetworkSharesGuestNamespace": true,
+          "containerNetwork": {
+            "namespace": "net:[4026531840]",
+            "interfaces": [
+              [
+                1,
+                "lo"
+              ],
+              [
+                2,
+                "eth0"
+              ]
+            ]
+          }
+        }
+      },
+      "console": {
+        "exitCode": 0,
+        "hostnameVisible": true,
+        "serverRoleVisible": true,
+        "SSHDisplayVisible": true,
+        "logOptionsVisible": true,
+        "deviceNodesZero": true,
+        "traceback": false
+      },
+      "qcow2FileBytes": 23759552512,
+      "qcow2AllocatedBytes": 23759605760,
+      "payloadBytes": 4257783143,
+      "payloadSHA256": "449436fe964391c99c948d41ec5565144c39d5beb5b635278af1b7c05859e4d6",
+      "payloadCheck": {
+        "backend": "corex",
+        "files": 1003,
+        "symlinks": 4,
+        "allPayloadChecksumsVerified": true,
+        "guestBootValidated": true,
+        "privateKeyIncluded": false,
+        "imageCount": 2,
+        "imageArchiveHasOnlyRequiredImages": true,
+        "inheritedImageLayersIncluded": true
+      },
+      "validationCollectedBeforeMaintenance": true,
+      "KVMDescribesLastValidatedBoot": true,
+      "maintenanceState": "STOPPED_FOR_BIOS_SMMU",
+      "physicalAcceleratorAttached": false
+    },
+    {
+      "backend": "mlu",
+      "vm": {
+        "name": "accelerator-mlu-server-vm",
+        "architecture": "aarch64",
+        "vcpus": 8,
+        "memoryMiB": 16384,
+        "diskGiB": 120,
+        "disk": "system.qcow2",
+        "qemu": "tools/qemu/usr/bin/qemu-system-aarch64",
+        "qemuImg": "tools/host/usr/bin/qemu-img",
+        "qemuData": "tools/qemu/usr/share/qemu",
+        "qemuModules": "tools/qemu/usr/lib/aarch64-linux-gnu/qemu",
+        "libraryPath": "tools/host/usr/lib/aarch64-linux-gnu:tools/host/lib/aarch64-linux-gnu:tools/qemu/usr/lib/aarch64-linux-gnu:tools/qemu/lib/aarch64-linux-gnu",
+        "firmwareCode": "firmware-code.fd",
+        "firmwareVars": "firmware-vars.fd",
+        "seed": "seed.iso",
+        "sshHost": "127.0.0.1",
+        "sshPort": 2224,
+        "sshUser": "ubuntu",
+        "sshKey": "keys/ssh-server-key",
+        "knownHosts": "ssh-known-hosts",
+        "mac": "52:54:00:82:3c:91",
+        "platformRoot": "/opt/accelerator-server",
+        "serverBackend": "mlu",
+        "devicePassthrough": true,
+        "hostFilesystemSharing": false,
+        "topology": "Independent native Runtime server VM; no physical accelerator attached; not registered in the active client cluster",
+        "tcpForwards": [
+          {
+            "hostAddress": "127.0.0.1",
+            "hostPort": 65251,
+            "guestPort": 50051
+          },
+          {
+            "hostAddress": "127.0.0.1",
+            "hostPort": 65252,
+            "guestPort": 50052
+          }
+        ],
+        "pciDevices": [
+          {
+            "id": "accelerator",
+            "vendor": "cabc",
+            "device": "0370",
+            "pciClass": "120000"
+          }
+        ],
+        "pciBindings": "pci-bindings.local.json",
+        "shutdownTimeoutSeconds": 180
+      },
+      "KVM": {
+        "enabled": true,
+        "present": true
+      },
+      "running": false,
+      "validation": {
+        "status": {
+          "backend": "mlu",
+          "hostname": "accelerator-mlu-server-vm",
+          "deviceNodes": [],
+          "state": "WAITING_FOR_DEVICE",
+          "nativeComputationValidated": false,
+          "library": "/usr/local/neuware-3.5.2/lib64/libcndrv.so",
+          "libraryLoad": "PASS",
+          "kernel": "5.15.0-203-generic",
+          "docker": "29.1.3",
+          "driverDKMS": "cambricon-mlu-driver-local/5.10.35, 5.15.0-203-generic, aarch64: installed",
+          "runtimeObservation": {
+            "state": "Not serving",
+            "reason": "<urlopen error [Errno 111] Connection refused>"
+          }
+        },
+        "driver": {
+          "kernel": "5.15.0-203-generic",
+          "package": "cambricon-mlu-driver-local",
+          "version": "5.10.35",
+          "commands": [
+            [
+              "dkms",
+              "add",
+              "-m",
+              "cambricon-mlu-driver-local",
+              "-v",
+              "5.10.35"
+            ],
+            [
+              "dkms",
+              "build",
+              "-m",
+              "cambricon-mlu-driver-local",
+              "-v",
+              "5.10.35",
+              "-k",
+              "5.15.0-203-generic"
+            ],
+            [
+              "dkms",
+              "install",
+              "-m",
+              "cambricon-mlu-driver-local",
+              "-v",
+              "5.10.35",
+              "-k",
+              "5.15.0-203-generic"
+            ]
+          ],
+          "result": "PASS",
+          "vermagic": "5.15.0-203-generic SMP mod_unload modversions aarch64"
+        },
+        "build": {
+          "sources": {
+            "image.mlu": "7e6e740ba7bad2983cd9cc83c2cb29a01945bf9233dadc48004575705c75f496",
+            "build.py": "7b9358c8bdd928af29b92322972933a467545a9f4fb90f1847864cbbc8494d0a",
+            "image.cu": "ac650d928e3528efdff6e5bd6103763b2c889355b03d81a332cc0f3025665340",
+            "operators_cpu.cpp": "c4eb39ddb90d629344c85adcd67adec2c7593f4d2fd3e86002838dd77408976b",
+            "common.h": "72d40dfdfe4ba14106169706303440f2872ba9566b8fd4dd308a68e708bf13e4",
+            "operators.cu": "4979b137b9e08f042609eeccdec1483f0bfda4130c8b5cd273d1c8a2dab597cc",
+            "verify.py": "e4151722f0a15e00822a88c37ab75f8b343ffc46bc820a702122ff30ac9d6515",
+            "image_cpu.cpp": "27b9ba2b9dcb41ec521c8a69fd1ac8559d2ab4a36cdb2513dbc325fa79813711",
+            "render.py": "2ea9f81213050835d94b0285f5424bbffa214ae3123fe056ba3e87dc09f63f41",
+            "audit.py": "74296ee2237d324918f70b87bccd081392bdddc5e9cd2fd2ebec98bb4cd84267",
+            "image_app.h": "7f7bb30a678139dc04184c3c011cff994b9ca78effcfcaa2cee8e7565559ca3b",
+            "presentation.py": "6d2050f43557792c4d0fc0c55d255c8e1de8a5a90e3441648826d11671a0a945",
+            "operators.mlu": "d6e05fb31fa7134d0ca917ae0a69a1759f3fe496e2d6eb40259e306fd7c82ffe",
+            "operators_app.h": "f491cce53d5c10b57944f4b80e1e1b88448bf2f693698fa9d876dee82a83faee",
+            "demo/prepare_profiles.py": "c75997370f4599666b8d8c7927de98121398af06f66e4a60b4e14094d6aa1beb",
+            "demo/hold.mlu": "4ea7863bd81882f5caaa29b6ef226ff592129eabce4e370a8fabcb9b636fdb65",
+            "demo/test_v3.py": "ccb63e5da1f6e41d92f833d2e22743cafddd2167b04b861df96177216f7ee702",
+            "demo/reference.py": "95e75731d52d58b2caf037b35042009ccb2ab66ad1c475e5596e97adfd6d404f",
+            "demo/lifecycle.py": "27ae0d5dd28d3e26927b23a7289b4b69d4d23a8ba7fa4ea578ef436aae63c84c",
+            "demo/kmeans.mlu": "838a4109079eacbb56639bd90e552528e1693378c7ec74915b36f9eb58bb39c2",
+            "demo/cli.py": "852291c958954544bab29567773face45d1568c766effb5f325924883c48550a",
+            "demo/profiles.py": "c67efbc4ddc846a4b11f716a508d7386023ce9f6ae2aa8fa4341da6ed7242c75",
+            "demo/transformer.h": "9eb124ef9ec16ebb6225490ce2fc8a7ee434c62fce7fc7891ea3b940f4a4d7c8",
+            "demo/deployment.py": "ad757a7ca4e399d62500f34372b25279b8e68ea9cfcbcda28648a2b2fff5848f",
+            "demo/math_kernels.h": "93a56cc3302a052795ffb20c4cd893dfdc9026dde5bca1c3fa0901d00104aedf",
+            "demo/standalone_window.py": "46db13cdfaebc62d5bca6d5387c0b6b4e1e486459aaed948d9e5bdee13bfa5c9",
+            "demo/terminal.py": "c284a81448dc0d597d3d3573491c770f1c6da4f1e772d23bba79af9fccbf44a0",
+            "demo/container_entry.py": "0a129ca47e62070213a9c100e73fc7a950d05efa7ccd69535951c6e83b3f83e6",
+            "demo/jobs.py": "32822a081c2472ca1df2f0519a3a5d8a483391888e95495792475e46839a1154",
+            "demo/api.py": "2a257c7bed21415747a6d4cee8813d61c7c482ee315ab5c91b47072a1be9aa8b",
+            "demo/test_terminal.py": "f7d2a90fa6586de42cf3f8a6868b56b5278dfef378cde859f2a980e3adfb9559",
+            "demo/runner.py": "83caaa9fcbd0055504bde56a84d8cdaa7f4dcefcad29cd0e045dc56e7d95167d",
+            "demo/render.py": "c50875cf4efb2095482faef10b9f1709c27575807e8f987edb56b0eafb5c6175",
+            "demo/kmeans.h": "ba6c48575fb4cd12cc85987e43b00b7bd028402af712683b726f35eec91986ce",
+            "demo/docker_cli.py": "e927d66e82295dbd7a53715a6f901b8d6b93078385ddcfe9372d8e1d8278087b",
+            "demo/device.h": "d7a1c587383fb0ce966c477bbbf050d49ab110b5017bb902d7947f497300d1ae",
+            "demo/hold.h": "af52cbd64cf836433354d63691500227b5a734b0c5e1a36b05409f2311ac944e",
+            "demo/transformer.cu": "16b067379aea1860b1ee6b2db216dd2097d222718170496cd89142ff388e7a24",
+            "demo/retention.py": "008723bdde86ee8a6a736b757c37c8006746e63b3b10efc337ce59c865ee2676",
+            "demo/test_demo.py": "87f3adde824de44c30e7412d7a789f402fd1a5edb85f4883dce25f4cf90d67cb",
+            "demo/hold.cu": "42f335bd11133e7ef87e088cda4155e2c4d485f546d44f5dc7bfd010a0d1bbb5",
+            "demo/profiles.json": "55d95016b53f836980aaf85323e739c3459115191501b40be03bd637eb9ca2ef",
+            "demo/ui.py": "9f0855e6f045ae75199c4ca1d7a18366db85f566c2a99102d5f1c3db31b335d9",
+            "demo/test_deployment.py": "905d7cdd839b8bce9b063ad45623416b543c64ab94224cb8cce0ec1650bac649",
+            "demo/config.example.json": "0169d5cd7731c464a70951e1ee37e9277e2687a6a27477f48921c8ffad3c20b2",
+            "demo/scenarios.py": "0e07c91262721409c1f495c57d14979422a0a6e6b97edafc783e0a4654557626",
+            "demo/kmeans.cu": "dc2ee5d387a2fddd145c6bf8b55cff6bd7519b891796c336e1879b659bd720b6",
+            "demo/package.py": "d2d1a02eab6de51b1136df83116555bbf26af5933c19ca5081667a2dc558fa14",
+            "demo/scheduling_demo.py": "22eeaefc42a695755756734315b566368f102bf5fead231fe356eefb76cc586b",
+            "demo/verification.py": "ad398f781d83630b0df1672bf5cad89c8f84c51b704ff26c7dde5e900e57fdb8",
+            "demo/test_retention.py": "f26f19a15f8c17ee98634892d5728acccd08db447bdb3bacc1c5c17190a25b61",
+            "demo/regress_operators.py": "279f9ca9454384bf96b56b246b7f939e7a905fd039aca9a0ce7c643e67c6c27e",
+            "demo/__init__.py": "c9d767d2f0d4b0193d02650f96ba7e54bb9a9411971027a14771c8f2e034d295",
+            "demo/scheduling_view.py": "d1289b38493549d16e9f848644157b794d4c85150351e9832a207990db6a9d20",
+            "demo/system.py": "a1872b7974000458c0a6c55e952dc3d8375bfdd668e757b68423c221bc880f2c",
+            "demo/mlu-demo-budget.patch.json": "6994eef03000f525b2206ee453178b01d74011d66e4810c14cc46b4940409e0b",
+            "demo/event_log.py": "4cc28694249e6cb129ff67d17ae1f11b717c536f35c8dd20345797ef1dc57013",
+            "demo/transformer.mlu": "69ae77f72386905e50c6167ecbe378d1fe0b766869e0e54eaad3e933b2a2f2f5",
+            "demo/report.py": "4f43ad818c5102e65557e333a422a41333d49ca2d695c3022a5d78a06ae027b3",
+            "demo/test_scheduling_demo.py": "fea1fb86e96377a8fafc3e050b09e44c87270a7e290f7705931573d4624d22a2",
+            "demo/build_images.py": "ec75a45937d2999ba8fbfb28d875e75adbb02f281db2ca21b437435b3277dac5"
+          },
+          "binaries": {
+            "image-cpu": "2f7afa7c27efd3d46fd980402dc3b3ccf601fd50513e76165ca512bc12aa832b",
+            "api-graph_runtime-mlu": "e04e5dddf057c292a2efb29e7d556bab0dfe35333d3958ebcfdb35a2b23a6f02",
+            "probe-mlu": "a35768273ac7d09bdc207761e7004dca8c20c168cd7f36ef437524a0c846045a",
+            "api-queue_notifier-mlu": "4c3945ec9288d51ad3160a38a9a275dbe0f548febdf57915fe3f1dca2cbead00",
+            "api-graph_driver-mlu": "248f89558be2462fb88df70e5f29ee7d14d095a432c7255ac4fe13cd25b0be0c",
+            "hold-mlu": "72f7001b7383668cd61282987dfccded5aae2f21dc88a6bc0d5d0036eacbfc80",
+            "operators-mlu": "ee76ef8b04fed1613b8eee4766f5fa71ddcc7b6c238b88963d06489124a3e210",
+            "operators-cpu": "b6cd524c6fe3c80f9729de656b29296d97bb66633523affb13561206dc4b45e5",
+            "transformer-mlu": "eb12e90bdcd266aa8e19abfe4262d7f3c256fe86d7bf95aff5ab270ea758d82e",
+            "image-mlu": "fbb6f6dfa8dd56d04470c934e978f93a407a6996e2846930e776414b3fa33685",
+            "api-driver_families-mlu": "31a2dd50cd9d7a3232b074234e2ea531a0ce8f2acd2fae1e52399ee1786ab3cd",
+            "driver_kernel.cubin": "ae3d4da72bd58b33a94225662f7104212ca2f7153b4a96dacbc34de21ed21e8a",
+            "api-runtime_families-mlu": "31a2dd50cd9d7a3232b074234e2ea531a0ce8f2acd2fae1e52399ee1786ab3cd",
+            "api-bang_generic-mlu": "f423c48b67973f016fb954a9f9f3ae7a3dcf49b042dd1033df09f4aadd51a783",
+            "kmeans-mlu": "f5aff6aa8921bad84f434d9af751c41e709f19ac83bbee932a47bfa41255ecb6"
+          },
+          "commands": [
+            {
+              "label": "image-cpu-build",
+              "command": [
+                "g++",
+                "-std=c++11",
+                "-O2",
+                "-Wall",
+                "-Wextra",
+                "-Wno-unused-function",
+                "/opt/accelerator-server/source/examples/compute-suite/image_cpu.cpp",
+                "-o",
+                "/opt/accelerator-server/algorithms/build/image-cpu"
+              ]
+            },
+            {
+              "label": "image-mlu-build",
+              "command": [
+                "/usr/local/neuware-3.5.2/bin/cncc",
+                "-std=c++11",
+                "-O2",
+                "-save-temps=obj",
+                "-isystem",
+                "/usr/include/c++/11",
+                "-isystem",
+                "/usr/include/aarch64-linux-gnu/c++/11",
+                "-isystem",
+                "/usr/include/c++/11/backward",
+                "--bang-mlu-arch=mtp_372",
+                "/opt/accelerator-server/source/examples/compute-suite/image.mlu",
+                "-L/usr/lib/gcc/aarch64-linux-gnu/11",
+                "-lstdc++",
+                "-lm",
+                "-o",
+                "/opt/accelerator-server/algorithms/build/image-mlu"
+              ]
+            },
+            {
+              "label": "operators-cpu-build",
+              "command": [
+                "g++",
+                "-std=c++11",
+                "-O2",
+                "-Wall",
+                "-Wextra",
+                "-Wno-unused-function",
+                "/opt/accelerator-server/source/examples/compute-suite/operators_cpu.cpp",
+                "-o",
+                "/opt/accelerator-server/algorithms/build/operators-cpu"
+              ]
+            },
+            {
+              "label": "operators-mlu-build",
+              "command": [
+                "/usr/local/neuware-3.5.2/bin/cncc",
+                "-std=c++11",
+                "-O2",
+                "-save-temps=obj",
+                "-isystem",
+                "/usr/include/c++/11",
+                "-isystem",
+                "/usr/include/aarch64-linux-gnu/c++/11",
+                "-isystem",
+                "/usr/include/c++/11/backward",
+                "--bang-mlu-arch=mtp_372",
+                "/opt/accelerator-server/source/examples/compute-suite/operators.mlu",
+                "-L/usr/lib/gcc/aarch64-linux-gnu/11",
+                "-lstdc++",
+                "-lm",
+                "-o",
+                "/opt/accelerator-server/algorithms/build/operators-mlu"
+              ]
+            },
+            {
+              "label": "transformer-mlu-build",
+              "command": [
+                "/usr/local/neuware-3.5.2/bin/cncc",
+                "-std=c++11",
+                "-O2",
+                "-save-temps=obj",
+                "-isystem",
+                "/usr/include/c++/11",
+                "-isystem",
+                "/usr/include/aarch64-linux-gnu/c++/11",
+                "-isystem",
+                "/usr/include/c++/11/backward",
+                "--bang-mlu-arch=mtp_372",
+                "/opt/accelerator-server/source/demo/transformer.mlu",
+                "-L/usr/lib/gcc/aarch64-linux-gnu/11",
+                "-lstdc++",
+                "-lm",
+                "-o",
+                "/opt/accelerator-server/algorithms/build/transformer-mlu"
+              ]
+            },
+            {
+              "label": "kmeans-mlu-build",
+              "command": [
+                "/usr/local/neuware-3.5.2/bin/cncc",
+                "-std=c++11",
+                "-O2",
+                "-save-temps=obj",
+                "-isystem",
+                "/usr/include/c++/11",
+                "-isystem",
+                "/usr/include/aarch64-linux-gnu/c++/11",
+                "-isystem",
+                "/usr/include/c++/11/backward",
+                "--bang-mlu-arch=mtp_372",
+                "/opt/accelerator-server/source/demo/kmeans.mlu",
+                "-L/usr/lib/gcc/aarch64-linux-gnu/11",
+                "-lstdc++",
+                "-lm",
+                "-o",
+                "/opt/accelerator-server/algorithms/build/kmeans-mlu"
+              ]
+            },
+            {
+              "label": "hold-mlu-build",
+              "command": [
+                "/usr/local/neuware-3.5.2/bin/cncc",
+                "-std=c++11",
+                "-O2",
+                "-save-temps=obj",
+                "-isystem",
+                "/usr/include/c++/11",
+                "-isystem",
+                "/usr/include/aarch64-linux-gnu/c++/11",
+                "-isystem",
+                "/usr/include/c++/11/backward",
+                "--bang-mlu-arch=mtp_372",
+                "/opt/accelerator-server/source/demo/hold.mlu",
+                "-L/usr/lib/gcc/aarch64-linux-gnu/11",
+                "-lstdc++",
+                "-lm",
+                "-o",
+                "/opt/accelerator-server/algorithms/build/hold-mlu"
+              ]
+            }
+          ]
+        },
+        "CPU": {
+          "scope": "CPU numerical checks only; native GPU execution awaits hardware",
+          "cases": [
+            {
+              "name": "image-smoke",
+              "mode": "reference",
+              "command": [
+                "/opt/accelerator-server/algorithms/build/image-cpu",
+                "--size",
+                "64",
+                "--out",
+                "/opt/accelerator-server/results/cpu-validation-1796912122043051148/cpu/reference-image-smoke"
+              ],
+              "binarySha256": "2f7afa7c27efd3d46fd980402dc3b3ccf601fd50513e76165ca512bc12aa832b",
+              "result": "PASS",
+              "returncode": 0,
+              "metrics": {
+                "workload": "reference_image_inspection",
+                "backend": "CPU_REFERENCE_ONLY",
+                "checkedElements": 24580,
+                "mismatch": 0,
+                "maxAbsError": 0,
+                "kernelLaunches": 0,
+                "dimensions": "64x64",
+                "result": "PASS"
+              }
+            },
+            {
+              "name": "operators-smoke",
+              "mode": "reference",
+              "command": [
+                "/opt/accelerator-server/algorithms/build/operators-cpu",
+                "--profile",
+                "smoke",
+                "--out",
+                "/opt/accelerator-server/results/cpu-validation-1796912122043051148/cpu/reference-operators-smoke"
+              ],
+              "binarySha256": "b6cd524c6fe3c80f9729de656b29296d97bb66633523affb13561206dc4b45e5",
+              "result": "PASS",
+              "returncode": 0,
+              "metrics": {
+                "workload": "llm_operator_suite",
+                "backend": "CPU_REFERENCE_ONLY",
+                "checkedElements": 26857,
+                "mismatch": 0,
+                "maxAbsError": 1.19209e-07,
+                "kernelLaunches": 0,
+                "dimensions": "smoke norm=17x64 attention=1x2x17x16",
+                "result": "PASS"
+              }
+            }
+          ],
+          "result": "PASS",
+          "directory": "/opt/accelerator-server/results/cpu-validation-1796912122043051148"
+        },
+        "disk": {
+          "total": 124669050880,
+          "used": 9652940800,
+          "free": 114999332864
+        },
+        "machineID": "1ccc09bb5cac4fa9824d16a9ee4ad171",
+        "nativeKernelExecutionValidated": false,
+        "versions": {
+          "sdkCompiler": "cncc 4.5.1 clang version 11.1.0\nTarget: aarch64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /usr/local/neuware-3.5.2/bin\n",
+          "gcc": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0\nCopyright (C) 2021 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+        },
+        "dockerChecks": [
+          {
+            "image": "mlu-sdk-builder:3.5.2-arm64",
+            "command": [
+              "docker",
+              "run",
+              "--rm",
+              "--pull=never",
+              "--network",
+              "none",
+              "--cap-drop=ALL",
+              "mlu-sdk-builder:3.5.2-arm64",
+              "g++",
+              "--version"
+            ],
+            "exitCode": 0,
+            "stdout": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0\nCopyright (C) 2021 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+            "stderr": ""
+          },
+          {
+            "image": "mlu-sdk-builder:3.5.2-arm64",
+            "command": [
+              "docker",
+              "run",
+              "--rm",
+              "--pull=never",
+              "--network",
+              "none",
+              "--cap-drop=ALL",
+              "mlu-sdk-builder:3.5.2-arm64",
+              "/usr/local/neuware-3.5.2/bin/cncc",
+              "--version"
+            ],
+            "exitCode": 0,
+            "stdout": "cncc 4.5.1 clang version 11.1.0\nTarget: aarch64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /usr/local/neuware-3.5.2/bin\n",
+            "stderr": ""
+          }
+        ],
+        "units": {
+          "accelerator-server-docker.service": {
+            "Result": "success",
+            "ActiveState": "active",
+            "SubState": "running",
+            "UnitFileState": "enabled"
+          },
+          "accelerator-runtime.service": {
+            "Result": "exec-condition",
+            "ActiveState": "inactive",
+            "SubState": "dead",
+            "UnitFileState": "enabled"
+          },
+          "accelerator-runtime.path": {
+            "Result": "success",
+            "ActiveState": "active",
+            "SubState": "waiting",
+            "UnitFileState": "enabled"
+          }
+        },
+        "images": [
+          {
+            "tag": "mlu-remote-server:arm64-v4-edd080f9663f",
+            "role": "runtime",
+            "imageID": "sha256:f090c9fd75995b96025b0ad2b6a5dd145a08f491e05668c030a2f7ce26dd28c1",
+            "bytes": 76012451,
+            "architecture": "arm64"
+          },
+          {
+            "tag": "mlu-sdk-builder:3.5.2-arm64",
+            "role": "sdk-builder",
+            "imageID": "sha256:7b0366a1024b6a13c41f5c7a0bdd27d541026313caa1755d957630c81d4e4cb9",
+            "bytes": 206777404,
+            "architecture": "arm64"
+          }
+        ],
+        "imagePolicy": {
+          "removedTags": [
+            "mlu-custom-compute:demo-v3-20261209",
+            "mlu-demo-workloads:demo-v3-20261209-final",
+            "mlu-remote-client:arm64-observed-v1",
+            "accelerator-cxx-builder:ubuntu22.04-gcc11",
+            "accelerator-demo-python:v2"
+          ],
+          "dockerSDKAlgorithmBuild": "PASS",
+          "dockerCPUExecution": "PASS",
+          "runtimeDependencies": "PASS",
+          "hostNetworkSharesGuestNamespace": true,
+          "containerNetwork": {
+            "namespace": "net:[4026531840]",
+            "interfaces": [
+              [
+                1,
+                "lo"
+              ],
+              [
+                2,
+                "eth0"
+              ]
+            ]
+          }
+        }
+      },
+      "console": {
+        "exitCode": 0,
+        "hostnameVisible": true,
+        "serverRoleVisible": true,
+        "SSHDisplayVisible": true,
+        "logOptionsVisible": true,
+        "deviceNodesZero": true,
+        "traceback": false
+      },
+      "qcow2FileBytes": 13312327680,
+      "qcow2AllocatedBytes": 13312294912,
+      "payloadBytes": 1656260119,
+      "payloadSHA256": "691e718fa187441a8af6d489bfc5eb913a2dafb82864029c0dddaff8e59cbbbc",
+      "payloadCheck": {
+        "backend": "mlu",
+        "files": 991,
+        "symlinks": 0,
+        "allPayloadChecksumsVerified": true,
+        "guestBootValidated": true,
+        "privateKeyIncluded": false,
+        "imageCount": 2,
+        "imageArchiveHasOnlyRequiredImages": true,
+        "inheritedImageLayersIncluded": true
+      },
+      "validationCollectedBeforeMaintenance": true,
+      "KVMDescribesLastValidatedBoot": true,
+      "maintenanceState": "STOPPED_FOR_BIOS_SMMU",
+      "physicalAcceleratorAttached": false
+    }
+  ],
+  "guestBootAndInstallationValidated": true,
+  "sourceAlgorithmsFreshlyCompiled": true,
+  "CPUReferenceChecksPassed": true,
+  "realNativeDeviceComputationValidated": false,
+  "machineIDsIndependentIncludingClient": true,
+  "network": [
+    {
+      "backend": "corex",
+      "hostPort": 65152,
+      "serverHostname": "accelerator-corex-server-vm",
+      "client": {
+        "clientHostname": "accelerator-client-vm",
+        "gateway": "10.0.2.2",
+        "response": "VM_NETWORK_PROBE_ONLY corex 6a23974eecb84d648ec40c11130e5d57 accelerator-corex-server-vm"
+      },
+      "nativeRuntimeTest": false,
+      "probeTerminated": true
+    },
+    {
+      "backend": "mlu",
+      "hostPort": 65252,
+      "serverHostname": "accelerator-mlu-server-vm",
+      "client": {
+        "clientHostname": "accelerator-client-vm",
+        "gateway": "10.0.2.2",
+        "response": "VM_NETWORK_PROBE_ONLY mlu a217bda7910b486494b3103da2ccd8dc accelerator-mlu-server-vm"
+      },
+      "nativeRuntimeTest": false,
+      "probeTerminated": true
+    }
+  ],
+  "mluRPMExtractedAndNineFileUbuntuPatchReplayed": true,
+  "softwareTests": {
+    "remoteServer": 7,
+    "VMPortability": 6
+  },
+  "existingClientAndHardwareServicesReconfigured": true,
+  "limits": [
+    "No physical accelerators are attached to either server VM",
+    "Native and cross-VM accelerator computation must be accepted after real devices become visible",
+    "No full VM cold migration or new-physical-host boot was performed"
+  ],
+  "serverImagePolicy": {
+    "imagesPerVM": 2,
+    "roles": [
+      "runtime",
+      "sdk-builder"
+    ],
+    "clientWorkloadsImported": false,
+    "sharedCompilerBaseTagsImported": false,
+    "offlineArchivesUpdated": true,
+    "guestPayloadChecksumsVerified": true
+  },
+  "hardwareRuntimeHealthBeforeMaintenance": {
+    "corex": {
+      "requestedAt": 1796912463.7539718,
+      "collectedAt": 1796912463.7646325,
+      "url": "http://127.0.0.1:64152",
+      "source": "direct",
+      "data": {
+        "schemaVersion": 1,
+        "driver": "corex-remote",
+        "healthy": true,
+        "capacity": 1,
+        "activeSessions": 0,
+        "cleanupErrors": 0
+      },
+      "attempts": []
+    },
+    "mlu": {
+      "requestedAt": 1796912463.7646406,
+      "collectedAt": 1796912463.7682216,
+      "url": "http://127.0.0.1:64252",
+      "source": "direct",
+      "data": {
+        "schemaVersion": 1,
+        "driver": "mlu-remote",
+        "healthy": true,
+        "capacity": 1,
+        "activeSessions": 0,
+        "cleanupErrors": 0
+      },
+      "attempts": []
+    }
+  },
+  "existingHostRuntimesCurrentState": [
+    {
+      "resource": "statefulset/corex-remote-server",
+      "namespace": "accelerator-system",
+      "replicas": 0,
+      "images": [
+        "corex-remote-server:arm64-v4-716b10e45770"
+      ],
+      "livePods": []
+    },
+    {
+      "resource": "deployment/mlu-remote-server",
+      "namespace": "accelerator-system",
+      "replicas": 0,
+      "images": [
+        "mlu-remote-server:arm64-v4-edd080f9663f"
+      ],
+      "livePods": []
+    }
+  ],
+  "maintenanceSoftwareTests": {
+    "passed": 29,
+    "realColdExportImportFixture": "PASS",
+    "actualHardwarePassthrough": "NOT_YET_TESTED"
+  },
+  "maintenance": {
+    "collectedAt": "2026-12-11T02:08:29.470210+00:00",
+    "state": "READY_FOR_BIOS_SMMU_MAINTENANCE",
+    "clientPoolsDrained": true,
+    "allVMsStopped": true,
+    "hostRuntimeReplicas": 0,
+    "report": "docs/bios-maintenance-preparation.json",
+    "PCIRebindingPerformed": false,
+    "hostRebootPerformed": false
+  }
+}

@@ -1,0 +1,287 @@
+{
+  "rounds": [
+    {
+      "round": 1,
+      "scene": "scene-corex-7b9db6541811",
+      "previousScene": null,
+      "sameConsolePID": 413671,
+      "seen": [
+        "B_pending_no_conflicting_allocation",
+        "B_running",
+        "handoff_visible_before_scene_completion",
+        "scene_pass"
+      ],
+      "members": [
+        {
+          "label": "A",
+          "runId": "demo-corex-a-7c02aac06c62",
+          "phase": "Succeeded",
+          "lease": "Released",
+          "result": "PASS",
+          "verification": "PASS"
+        },
+        {
+          "label": "B",
+          "runId": "demo-corex-b-04afeeca22e6",
+          "phase": "Succeeded",
+          "lease": "Released",
+          "result": "PASS",
+          "verification": "PASS"
+        },
+        {
+          "label": "C",
+          "runId": "demo-mlu-c-a45eea37a26a",
+          "phase": "Succeeded",
+          "lease": "Released",
+          "result": "PASS",
+          "verification": "PASS"
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "round": 2,
+      "scene": "scene-corex-bc23f313b23a",
+      "previousScene": "scene-corex-7b9db6541811",
+      "sameConsolePID": 413671,
+      "seen": [
+        "B_pending_no_conflicting_allocation",
+        "B_running",
+        "handoff_visible_before_scene_completion",
+        "scene_pass"
+      ],
+      "members": [
+        {
+          "label": "A",
+          "runId": "demo-corex-a-0b1ca3f15ef1",
+          "phase": "Succeeded",
+          "lease": "Released",
+          "result": "PASS",
+          "verification": "PASS"
+        },
+        {
+          "label": "B",
+          "runId": "demo-corex-b-dc89bc11a55f",
+          "phase": "Succeeded",
+          "lease": "Released",
+          "result": "PASS",
+          "verification": "PASS"
+        },
+        {
+          "label": "C",
+          "runId": "demo-mlu-c-a438adbb069a",
+          "phase": "Succeeded",
+          "lease": "Released",
+          "result": "PASS",
+          "verification": "PASS"
+        }
+      ],
+      "result": "PASS"
+    }
+  ],
+  "refresh": {
+    "scene-corex-7b9db6541811": {
+      "samples": 174,
+      "uniqueObservationTimes": 174,
+      "startedAt": 1796905675.1294928,
+      "finishedAt": 1796905947.541752,
+      "handoff": {
+        "ownerFinishedAt": "2026-12-10T12:31:08Z",
+        "waiterStartedAt": "2026-12-10T12:31:16Z",
+        "ownerUID": "86f86b5f-240f-42c3-9073-343e3762fcf7",
+        "waiterUID": "d6fd8b9b-1ca1-44f4-8476-b3897dddbb14"
+      }
+    },
+    "scene-corex-bc23f313b23a": {
+      "samples": 196,
+      "uniqueObservationTimes": 196,
+      "startedAt": 1796905948.319617,
+      "finishedAt": 1796906252.702107,
+      "handoff": {
+        "ownerFinishedAt": "2026-12-10T12:36:08Z",
+        "waiterStartedAt": "2026-12-10T12:36:18Z",
+        "ownerUID": "66693cac-fb7e-4c8a-9242-f2d75c156177",
+        "waiterUID": "623ccedd-dacb-45b2-ab79-04371995e120"
+      }
+    }
+  },
+  "realSSHReopen": {
+    "exitCode": 0,
+    "scene": "scene-corex-bc23f313b23a",
+    "currentSceneVisible": true,
+    "sceneVisible": true,
+    "BVisible": true,
+    "queuedReasonVisible": true,
+    "queueCountVisible": true,
+    "SSHDisplayVisible": true,
+    "logOptionsVisible": true,
+    "traceback": false
+  },
+  "evidenceArchiveSHA256": "c1d838a2fd2478b75b29eeb777e971edce9c1f42982284baed189028431bb601",
+  "software": {
+    "demoTests": 141,
+    "focusedRegressionTests": 48
+  },
+  "sourceSHA256": {
+    "demo/terminal.py": "c284a81448dc0d597d3d3573491c770f1c6da4f1e772d23bba79af9fccbf44a0",
+    "demo/scheduling_view.py": "d1289b38493549d16e9f848644157b794d4c85150351e9832a207990db6a9d20",
+    "demo/scheduling_demo.py": "22eeaefc42a695755756734315b566368f102bf5fead231fe356eefb76cc586b",
+    "demo/event_log.py": "4cc28694249e6cb129ff67d17ae1f11b717c536f35c8dd20345797ef1dc57013",
+    "demo/cli.py": "852291c958954544bab29567773face45d1568c766effb5f325924883c48550a",
+    "demo/test_terminal.py": "f7d2a90fa6586de42cf3f8a6868b56b5278dfef378cde859f2a980e3adfb9559",
+    "demo/test_scheduling_demo.py": "fea1fb86e96377a8fafc3e050b09e44c87270a7e290f7705931573d4624d22a2"
+  },
+  "release": {
+    "scope": "Only untagged intermediate images captured in this controller build log; skip tagged images and container references; no force or global prune",
+    "beforeFree": 4540194816,
+    "afterFree": 5789048832,
+    "images": [
+      {
+        "image": "sha256:fbf96a016f716b66eebe2d199f44308a2251e7ce6eea1adabfbece753cb338c3",
+        "size": 13026144,
+        "exitCode": 0
+      },
+      {
+        "image": "sha256:412c367f070661974bd8dd36dbcbac1c93180c015519c9ec2eb13da7b7284164",
+        "size": 1108927446,
+        "exitCode": 0
+      }
+    ],
+    "native": {
+      "corex": {
+        "requestedAt": 1796906703.1557932,
+        "collectedAt": 1796906703.1686113,
+        "url": "http://10.0.2.2:64152/v1/observation",
+        "source": "direct",
+        "data": {
+          "schemaVersion": 1,
+          "driver": "corex-remote",
+          "healthy": true,
+          "capacity": 1,
+          "activeSessions": 0,
+          "cleanupErrors": 0
+        },
+        "attempts": []
+      },
+      "mlu": {
+        "requestedAt": 1796906703.1686177,
+        "collectedAt": 1796906703.172277,
+        "url": "http://10.0.2.2:64252/v1/observation",
+        "source": "direct",
+        "data": {
+          "schemaVersion": 1,
+          "driver": "mlu-remote",
+          "healthy": true,
+          "capacity": 1,
+          "activeSessions": 0,
+          "cleanupErrors": 0
+        },
+        "attempts": []
+      }
+    },
+    "index": {
+      "updatedAt": "2026-12-10T12:37:31.254325+00:00",
+      "active": [],
+      "latest": {
+        "corex": "demo-corex-b-dc89bc11a55f",
+        "mlu": "demo-mlu-c-a438adbb069a"
+      },
+      "scenarios": [
+        "scene-corex-bc23f313b23a"
+      ]
+    },
+    "build": {
+      "sourceSha256": "9be72620a94aa488998fb0a2b2b938d3cc4e09dfa5af091a8b26e25703b1d804",
+      "managerImage": "accelerator-control-plane:vm-local-9be72620a94a",
+      "managerImageID": "sha256:7306cb6a3e6f275c4fc65c3ff756b6c5c323e52cb1a10a9149575bce7b9aafce",
+      "cliImage": "accelerator-demo-cli:vm-local-9be72620a94a",
+      "cliImageID": "sha256:aca2627871d667ef53dee32154a9d6dd56efbe7e7e1b29c456909b0e2d13d04d",
+      "binarySha256": "1b2a0d9907899a92fb76b72b670ed252cddabd705174b9abd14da3e442be2327",
+      "host": "accelerator-client-vm"
+    },
+    "manager": {
+      "availableReplicas": 2,
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-12-10T11:55:07Z",
+          "lastUpdateTime": "2026-12-10T11:55:07Z",
+          "message": "Deployment has minimum availability.",
+          "reason": "MinimumReplicasAvailable",
+          "status": "True",
+          "type": "Available"
+        },
+        {
+          "lastTransitionTime": "2026-12-10T11:55:07Z",
+          "lastUpdateTime": "2026-12-10T12:44:10Z",
+          "message": "ReplicaSet \"accelerator-manager-7b5f6cc664\" has successfully progressed.",
+          "reason": "NewReplicaSetAvailable",
+          "status": "True",
+          "type": "Progressing"
+        }
+      ],
+      "observedGeneration": 8,
+      "readyReplicas": 2,
+      "replicas": 2,
+      "terminatingReplicas": 0,
+      "updatedReplicas": 2
+    },
+    "conditions": [
+      {
+        "lastHeartbeatTime": "2026-12-10T12:44:23Z",
+        "lastTransitionTime": "2026-12-10T05:45:45Z",
+        "message": "kubelet has sufficient memory available",
+        "reason": "KubeletHasSufficientMemory",
+        "status": "False",
+        "type": "MemoryPressure"
+      },
+      {
+        "lastHeartbeatTime": "2026-12-10T12:44:23Z",
+        "lastTransitionTime": "2026-12-10T11:55:06Z",
+        "message": "kubelet has no disk pressure",
+        "reason": "KubeletHasNoDiskPressure",
+        "status": "False",
+        "type": "DiskPressure"
+      },
+      {
+        "lastHeartbeatTime": "2026-12-10T12:44:23Z",
+        "lastTransitionTime": "2026-12-10T05:45:45Z",
+        "message": "kubelet has sufficient PID available",
+        "reason": "KubeletHasSufficientPID",
+        "status": "False",
+        "type": "PIDPressure"
+      },
+      {
+        "lastHeartbeatTime": "2026-12-10T12:44:23Z",
+        "lastTransitionTime": "2026-12-10T05:45:45Z",
+        "message": "kubelet is posting ready status",
+        "reason": "KubeletReady",
+        "status": "True",
+        "type": "Ready"
+      }
+    ]
+  },
+  "formalEvidenceTransfer": {
+    "archive": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/dist/ubuntu-client-vm-20261210/local-platform/archives/v4/v4-formal-worker-evidence.tar.gz",
+    "sha256": "e100c40b898ce38afa3650c4a18817f1bcf285330c4641168694e41ef9e767c2",
+    "runs": [
+      "demo-corex-a-863364040b40",
+      "demo-corex-b-970ad806c78a",
+      "demo-mlu-c-f60df18bfd63",
+      "demo-mlu-c-0416150ba5e0"
+    ],
+    "files": 888,
+    "allFilesVerified": true,
+    "VMFreeBytes": 6610681856,
+    "bytes": 392992544
+  },
+  "evidenceSHA256": {
+    "two-rounds-live.log": "df8e1b3c6239a9b18ec3d8d62a63454abb8a2e2c7ef4075947e283d2653cc354",
+    "two-rounds-evidence.tar.gz": "c1d838a2fd2478b75b29eeb777e971edce9c1f42982284baed189028431bb601",
+    "tests-all.log": "f4cd5e52a6a035353673836f5f04ec989f06c65b093a88d35b47ee8a36e7866b",
+    "tests-regression.log": "30a634f77af597b3497d81f7b4785e57f3c634cb013a146120596d4215e38b9b",
+    "client-live-pty.ansi.log": "ee2861e2788f4578c0ebe99be7b2c28110730126f922f4c13a3e5e889eccdf85",
+    "release-build.log": "5a658dfb0cafa55aae2dac6a067cc970bed7ff6097550e6d7acdd0dbfa582f4a",
+    "final-state.json": "f3d9080e56b7b065eb159409eb3cafd9b9f7159c9ef82e62a23259fd48f947c7",
+    "formal-evidence-transfer.json": "5113ff0dc66e55789c19b9415339944a1cd5e16b53f11d4e2043ddbea6c1299f"
+  }
+}

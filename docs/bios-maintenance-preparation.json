@@ -1,0 +1,114 @@
+{
+  "collectedAt": "2026-12-11T02:08:29.470210+00:00",
+  "state": "READY_FOR_BIOS_SMMU_MAINTENANCE",
+  "readyForAdministratorMaintenance": true,
+  "software": {
+    "VFIOPreflightImplemented": true,
+    "QEMUVFIOAttachmentImplemented": true,
+    "coldExportSeparatesHostBindings": true,
+    "readonlyPostRebootCheckImplemented": true,
+    "automaticPCIBindingImplemented": false,
+    "unitTestsPassed": 29,
+    "realColdExportImportTest": "PASS",
+    "realFullVMNewHostBootValidated": false,
+    "physicalAcceleratorPassthroughValidated": false
+  },
+  "clientPoolsDrained": true,
+  "activeClientWorkloads": 0,
+  "hostRuntimes": [
+    {
+      "resource": "statefulset/corex-remote-server",
+      "namespace": "accelerator-system",
+      "replicas": 0,
+      "images": [
+        "corex-remote-server:arm64-v4-716b10e45770"
+      ],
+      "livePods": []
+    },
+    {
+      "resource": "deployment/mlu-remote-server",
+      "namespace": "accelerator-system",
+      "replicas": 0,
+      "images": [
+        "mlu-remote-server:arm64-v4-edd080f9663f"
+      ],
+      "livePods": []
+    }
+  ],
+  "VMs": [
+    {
+      "name": "accelerator-corex-server-vm",
+      "running": false,
+      "normalShutdownConfirmed": true
+    },
+    {
+      "name": "accelerator-mlu-server-vm",
+      "running": false,
+      "normalShutdownConfirmed": true
+    },
+    {
+      "name": "accelerator-client-vm",
+      "running": false,
+      "normalShutdownConfirmed": true
+    }
+  ],
+  "VMShutdownCompleted": true,
+  "coldDisks": [
+    {
+      "VM": "accelerator-corex-server-vm",
+      "checkErrors": 0,
+      "dirtyFlag": false,
+      "repairPerformed": false
+    },
+    {
+      "VM": "accelerator-mlu-server-vm",
+      "checkErrors": 0,
+      "dirtyFlag": false,
+      "repairPerformed": false
+    },
+    {
+      "VM": "accelerator-client-vm",
+      "checkErrors": 0,
+      "dirtyFlag": false,
+      "repairPerformed": false
+    }
+  ],
+  "offlineAssets": {
+    "corex": {
+      "payloadSHA256": "449436fe964391c99c948d41ec5565144c39d5beb5b635278af1b7c05859e4d6",
+      "payloadBytes": 4257783143,
+      "guestPayloadChecksumsVerified": true,
+      "currentHostScriptsMatchGuest": true,
+      "imageCount": 2
+    },
+    "mlu": {
+      "payloadSHA256": "691e718fa187441a8af6d489bfc5eb913a2dafb82864029c0dddaff8e59cbbbc",
+      "payloadBytes": 1656260119,
+      "guestPayloadChecksumsVerified": true,
+      "currentHostScriptsMatchGuest": true,
+      "imageCount": 2
+    }
+  },
+  "nativeDrivers": {
+    "corex": "iluvatar",
+    "mlu": "cambricon-pci-drv_mlu370_pigeon"
+  },
+  "PCIBindingsStoredOnlyInHostLocalConfig": true,
+  "configurationBackupPolicy": "One vm-config.before-gpu.json per VM; destination PCI bindings are excluded from cold export",
+  "hostBootIdUnchanged": true,
+  "hostRebootPerformed": false,
+  "PCIRebinding": false,
+  "deviceResetPerformed": false,
+  "nextAdministratorAction": {
+    "action": "Restart this host during its maintenance window, enter BIOS, enable Support Smmu and save/start",
+    "BIOSPath": "Advanced > MISC Config / MISC Configuration > Support Smmu = Enabled",
+    "rebootPerformedByThisScript": false
+  },
+  "afterRebootCheck": "python3 deploy/vm-lab/maintenance.py --profile dist/vm-servers/maintenance.local.json check-after-reboot",
+  "postRebootCheckPolicy": "Read only: no module loading, PCI unbinding/binding/reset or VM startup. Review real IOMMU groups before a separate physical-device ownership transition and hardware acceptance.",
+  "lastReadonlyCheckState": "WAITING_FOR_HOST_SMMU_AND_RESTART",
+  "rawReceipt": "dist/vm-servers/maintenance-preparation.json",
+  "finalLiveVerification": "dist/vm-servers/maintenance-validation/final-status.json",
+  "realColdExportImportEvidence": "dist/vm-servers/maintenance-validation/cold-export-integration.json",
+  "actualVMPlanEvidence": "dist/vm-servers/maintenance-validation/actual-plans.json"
+}

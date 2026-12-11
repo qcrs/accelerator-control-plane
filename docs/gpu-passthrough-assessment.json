@@ -1,0 +1,355 @@
+{
+  "collectedAt": "2026-12-11T00:54:53.653562+00:00",
+  "scope": "Whole physical CoreX and MLU accelerator passthrough to the existing server VMs; normal virtio networking retained",
+  "conclusion": {
+    "technicalDirection": "Assign one full accelerator PCI function to each server VM using VFIO; retain the client VM and existing virtual networking",
+    "physicalPassthroughValidated": false,
+    "onlySMMUWorkRemains": false,
+    "externalEvidenceSupportsFeasibility": true,
+    "exactTaiShanUbuntuARM64DriverCombinationExternallyCertified": false,
+    "feasibleToAttemptAfterHostPrerequisites": true,
+    "readyForImmediateAttachment": false
+  },
+  "topology": [
+    {
+      "role": "Client VM",
+      "purpose": "CLI, scheduling and single allocation control plane",
+      "physicalAcceleratorAssignment": null
+    },
+    {
+      "role": "CoreX server VM",
+      "purpose": "CoreX Runtime in Docker",
+      "physicalAcceleratorAssignment": "One whole MR-V100 PF"
+    },
+    {
+      "role": "MLU server VM",
+      "purpose": "MLU Runtime in Docker",
+      "physicalAcceleratorAssignment": "One whole MLU370-S4 PF"
+    }
+  ],
+  "notRequiredForThisGoal": {
+    "physicalNICPassthrough": true,
+    "additionalNetworkVM": true,
+    "HNS3GuestDriverInstallation": true,
+    "NICVirtualFunctions": true,
+    "AcceleratorSRIOVOrMIM": true,
+    "MediatedVGPUConfiguration": true
+  },
+  "hostIOMMU": {
+    "currentRegisteredDevices": [],
+    "currentGroups": {},
+    "privilegedFirmwareEvidence": {
+      "file": "dist/vm-servers/passthrough-audit/host-root.json",
+      "collectedAt": "2026-12-10T15:28:49.769516+00:00",
+      "IORTNodeCount": 62,
+      "SMMUNodeCount": 0
+    },
+    "assessment": "Current OS has no active host IOMMU. The last privileged IORT snapshot exposes zero SMMU nodes; the host BIOS/firmware prerequisite remains unresolved.",
+    "guestVirtualIOMMUIsSeparate": "Guest iommu=none is not itself a missing requirement for ordinary full-device VFIO assignment"
+  },
+  "cards": [
+    {
+      "backend": "corex",
+      "model": "Iluvatar MR-V100",
+      "currentHostBDF": "0000:81:00.0",
+      "PCIClass": "0x120000",
+      "physicalFunction": true,
+      "hostDriver": "iluvatar",
+      "resetMethods": "bus",
+      "BARs": [
+        {
+          "index": 0,
+          "start": "0x280000000000",
+          "end": "0x2807ffffffff",
+          "bytes": 34359738368,
+          "flags": "0x14220c"
+        },
+        {
+          "index": 2,
+          "start": "0xb0000000",
+          "end": "0xb003ffff",
+          "bytes": 262144,
+          "flags": "0x40200"
+        }
+      ],
+      "upstreamPort": "0000:80:00.0",
+      "devicesBelowResetPort": [
+        "0000:81:00.0"
+      ],
+      "IOMMUGroup": null,
+      "VM": {
+        "backend": "corex",
+        "name": "accelerator-corex-server-vm",
+        "memoryMiB": 16384,
+        "devicePassthrough": false,
+        "KVM": {
+          "enabled": true,
+          "present": true
+        },
+        "machine": {
+          "gic-version": "3",
+          "its": true,
+          "highmem": true,
+          "iommu": "none"
+        },
+        "highMMIO": [
+          "0000008000000000-000000ffffffffff (prio 0, i/o): alias pcie-mmio-high @gpex_mmio_window 0000008000000000-000000ffffffffff"
+        ],
+        "highMMIOBytes": 549755813888,
+        "memlock": [
+          "Max locked memory         25241710592          25241710592          bytes"
+        ],
+        "guest": {
+          "backend": "corex",
+          "hostname": "accelerator-corex-server-vm",
+          "deviceNodes": [],
+          "state": "WAITING_FOR_DEVICE",
+          "nativeComputationValidated": false,
+          "library": "/usr/local/corex-4.4.0/lib64/libcuda.so.1",
+          "libraryLoad": "PASS",
+          "kernel": "5.15.0-203-generic",
+          "docker": "29.1.3",
+          "driverDKMS": "corex/4.4.0, 5.15.0-203-generic, aarch64: installed",
+          "runtimeObservation": {
+            "state": "Not serving",
+            "reason": "<urlopen error [Errno 111] Connection refused>"
+          },
+          "driverVermagic": "5.15.0-203-generic SMP mod_unload modversions aarch64",
+          "images": [
+            "corex-remote-server:arm64-v4-716b10e45770",
+            "corex-sdk-builder:4.4.0-arm64"
+          ],
+          "validationCollectedBeforeMaintenance": true
+        },
+        "bootEvidenceCollectedBeforeMaintenance": true,
+        "running": false,
+        "devicePassthroughConfigured": true,
+        "devicePassthroughMeaning": "Actual physical attachment remains unvalidated; configuration is staged for a future authorized start"
+      },
+      "guestDriverVersion": "4.4.0",
+      "deviceOwnership": "Still held by host native driver; no assignment attempted",
+      "pendingHardwareChecks": [
+        "IOMMU isolation after host SMMU enablement",
+        "Guest firmware BAR allocation and driver initialization",
+        "DMA transfer and numerical kernel execution",
+        "Runtime container device access and remote computation",
+        "Repeated VM shutdown/start and device recovery"
+      ]
+    },
+    {
+      "backend": "mlu",
+      "model": "Cambricon MLU370-S4",
+      "currentHostBDF": "0000:84:00.0",
+      "PCIClass": "0x120000",
+      "physicalFunction": true,
+      "hostDriver": "cambricon-pci-drv_mlu370_pigeon",
+      "resetMethods": "flr bus",
+      "BARs": [
+        {
+          "index": 0,
+          "start": "0x2809a0000000",
+          "end": "0x2809afffffff",
+          "bytes": 268435456,
+          "flags": "0x14220c"
+        },
+        {
+          "index": 2,
+          "start": "0x280990000000",
+          "end": "0x28099fffffff",
+          "bytes": 268435456,
+          "flags": "0x14220c"
+        },
+        {
+          "index": 4,
+          "start": "0x280980000000",
+          "end": "0x28098fffffff",
+          "bytes": 268435456,
+          "flags": "0x14220c"
+        }
+      ],
+      "upstreamPort": "0000:80:10.0",
+      "devicesBelowResetPort": [
+        "0000:84:00.0"
+      ],
+      "IOMMUGroup": null,
+      "VM": {
+        "backend": "mlu",
+        "name": "accelerator-mlu-server-vm",
+        "memoryMiB": 16384,
+        "devicePassthrough": false,
+        "KVM": {
+          "enabled": true,
+          "present": true
+        },
+        "machine": {
+          "gic-version": "3",
+          "its": true,
+          "highmem": true,
+          "iommu": "none"
+        },
+        "highMMIO": [
+          "0000008000000000-000000ffffffffff (prio 0, i/o): alias pcie-mmio-high @gpex_mmio_window 0000008000000000-000000ffffffffff"
+        ],
+        "highMMIOBytes": 549755813888,
+        "memlock": [
+          "Max locked memory         25241710592          25241710592          bytes"
+        ],
+        "guest": {
+          "backend": "mlu",
+          "hostname": "accelerator-mlu-server-vm",
+          "deviceNodes": [],
+          "state": "WAITING_FOR_DEVICE",
+          "nativeComputationValidated": false,
+          "library": "/usr/local/neuware-3.5.2/lib64/libcndrv.so",
+          "libraryLoad": "PASS",
+          "kernel": "5.15.0-203-generic",
+          "docker": "29.1.3",
+          "driverDKMS": "cambricon-mlu-driver-local/5.10.35, 5.15.0-203-generic, aarch64: installed",
+          "runtimeObservation": {
+            "state": "Not serving",
+            "reason": "<urlopen error [Errno 111] Connection refused>"
+          },
+          "driverVermagic": "5.15.0-203-generic SMP mod_unload modversions aarch64",
+          "images": [
+            "mlu-remote-server:arm64-v4-edd080f9663f",
+            "mlu-sdk-builder:3.5.2-arm64"
+          ],
+          "validationCollectedBeforeMaintenance": true
+        },
+        "bootEvidenceCollectedBeforeMaintenance": true,
+        "running": false,
+        "devicePassthroughConfigured": true,
+        "devicePassthroughMeaning": "Actual physical attachment remains unvalidated; configuration is staged for a future authorized start"
+      },
+      "guestDriverVersion": "5.10.35",
+      "deviceOwnership": "Still held by host native driver; no assignment attempted",
+      "pendingHardwareChecks": [
+        "IOMMU isolation after host SMMU enablement",
+        "Guest firmware BAR allocation and driver initialization",
+        "DMA transfer and numerical kernel execution",
+        "Runtime container device access and remote computation",
+        "Repeated VM shutdown/start and device recovery"
+      ]
+    }
+  ],
+  "MMIOAssessment": {
+    "QMPVerifiedHighWindowStart": "0x8000000000",
+    "QMPVerifiedHighWindowEnd": "0xffffffffff",
+    "windowBytes": 549755813888,
+    "CoreXBAR0Bytes": 34359738368,
+    "MLUPFMemoryBARBytes": 805306368,
+    "RAMImplication": "MMIO address reservation is not an equal allocation of guest RAM. A 32 GiB device BAR does not by itself require increasing the 16 GiB guest RAM.",
+    "status": "QEMU currently provides adequate high MMIO address-window capacity; actual firmware assignment with the physical card remains untested"
+  },
+  "resetAssessment": {
+    "corex": "No FLR advertised; only bus reset. The upstream branch currently contains only this accelerator, which is favorable for reset scope, but successful recovery must be tested.",
+    "mlu": "FLR and bus reset advertised; favorable for a first trial, but neither actual reset nor guest reinitialization has been tested."
+  },
+  "runtimeDocker": {
+    "imagesPerServerVM": 2,
+    "additionalImagesNeededForPassthrough": false,
+    "preparedCode": "serverctl.py checks native initialization, maps real character device nodes with --device, mounts the matching guest SDK and uses the VM host network",
+    "hardwareContainerAccessValidated": false
+  },
+  "ownershipTransition": "Before physical rebinding, drain client accelerator work, make the old host endpoints unavailable for allocation and stop the corresponding host Runtime. Full-PF ownership must then move from the host native driver to VFIO/guest. The host and guest cannot simultaneously own the same PF.",
+  "recommendedValidationOrder": [
+    "Administrator restarts host in its maintenance window and enables BIOS Support Smmu",
+    "Run maintenance.py check-after-reboot to verify real IOMMU group isolation without changing card ownership",
+    "After group and ownership review, arrange a separate administrator-authorized MLU native-driver to VFIO transition and start the prepared MLU VM",
+    "Verify guest cnmon/native initialization, H2D/kernel/D2H numerical correctness, Runtime Docker and one remote client request",
+    "Repeat normal MLU VM shutdown/start to validate device recovery",
+    "Apply the same acceptance sequence to CoreX with its 32 GiB BAR and bus-reset recovery",
+    "Configure client endpoints for the server VMs and resume allocation only after hardware acceptance"
+  ],
+  "migrationPolicy": "Keep SDKs, compiled guest drivers, algorithms and the two Docker images in the VM. Keep PCI device selectors/BDFs, VFIO group access and endpoint addresses in destination-local installation configuration. Use cold disk migration; no live accelerator-state migration is claimed.",
+  "researchSources": [
+    {
+      "title": "ZStack GPU device guide: explicitly lists Zhikai MR-V100 passthrough",
+      "url": "https://docs.zstack-cloud.com/en/zcf/zstack-cloud/user-guide?section=concept_v3k_r52_3nb-24",
+      "evidenceStrength": "Cloud platform vendor documentation; not certification of this exact ARM64 host/guest/driver combination"
+    },
+    {
+      "title": "ZStack passthrough guide: lists CoreX ARM64 installer for host and guest",
+      "url": "https://docs.zstack-cloud.com/en/zcf/zstack-cloud/5.5.48/gpu-passthrough-tutorial?version=5.5.48",
+      "driverVersionInDocument": "4.0.1",
+      "currentPreparedDriverVersion": "4.4.0"
+    },
+    {
+      "title": "Cambricon developer forum: Proxmox full MLU PCI device passthrough example (cabc:0370)",
+      "url": "https://forum.cambricon.com/index.php?a=show&c=index&catid=179&id=3144&m=content",
+      "evidenceStrength": "Community practice on vendor forum; Intel/Proxmox instructions are not a validated ARM64 configuration"
+    },
+    {
+      "title": "Linux 5.15 VFIO group ownership and DMA mapping",
+      "url": "https://www.kernel.org/doc/html/v5.15/driver-api/vfio.html"
+    },
+    {
+      "title": "QEMU 6.2 ARM virt high MMIO definition",
+      "url": "https://raw.githubusercontent.com/qemu/qemu/v6.2.0/hw/arm/virt.c"
+    },
+    {
+      "title": "Kunpeng QEMU-KVM BIOS SMMU configuration",
+      "url": "https://www.hikunpeng.com/document/detail/zh/kunpengcpfs/ecosystemEnable/QEMU-KVM/kunpengqemukvm_03_0004.html"
+    }
+  ],
+  "readOnlyResearch": true,
+  "deviceBindingChanged": false,
+  "deviceResetAttempted": false,
+  "VMsRestarted": false,
+  "NICDriversInstalled": false,
+  "newDockerImagesInstalled": false,
+  "evidence": "dist/vm-servers/passthrough-audit/gpu-readiness.json",
+  "postEnableAuditCommand": "sudo python3 deploy/vm-lab/audit_passthrough.py --device 0000:81:00.0 --device 0000:84:00.0 --output dist/vm-servers/passthrough-audit/gpu-host-after-smmu.json",
+  "resolvedSoftwareGaps": [
+    {
+      "component": "deploy/vm-lab/vmctl.py",
+      "requiredWork": "Use host installation configuration to select and validate a PCI device, its group, ownership and access; then emit vfio-pci attachment for the chosen VM",
+      "previousFinding": "No vfio-pci device assignment is generated; the current devicePassthrough flag is not an implementation of attachment",
+      "status": "IMPLEMENTED_AND_SOFTWARE_TESTED; PHYSICAL_ASSIGNMENT_UNTESTED",
+      "resolution": "Explicit local PCI requirements, read-only IOMMU/identity/ownership checks and QEMU VFIO arguments; no automatic binding"
+    },
+    {
+      "component": "deploy/vm-lab/transfer.py",
+      "requiredWork": "Support stopped-VM disk export with host device bindings separated; require new device discovery and binding on the destination",
+      "previousFinding": "Cold export rejects configurations with devicePassthrough enabled",
+      "status": "IMPLEMENTED_AND_SOFTWARE_TESTED; PHYSICAL_ASSIGNMENT_UNTESTED",
+      "resolution": "Stopped GPU VM cold export/import preserves requirements and omits source host PCI bindings; real qcow2 fixture export/import passed"
+    }
+  ],
+  "softwareGaps": [],
+  "beforeMaintenanceHostRuntimePods": [
+    {
+      "name": "corex-remote-server-0",
+      "phase": "Running",
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "image": "docker.io/library/corex-remote-server:arm64-v4-716b10e45770"
+        }
+      ]
+    },
+    {
+      "name": "mlu-remote-server-df8c86bcc-hgsdk",
+      "phase": "Running",
+      "containers": [
+        {
+          "name": "server",
+          "ready": true,
+          "image": "docker.io/library/mlu-remote-server:arm64-v4-edd080f9663f"
+        }
+      ]
+    }
+  ],
+  "existingHostRuntimePods": [],
+  "maintenanceUpdate": {
+    "collectedAt": "2026-12-11T02:08:29.470210+00:00",
+    "state": "READY_FOR_BIOS_SMMU_MAINTENANCE",
+    "report": "docs/bios-maintenance-preparation.json",
+    "clientDrained": true,
+    "allVMsStopped": true,
+    "hostRuntimeDesiredReplicas": 0,
+    "nativeDriversUnchanged": true,
+    "physicalDeviceAcceptancePending": true
+  }
+}

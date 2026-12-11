@@ -1,5 +1,7 @@
 # Ubuntu VM 本地平台、双卡任务与离线交付
 
+> 此页保留前一轮部署与测试记录。当前启动、日志选项、页面和自动清理见 [V4 现场手册](V4_RUNTIME_GUIDE.zh-CN.md) 与 [V4 实测报告](v4-validation.zh-CN.md)。迁移、排空和重装见 [部署与迁移说明](../deploy/vm-local/README.md)；这里的主机名、目录和端口均是现场实例。旧任务目录和宿主机结果副本已按 V4 规则清理，正式证据独立归档。
+
 当前 VM 自己运行 K3s、两份 Controller、平台工作台和受管任务 Pod。Controller 源码在 VM 中使用 Go 构建镜像与 vendor 依赖离线编译；Controller 与 CLI 镜像也在 VM 中构建。两张实体卡及原有 Runtime 保留在宿主机，通过 TCP 提供计算，HTTP 提供健康与会话观察。这个拓扑仍是同一物理宿主机上的独立 VM，不是物理跨机验收，也不需要把实体卡交给 VM。
 
 | 组件 | 当前运行位置 / 行为 |
@@ -10,7 +12,7 @@
 | K3s、CRD、Controller、Lease / Claim | VM 自己的集群；Controller 两副本 |
 | Managed 计算 Pod、产物 Collector | VM 节点 `accelerator-client-vm` |
 | CoreX / MLU 原生驱动及 Runtime | 宿主机 `server310p` 原有部署 |
-| 宿主机工作台 | 经 loopback SSH 转发访问 VM API；观察同一批 VM 任务 |
+| 宿主机 Server 终端 | 默认只读直连本机 Runtime；显式 `connect` 才建立 VM API 诊断转发 |
 
 VM 的 Pod / Service 网段使用 `10.52.0.0/16` / `10.53.0.0/16`，与原宿主机集群区分。持卡端沿用原宿主机 K3s 的 Runtime 服务与专用端口转发。本轮没有替换宿主机的 Controller、驱动、Runtime 或卡绑定。
 
@@ -28,7 +30,7 @@ cd /home/lvtong/vGPU/vGPU/accelerator-control-plane
 ./start-vm-demo.sh server
 ```
 
-第一个在 VM 中运行工作台；第二个在宿主机运行工作台，但连接 VM 的控制面。两者操作的是 VM 集群中的 `accelerator-vm-demo`，任务执行节点应为 `accelerator-client-vm`。宿主机还会同步 VM 导出的结果，约每 3 秒一次。
+第一个在 VM 中运行客户端工作台，任务执行节点应为 `accelerator-client-vm`；第二个在宿主机直接观察 Runtime。Server 不依赖 VM 控制面和 VM 结果，结果仅在显式 `sync` 时导出。
 
 直接在 VM 内，也可以完全使用 VM 本地源码启动，不依赖宿主机项目目录：
 
@@ -70,8 +72,8 @@ bash deploy/vm-local/platform.sh
 
 | 操作 | 编译行为 |
 | --- | --- |
-| 工作台 Enter / Y 或 `platform.sh run ...` | 使用配置中的已有业务镜像，每次提交重新执行计算 |
-| `platform.sh run-source ...` | 每次实际编译所选应用、所选后端，再构建 / 导入运行镜像并提交任务 |
+| V4 配置下的工作台 Enter / Y 或 `platform.sh run ...` | 源码业务任务先预检并确定兼容目标，再实际编译；API 明示使用已有探针 |
+| `platform.sh run-source ...` | 同一套预检、编译及内容匹配镜像流程；`run --reuse-image` 可显式复用已有程序 |
 | `platform.sh build-workloads --backends corex --apps image` | 只编译 CoreX 图像应用、构建 / 导入镜像，不提交计算任务 |
 | `platform.sh build-workloads` | 批量重建两类后端的 5 个现有示例，用于构建环境验收或批量交付 |
 
@@ -88,7 +90,7 @@ bash deploy/vm-local/platform.sh run-source image --backend corex --size medium
 bash deploy/vm-local/platform.sh run-source kmeans --backend mlu --size medium
 ```
 
-终端会显示 `COMPILE_COMMAND`（真实 clang++ / g++ 或 cncc 调用）、`SOURCE_TASK_IMAGE`（本次镜像与程序摘要）及正常的 Workload / Lease / Pod / 校验阶段。默认使用 Managed 和独立任务数值校验。编译失败时不会提交旧程序；编译阶段不占实体卡 Lease，镜像导入成功后才提交。未选中的应用从当前运行镜像继承，程序摘要保持匹配；本次提交使用独立配置快照固定镜像，不受后续默认镜像切换影响。
+终端会先显示 `SOURCE_TARGET_PLAN`，再显示 `COMPILE_COMMAND`（真实 clang++ / g++ 或 cncc 调用）、`SOURCE_TASK_IMAGE`（本次镜像与程序摘要）及正常的 Workload / Lease / Pod / 校验阶段。默认使用 Managed 和独立任务数值校验。编译失败时不会提交旧程序；编译阶段不占实体卡 Lease，镜像身份校验成功后才提交。未选中的应用保留固定 Base 中的版本，程序摘要从实际 Base 采集；本次提交使用独立配置快照固定镜像，不受后续默认镜像切换影响。
 
 `run-source` 当前支持 `image`、`kmeans`、`transformer`；`--backend both` 会为两类卡分别编译所选程序，再分别运行。源码修改需在 VM 本地源码目录进行：`image` 的 `.cu` / `.mlu` 在 `examples/compute-suite/`，`kmeans`、`transformer` 在 `demo/`，共享头文件变化也会进入源码摘要。源码不变时重复编译可能得到相同二进制 SHA256，这不代表没有执行编译器。
 

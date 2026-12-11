@@ -1,0 +1,1669 @@
+{
+  "date": "2026-12-10",
+  "scope": "V4 existing same-physical-host KVM deployment, Linux ARM64, real CoreX and MLU",
+  "crossPhysicalHostValidated": false,
+  "scene": {
+    "runId": "scene-scheduling-demo-20261210t105419-36f5",
+    "summary": {
+      "result": "PASS",
+      "complete": true,
+      "rows": [
+        {
+          "label": "A",
+          "backend": "corex",
+          "runId": "demo-corex-a-863364040b40",
+          "evidence": "/home/ubuntu/accelerator-platform-local/source/results/demo-corex-a-863364040b40",
+          "result": "PASS"
+        },
+        {
+          "label": "B",
+          "backend": "corex",
+          "runId": "demo-corex-b-970ad806c78a",
+          "evidence": "/home/ubuntu/accelerator-platform-local/source/results/demo-corex-b-970ad806c78a",
+          "result": "PASS"
+        },
+        {
+          "label": "C",
+          "backend": "mlu",
+          "runId": "demo-mlu-c-f60df18bfd63",
+          "evidence": "/home/ubuntu/accelerator-platform-local/source/results/demo-mlu-c-f60df18bfd63",
+          "result": "PASS"
+        }
+      ],
+      "error": null,
+      "errors": {},
+      "scope": "Same-host isolated TCP",
+      "computation": "Freshly compiled real A/B/C; existing exclusive pool and selector; no holds"
+    },
+    "handoff": {
+      "owner": "demo-corex-a-863364040b40",
+      "waiter": "demo-corex-b-970ad806c78a",
+      "ownerFinishedAt": "2026-12-10T10:58:41Z",
+      "waiterStartedAt": "2026-12-10T10:58:52Z"
+    },
+    "pending": {
+      "workload": {
+        "apiVersion": "accelerator.qcrs.io/v1alpha1",
+        "kind": "AcceleratorWorkload",
+        "metadata": {
+          "creationTimestamp": "2026-12-10T10:56:45Z",
+          "finalizers": [
+            "accelerator.qcrs.io/workload-protection"
+          ],
+          "generation": 2,
+          "labels": {
+            "accelerator.qcrs.io/demo-run": "demo-corex-b-970ad806c78a"
+          },
+          "name": "demo-corex-b-970ad806c78a",
+          "namespace": "accelerator-vm-demo",
+          "resourceVersion": "22577",
+          "uid": "e6f02518-8c9a-4baf-aefa-6040e0c6b130"
+        },
+        "spec": {
+          "accelerator": {
+            "containerName": "worker",
+            "count": 1,
+            "deviceType": "GPU",
+            "memory": "0",
+            "vendor": "iluvatar"
+          },
+          "placement": {
+            "mode": "Auto",
+            "order": [
+              "Local",
+              "Remote"
+            ],
+            "poolSelector": {
+              "matchLabels": {
+                "accelerator.qcrs.io/deployment-compatibility": "451181acadc10b5f861d",
+                "accelerator.qcrs.io/pool-name": "corex-remote"
+              }
+            },
+            "reservationTTL": "30m0s"
+          },
+          "podTemplate": {
+            "metadata": {
+              "labels": {
+                "accelerator.qcrs.io/demo-run": "demo-corex-b-970ad806c78a"
+              }
+            },
+            "spec": {
+              "activeDeadlineSeconds": 3600,
+              "automountServiceAccountToken": false,
+              "containers": [
+                {
+                  "command": [
+                    "/opt/python/bin/python3",
+                    "/opt/demo/container_entry.py",
+                    "transformer",
+                    "corex",
+                    "demo",
+                    "/results"
+                  ],
+                  "env": [
+                    {
+                      "name": "DEMO_RUN_ID",
+                      "value": "demo-corex-b-970ad806c78a"
+                    }
+                  ],
+                  "image": "corex-demo-workloads:vm-compiled-4df3fcacead25ed67f8751a18918af51030e82103b725028ff71553ebb60e3b7",
+                  "imagePullPolicy": "Never",
+                  "name": "worker",
+                  "resources": {
+                    "limits": {
+                      "memory": "4Gi"
+                    },
+                    "requests": {
+                      "cpu": "100m",
+                      "memory": "128Mi"
+                    }
+                  },
+                  "securityContext": {
+                    "allowPrivilegeEscalation": false,
+                    "capabilities": {
+                      "drop": [
+                        "ALL"
+                      ]
+                    },
+                    "runAsNonRoot": true,
+                    "runAsUser": 65532
+                  },
+                  "volumeMounts": [
+                    {
+                      "mountPath": "/results",
+                      "name": "results"
+                    }
+                  ]
+                }
+              ],
+              "restartPolicy": "Never",
+              "securityContext": {
+                "fsGroup": 65532
+              },
+              "volumes": [
+                {
+                  "name": "results",
+                  "persistentVolumeClaim": {
+                    "claimName": "demo-corex-b-970ad806c78a"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-12-10T10:56:45Z",
+              "message": "workload specification is valid",
+              "observedGeneration": 2,
+              "reason": "Valid",
+              "status": "True",
+              "type": "Accepted"
+            },
+            {
+              "lastTransitionTime": "2026-12-10T10:56:45Z",
+              "message": "select accelerator: no candidate can satisfy 1 GPU device(s); 1 candidate(s) failed compatibility or health checks",
+              "observedGeneration": 2,
+              "reason": "Unschedulable",
+              "status": "False",
+              "type": "Selected"
+            }
+          ],
+          "observedGeneration": 2,
+          "phase": "Pending"
+        }
+      },
+      "claims": {
+        "apiVersion": "v1",
+        "items": [
+          {
+            "apiVersion": "coordination.k8s.io/v1",
+            "kind": "Lease",
+            "metadata": {
+              "annotations": {
+                "accelerator.qcrs.io/endpoint": "corex-remote-server",
+                "accelerator.qcrs.io/lease-name": "demo-corex-a-863364040b40-132096ed-lease-1",
+                "accelerator.qcrs.io/lease-namespace": "accelerator-vm-demo"
+              },
+              "creationTimestamp": "2026-12-10T10:56:22Z",
+              "labels": {
+                "accelerator.qcrs.io/claim-type": "remote-endpoint",
+                "app.kubernetes.io/managed-by": "accelerator-control-plane"
+              },
+              "name": "accelerator-endpoint-97989537d06c441ffd7b",
+              "namespace": "accelerator-system",
+              "resourceVersion": "22497",
+              "uid": "62c7db07-f518-4cc4-beff-7b5e94345b1b"
+            },
+            "spec": {
+              "acquireTime": "2026-12-10T10:56:22.668794Z",
+              "holderIdentity": "19b0f097-3099-45ea-b4d5-bf5930d3eb46",
+              "leaseDurationSeconds": 1800,
+              "renewTime": "2026-12-10T10:56:22.668794Z"
+            }
+          }
+        ],
+        "kind": "List",
+        "metadata": {
+          "resourceVersion": ""
+        }
+      },
+      "owner": {
+        "allocationAttempt": 1,
+        "allocationRef": "demo-corex-a-863364040b40-132096ed-lease-1",
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-10T10:56:22Z",
+            "message": "workload specification is valid",
+            "observedGeneration": 2,
+            "reason": "Valid",
+            "status": "True",
+            "type": "Accepted"
+          },
+          {
+            "lastTransitionTime": "2026-12-10T10:56:22Z",
+            "message": "selected 1 remote device(s) from endpoint corex-remote-server in pool corex-remote",
+            "observedGeneration": 2,
+            "reason": "Selected",
+            "status": "True",
+            "type": "Selected"
+          },
+          {
+            "lastTransitionTime": "2026-12-10T10:56:22Z",
+            "message": "accelerator capacity is reserved",
+            "observedGeneration": 2,
+            "reason": "Reserved",
+            "status": "True",
+            "type": "Reserved"
+          },
+          {
+            "lastTransitionTime": "2026-12-10T10:56:22Z",
+            "message": "runtime configuration was injected and the workload Pod was created",
+            "observedGeneration": 2,
+            "reason": "Materialized",
+            "status": "True",
+            "type": "RuntimeReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-10T10:56:28Z",
+            "message": "pod is running and ready",
+            "observedGeneration": 2,
+            "reason": "Ready",
+            "status": "True",
+            "type": "PodReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-10T10:56:22Z",
+            "message": "all selected remote endpoints remain configured and ready",
+            "observedGeneration": 2,
+            "reason": "EndpointsHealthy",
+            "status": "False",
+            "type": "Degraded"
+          }
+        ],
+        "decision": {
+          "decidedAt": "2026-12-10T10:56:22Z",
+          "mode": "Remote",
+          "policy": "local-first-fit/v1",
+          "poolRef": {
+            "name": "corex-remote"
+          },
+          "providerRef": {
+            "name": "corex-remote"
+          },
+          "reason": "selected 1 remote device(s) from endpoint corex-remote-server in pool corex-remote",
+          "targets": [
+            {
+              "deviceIDs": [
+                "gpu-0"
+              ],
+              "endpointName": "corex-remote-server",
+              "exclusive": true
+            }
+          ]
+        },
+        "fallback": {
+          "readyObserved": true
+        },
+        "observedGeneration": 2,
+        "phase": "Running",
+        "podRef": {
+          "apiVersion": "v1",
+          "kind": "Pod",
+          "name": "demo-corex-a-863364040b40-132096ed",
+          "namespace": "accelerator-vm-demo",
+          "uid": "6017cfb5-6e1e-4502-be41-10878f60d0de"
+        },
+        "selectedMode": "Remote"
+      },
+      "evaluatedPending": true,
+      "noPod": true,
+      "noAllocation": true
+    },
+    "overlap": {
+      "observedAt": 1796900214.8118992,
+      "primary": {
+        "label": "A",
+        "workload": {
+          "apiVersion": "accelerator.qcrs.io/v1alpha1",
+          "kind": "AcceleratorWorkload",
+          "metadata": {
+            "creationTimestamp": "2026-12-10T10:56:22Z",
+            "finalizers": [
+              "accelerator.qcrs.io/workload-protection"
+            ],
+            "generation": 2,
+            "labels": {
+              "accelerator.qcrs.io/demo-run": "demo-corex-a-863364040b40"
+            },
+            "name": "demo-corex-a-863364040b40",
+            "namespace": "accelerator-vm-demo",
+            "resourceVersion": "22552",
+            "uid": "132096ed-de82-446c-bae9-cbc22d836e26"
+          },
+          "spec": {
+            "accelerator": {
+              "containerName": "worker",
+              "count": 1,
+              "deviceType": "GPU",
+              "memory": "0",
+              "vendor": "iluvatar"
+            },
+            "placement": {
+              "mode": "Auto",
+              "order": [
+                "Local",
+                "Remote"
+              ],
+              "poolSelector": {
+                "matchLabels": {
+                  "accelerator.qcrs.io/deployment-compatibility": "451181acadc10b5f861d",
+                  "accelerator.qcrs.io/pool-name": "corex-remote"
+                }
+              },
+              "reservationTTL": "30m0s"
+            },
+            "podTemplate": {
+              "metadata": {
+                "labels": {
+                  "accelerator.qcrs.io/demo-run": "demo-corex-a-863364040b40"
+                }
+              },
+              "spec": {
+                "activeDeadlineSeconds": 3600,
+                "automountServiceAccountToken": false,
+                "containers": [
+                  {
+                    "command": [
+                      "/opt/python/bin/python3",
+                      "/opt/demo/container_entry.py",
+                      "kmeans",
+                      "corex",
+                      "demo",
+                      "/results"
+                    ],
+                    "env": [
+                      {
+                        "name": "DEMO_RUN_ID",
+                        "value": "demo-corex-a-863364040b40"
+                      }
+                    ],
+                    "image": "corex-demo-workloads:vm-compiled-6523afd0c1c1a2a9a3756a0d29cd4142e91f06b99cf65658fb26d940e4c06ed9",
+                    "imagePullPolicy": "Never",
+                    "name": "worker",
+                    "resources": {
+                      "limits": {
+                        "memory": "4Gi"
+                      },
+                      "requests": {
+                        "cpu": "100m",
+                        "memory": "128Mi"
+                      }
+                    },
+                    "securityContext": {
+                      "allowPrivilegeEscalation": false,
+                      "capabilities": {
+                        "drop": [
+                          "ALL"
+                        ]
+                      },
+                      "runAsNonRoot": true,
+                      "runAsUser": 65532
+                    },
+                    "volumeMounts": [
+                      {
+                        "mountPath": "/results",
+                        "name": "results"
+                      }
+                    ]
+                  }
+                ],
+                "restartPolicy": "Never",
+                "securityContext": {
+                  "fsGroup": 65532
+                },
+                "volumes": [
+                  {
+                    "name": "results",
+                    "persistentVolumeClaim": {
+                      "claimName": "demo-corex-a-863364040b40"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "status": {
+            "allocationAttempt": 1,
+            "allocationRef": "demo-corex-a-863364040b40-132096ed-lease-1",
+            "conditions": [
+              {
+                "lastTransitionTime": "2026-12-10T10:56:22Z",
+                "message": "workload specification is valid",
+                "observedGeneration": 2,
+                "reason": "Valid",
+                "status": "True",
+                "type": "Accepted"
+              },
+              {
+                "lastTransitionTime": "2026-12-10T10:56:22Z",
+                "message": "selected 1 remote device(s) from endpoint corex-remote-server in pool corex-remote",
+                "observedGeneration": 2,
+                "reason": "Selected",
+                "status": "True",
+                "type": "Selected"
+              },
+              {
+                "lastTransitionTime": "2026-12-10T10:56:22Z",
+                "message": "accelerator capacity is reserved",
+                "observedGeneration": 2,
+                "reason": "Reserved",
+                "status": "True",
+                "type": "Reserved"
+              },
+              {
+                "lastTransitionTime": "2026-12-10T10:56:22Z",
+                "message": "runtime configuration was injected and the workload Pod was created",
+                "observedGeneration": 2,
+                "reason": "Materialized",
+                "status": "True",
+                "type": "RuntimeReady"
+              },
+              {
+                "lastTransitionTime": "2026-12-10T10:56:28Z",
+                "message": "pod is running and ready",
+                "observedGeneration": 2,
+                "reason": "Ready",
+                "status": "True",
+                "type": "PodReady"
+              },
+              {
+                "lastTransitionTime": "2026-12-10T10:56:22Z",
+                "message": "all selected remote endpoints remain configured and ready",
+                "observedGeneration": 2,
+                "reason": "EndpointsHealthy",
+                "status": "False",
+                "type": "Degraded"
+              }
+            ],
+            "decision": {
+              "decidedAt": "2026-12-10T10:56:22Z",
+              "mode": "Remote",
+              "policy": "local-first-fit/v1",
+              "poolRef": {
+                "name": "corex-remote"
+              },
+              "providerRef": {
+                "name": "corex-remote"
+              },
+              "reason": "selected 1 remote device(s) from endpoint corex-remote-server in pool corex-remote",
+              "targets": [
+                {
+                  "deviceIDs": [
+                    "gpu-0"
+                  ],
+                  "endpointName": "corex-remote-server",
+                  "exclusive": true
+                }
+              ]
+            },
+            "fallback": {
+              "readyObserved": true
+            },
+            "observedGeneration": 2,
+            "phase": "Running",
+            "podRef": {
+              "apiVersion": "v1",
+              "kind": "Pod",
+              "name": "demo-corex-a-863364040b40-132096ed",
+              "namespace": "accelerator-vm-demo",
+              "uid": "6017cfb5-6e1e-4502-be41-10878f60d0de"
+            },
+            "selectedMode": "Remote"
+          }
+        },
+        "observation": {
+          "requestedAt": 1796900214.803808,
+          "collectedAt": 1796900214.8118913,
+          "url": "http://10.0.2.2:64152/v1/observation",
+          "source": "direct",
+          "data": {
+            "schemaVersion": 1,
+            "driver": "corex-remote",
+            "healthy": true,
+            "capacity": 1,
+            "activeSessions": 1,
+            "cleanupErrors": 0
+          },
+          "attempts": []
+        },
+        "events": [
+          {
+            "schemaVersion": 1,
+            "runId": "demo-corex-a-863364040b40",
+            "backend": "COREX",
+            "experiment": "kmeans",
+            "stage": "compute_started",
+            "completed": 0,
+            "total": 50,
+            "timestamp": 1796900204.138852
+          },
+          {
+            "schemaVersion": 1,
+            "runId": "demo-corex-a-863364040b40",
+            "backend": "COREX",
+            "experiment": "kmeans",
+            "stage": "compute_sync_completed",
+            "completed": 2,
+            "total": 2,
+            "timestamp": 1796900205.250786
+          },
+          {
+            "schemaVersion": 1,
+            "runId": "demo-corex-a-863364040b40",
+            "experiment": "kmeans",
+            "stage": "batch_completed",
+            "timestamp": 1796900205.3436925,
+            "completed": 1,
+            "total": 8,
+            "exitCode": 0,
+            "verification": "Pending independent verification"
+          }
+        ],
+        "evidenceScope": "Actual compute start/recent sync, unfinished batches and live native session; no holds"
+      },
+      "independent": {
+        "workload": {
+          "apiVersion": "accelerator.qcrs.io/v1alpha1",
+          "kind": "AcceleratorWorkload",
+          "metadata": {
+            "creationTimestamp": "2026-12-10T10:56:46Z",
+            "finalizers": [
+              "accelerator.qcrs.io/workload-protection"
+            ],
+            "generation": 2,
+            "labels": {
+              "accelerator.qcrs.io/demo-run": "demo-mlu-c-f60df18bfd63"
+            },
+            "name": "demo-mlu-c-f60df18bfd63",
+            "namespace": "accelerator-vm-demo",
+            "resourceVersion": "22643",
+            "uid": "a6a28665-2a08-4fd2-ae97-b3e0064731de"
+          },
+          "spec": {
+            "accelerator": {
+              "containerName": "worker",
+              "count": 1,
+              "deviceType": "NPU",
+              "memory": "0",
+              "vendor": "cambricon"
+            },
+            "placement": {
+              "mode": "Auto",
+              "order": [
+                "Local",
+                "Remote"
+              ],
+              "poolSelector": {
+                "matchLabels": {
+                  "accelerator.qcrs.io/deployment-compatibility": "958598fe7c2ebc7b1e02",
+                  "accelerator.qcrs.io/pool-name": "mlu-remote"
+                }
+              },
+              "reservationTTL": "30m0s"
+            },
+            "podTemplate": {
+              "metadata": {
+                "labels": {
+                  "accelerator.qcrs.io/demo-run": "demo-mlu-c-f60df18bfd63"
+                }
+              },
+              "spec": {
+                "activeDeadlineSeconds": 3600,
+                "automountServiceAccountToken": false,
+                "containers": [
+                  {
+                    "command": [
+                      "/opt/python/bin/python3",
+                      "/opt/demo/container_entry.py",
+                      "image",
+                      "mlu",
+                      "demo",
+                      "/results"
+                    ],
+                    "env": [
+                      {
+                        "name": "DEMO_RUN_ID",
+                        "value": "demo-mlu-c-f60df18bfd63"
+                      }
+                    ],
+                    "image": "mlu-demo-workloads:vm-compiled-a5344e726c0e149e5d89d6b17f1607e92e86e5a110c7cf3dc572e0e3fafa5387",
+                    "imagePullPolicy": "Never",
+                    "name": "worker",
+                    "resources": {
+                      "limits": {
+                        "memory": "4Gi"
+                      },
+                      "requests": {
+                        "cpu": "100m",
+                        "memory": "128Mi"
+                      }
+                    },
+                    "securityContext": {
+                      "allowPrivilegeEscalation": false,
+                      "capabilities": {
+                        "drop": [
+                          "ALL"
+                        ]
+                      },
+                      "runAsNonRoot": true,
+                      "runAsUser": 65532
+                    },
+                    "volumeMounts": [
+                      {
+                        "mountPath": "/results",
+                        "name": "results"
+                      }
+                    ]
+                  }
+                ],
+                "restartPolicy": "Never",
+                "securityContext": {
+                  "fsGroup": 65532
+                },
+                "volumes": [
+                  {
+                    "name": "results",
+                    "persistentVolumeClaim": {
+                      "claimName": "demo-mlu-c-f60df18bfd63"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "status": {
+            "allocationAttempt": 1,
+            "allocationRef": "demo-mlu-c-f60df18bfd63-a6a28665-lease-1",
+            "conditions": [
+              {
+                "lastTransitionTime": "2026-12-10T10:56:46Z",
+                "message": "workload specification is valid",
+                "observedGeneration": 2,
+                "reason": "Valid",
+                "status": "True",
+                "type": "Accepted"
+              },
+              {
+                "lastTransitionTime": "2026-12-10T10:56:46Z",
+                "message": "selected 1 remote device(s) from endpoint mlu-remote-server in pool mlu-remote",
+                "observedGeneration": 2,
+                "reason": "Selected",
+                "status": "True",
+                "type": "Selected"
+              },
+              {
+                "lastTransitionTime": "2026-12-10T10:56:46Z",
+                "message": "accelerator capacity is reserved",
+                "observedGeneration": 2,
+                "reason": "Reserved",
+                "status": "True",
+                "type": "Reserved"
+              },
+              {
+                "lastTransitionTime": "2026-12-10T10:56:46Z",
+                "message": "runtime configuration was injected and the workload Pod was created",
+                "observedGeneration": 2,
+                "reason": "Materialized",
+                "status": "True",
+                "type": "RuntimeReady"
+              },
+              {
+                "lastTransitionTime": "2026-12-10T10:56:52Z",
+                "message": "pod is running and ready",
+                "observedGeneration": 2,
+                "reason": "Ready",
+                "status": "True",
+                "type": "PodReady"
+              },
+              {
+                "lastTransitionTime": "2026-12-10T10:56:47Z",
+                "message": "all selected remote endpoints remain configured and ready",
+                "observedGeneration": 2,
+                "reason": "EndpointsHealthy",
+                "status": "False",
+                "type": "Degraded"
+              }
+            ],
+            "decision": {
+              "decidedAt": "2026-12-10T10:56:46Z",
+              "mode": "Remote",
+              "policy": "local-first-fit/v1",
+              "poolRef": {
+                "name": "mlu-remote"
+              },
+              "providerRef": {
+                "name": "mlu-remote"
+              },
+              "reason": "selected 1 remote device(s) from endpoint mlu-remote-server in pool mlu-remote",
+              "targets": [
+                {
+                  "deviceIDs": [
+                    "mlu-0"
+                  ],
+                  "endpointName": "mlu-remote-server",
+                  "exclusive": true
+                }
+              ]
+            },
+            "fallback": {
+              "readyObserved": true
+            },
+            "observedGeneration": 2,
+            "phase": "Running",
+            "podRef": {
+              "apiVersion": "v1",
+              "kind": "Pod",
+              "name": "demo-mlu-c-f60df18bfd63-a6a28665",
+              "namespace": "accelerator-vm-demo",
+              "uid": "634dca85-0589-4aff-8647-8655b6eb2a07"
+            },
+            "selectedMode": "Remote"
+          }
+        },
+        "observation": {
+          "requestedAt": 1796900214.3363109,
+          "collectedAt": 1796900214.3420582,
+          "url": "http://10.0.2.2:64252/v1/observation",
+          "source": "direct",
+          "data": {
+            "schemaVersion": 1,
+            "driver": "mlu-remote",
+            "healthy": true,
+            "capacity": 1,
+            "activeSessions": 1,
+            "cleanupErrors": 0
+          },
+          "attempts": []
+        },
+        "events": [
+          {
+            "experiment": "image",
+            "stage": "compute_started",
+            "timestamp": 1796900214.010992,
+            "seed": 42
+          }
+        ],
+        "evidenceScope": "Actual compute start/recent sync, unfinished batches and live native session; no holds"
+      }
+    },
+    "runs": {
+      "A": {
+        "runId": "demo-corex-a-863364040b40",
+        "backend": "corex",
+        "experiment": "kmeans",
+        "mode": "managed",
+        "profile": "demo",
+        "computation": {
+          "samples": 5000000,
+          "dimensions": 32,
+          "clusters": 256,
+          "iterations": 50,
+          "profile": "large",
+          "referenceProfile": "demo",
+          "datasets": 8,
+          "batches": 8,
+          "seed": 42
+        },
+        "result": "PASS",
+        "verification": "PASS",
+        "checkedElements": 80066048,
+        "mismatch": 0,
+        "release": "Released",
+        "image": "corex-demo-workloads:vm-compiled-6523afd0c1c1a2a9a3756a0d29cd4142e91f06b99cf65658fb26d940e4c06ed9",
+        "applicationSha256": "f58f9922093f4671a78c2316d6bc41b337e7ed98b9c7fefc9976e0175b3e97d0",
+        "actualApplicationSha256": "f58f9922093f4671a78c2316d6bc41b337e7ed98b9c7fefc9976e0175b3e97d0",
+        "imageAction": "Built",
+        "containerdAction": "Imported",
+        "pinned": true,
+        "baseImageID": "sha256:29e107e90f6bcbe6d745831ea768282264e8512f8765cc0f79ef7e80d0b2a0ab",
+        "clientImageID": "sha256:b30358b934ee5ed7729367d425b97f3406cbb905fcc11668063f228cf71f6cd4",
+        "builder": {
+          "image": "corex-sdk-builder:4.4.0-arm64",
+          "imageID": "sha256:7c4cc9dc08491ea3d6bdfb1ffc0ed4beed5b2a7c140c46f194c38158aa4b3313",
+          "bytes": 304020177,
+          "architecture": "arm64",
+          "executionIdentity": {
+            "architecture": "arm64",
+            "os": "linux",
+            "layers": [
+              "sha256:10258f3792de8f022e9db43154fc26c5ded35510de2c31d21f546e846c065dbb",
+              "sha256:4ec2c13ceb78abec10f4c8f168be53df675d25194099c5ef94e431bc6ecf3f5c",
+              "sha256:96cae8bac070b30ee38002e61f1a9b84feee5db91d94011bca25cb546d491948",
+              "sha256:ad50639ff092970c6ded5e8c026c7f6b2330366ca490cf05ae3b4764df2405b3",
+              "sha256:b3ef699c200550d44f21233f90145642b30edc974e3e5489f0f7ab84db854355",
+              "sha256:2e983028096168578ea78a8adb901f22a532bfe0d74bc8bda921b12e91dde7be",
+              "sha256:7e442a137f07ea69d1808ad079ddf08e68eb5a38e27984bd4265b0442103e7c0"
+            ],
+            "config": {
+              "Env": [
+                "PATH=/usr/local/corex-4.4.0/bin:/opt/python/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "PYTHONHOME=/opt/python",
+                "PYTHONUNBUFFERED=1",
+                "COREX=/usr/local/corex-4.4.0"
+              ],
+              "Cmd": [
+                "/bin/bash"
+              ],
+              "WorkingDir": "/workspace",
+              "Labels": {
+                "org.opencontainers.image.version": "22.04"
+              }
+            }
+          },
+          "contentFingerprint": null
+        },
+        "selectedTarget": {
+          "id": "corex-remote-server",
+          "backend": "corex",
+          "pool": "corex-remote",
+          "abiProfile": "451181acadc10b5f861d",
+          "computeEndpoint": "10.0.2.2:64151",
+          "observationURL": "http://10.0.2.2:64152/v1/observation",
+          "unschedulable": false
+        },
+        "targetAt": "2026-12-10T10:54:21.940771+00:00",
+        "compilerAt": "2026-12-10T10:54:22.541649+00:00",
+        "compilerExit": 0,
+        "workloadUID": "132096ed-de82-446c-bae9-cbc22d836e26",
+        "workloadSubmittedAt": "2026-12-10T10:56:22.591524+00:00",
+        "numericalVerifiedAt": "2026-12-10T10:58:54.750566+00:00",
+        "inspection": {
+          "host": "demo-corex-a-863364040b40-132096ed",
+          "devices": [],
+          "nativeSdkPresent": false,
+          "nativeProbeExitCode": 127
+        },
+        "directory": "/home/ubuntu/accelerator-platform-local/archives/demo-corex-a-863364040b40"
+      },
+      "B": {
+        "runId": "demo-corex-b-970ad806c78a",
+        "backend": "corex",
+        "experiment": "transformer",
+        "mode": "managed",
+        "profile": "demo",
+        "computation": {
+          "sequence": 1024,
+          "hidden": 1024,
+          "heads": 16,
+          "intermediate": 4096,
+          "layers": 4,
+          "decode": 128,
+          "profile": "large",
+          "batches": 2,
+          "seed": 42
+        },
+        "result": "PASS",
+        "verification": "PASS",
+        "checkedElements": 21233664,
+        "mismatch": 0,
+        "release": "Released",
+        "image": "corex-demo-workloads:vm-compiled-4df3fcacead25ed67f8751a18918af51030e82103b725028ff71553ebb60e3b7",
+        "applicationSha256": "a3d14d4fdd28f69594dea343bbbc2972a0c1c279117955f1f92f5cd84b099bc4",
+        "actualApplicationSha256": "a3d14d4fdd28f69594dea343bbbc2972a0c1c279117955f1f92f5cd84b099bc4",
+        "imageAction": "Built",
+        "containerdAction": "Imported",
+        "pinned": true,
+        "baseImageID": "sha256:29e107e90f6bcbe6d745831ea768282264e8512f8765cc0f79ef7e80d0b2a0ab",
+        "clientImageID": "sha256:b30358b934ee5ed7729367d425b97f3406cbb905fcc11668063f228cf71f6cd4",
+        "builder": {
+          "image": "corex-sdk-builder:4.4.0-arm64",
+          "imageID": "sha256:7c4cc9dc08491ea3d6bdfb1ffc0ed4beed5b2a7c140c46f194c38158aa4b3313",
+          "bytes": 304020177,
+          "architecture": "arm64",
+          "executionIdentity": {
+            "architecture": "arm64",
+            "os": "linux",
+            "layers": [
+              "sha256:10258f3792de8f022e9db43154fc26c5ded35510de2c31d21f546e846c065dbb",
+              "sha256:4ec2c13ceb78abec10f4c8f168be53df675d25194099c5ef94e431bc6ecf3f5c",
+              "sha256:96cae8bac070b30ee38002e61f1a9b84feee5db91d94011bca25cb546d491948",
+              "sha256:ad50639ff092970c6ded5e8c026c7f6b2330366ca490cf05ae3b4764df2405b3",
+              "sha256:b3ef699c200550d44f21233f90145642b30edc974e3e5489f0f7ab84db854355",
+              "sha256:2e983028096168578ea78a8adb901f22a532bfe0d74bc8bda921b12e91dde7be",
+              "sha256:7e442a137f07ea69d1808ad079ddf08e68eb5a38e27984bd4265b0442103e7c0"
+            ],
+            "config": {
+              "Env": [
+                "PATH=/usr/local/corex-4.4.0/bin:/opt/python/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "PYTHONHOME=/opt/python",
+                "PYTHONUNBUFFERED=1",
+                "COREX=/usr/local/corex-4.4.0"
+              ],
+              "Cmd": [
+                "/bin/bash"
+              ],
+              "WorkingDir": "/workspace",
+              "Labels": {
+                "org.opencontainers.image.version": "22.04"
+              }
+            }
+          },
+          "contentFingerprint": null
+        },
+        "selectedTarget": {
+          "id": "corex-remote-server",
+          "backend": "corex",
+          "pool": "corex-remote",
+          "abiProfile": "451181acadc10b5f861d",
+          "computeEndpoint": "10.0.2.2:64151",
+          "observationURL": "http://10.0.2.2:64152/v1/observation",
+          "unschedulable": false
+        },
+        "targetAt": "2026-12-10T10:55:01.471369+00:00",
+        "compilerAt": "2026-12-10T10:55:02.093787+00:00",
+        "compilerExit": 0,
+        "workloadUID": "e6f02518-8c9a-4baf-aefa-6040e0c6b130",
+        "workloadSubmittedAt": "2026-12-10T10:56:45.060658+00:00",
+        "numericalVerifiedAt": "2026-12-10T10:59:56.869867+00:00",
+        "inspection": {
+          "host": "demo-corex-b-970ad806c78a-e6f02518",
+          "devices": [],
+          "nativeSdkPresent": false,
+          "nativeProbeExitCode": 127
+        },
+        "directory": "/home/ubuntu/accelerator-platform-local/archives/demo-corex-b-970ad806c78a"
+      },
+      "C": {
+        "runId": "demo-mlu-c-f60df18bfd63",
+        "backend": "mlu",
+        "experiment": "image",
+        "mode": "managed",
+        "profile": "demo",
+        "computation": {
+          "size": 1024,
+          "profile": "large",
+          "batches": 16,
+          "seed": 42
+        },
+        "result": "PASS",
+        "verification": "PASS",
+        "checkedElements": 100679680,
+        "mismatch": 0,
+        "release": "Released",
+        "image": "mlu-demo-workloads:vm-compiled-a5344e726c0e149e5d89d6b17f1607e92e86e5a110c7cf3dc572e0e3fafa5387",
+        "applicationSha256": "32e955043c5af2609c01818e5c53d53fb8e2ac820edc949a65ca8d6dc9d70cbc",
+        "actualApplicationSha256": "32e955043c5af2609c01818e5c53d53fb8e2ac820edc949a65ca8d6dc9d70cbc",
+        "imageAction": "Built",
+        "containerdAction": "Imported",
+        "pinned": true,
+        "baseImageID": "sha256:b498de2cad566111a289e90875fb5802692b21c4f0840b7b91183cbece46dea1",
+        "clientImageID": "sha256:ea0f6bbd08611f2ffdedecd791b3028f400c888d797416ae7fca0436382f382e",
+        "builder": {
+          "image": "mlu-sdk-builder:3.5.2-arm64",
+          "imageID": "sha256:7b0366a1024b6a13c41f5c7a0bdd27d541026313caa1755d957630c81d4e4cb9",
+          "bytes": 206777404,
+          "architecture": "arm64",
+          "executionIdentity": {
+            "architecture": "arm64",
+            "os": "linux",
+            "layers": [
+              "sha256:10258f3792de8f022e9db43154fc26c5ded35510de2c31d21f546e846c065dbb",
+              "sha256:4ec2c13ceb78abec10f4c8f168be53df675d25194099c5ef94e431bc6ecf3f5c",
+              "sha256:96cae8bac070b30ee38002e61f1a9b84feee5db91d94011bca25cb546d491948",
+              "sha256:ad50639ff092970c6ded5e8c026c7f6b2330366ca490cf05ae3b4764df2405b3",
+              "sha256:b3ef699c200550d44f21233f90145642b30edc974e3e5489f0f7ab84db854355",
+              "sha256:2e983028096168578ea78a8adb901f22a532bfe0d74bc8bda921b12e91dde7be",
+              "sha256:52b560e5b2d0d298dfff7e625202483792a6adce43c05d3028175bbf035d789b"
+            ],
+            "config": {
+              "Env": [
+                "PATH=/usr/local/neuware/bin:/opt/python/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "PYTHONHOME=/opt/python",
+                "PYTHONUNBUFFERED=1",
+                "NEUWARE_HOME=/usr/local/neuware"
+              ],
+              "Cmd": [
+                "/bin/bash"
+              ],
+              "WorkingDir": "/workspace",
+              "Labels": {
+                "org.opencontainers.image.version": "22.04"
+              }
+            }
+          },
+          "contentFingerprint": null
+        },
+        "selectedTarget": {
+          "id": "mlu-remote-server",
+          "backend": "mlu",
+          "pool": "mlu-remote",
+          "abiProfile": "958598fe7c2ebc7b1e02",
+          "computeEndpoint": "10.0.2.2:64251",
+          "observationURL": "http://10.0.2.2:64252/v1/observation",
+          "unschedulable": false
+        },
+        "targetAt": "2026-12-10T10:55:36.895304+00:00",
+        "compilerAt": "2026-12-10T10:55:37.409469+00:00",
+        "compilerExit": 0,
+        "workloadUID": "a6a28665-2a08-4fd2-ae97-b3e0064731de",
+        "workloadSubmittedAt": "2026-12-10T10:56:46.768781+00:00",
+        "numericalVerifiedAt": "2026-12-10T10:58:15.163970+00:00",
+        "inspection": {
+          "host": "demo-mlu-c-f60df18bfd63-a6a28665",
+          "devices": [],
+          "nativeSdkPresent": false,
+          "nativeProbeExitCode": 127
+        },
+        "directory": "/home/ubuntu/accelerator-platform-local/archives/demo-mlu-c-f60df18bfd63"
+      }
+    }
+  },
+  "api": [
+    {
+      "runId": "demo-1210110634-corex-827fd5",
+      "backend": "corex",
+      "experiment": "api",
+      "mode": "managed",
+      "profile": "smoke",
+      "computation": {
+        "profile": "smoke",
+        "batches": 1,
+        "seed": 42
+      },
+      "result": "PASS",
+      "verification": "PASS",
+      "checkedElements": 86,
+      "mismatch": 0,
+      "release": "Released",
+      "image": "corex-demo-workloads:vm-compiled-087bed8328ac",
+      "applicationSha256": "ddce1986cf3edd137141b976872987132405d5b30e8e543f5d830c6f60073f5c",
+      "actualApplicationSha256": "ddce1986cf3edd137141b976872987132405d5b30e8e543f5d830c6f60073f5c",
+      "imageAction": null,
+      "containerdAction": null,
+      "pinned": null,
+      "baseImageID": null,
+      "clientImageID": null,
+      "builder": {},
+      "selectedTarget": null,
+      "targetAt": null,
+      "compilerAt": null,
+      "compilerExit": null,
+      "workloadUID": "2f2ac15a-cd7a-4903-a6ba-95caf08903b3",
+      "workloadSubmittedAt": "2026-12-10T11:06:35.646502+00:00",
+      "numericalVerifiedAt": "2026-12-10T11:07:09.522050+00:00",
+      "inspection": {
+        "host": "demo-1210110634-corex-827fd5-2f2ac15a",
+        "devices": [],
+        "nativeSdkPresent": false,
+        "nativeProbeExitCode": 127
+      },
+      "directory": "/home/ubuntu/accelerator-platform-local/archives/demo-1210110634-corex-827fd5"
+    },
+    {
+      "runId": "demo-1210110710-mlu-6b87b8",
+      "backend": "mlu",
+      "experiment": "api",
+      "mode": "managed",
+      "profile": "smoke",
+      "computation": {
+        "profile": "smoke",
+        "batches": 1,
+        "seed": 42
+      },
+      "result": "PASS",
+      "verification": "PASS",
+      "checkedElements": 106,
+      "mismatch": 0,
+      "release": "Released",
+      "image": "mlu-demo-workloads:vm-compiled-6973d11daf65",
+      "applicationSha256": "31a2dd50cd9d7a3232b074234e2ea531a0ce8f2acd2fae1e52399ee1786ab3cd",
+      "actualApplicationSha256": "31a2dd50cd9d7a3232b074234e2ea531a0ce8f2acd2fae1e52399ee1786ab3cd",
+      "imageAction": null,
+      "containerdAction": null,
+      "pinned": null,
+      "baseImageID": null,
+      "clientImageID": null,
+      "builder": {},
+      "selectedTarget": null,
+      "targetAt": null,
+      "compilerAt": null,
+      "compilerExit": null,
+      "workloadUID": "b74f7d38-3dc6-4935-b938-98ceca1aee88",
+      "workloadSubmittedAt": "2026-12-10T11:07:11.227065+00:00",
+      "numericalVerifiedAt": "2026-12-10T11:07:38.502480+00:00",
+      "inspection": {
+        "host": "demo-1210110710-mlu-6b87b8-b74f7d38",
+        "devices": [],
+        "nativeSdkPresent": false,
+        "nativeProbeExitCode": 127
+      },
+      "directory": "/home/ubuntu/accelerator-platform-local/archives/demo-1210110710-mlu-6b87b8"
+    }
+  ],
+  "occupation": {
+    "result": "PASS",
+    "complete": true,
+    "rows": [
+      {
+        "scenario": "P05",
+        "backend": "corex",
+        "result": "PASS"
+      },
+      {
+        "scenario": "P05",
+        "backend": "mlu",
+        "result": "PASS"
+      },
+      {
+        "scenario": "P06",
+        "result": "PASS"
+      }
+    ],
+    "scope": "Same-host isolated TCP"
+  },
+  "compilerFailure": {
+    "result": "PASS",
+    "runId": "source-529359d4057b409eb852e59bf681b260-mlu",
+    "isolatedSourceOnly": true,
+    "compilerExit": 1,
+    "workloadCreated": false,
+    "leaseCreated": false,
+    "noFallback": true,
+    "summary": {
+      "runId": "source-529359d4057b409eb852e59bf681b260-mlu",
+      "result": "FAIL",
+      "error": "Command '['docker', 'run', '--rm', '--network=none', '--cap-drop=ALL', '--security-opt=no-new-privileges', '--read-only', '--tmpfs', '/tmp:rw,nosuid,nodev,mode=1777', '--cpus=2', '--memory=2g', '--pids-limit=128', '--user', '1000:1000', '-v', '/home/ubuntu/accelerator-platform-local/source/results/source-529359d4057b409eb852e59bf681b260-mlu/build/mlu/source:/src:ro', '-v', '/home/ubuntu/accelerator-platform-local/source/results/source-529359d4057b409eb852e59bf681b260-mlu/build/mlu/bin:/out', '-v', '/home/ubuntu/accelerator-platform-local/source/results/source-529359d4057b409eb852e59bf681b260-mlu/build/mlu/client-libs:/client-libs:ro', 'mlu-sdk-builder:3.5.2-arm64', 'python3', '/src/examples/compute-suite/build.py', '--out', '/out', '--backends', 'mlu', '--apps', 'image', '--corex-lib', '/client-libs']' returned non-zero exit status 1.",
+      "backend": "mlu",
+      "mode": "managed",
+      "execution": "Not submitted",
+      "verification": "Not performed",
+      "release": "No Workload/Lease created",
+      "finishedAt": 1796898725.7630885
+    }
+  },
+  "pinnedPlan": {
+    "result": "PASS",
+    "pinnedBatches": 48,
+    "currentDefaultBatches": 8,
+    "checkedElements": 480396288,
+    "mismatch": 0,
+    "originalManifestStillValid": true
+  },
+  "groupExport": {
+    "result": "PASS",
+    "members": [
+      "demo-corex-a-863364040b40",
+      "demo-corex-b-970ad806c78a",
+      "demo-mlu-c-f60df18bfd63",
+      "scene-scheduling-demo-20261210t105419-36f5"
+    ],
+    "bytes": 261597625,
+    "sha256": "dc8858027fa95e4156ec7cf462c65b5aa60324b3dc608626078309ff32e1caf6",
+    "temporaryExportRemovedAfterValidation": true
+  },
+  "final": {
+    "retention": {
+      "active": [],
+      "latest": {
+        "mlu": "source-80fd86d3f0e242519b2778aa41269696-mlu",
+        "corex": "source-1b851d87060748f48c821e511ad9fea0-corex"
+      },
+      "delete": [],
+      "retained": [
+        {
+          "runId": "source-1b851d87060748f48c821e511ad9fea0-corex",
+          "reason": "latest"
+        },
+        {
+          "runId": "source-80fd86d3f0e242519b2778aa41269696-mlu",
+          "reason": "latest"
+        }
+      ],
+      "errors": [],
+      "executed": true,
+      "removed": [],
+      "images": []
+    },
+    "resourceCounts": {
+      "acceleratorworkloads": 1,
+      "acceleratorleases": 1,
+      "pods": 1,
+      "persistentvolumeclaims": 1
+    },
+    "active": {
+      "acceleratorworkloads": [],
+      "acceleratorleases": [],
+      "pods": [],
+      "persistentvolumeclaims": []
+    },
+    "observation": {
+      "corex": {
+        "requestedAt": 1796901565.8900702,
+        "collectedAt": 1796901565.9008546,
+        "url": "http://10.0.2.2:64152/v1/observation",
+        "source": "direct",
+        "data": {
+          "schemaVersion": 1,
+          "driver": "corex-remote",
+          "healthy": true,
+          "capacity": 1,
+          "activeSessions": 0,
+          "cleanupErrors": 0
+        },
+        "attempts": []
+      },
+      "mlu": {
+        "requestedAt": 1796901565.9008613,
+        "collectedAt": 1796901565.9043674,
+        "url": "http://10.0.2.2:64252/v1/observation",
+        "source": "direct",
+        "data": {
+          "schemaVersion": 1,
+          "driver": "mlu-remote",
+          "healthy": true,
+          "capacity": 1,
+          "activeSessions": 0,
+          "cleanupErrors": 0
+        },
+        "attempts": []
+      }
+    },
+    "nodes": [
+      {
+        "name": "accelerator-client-vm",
+        "conditions": [
+          {
+            "lastHeartbeatTime": "2026-12-10T11:15:50Z",
+            "lastTransitionTime": "2026-12-10T05:45:45Z",
+            "message": "kubelet has sufficient memory available",
+            "reason": "KubeletHasSufficientMemory",
+            "status": "False",
+            "type": "MemoryPressure"
+          },
+          {
+            "lastHeartbeatTime": "2026-12-10T11:15:50Z",
+            "lastTransitionTime": "2026-12-10T10:49:58Z",
+            "message": "kubelet has no disk pressure",
+            "reason": "KubeletHasNoDiskPressure",
+            "status": "False",
+            "type": "DiskPressure"
+          },
+          {
+            "lastHeartbeatTime": "2026-12-10T11:15:50Z",
+            "lastTransitionTime": "2026-12-10T05:45:45Z",
+            "message": "kubelet has sufficient PID available",
+            "reason": "KubeletHasSufficientPID",
+            "status": "False",
+            "type": "PIDPressure"
+          },
+          {
+            "lastHeartbeatTime": "2026-12-10T11:15:50Z",
+            "lastTransitionTime": "2026-12-10T05:45:45Z",
+            "message": "kubelet is posting ready status",
+            "reason": "KubeletReady",
+            "status": "True",
+            "type": "Ready"
+          }
+        ],
+        "allocatable": {
+          "cpu": "4",
+          "ephemeral-storage": "39361943317",
+          "hugepages-1Gi": "0",
+          "hugepages-2Mi": "0",
+          "hugepages-32Mi": "0",
+          "hugepages-64Ki": "0",
+          "memory": "8117280Ki",
+          "pods": "110"
+        }
+      }
+    ],
+    "latest": {
+      "mlu": {
+        "runId": "source-80fd86d3f0e242519b2778aa41269696-mlu",
+        "mode": "standalone",
+        "computation": {
+          "size": 64,
+          "batches": 1,
+          "profile": "smoke",
+          "seed": 42
+        },
+        "result": "PASS",
+        "checkedElements": 24580,
+        "mismatch": 0,
+        "release": "Session cleanup observed",
+        "applicationSha256": "e97a3569c10d87649d7aad68fac3eb363296ea879944148c7c54253fe854de14",
+        "imageAction": "Reused",
+        "containerdAction": "N/A (Standalone uses Docker)"
+      },
+      "corex": {
+        "runId": "source-1b851d87060748f48c821e511ad9fea0-corex",
+        "mode": "managed",
+        "computation": {
+          "size": 64,
+          "batches": 1,
+          "profile": "smoke",
+          "seed": 42
+        },
+        "result": "PASS",
+        "checkedElements": 24580,
+        "mismatch": 0,
+        "release": "Released",
+        "applicationSha256": "a5a7599f7c9301d9c48becda6eb0d8df47d87e6a8e713689c0d23369324b503a",
+        "imageAction": "Built",
+        "containerdAction": "Imported"
+      }
+    }
+  },
+  "nativeDeployment": {
+    "corex": {
+      "result": "READY",
+      "image": "corex-remote-server:arm64-v4-716b10e45770",
+      "binarySha256": "716b10e45770e3908b62521caf6655803877990bb39e09b34a3881cc7a7b3f2f",
+      "previousImage": "corex-remote-server:arm64-demo-v2-20261209",
+      "resourceUID": "27b9dac6-ff32-45c5-a605-e7d34bcf1fe9",
+      "observation": {
+        "requestedAt": 1796901150.533841,
+        "collectedAt": 1796901150.54328,
+        "url": "http://127.0.0.1:64152",
+        "source": "direct",
+        "data": {
+          "schemaVersion": 1,
+          "driver": "corex-remote",
+          "healthy": true,
+          "capacity": 1,
+          "activeSessions": 0,
+          "cleanupErrors": 0
+        },
+        "attempts": []
+      }
+    },
+    "mlu": {
+      "result": "READY",
+      "image": "mlu-remote-server:arm64-v4-edd080f9663f",
+      "binarySha256": "edd080f9663fff70d272b632df7e57d7931434bd57356fb4f36d4c0c3420b067",
+      "previousImage": "mlu-remote-server:arm64-demo-v2-20261209",
+      "resourceUID": "70a2fa60-74d8-4593-9fe2-1f04cca7eb10",
+      "observation": {
+        "requestedAt": 1796901152.3618894,
+        "collectedAt": 1796901152.3676877,
+        "url": "http://127.0.0.1:64252",
+        "source": "direct",
+        "data": {
+          "schemaVersion": 1,
+          "driver": "mlu-remote",
+          "healthy": true,
+          "capacity": 1,
+          "activeSessions": 0,
+          "cleanupErrors": 0
+        },
+        "attempts": []
+      }
+    }
+  },
+  "nativeLogs": {
+    "corex": {
+      "eventCounts": {
+        "observation_request": 70,
+        "observation_response": 70,
+        "module_load": 1,
+        "native_launch": 6,
+        "native_sync": 9
+      },
+      "observationSources": [
+        "controller",
+        "server-console",
+        "unknown"
+      ],
+      "observation": {
+        "requestedAt": 1796901563.5204432,
+        "collectedAt": 1796901563.5277581,
+        "url": "http://127.0.0.1:64152",
+        "source": "direct",
+        "data": {
+          "schemaVersion": 1,
+          "driver": "corex-remote",
+          "healthy": true,
+          "capacity": 1,
+          "activeSessions": 0,
+          "cleanupErrors": 0
+        },
+        "attempts": []
+      },
+      "scope": "Actual deployed Runtime instance log; native execution aggregate, no per-Workload handshake"
+    },
+    "mlu": {
+      "eventCounts": {
+        "observation_request": 72,
+        "observation_response": 72,
+        "native_sync": 46,
+        "module_load": 2,
+        "native_launch": 12
+      },
+      "observationSources": [
+        "client",
+        "controller",
+        "server-console",
+        "unknown"
+      ],
+      "observation": {
+        "requestedAt": 1796901563.6968977,
+        "collectedAt": 1796901563.700429,
+        "url": "http://127.0.0.1:64252",
+        "source": "direct",
+        "data": {
+          "schemaVersion": 1,
+          "driver": "mlu-remote",
+          "healthy": true,
+          "capacity": 1,
+          "activeSessions": 0,
+          "cleanupErrors": 0
+        },
+        "attempts": []
+      },
+      "scope": "Actual deployed Runtime instance log; native execution aggregate, no per-Workload handshake"
+    }
+  },
+  "legacyHostAllocator": {
+    "previousReplicas": 2,
+    "replicas": 0,
+    "deploymentUID": "1d1a317d-305a-4a49-9f6c-cba6e60e92e6",
+    "activeWorkloads": [],
+    "activeLeases": [],
+    "heldClaims": [],
+    "scope": "Only the idle legacy host allocator paused; VM allocator and both hardware Runtime services remain active"
+  },
+  "queuedImagePins": {
+    "A": {
+      "runId": "demo-corex-a-863364040b40",
+      "image": "corex-demo-workloads:vm-compiled-6523afd0c1c1a2a9a3756a0d29cd4142e91f06b99cf65658fb26d940e4c06ed9",
+      "pinned": true,
+      "clientImage": "corex-remote-client:arm64-observed-v1",
+      "clientPinned": true
+    },
+    "B": {
+      "runId": "demo-corex-b-970ad806c78a",
+      "image": "corex-demo-workloads:vm-compiled-4df3fcacead25ed67f8751a18918af51030e82103b725028ff71553ebb60e3b7",
+      "pinned": true,
+      "clientImage": "corex-remote-client:arm64-observed-v1",
+      "clientPinned": true
+    },
+    "C": {
+      "runId": "demo-mlu-c-f60df18bfd63",
+      "image": "mlu-demo-workloads:vm-compiled-a5344e726c0e149e5d89d6b17f1607e92e86e5a110c7cf3dc572e0e3fafa5387",
+      "pinned": true,
+      "clientImage": "mlu-remote-client:arm64-observed-v1",
+      "clientPinned": true
+    }
+  },
+  "removedLegacyHostCopies": 24,
+  "software": {
+    "pythonDemoTests": 132,
+    "pythonVMTests": 15,
+    "pythonHostTests": 5,
+    "nativeHTTPTests": 4,
+    "goTests": "go test ./... PASS"
+  },
+  "limits": [
+    "Cross-physical-host execution is not tested",
+    "Full VM cold move and destination boot are not tested",
+    "Fresh machine install/uninstall/reinstall is not tested; idle drain/uncordon was exercised",
+    "Native events are instance/window aggregate, not a per-Workload protocol handshake"
+  ],
+  "rawEvidenceSHA256": {
+    "legacy-build-migration.log": "35b6edef0dc500a8daa8eec77a43126ec45e823e0bf07735966dd5c29c75e304",
+    "server-home.txt": "330dd4c6e4fbc9e43a86fdb02ed1b1713b1fadf1654b2f8e745bf384bd84e2f4",
+    "mlu-image-build.log": "ac2f4fd01be961d4b24e4c545c6d24a66119497b7b2130e5c61f17641aa303a6",
+    "client-tty.ansi.log": "2c716847f86d348109c7e94e0ef9280e0bebae519d6c8010f8992c15a8e8167a",
+    "group-export-archive-and-probe-preparation.log": "13bd5fc5cf6f7b2b44f268fd1ba956a5dc41fdde3ec78b957e3e6525f4eeb827",
+    "corex-live-native.log": "6cdd2e37902633991374109c1881d359e621cdb7bbe0fc61191df5c5a0b58636",
+    "vm-controller-update.log": "37229eb658b229f7bbdc1a7c76874336a1b366c4ebcbd0ef58964dda6f69bf83",
+    "legacy-host-controller-before.json": "28e189ec7720e0d7711942b4cc1e9fee92fb611c80b06b6cad548a7c45ba6ced",
+    "mlu-server-build.log": "f990eb57888cf3820e21bb21ffe9a83cde29211c1b6a0cff7c9baafb5cf87277",
+    "active-group-retention.log": "0bab0693b96e0506d7a210e21184ad5a0ef46970c29102be67f7b9093e927797",
+    "scheduling-abc.log": "2384d5710840f64cd26bdbd0fa12c0f26bd3f16bcc3248e1ff4732eb95c607a5",
+    "mlu-live-native.log": "2eaae0c7cb31cb097984050354d2ba472ac1c51185ce1d369307881f622e4eac",
+    "legacy-host-clean-plan.json": "65448618c13d2925b5bc763dfa3171deca081a66e2b75e00684d760c0c218c95",
+    "live-runtime-standalone-mlu.log": "89b30f9f304ceef417ea2c9403b11daa7f96e2e1dfa31d1a4a9029d6e90795af",
+    "mlu-server-build-command.json": "88ceba7c3f7f28ae180b7778fa786f3ce23def557198366d7cd9c1a006f6b756",
+    "final-state.json": "0765be4c89487b3688c0c9dc2ab47c574c17095af6c5f6034a33d126bc54860d",
+    "source-final-managed.log": "b4669360779b957bad87c01f8cd4010a939c97bbb8477814576d529020933903",
+    "native-http-report.json": "d5ce31bb9c0ea406ceccbcbeffc32bd90622200e4945715ce53cdf779d387e9c",
+    "corex-image-build.log": "b5a7be83019dd0bc262d426e7a6e7ca6812594b151fbf7cf1415037708fefc40",
+    "native-http-tests.log": "f63855a03a978872be214b8d83a9bdae45fc7e2680e2224042aa4b3f94ad9f3e",
+    "mlu-repro-1.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scheduling-abc-calibrated.log": "49370cf7573272cc781509d7539ecf70b2d8d4a664d2df86627ba05e51ae30a1",
+    "api-probes.log": "42e7d168f3d5b58d107412b993230228cff08a9a75e61436d79b6ad65c9b9189",
+    "live-runtime-deployment.json": "722efde5ca260c4c70ed8faa04552563ea01e2c4f9a2bcce5015894e0c9ed9c6",
+    "client-140-jobs.txt": "02670b0c113c5d23ced0f053e6058a4cee2e1218a0affa1ae3de2730df099271",
+    "corex-server-build-command.json": "9eae1534c2597be1b7d5b112614aef1b00665c869de73d9d363d82df6ffce18a",
+    "pinned-plan-verification.log": "b2d132cc65e3d737f937d3eb46c06b13a30e044424a2c0a2352b8ac7a1552e0b",
+    "live-runtime-managed.log": "f12e170f880ec75cc4219166be3e8e6540012cd14c43eae938425ae69cc5b855",
+    "live-runtime-uncordon.log": "e9c0bcf9f62f55edf915c5ba7dff4327b7db05efb9845e2e2bb0987bf2eb20e6",
+    "disk-recovery.log": "001c57180f9458fecce27f9264e22aec14dcaa02a9d1076470e8346ea588aa7b",
+    "client-140-environment.txt": "676c6f075c985f174a93c4861dbb7bf8f1c2700161388d05f80b7ad84be4507c",
+    "standalone-mlu-final.log": "dba6488e0fc0025a44db465e453f677bd12af12bdadd4e0458eb078f2f335ef0",
+    "compiler-failure.log": "8ff25ddc82c5f6a26a88e6cae77adf4993beb584ab8a7b7de325c03c689d4c9a",
+    "server-environment.txt": "0ce9c9ac84dea581747714f5dac3edf6bd0d1e93e1248b1fa355de72b8fe0b4b",
+    "external-occupation.log": "f6799150f09a577766fc4542844082048c202423de734101a4b14c47f852d697",
+    "client-80-jobs.txt": "09ca562e8c0df69f750d78bc525985e85deffdb11269ff996c1b520d7b1761b9",
+    "round1-retention.log": "96fa2430eef26aa36809253b51e2ad3b854539f8d758675827aa1a9ae2cdd833",
+    "failed-scene-diagnostics-archive.log": "7971d39dc271d48ac391cad293aa9a89ecf3f3c1d0d1bc14dc68de017703e090",
+    "mlu-repro-report.json": "fb33ea39c82446812a1e077fce7c3e7197a73b70bca3fc6f6c38f58579c6f34a",
+    "source-round1.log": "84617cc71a84ce76a2c7803d6cbdee19c8a32b67ed4f38c7674446de9004a6b4",
+    "corex-new-runtime-http.log": "dd22d9b5d5703db222a8f86ae28d118f996b493ce9651c006da4d5a675f8e0d4",
+    "external-and-api-archive.log": "97f4020a86e0a5c26847dd68059307b868f1fd10ca4ab0084ed1922d85ea8b39",
+    "mlu-new-runtime-http.log": "d85e2f02a0484dfb1395a747caf4cf57b90a1d581543e5bc01a6b9fa89e19a9a",
+    "python-demo-tests.log": "05870cf67475cebafe2dfb2d057727cbf9cbcbe20eb7155bbc62e4e36eacf7f7",
+    "corex-server-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "client-140-home.txt": "87e96d8239564bef1ceb944319df06f0e720f100ebd88709319bc02ba580cfad",
+    "corex-server-import.log": "27577ed2ce2a1870e112421b66c34fbe98e8888375f4fcf9a0c6989b245fe69c",
+    "mlu-repro-2.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "legacy-host-controller-retired.json": "b195805228a3ca57b7263647802cdadcadcf1e1d0b78acf4b19c8abe2b3a2feb",
+    "python-vm-tests.log": "7ff6933b3f1d96884e96dc7ac65e4bc2cee4839aa033a4382e89a969227a27d2",
+    "live-runtime-drain.log": "8f19e0abadb922840878112f1ba1b3897865f05d6de37f899c50512b15472662",
+    "vm-release-image-build.log": "a943006a13d41cafd507f053b3327f3101f6cc7d25e83ca633f517264afc5b12",
+    "client-80-logs.txt": "a0682f5c7c3d8ad7ca32d4fada7a9dc264b6e302c0e7bfb1885f8fc8f1c03458",
+    "server-logs.txt": "c7d7947239922a9cab308f218f1335529f76ac94f25d87e2af1929183358725d",
+    "python-host-tests.log": "c410be144156286e8934b5202a52503207118668e1ce3934944df4848235e899",
+    "corex-runtime-before.json": "a0a3e5cc58a8158561908e05d80473e0376deaf0308a2b0bd755db695a9edbb4",
+    "source-round2.log": "0bbf0c58979083da7dca68cf9889225cdb459bd8e2bc1990f784d2d68f8cd989",
+    "vm-final-image-build.log": "d5134da6f3466d216bd3e692336feeed7f73b109f499b181351d7b31eb5a0cdb",
+    "client-80-home.txt": "5669061f1a6267708dde25856bfe06a817961884593285dcdd0c0b04283dc783",
+    "mlu-runtime-before.json": "ca271380c5d25890a8b3c7c608b7f36316867178897951fa429159d76e089078",
+    "live-native-report.json": "5396fccb4e58233fedbc8bc6a1981487e72487899fcb399ea3b22dd79203148e",
+    "server-tty.ansi.log": "6a4d52f9baef282cc61fd3dbfdc82696daeec564eef50e05c568f4e29ea43815",
+    "go-tests.log": "ca00d6c2c6ef519faa5ac8d31b465e8516a49c701634a7dc22a8a2bfc980310c",
+    "client-140-logs.txt": "78e596b5d3fcc8b4065f029445512aa75ded22b13a68f9485d1999cd33167cc1",
+    "queued-image-pin-proof.json": "e3efaa62e59bf20a62b8d3a575f2ccb1c48572236b7793e40f2c2a073979835f",
+    "image-pin-and-failed-scene-recovery.log": "9a435f1a96b4ffe0366272f2c6915c7a99613d137e29c1f8d7cadbeaba8bce03",
+    "client-80-environment.txt": "0f198d994495460480928f00cb59216d566bd96ccc0e1cdf055c40afba08f934",
+    "bin/demo/v4-validation/release-final-state.json": "affa08901812c1cd6d0a429512a7b2b75aa94836554f5aaca4d944502674c038",
+    "bin/demo/v4-validation/controller-build-cache-cleanup.log": "84b7926ab872e2e43c294c66521ebe3638cd5d950b596a95304a2b1b49affcbc",
+    "bin/demo/v4-validation/obsolete-cli-image-cleanup.log": "4a0f0c497de341d10c452d397c5dd45fe8317dc535fd010167d97ab0769da548",
+    "bin/demo/v4-validation/terminal-controller-pod-cleanup.log": "fc37fce219e9b448417ec1301068794e28c455a042aed4f0d1742a8473c39c6a",
+    "bin/demo/v4-validation/legacy-formal-archive-move.json": "7a71099d37f79c5c73cf95290bb200e52f66ecc1a1846b9775f99fd7076043f0",
+    "bin/demo/v4-validation/large-formal-archive-move.json": "54be8f01293cdd332d662671607009ae69549c1d68d65f61c06ea67216c7870a",
+    "bin/demo/v4-validation/server-final-observe.log": "5a52fbe87cc764dfd5891c43e752bec975f8a0c611fb9ceb220d5c46957fcc62",
+    "bin/demo/v4-validation/client-final-status.log": "388a42affeeb4f6bd96a7eea3b0c1557c6e31d185c851e76de7693771a06c0cd",
+    "bin/demo/v4-validation/client-release-tty.ansi.log": "965027c89200832c83526345d69217cdef4e5da29b4b9b9832f05cb3eb048dba",
+    "bin/demo/v4-validation/server-release-tty.ansi.log": "6d29ab087b3330ba71f3a29c2a856defbbc700545b1f4daf2d15ff3db0ca50fb"
+  },
+  "releaseBuild": {
+    "sourceSha256": "4a12978236a1cb4476da275c30bc44731be375f77c1265d78e5e785cdba21626",
+    "managerImage": "accelerator-control-plane:vm-local-4a12978236a1",
+    "managerImageID": "sha256:0a4ab6247b27470cfadbab0cb2343f4b89a8f557f8a4e88b84ca27e03b426d11",
+    "cliImage": "accelerator-demo-cli:vm-local-4a12978236a1",
+    "cliImageID": "sha256:4079a11fb7a8f5a6971197bb448376dca9f2835d0417c68ca95d01a8b33c5451",
+    "binarySha256": "1b2a0d9907899a92fb76b72b670ed252cddabd705174b9abd14da3e442be2327",
+    "host": "accelerator-client-vm"
+  },
+  "releaseNode": {
+    "at": "2026-12-10T11:56:03.201716+00:00",
+    "disk": {
+      "total": 41433624576,
+      "used": 31464869888,
+      "free": 9951977472
+    },
+    "managerReadyReplicas": 2,
+    "conditions": [
+      {
+        "lastHeartbeatTime": "2026-12-10T11:55:06Z",
+        "lastTransitionTime": "2026-12-10T05:45:45Z",
+        "message": "kubelet has sufficient memory available",
+        "reason": "KubeletHasSufficientMemory",
+        "status": "False",
+        "type": "MemoryPressure"
+      },
+      {
+        "lastHeartbeatTime": "2026-12-10T11:55:06Z",
+        "lastTransitionTime": "2026-12-10T11:55:06Z",
+        "message": "kubelet has no disk pressure",
+        "reason": "KubeletHasNoDiskPressure",
+        "status": "False",
+        "type": "DiskPressure"
+      },
+      {
+        "lastHeartbeatTime": "2026-12-10T11:55:06Z",
+        "lastTransitionTime": "2026-12-10T05:45:45Z",
+        "message": "kubelet has sufficient PID available",
+        "reason": "KubeletHasSufficientPID",
+        "status": "False",
+        "type": "PIDPressure"
+      },
+      {
+        "lastHeartbeatTime": "2026-12-10T11:55:06Z",
+        "lastTransitionTime": "2026-12-10T05:45:45Z",
+        "message": "kubelet is posting ready status",
+        "reason": "KubeletReady",
+        "status": "True",
+        "type": "Ready"
+      }
+    ]
+  },
+  "largeEvidenceTransfers": [
+    {
+      "runId": "demo-1210080105-corex-410b45",
+      "path": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/dist/ubuntu-client-vm-20261210/local-platform/archives/v4/demo-1210080105-corex-410b45.tar.gz",
+      "archiveSHA256": "00d513631847b8cb0fab7e91176dba9c35adff936d890c0eff50d13dbfdfdbc1",
+      "storage": "explicit host archive",
+      "archiveFormat": "tar.gz",
+      "bytes": 1157064997
+    },
+    {
+      "runId": "demo-corex-a-f5f11dc789c7",
+      "hostArchive": "/home/lvtong/vGPU/vGPU/accelerator-control-plane/dist/ubuntu-client-vm-20261210/local-platform/archives/v4/demo-corex-a-f5f11dc789c7.tar.gz",
+      "archiveSHA256": "06d8127606dd5e793132fc9fd68231cf5fd657c5edd9ef38a7276ffc93ffc5aa",
+      "manifestVerified": true,
+      "files": 531,
+      "bytes": 820541404
+    }
+  ],
+  "releaseArtifactDirectory": "dist/ubuntu-client-vm-20261210/local-platform/release/v4/",
+  "releaseArtifactAcceptance": "dist/ubuntu-client-vm-20261210/local-platform/release/v4/PACKAGE_ACCEPTANCE.json",
+  "releaseUI": {
+    "client": {
+      "exitCode": 0,
+      "roleVisible": true,
+      "logOptionsVisible": true,
+      "keyRawVisible": true,
+      "languageVisible": true,
+      "sourceToggleVisible": true,
+      "traceback": false,
+      "sshDisplayVisible": true,
+      "hostnameVisible": true
+    },
+    "server": {
+      "exitCode": 0,
+      "roleVisible": true,
+      "logOptionsVisible": true,
+      "keyRawVisible": true,
+      "languageVisible": true,
+      "sourceToggleVisible": true,
+      "traceback": false,
+      "sshDisplayVisible": null,
+      "hostnameVisible": true
+    }
+  }
+}
